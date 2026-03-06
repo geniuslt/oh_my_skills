@@ -1,11 +1,14 @@
 # Oh My Skills — Windows 安装脚本
 # 通过 Junction（目录连接）将 skills/ 分发到各工具的用户级目录
 #
-# 用法：.\install.ps1
-# 选项：.\install.ps1 -Uninstall  # 移除所有链接
+# 用法：
+#   .\install.ps1                           # 全局安装（用户级）
+#   .\install.ps1 -Project C:\my\project     # 在指定项目中安装（Antigravity 等）
+#   .\install.ps1 -Uninstall                 # 移除所有全局链接
 
 param(
-    [switch]$Uninstall
+    [switch]$Uninstall,
+    [string]$Project
 )
 
 $ErrorActionPreference = "Stop"
@@ -164,6 +167,21 @@ if (Test-Path $RulesSource) {
     Write-Step "✅" "Claude Code: Rules 已写入 ~/CLAUDE.md"
 }
 
+# ── 项目级安装（Antigravity / 工作区级 Agent 工具）────────────────────────────
+
+if ($Project) {
+    Write-Host ""
+    Write-Host "  🎯 项目级安装: $Project"
+    Write-Host ""
+    
+    $projectSkillsTarget = Join-Path $Project ".agents\skills"
+    $result = New-Junction $projectSkillsTarget $SkillsSource
+    switch ($result) {
+        "created" { Write-Step "✅" "Antigravity: Junction 已创建 → $projectSkillsTarget" }
+        "skip"    { Write-Step "⏭️" "Antigravity: 已是最新，跳过" }
+    }
+}
+
 # ── 完成 ──────────────────────────────────────────────────────────────────────
 
 Write-Host ""
@@ -173,4 +191,9 @@ Write-Host "  ╚═════════════════════
 Write-Host ""
 Write-Host "  Skills 源目录: $SkillsSource"
 Write-Host "  修改 skills/ 后，各工具会自动看到最新版本"
+if (-not $Project) {
+    Write-Host ""
+    Write-Host "  💡 提示: 在项目中使用 Antigravity 时，运行:"
+    Write-Host "     .\install.ps1 -Project C:\path\to\your\project"
+}
 Write-Host ""
