@@ -1,6 +1,6 @@
 ---
 name: init-agent-project
-description: 初始化 Agent 协作项目脚手架 — 创建 .agents 目录结构、ROLE_CARD、TASK_BOARD、日志模板等。适用于启动一个需要多 Agent 协作的新项目（如包含前后端、Flutter、AI 等多角色）。
+description: 初始化 Agent 协作项目脚手架 — 创建 .agents 目录结构、ROLE_CARD 角色定义、TASK_BOARD 任务看板、日志模板等。适用于搭建新项目、启动多 Agent 协作（前后端、Flutter、iOS、AI 等多角色分工）。
 ---
 
 # Skill: Init Agent Project（初始化项目脚手架）

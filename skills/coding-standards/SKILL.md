@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: 通用编码规范 — 跨语言的代码质量标准，包括命名约定、函数设计、错误处理、注释规范等。适用于所有编程项目的代码编写和审查。
+description: 通用编码规范 — 跨语言的代码质量标准，包括命名约定、函数设计、错误处理、注释规范、代码组织和安全实践。适用于代码编写、代码审查（Code Review）、重构和 Clean Code 改善。
 ---
 
 # Skill: Coding Standards（编码规范）

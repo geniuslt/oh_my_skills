@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: Git 工作流规范 — 包括提交信息格式（Conventional Commits）、分支策略、PR 规范、合并策略等。适用于所有使用 Git 进行版本控制的项目。
+description: Git 工作流规范 — 包括 commit message 格式（Conventional Commits）、分支命名与策略、PR/MR 规范、合并策略等。适用于 git commit、创建分支、提交代码、代码合并和版本管理。
 ---
 
 # Skill: Git Workflow
