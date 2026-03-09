@@ -40,7 +40,7 @@
 | ID | Task | Owner | Status | Priority | Dependencies | AC |
 |----|------|-------|--------|----------|--------------|-----|
 | T-001 | 现有 Skills 质量审查 — 检查所有 8 个 SKILL.md 的 description 是否足够精准触发 | Skills Engineer | DONE | P0 | — | 每个 description 包含至少 3 个触发关键词 |
-| T-002 | install.ps1 增加 install.sh 对应的 macOS/Linux 版本 | Skills Engineer | TODO | P1 | — | macOS 可成功创建 symlink |
+| T-002 | build.ps1 增加 build.sh 对应的 macOS/Linux 版本 | Skills Engineer | DONE | P1 | — | macOS 可成功运行 build.sh 脚本 |
 | T-003 | 新增 Skill: `project-planning` — 需求分析、任务拆解、文档模板 | Skills Engineer | TODO | P1 | — | SKILL.md 符合标准，含实用模板 |
 | T-004 | 新增 Skill: `prompt-engineering` — Prompt 设计最佳实践 | Skills Engineer | TODO | P1 | — | 覆盖 CoT、Few-Shot、结构化输出等技术 |
 | T-005 | 新增 Community Skill: `vue-element-plus` — Vue 3 + Element Plus 模式 | Skills Engineer | TODO | P2 | — | 可从 community/ 复制到项目使用 |
@@ -55,6 +55,7 @@
 |----|------|-------|-----------|-------|
 | (Phase 1 全部任务) | 见上方归档 | — | 2026-03-06 | 首次构建完成 |
 | T-001 | 现有 Skills 质量审查 | Skills Engineer | 2026-03-06 | 4/8 个 description 优化，全部达标 |
+| T-002 | build.ps1 增加 build.sh 对应的 macOS/Linux 版本 | Skills Engineer | 2026-03-09 | 基于 build.ps1 从头编写了 bash 版脚本 |
 
 ---
 
@@ -77,3 +78,6 @@
 - **[Init]** Phase 1 完成，项目初始化与首批 Skills 构建完毕
 - **[Sprint 切换]** Phase 1 → Phase 2 质量加固 & 生态扩展
 - **[Skills Engineer → Orchestrator]** T-001 验收通过 — 8 个 description 全部达标（≥3 触发关键词）
+
+### 2026-03-09
+- **[Skills Engineer → Orchestrator]** T-002 验收通过 — 添加了跨平台 `build.sh` 脚本以覆盖 macOS 和 Linux 用户
