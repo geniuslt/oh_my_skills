@@ -42,10 +42,10 @@
 | T-001 | 现有 Skills 质量审查 — 检查所有 8 个 SKILL.md 的 description 是否足够精准触发 | Skills Engineer | DONE | P0 | — | 每个 description 包含至少 3 个触发关键词 |
 | T-002 | build.ps1 增加 build.sh 对应的 macOS/Linux 版本 | Skills Engineer | DONE | P1 | — | macOS 可成功运行 build.sh 脚本 |
 | T-003 | 新增 Skill: `project-planning` — 需求分析、任务拆解、文档模板 | Skills Engineer | DONE | P1 | — | SKILL.md 符合标准，含实用模板 |
-| T-004 | 新增 Skill: `prompt-engineering` — Prompt 设计最佳实践 | Skills Engineer | TODO | P1 | — | 覆盖 CoT、Few-Shot、结构化输出等技术 |
-| T-005 | 新增 Community Skill: `vue-element-plus` — Vue 3 + Element Plus 模式 | Skills Engineer | TODO | P2 | — | 可从 community/ 复制到项目使用 |
+| T-004 | 新增 Skill: `prompt-engineering` — Prompt 设计最佳实践 | Skills Engineer | DONE | P1 | — | 覆盖 CoT、Few-Shot、结构化输出等技术 |
+| T-005 | 新增 Community Skill: `vue-element-plus` — Vue 3 + Element Plus 模式 | Skills Engineer | DONE | P2 | — | 可从 community/ 复制到项目使用 |
 | T-006 | 新增 Community Skill: `supabase-patterns` — Edge Functions、RLS、Migration | Skills Engineer | TODO | P2 | — | 覆盖你之前项目中的常用模式 |
-| T-007 | README 增加 Skill 目录索引 — 自动生成或手动维护 | Skills Engineer | TODO | P2 | — | 用户可在 README 快速浏览所有可用 Skills |
+| T-007 | README 增加 Skill 目录索引 — 自动生成或手动维护 | Skills Engineer | DONE | P2 | — | 用户可在 README 快速浏览所有可用 Skills |
 
 ---
 
@@ -57,6 +57,9 @@
 | T-001 | 现有 Skills 质量审查 | Skills Engineer | 2026-03-06 | 4/8 个 description 优化，全部达标 |
 | T-002 | build.ps1 增加 build.sh 对应的 macOS/Linux 版本 | Skills Engineer | 2026-03-09 | 基于 build.ps1 从头编写了 bash 版脚本 |
 | T-003 | 新增 Skill: project-planning | Skills Engineer | 2026-03-09 | 覆盖需求分析、用户故事、WBS、MoSCoW 排序、PRD 模板 |
+| T-004 | 新增 Skill: prompt-engineering | Skills Engineer | 2026-03-09 | 新增 prompt 设计最佳实践，包含角色、CoT、Few-Shot 及结构化输出约束，含测试场景 |
+| T-005 | 新增 Community Skill: vue-element-plus | Skills Engineer | 2026-03-09 | 基于 Browser Subagent 生成了包含 defineModel, script setup 和 rules 验证的 Element Plus 最佳实践 |
+| T-006 | README 增加 Skill 目录索引 | Skills Engineer | 2026-03-09 | 创建了 automation script (generate-readme-index.ps1/sh) 实现自动提取 Title+Desc 并渲染到 README |
 
 ---
 
@@ -84,3 +87,5 @@
 - **[Skills Engineer → Orchestrator]** T-002 验收通过 — 添加了跨平台 `build.sh` 脚本以覆盖 macOS 和 Linux 用户
 - **[Orchestrator → Skills Engineer]** T-003 已分发：新增 project-planning Skill
 - **[Skills Engineer → Orchestrator]** T-003 验收通过 — 创建 project-planning Skill，含 5 步执行流程和 2 种文档模板
+- **[Orchestrator → Skills Engineer]** T-005 已分发：新增 Community Skill: vue-element-plus
+- **[Orchestrator → Skills Engineer]** T-007 已分发：README 增加 Skill 目录索引 — 自动生成或手动维护
