@@ -116,7 +116,12 @@ if ($hasRules) {
 }
 Write-Step "✅" "Gemini CLI 适配文件已生成"
 
-# ── 4. 完成 ───────────────────────────────────────────────────────────────
+# ── 4. 清理测试文件（不应出现在 adapters 产物中）─────────────────────────
+
+Get-ChildItem -Path $AdaptersDir -Recurse -Filter "TEST_SCENARIOS.md" | Remove-Item -Force
+Write-Step "🧹" "已清理 adapters 中的测试文件"
+
+# ── 5. 完成 ─────────────────────────────────────────────────────────────────────
 
 Write-Host "`n  ╔═══════════════════════════════════╗"
 Write-Host "  ║        ✅ 编译生成完成！          ║"

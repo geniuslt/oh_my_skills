@@ -105,6 +105,8 @@ Response: {响应结构}
 - [ ] AC 条目具体可验证（不是模糊描述）
 - [ ] 涉及 API 的任务已包含完整接口定义
 - [ ] 已标注不可修改的文件/目录
+- [ ] 涉及新建 Skill 的任务：AC 中包含「创建 TEST_SCENARIOS.md 且含 ≥1 个场景」
+- [ ] 涉及新建 Skill 的任务：AC 中包含「运行 test.ps1/test.sh 结构验证通过」
 
 #### Step 5: 启动子 Agent
 
@@ -148,6 +150,10 @@ Orchestrator 在 Agent 返回后立即检查：
 - ✅ PASS — 完全满足
 - ❌ FAIL — 未满足
 - ⚠️ PARTIAL — 部分满足
+
+**Skill 类任务额外核查：**
+- 运行 `test.ps1` 或 `test.sh` 确认新 Skill 结构验证通过
+- 检查 `TEST_SCENARIOS.md` 是否存在且包含有意义的测试场景
 
 #### Step 3: 处理 Agent 反馈
 

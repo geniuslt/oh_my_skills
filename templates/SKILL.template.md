@@ -37,3 +37,7 @@ description: 一句话描述 — Agent 用这个来判断是否需要激活此 s
 ## 参考资料
 
 - 相关文档链接或文件路径
+
+---
+
+> 💡 **别忘了**创建 `TEST_SCENARIOS.md`！参考 `templates/TEST_SCENARIOS.template.md` 模板为你的 Skill 编写至少 1 个测试场景。
