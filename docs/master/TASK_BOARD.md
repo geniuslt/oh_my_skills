@@ -56,7 +56,11 @@
 |----|------|-------|--------|----------|--------------|-----|
 | T-008 | 探索 Agent 技能定义业界最佳实践 | Skills Engineer | DONE | P0 | — | 分析 Cursor rules、GitHub Copilot 配置等业界标准，总结报告并更新规则体系 |
 | T-010 | 重构现有的所有 Skills 以匹配最佳实践 | Skills Engineer | DONE | P0 | T-008 | 将 `skills/` 和 `community/` 下所有旧的 SKILL.md 改造成包含 globs、技术栈门槛及 Few-shot 范本的形式 |
-| T-009 | 对照 Backlog 确立优先级并创建新 Skill | Orchestrator | TODO | P1 | T-010 | 基于最佳实践确立后，规划 B-001~B-004 的执行顺序或添加新的必要技能 |
+| T-009 | 对照 Backlog 确立优先级并创建新 Skill | Orchestrator | DONE | P1 | T-010 | 基于最佳实践确立后，规划 B-001~B-004 的执行顺序并转为具体任务 |
+| T-011 | 新增 Skill: `api-design` | Skills Engineer | TODO | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 |
+| T-012 | 新增 Skill: `database-design` | Skills Engineer | TODO | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 |
+| T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | TODO | P2 | T-010 | 定义单元测试/集成测试编写规范、Mock 策略和基本测试断言标准 |
+| T-014 | 新增 Skill: `docker-deployment` | Skills Engineer | TODO | P2 | T-010 | 制定标准的 Dockerfile 构建多阶段模板与 CI/CD 流水线挂载规范 |
 
 ---
 
@@ -72,10 +76,6 @@
 
 | ID | Task | Priority | Notes |
 |----|------|----------|-------|
-| B-001 | 新增 Skill: `docker-deployment` | P2 | Docker + CI/CD 部署 |
-| B-002 | 新增 Skill: `testing-strategy` | P2 | 测试策略与模板 |
-| B-003 | 新增 Skill: `api-design` | P2 | RESTful / GraphQL API 设计规范 |
-| B-004 | 新增 Skill: `database-design` | P2 | 数据库设计与 Migration 模式 |
 | B-005 | 实现 Skill 依赖声明 | P3 | SKILL.md 支持声明前置 Skill |
 | B-006 | 实现 Skill 版本机制 | P3 | 支持语义化版本号 |
 
@@ -104,3 +104,5 @@
 - **[Skills Engineer → Orchestrator]** T-008 二次验收通过 — 补充了对 Claude Code (XML Tags, CLAUDE.md) 和 Google Gemini (PTCF 模型, Workspace-wide Context) 的调研分析并更新到了报告中。
 - **[Orchestrator → Skills Engineer]** T-010 已分发：重构现有的所有 Skills 以匹配最佳实践
 - **[Skills Engineer → Orchestrator]** T-010 验收通过 — 完成了全局十数个 SKILL.md 文件的翻新，全量引入 YAML globs, 技术栈约束和正反 Few-Shot 范例。结构检查 0 错误通过。
+- **[User → Orchestrator]** T-009 执行流转：基于最佳实践确立后，规划 B-001~B-004 的执行顺序并创建新任务。
+- **[Orchestrator → Self]** T-009 执行完毕 — 已清点 B-001 至 B-004。决定优先建立底层架构思维 (`api-design` 和 `database-design`，定为 P1)，然后是质量保障 (`testing-strategy`) 和交付 (`docker-deployment`) 定为 P2。已作为 T-011 至 T-014 加入到当前 Sprint！
