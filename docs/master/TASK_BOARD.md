@@ -21,31 +21,41 @@
 
 ---
 
-## Current Sprint: Phase 2 - 质量加固 & 生态扩展 🚀 IN PROGRESS
+## ~~Phase 2 - 质量加固 & 生态扩展~~ ✅ DONE — 2026-03-10
 
-> **目标:** 提升现有 Skills 的实用性，补充高频使用场景的 Skills
-> **策略:** 先加固已有 Skills 质量，再扩展新领域
-> **启动日期:** 2026-03-06
+> **归档摘要:** 完成 7/7 个任务 | 0 个阻塞 | 2026-03-10 归档
+> **遗留任务:** 无 (T-001 ~ T-007 全部完成)
+
+### 完成内容
+- build.ps1 & build.sh 跨平台支持
+- `project-planning` 新核心技能
+- `prompt-engineering` 新核心技能
+- `vue-element-plus` 新社区技能
+- `supabase-patterns` 新社区技能
+- README 技能目录自动化索引 (`generate-readme-index.ps1`)
+
+---
+
+## Current Sprint: Phase 3 - 标准化提效 & 最佳实践沉淀 🚀 IN PROGRESS
+
+> **目标:** 结合 Backlog，进一步完成现有 skills 的优化及新 skill 的撰写，让其更标准和高效。
+> **策略:** 对 skill 的使用方式和内容最佳实践进行探索，对齐业界最佳实践。
+> **启动日期:** 2026-03-10
 
 ### 关键决策
 
 | 日期 | 决策 | 原因 |
 |------|------|------|
-| 2026-03-06 | 项目自身也用 agent-orchestration 管理 | 实践自己的 Skill 体系，吃自己的狗粮 |
+| 2026-03-10 | 将探索更优体验作为第一主任务 | 用户期望探索业界最佳实践，提升技能质量 |
 
 ---
 
-### Sprint 2 任务列表
+### Sprint 3 任务列表
 
 | ID | Task | Owner | Status | Priority | Dependencies | AC |
 |----|------|-------|--------|----------|--------------|-----|
-| T-001 | 现有 Skills 质量审查 — 检查所有 8 个 SKILL.md 的 description 是否足够精准触发 | Skills Engineer | DONE | P0 | — | 每个 description 包含至少 3 个触发关键词 |
-| T-002 | build.ps1 增加 build.sh 对应的 macOS/Linux 版本 | Skills Engineer | DONE | P1 | — | macOS 可成功运行 build.sh 脚本 |
-| T-003 | 新增 Skill: `project-planning` — 需求分析、任务拆解、文档模板 | Skills Engineer | DONE | P1 | — | SKILL.md 符合标准，含实用模板 |
-| T-004 | 新增 Skill: `prompt-engineering` — Prompt 设计最佳实践 | Skills Engineer | DONE | P1 | — | 覆盖 CoT、Few-Shot、结构化输出等技术 |
-| T-005 | 新增 Community Skill: `vue-element-plus` — Vue 3 + Element Plus 模式 | Skills Engineer | DONE | P2 | — | 可从 community/ 复制到项目使用 |
-| T-006 | 新增 Community Skill: `supabase-patterns` — Edge Functions、RLS、Migration | Skills Engineer | DONE | P2 | — | 覆盖你之前项目中的常用模式 |
-| T-007 | README 增加 Skill 目录索引 — 自动生成或手动维护 | Skills Engineer | DONE | P2 | — | 用户可在 README 快速浏览所有可用 Skills |
+| T-008 | 探索 Agent 技能定义业界最佳实践 | Skills Engineer | DONE | P0 | — | 分析 Cursor rules、GitHub Copilot 配置等业界标准，总结报告并更新规则体系 |
+| T-009 | 对照 Backlog 确立优先级并创建新 Skill | Orchestrator | TODO | P1 | T-008 | 基于最佳实践调研后，规划 B-001~B-004 的执行顺序或添加新的必要技能 |
 
 ---
 
@@ -53,14 +63,7 @@
 
 | ID | Task | Owner | Completed | Notes |
 |----|------|-------|-----------|-------|
-| (Phase 1 全部任务) | 见上方归档 | — | 2026-03-06 | 首次构建完成 |
-| T-001 | 现有 Skills 质量审查 | Skills Engineer | 2026-03-06 | 4/8 个 description 优化，全部达标 |
-| T-002 | build.ps1 增加 build.sh 对应的 macOS/Linux 版本 | Skills Engineer | 2026-03-09 | 基于 build.ps1 从头编写了 bash 版脚本 |
-| T-003 | 新增 Skill: project-planning | Skills Engineer | 2026-03-09 | 覆盖需求分析、用户故事、WBS、MoSCoW 排序、PRD 模板 |
-| T-004 | 新增 Skill: prompt-engineering | Skills Engineer | 2026-03-09 | 新增 prompt 设计最佳实践，包含角色、CoT、Few-Shot 及结构化输出约束，含测试场景 |
-| T-005 | 新增 Community Skill: vue-element-plus | Skills Engineer | 2026-03-09 | 基于 Browser Subagent 生成了包含 defineModel, script setup 和 rules 验证的 Element Plus 最佳实践 |
-| T-006 | 新增 Community Skill: supabase-patterns | Skills Engineer | 2026-03-10 | 新增 supabase-patterns，覆盖 Edge Functions、RLS、Migration 模式 |
-| T-007 | README 增加 Skill 目录索引 | Skills Engineer | 2026-03-09 | 创建了 automation script (generate-readme-index.ps1/sh) 实现自动提取 Title+Desc 并渲染到 README |
+| (Phase 1 & Phase 2 全部任务) | 见上方归档 | — | 2026-03-10 | 前两期清点完毕 |
 
 ---
 
@@ -94,3 +97,6 @@
 ### 2026-03-10
 - **[Orchestrator → Skills Engineer]** T-006 已分发：新增 Community Skill: supabase-patterns
 - **[Skills Engineer → Orchestrator]** T-006 验收通过 — 增加了 Edge Functions、RLS 和 Migration 的最佳实践，通过了结构测试
+- **[Sprint 切换]** Phase 2 全部竣工，封存清理空间。Phase 3 "标准化提效 & 最佳实践沉淀" 启动！
+- **[Orchestrator → Skills Engineer]** T-008 已分发：探索 Agent 技能定义业界最佳实践
+- **[Skills Engineer → Orchestrator]** T-008 验收通过 — 产出业界最佳实践调研报告，并将全局 rules 及 SKILL 模板重构为高凝聚、指控式的 Few-Shot 适用结构
