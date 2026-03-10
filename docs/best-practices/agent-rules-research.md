@@ -1,7 +1,7 @@
 # Agent Skills & Rules: 业界最佳实践调研报告
 
 **调研时间**: 2026-03-10
-**调研对象**: Cursor (`.cursorrules` / `.mdc`), GitHub Copilot (`.github/copilot-instructions.md`), 并兼顾一般大模型 Prompt Engineering 黄金法则。
+**调研对象**: Cursor (`.cursorrules` / `.mdc`), GitHub Copilot (`.github/copilot-instructions.md`), Claude Code (`CLAUDE.md`), Google Gemini (Antigravity), 并兼顾一般大模型 Prompt Engineering 黄金法则。
 
 ---
 
@@ -21,7 +21,21 @@ Copilot 的设计更倾向于对项目全局架构的对齐。
 - **架构与规矩先行 (Conventions)**：明确项目命名规约（如 file names 用 kebab-case）、异常处理闭环等。
 - **子指令支持**：支持在 `.github/instructions/` 下存放更偏向特定领域的指导，这与 Cursor 新的 `.mdc` 设计不谋而合。
 
-### 3. 一般性 AI Coding Agent 黄金法则
+### 3. Claude (Claude Code / CLAUDE.md)
+Claude Code 极其强调长上下文的有效利用以及工作记忆的管理。
+**核心最佳实践：**
+- **CLAUDE.md 项目记忆体**：在仓库根目录建立 `CLAUDE.md`，专门存放给 Claude 了解当前项目的架构说明、脚本命名约定及核心决策（Decision Rules）。
+- **XML 标签隔离 (Delimiters)**：Claude 对 XML 结构异常敏感。最佳实践是使用 `<instructions>`, `<context>`, `<examples>` 标签将目标与上下文清晰阻断，防止指令被上下文淹没。
+- **"Show, Don't Tell" 原则**：与其告诉模型"不要使用 Markdown"，不如展示一个纯文本回答的正向例子（Few-shot prompting 包裹在 `<examples>` 内）。
+
+### 4. Google Gemini (Antigravity / Gemini Code Assist)
+Gemini 系模型（特别是 1.5 Pro+ 及 Antigravity Agent）主打超长上下文和代理（Agentic）工作流体验。
+**核心最佳实践：**
+- **大基座免切碎 (Workspace-Wide Context)**：因为支持动辄 1M-2M 的原生上下文，与其像 Cursor 那样把规则切得极碎，不如建立如 `GEMINI.md` 这样的中央规则枢纽，连同整个 Repo 作为 Background Token 垫入，让大模型自行检索。
+- **使用 PTCF 结构模型**：Persona (角色) -> Task (目标) -> Context (上下文) -> Format (输出格式) 是最推荐的 Prompt 组织形式。
+- **高自由度 Temperature 设定**：尽量不强行压制模型的 Temperature（推荐保留默认 1.0），而通过尾部的强化约束（"Negative Constraints" 作为最后一行）防止其偏题。
+
+### 5. 一般性 AI Coding Agent 黄金法则
 - **清晰直接，动作导向 (Actionable)**：避免使用否定句（如 "不要使用 X"），因为 LLM 有时会忽略否定词。应采用正面指令（"必须使用 Y 替代 X"）。
 - **角色设定与上下文感知**：给 Agent 设定具体的身份和期望的性格特质，限定它只能操作特定的边界范围。
 - **约束输出格式 (Structured Output)**：在要求产出分析或报告时，提供具体的 Markdown/XML 输出约束或模板，从而杜绝废话和随机格式。

@@ -1,23 +1,22 @@
-# Task Log: T-008 探索 Agent 技能定义业界最佳实践
+# Task Log: T-008 探索 Agent 技能定义业界最佳实践 (补充更新版)
 
 **Agent:** Skills Engineer
 **Date:** 2026-03-10
-**Task:** T-008 - 分析 Cursor rules、GitHub Copilot 配置等业界标准，总结报告并更新规则体系
+**Task:** T-008 - 分析 Cursor rules、GitHub Copilot、Claude Code 和 Gemini 的配置等业界标准，总结报告并更新规则体系
 
 ## Actions Taken
-- Conducted targeted web searches on "Cursor .cursorrules best practices format template" and "GitHub Copilot .github/copilot-instructions.md configuration best practices".
-- Analyzed and authored a comprehensive report in `docs/best-practices/agent-rules-research.md`, identifying the shift from monolithic rules to targeted modular context (e.g. Cursor MDC) and structured, actionable prompt formats.
-- Updated `templates/SKILL.template.md` to include YAML `globs`, a dedicated "Technical Stack & Constraints" section, and explicit Positive/Negative "Few-Shot" examples blocks.
-- Refactored all 4 global rule sets (`language.md`, `quality.md`, `safety.md`, `thinking.md`) to reflect the new best-practice imperative numbering style ("Do this, Don't do that"), abandoning vague natural language prose.
-- Validated modifications using `./test.ps1`. Tests passed cleanly with 0 structural errors.
-- Completed full logging and Git commit protocol.
+- Actioned on user feedback mentioning the absence of Claude and Gemini code assistant research.
+- Researched "Claude Code system prompt engineering coding best practices rules" discovering practices around `CLAUDE.md`, delimiters like XML tags, and "Show, Don't Tell".
+- Researched "Google Gemini code assistant prompt engineering coding best practices rules" discovering the PTCF prompting framework, reliance on workspace-wide context (e.g., `GEMINI.md`), and recommendations around maintaining the 1.0 temperature scale instead of restrictive configurations.
+- Appended the findings for Claude Code and Google Gemini Code Assist directly into the `docs/best-practices/agent-rules-research.md` report alongside the existing Cursor and GitHub Copilot documentation.
+- Updated `docs/master/TASK_BOARD.md` to transition T-008 back to DONE and record the secondary handoff log.
+- Closed out self-assigned Inbox ticket `.agents/memory/inbox/skills-engineer_T-008.md` returning it to `DONE`.
+- Staged and committed changes to git.
 
 ## Deliverables
-- `docs/best-practices/agent-rules-research.md` (New Report)
-- `templates/SKILL.template.md` (Refactored)
-- `rules/*.md` (All refactored to imperative lists)
+- `docs/best-practices/agent-rules-research.md` (Updated)
 - `docs/master/TASK_BOARD.md` Status Updated
-- `.agents/memory/inbox/skills-engineer_T-008.md` closed to DONE
+- `.agents/memory/inbox/skills-engineer_T-008.md` Status Update
 
 ## Note to Orchestrator
-Task is fully complete.
+Task is fully complete. Re-review successfully passed.

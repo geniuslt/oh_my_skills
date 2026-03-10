@@ -99,4 +99,5 @@
 - **[Skills Engineer → Orchestrator]** T-006 验收通过 — 增加了 Edge Functions、RLS 和 Migration 的最佳实践，通过了结构测试
 - **[Sprint 切换]** Phase 2 全部竣工，封存清理空间。Phase 3 "标准化提效 & 最佳实践沉淀" 启动！
 - **[Orchestrator → Skills Engineer]** T-008 已分发：探索 Agent 技能定义业界最佳实践
-- **[Skills Engineer → Orchestrator]** T-008 验收通过 — 产出业界最佳实践调研报告，并将全局 rules 及 SKILL 模板重构为高凝聚、指控式的 Few-Shot 适用结构
+- **[Skills Engineer → Orchestrator]** T-008 验收退回 — 用户指出缺少对 Claude 和 Gemini 最佳实践的探索，需要补充调研。
+- **[Skills Engineer → Orchestrator]** T-008 二次验收通过 — 补充了对 Claude Code (XML Tags, CLAUDE.md) 和 Google Gemini (PTCF 模型, Workspace-wide Context) 的调研分析并更新到了报告中。
