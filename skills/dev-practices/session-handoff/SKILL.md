@@ -40,7 +40,7 @@ description: 会话上下文交接 — 当对话过长、上下文接近上限�
 尝试读取以下文件（不存在则跳过）：
 
 1. `docs/master/TASK_BOARD.md` — 任务看板
-2. `.agents/logs/` — 列出日志文件，读取最近 2 个
+2. `.agents/memory/logs/` — 列出日志文件，读取最近 2 个
 3. 项目级 AI 指令文件（`CLAUDE.md`、`.cursor/rules/` 等）
 
 ### Step 3: 分析当前会话核心内容
@@ -55,7 +55,7 @@ description: 会话上下文交接 — 当对话过长、上下文接近上限�
 
 ### Step 4: 生成交接文档
 
-创建文件：`.agents/handoff/{YYYY-MM-DD-HHmm}.md`（目录不存在则创建）
+创建文件：`.agents/memory/handoff/{YYYY-MM-DD-HHmm}.md`（目录不存在则创建）
 
 文档格式：
 
@@ -123,7 +123,7 @@ description: 会话上下文交接 — 当对话过长、上下文接近上限�
 {下一步推荐第 1 条}
 
 ---
-完整交接文档见：.agents/handoff/{文件名}
+完整交接文档见：.agents/memory/handoff/{文件名}
 请始终用中文回复。
 
 ════════════════════════════════════════════════════════
@@ -132,7 +132,7 @@ description: 会话上下文交接 — 当对话过长、上下文接近上限�
 ### Step 6: 输出完成提示
 
 ```
-✅ 交接文档已保存：.agents/handoff/{文件名}
+✅ 交接文档已保存：.agents/memory/handoff/{文件名}
 📋 新会话提示词已输出（见上方），直接复制粘贴到新对话即可。
 ```
 
