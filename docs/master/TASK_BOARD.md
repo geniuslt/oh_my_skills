@@ -44,7 +44,7 @@
 | T-003 | 新增 Skill: `project-planning` — 需求分析、任务拆解、文档模板 | Skills Engineer | DONE | P1 | — | SKILL.md 符合标准，含实用模板 |
 | T-004 | 新增 Skill: `prompt-engineering` — Prompt 设计最佳实践 | Skills Engineer | DONE | P1 | — | 覆盖 CoT、Few-Shot、结构化输出等技术 |
 | T-005 | 新增 Community Skill: `vue-element-plus` — Vue 3 + Element Plus 模式 | Skills Engineer | DONE | P2 | — | 可从 community/ 复制到项目使用 |
-| T-006 | 新增 Community Skill: `supabase-patterns` — Edge Functions、RLS、Migration | Skills Engineer | TODO | P2 | — | 覆盖你之前项目中的常用模式 |
+| T-006 | 新增 Community Skill: `supabase-patterns` — Edge Functions、RLS、Migration | Skills Engineer | DONE | P2 | — | 覆盖你之前项目中的常用模式 |
 | T-007 | README 增加 Skill 目录索引 — 自动生成或手动维护 | Skills Engineer | DONE | P2 | — | 用户可在 README 快速浏览所有可用 Skills |
 
 ---
@@ -59,7 +59,8 @@
 | T-003 | 新增 Skill: project-planning | Skills Engineer | 2026-03-09 | 覆盖需求分析、用户故事、WBS、MoSCoW 排序、PRD 模板 |
 | T-004 | 新增 Skill: prompt-engineering | Skills Engineer | 2026-03-09 | 新增 prompt 设计最佳实践，包含角色、CoT、Few-Shot 及结构化输出约束，含测试场景 |
 | T-005 | 新增 Community Skill: vue-element-plus | Skills Engineer | 2026-03-09 | 基于 Browser Subagent 生成了包含 defineModel, script setup 和 rules 验证的 Element Plus 最佳实践 |
-| T-006 | README 增加 Skill 目录索引 | Skills Engineer | 2026-03-09 | 创建了 automation script (generate-readme-index.ps1/sh) 实现自动提取 Title+Desc 并渲染到 README |
+| T-006 | 新增 Community Skill: supabase-patterns | Skills Engineer | 2026-03-10 | 新增 supabase-patterns，覆盖 Edge Functions、RLS、Migration 模式 |
+| T-007 | README 增加 Skill 目录索引 | Skills Engineer | 2026-03-09 | 创建了 automation script (generate-readme-index.ps1/sh) 实现自动提取 Title+Desc 并渲染到 README |
 
 ---
 
@@ -89,3 +90,7 @@
 - **[Skills Engineer → Orchestrator]** T-003 验收通过 — 创建 project-planning Skill，含 5 步执行流程和 2 种文档模板
 - **[Orchestrator → Skills Engineer]** T-005 已分发：新增 Community Skill: vue-element-plus
 - **[Orchestrator → Skills Engineer]** T-007 已分发：README 增加 Skill 目录索引 — 自动生成或手动维护
+
+### 2026-03-10
+- **[Orchestrator → Skills Engineer]** T-006 已分发：新增 Community Skill: supabase-patterns
+- **[Skills Engineer → Orchestrator]** T-006 验收通过 — 增加了 Edge Functions、RLS 和 Migration 的最佳实践，通过了结构测试

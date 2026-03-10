@@ -1,7 +1,3 @@
----
-trigger: always_on
----
-
 # 质量标准
 
 - 代码必须**类型安全**，优先使用 TypeScript / Dart 强类型
