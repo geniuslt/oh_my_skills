@@ -1,6 +1,6 @@
----
+﻿---
 name: project-planning
-description: 项目规划与需求分析 — 从模糊想法或构思阶段愿景文档到可执行计划的系统化方法论。输出带有机器可读 YAML 状态标记的 PRD 并填充 TASK_BOARD 依赖图。适用于 PM 角色在 blueprint 阶段主导使用。
+description: 项目规划与需求分析 — 从模糊想法或构思阶段愿景文档到可执行计划的系统化方法论。输出带有机器可读 YAML 状态标记的 PRD 并填充 TASK_BOARD 依赖图。适用于 PM 角色在 oms:blueprint 阶段主导使用。
 ---
 
 # Skill: Project Planning（项目规划）
@@ -25,7 +25,7 @@ description: 项目规划与需求分析 — 从模糊想法或构思阶段愿�
 
 > ⚠️ **强制要求：必须先确认前置输入，或者向用户提问。**
 
-**1. 检查愿景文档**：首先检查 `docs/0_discovery/` 目录下是否存在愿景分析文档（Vision Document）。由于 Orchestrator 可能通过 `conceive` 阶段已经进行了前期的市场与需求探索，如果存在该文档，你需要充分阅读它并提取核心目标、用户场景和项目约束。
+**1. 检查愿景文档**：首先检查 `docs/0_discovery/` 目录下是否存在愿景分析文档（Vision Document）。由于 Orchestrator 可能通过 `oms:conceive` 阶段已经进行了前期的市场与需求探索，如果存在该文档，你需要充分阅读它并提取核心目标、用户场景和项目约束。
 
 **2. 需求澄清**：如果尚未进行探索阶段（缺少愿景文档），或愿景中的某些细节仍不够明确，使用以下问题框架向用户确认关键信息：
 
@@ -107,7 +107,7 @@ description: 项目规划与需求分析 — 从模糊想法或构思阶段愿�
 ```markdown
 ---
 id: PRD-{简写标识}
-status: READY_FOR_DEV
+oms:status: READY_FOR_DEV
 dependencies: []
 ---
 
@@ -135,12 +135,12 @@ dependencies: []
 基于规划，把梳理出的 WBS 注入到任务看板中。
 
 要求：
-1. **Status 全部为 TODO**
+1. **oms:Status 全部为 TODO**
 2. **Owner 和 Dependencies 必须对齐**
 
 格式示例：
 ```markdown
-| ID | Task | Owner | Status | Priority | Dependencies | AC / Notes |
+| ID | Task | Owner | oms:Status | Priority | Dependencies | AC / Notes |
 |----|------|-------|--------|----------|--------------|------------|
 | T-101 | 设计数据库架构 | Backend | TODO | P0 | — | AC1, AC2... |
 | T-102 | 开发 Login API | Backend | TODO | P0 | T-101 | 详见US描述 |
@@ -153,3 +153,4 @@ dependencies: []
 - **珍惜探索成果**：如果用户已经在探索期输出了洋洋洒洒的愿景分析（在 `docs/0_discovery/`），不要在这个 Skill 开始时还问“你想做个什么东西”，应表现出你已充分阅读并吸收了业务上下文。
 - **YAML 格式严谨**：Frontmatter 的首尾必须是三个短划线 `---`，这是后续自动化调度状态机的开关。
 - **防止死锁**：仔细审查 WBS 的依赖链，不要出现循环依赖（如 T1 依赖 T2，T2 依赖 T1）。
+

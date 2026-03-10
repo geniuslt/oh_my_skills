@@ -1,6 +1,6 @@
----
+﻿---
 name: project-orchestration
-description: 项目核心分发与验收 — 这是全生命周期流转的核心调度引擎。包含两个高频调用的子命令：dispatch（分发派单，基于看板装载上下文唤醒具体执行 Agent）和 verify（验收交付成果，对照 AC 条目判定是否通过并更新状态链）。
+description: 项目核心分发与验收 — 这是全生命周期流转的核心调度引擎。包含两个高频调用的子命令：oms:dispatch（分发派单，基于看板装载上下文唤醒具体执行 Agent）和 oms:verify（验收交付成果，对照 AC 条目判定是否通过并更新状态链）。
 ---
 
 # Skill: Project Orchestration（任务分发与验收）
@@ -15,12 +15,12 @@ description: 项目核心分发与验收 — 这是全生命周期流转的核�
 
 | 命令 | 用途 | 示例 |
 |------|------|------|
-| `dispatch [角色] [任务ID]` | 将任务分发给专家 Agent | dispatch Frontend T-049 |
-| `verify [任务ID]` | 验收 Agent 完成的任务 | verify T-048 |
+| `oms:dispatch [角色] [任务ID]` | 将任务分发给专家 Agent | oms:dispatch Frontend T-049 |
+| `oms:verify [任务ID]` | 验收 Agent 完成的任务 | oms:verify T-048 |
 
 ---
 
-## 一、Dispatch（任务分发）
+## 一、oms:Dispatch（任务分发）
 
 将一个任务标准化地分发给对应 Agent，创建结构完整的 Inbox 简报，并更新任务看板状态。一旦分发完成，就唤醒目标 Agent 开始执行代码或具体工作。
 
@@ -31,11 +31,11 @@ description: 项目核心分发与验收 — 这是全生命周期流转的核�
 1. 读取 `docs/master/TASK_BOARD.md`，找到对应任务行，确认：
    - 任务名称和描述
    - 优先级
-   - 前置依赖是否已完成（Status = DONE）
+   - 前置依赖是否已完成（oms:Status = DONE）
    - 验收标准（AC）
 
 2. 读取对应角色的 Profile：`.agents/profiles/{角色名}.md`
-   - 如果 Profile 不存在，终止分发，提示按需创建：`init-agent-project add-role {角色名}`
+   - 如果 Profile 不存在，终止分发，提示按需创建：`oms:add-role {角色名}`
 
 3. 读取相关联的上下文文件（根据任务性质判断）：
    - 涉及 API → `docs/specs/` 或对应 PRD 中的接口定义
@@ -50,7 +50,7 @@ description: 项目核心分发与验收 — 这是全生命周期流转的核�
 
 ```markdown
 ---
-status: IN_PROGRESS
+oms:status: IN_PROGRESS
 ---
 
 # [{角色名}] {任务ID}: {任务名称}
@@ -93,7 +93,7 @@ Response: {响应结构}
 
 #### Step 3: 更新 TASK_BOARD 状态机
 
-将对应任务行的 Status 从 `TODO` 改为 `IN_PROGRESS`。
+将对应任务行的 oms:Status 从 `TODO` 改为 `IN_PROGRESS`。
 
 在 Handoff History / Completed Tasks 区域（或对应的流转记录区）追加派发日志：
 ```markdown
@@ -116,8 +116,8 @@ Response: {响应结构}
 2. 注入上下文：指引其完整读取 `.agents/profiles/{角色名}.md` 和刚刚创建的 Inbox 简报。
 3. 边界限定：明确不得越权修改其权限边界外的代码（尤其是其他工作区）。
 4. **强制收尾 5 连要求**（必须在派单中明确嘱咐给子 Agent）：
-   - A. 完成后修改全局 `TASK_BOARD.md`，将自己任务的 Status 设为 `DONE`。
-   - B. 修改自身 Inbox 工单 (`.agents/memory/inbox/{ROLE}_{TASK_ID}.md`) 顶部的 `status` 为 `DONE`，形成单体状态闭环。
+   - A. 完成后修改全局 `TASK_BOARD.md`，将自己任务的 oms:Status 设为 `DONE`。
+   - B. 修改自身 Inbox 工单 (`.agents/memory/inbox/{ROLE}_{TASK_ID}.md`) 顶部的 `oms:status` 为 `DONE`，形成单体状态闭环。
    - C. 完成后写入自身的执行日志到 `.agents/memory/logs/{TASK_ID}_{role}_{YYYYMMDD}.md`。
    - D. Git 提交代码与文档。
    - E. 打印任务圆满完成或遭遇阻塞的反馈报告。
@@ -129,11 +129,11 @@ Response: {响应结构}
 2. `.agents/memory/logs/` 下有无对应文件？
 3. (可选) 是否有 commit 记录？
 
-如遇子 Agent 漏做，Orchestrator 应在当前主会话内帮忙擦屁股补全，或直接调用 `verify` 命令复核。
+如遇子 Agent 漏做，Orchestrator 应在当前主会话内帮忙擦屁股补全，或直接调用 `oms:verify` 命令复核。
 
 ---
 
-## 二、Verify（任务验收）
+## 二、oms:Verify（任务验收）
 
 验收由特定 Agent 完成的任务，处理其抛出的协同反馈，最终判定准入并更新看板状态流水。
 
@@ -171,9 +171,9 @@ Response: {响应结构}
 
 根据验证打分判定任务的命运走向：
 
-- **成绩单全优 (PASS)**：将 Status 彻底更新为 `DONE`。
-- **未能及格 (FAIL)**：保持 `IN_PROGRESS` 状态。在原有的 Inbox 文件里或新增一条返修记录，指出哪里不符，打回重新执行 dispatch。
-- **死路一条 (BLOCKED)**：遇到第三方包崩了、关键设计缺失等它修不好的原因，Status 变更为 `BLOCKED`，标注卡点。
+- **成绩单全优 (PASS)**：将 oms:Status 彻底更新为 `DONE`。
+- **未能及格 (FAIL)**：保持 `IN_PROGRESS` 状态。在原有的 Inbox 文件里或新增一条返修记录，指出哪里不符，打回重新执行 oms:dispatch。
+- **死路一条 (BLOCKED)**：遇到第三方包崩了、关键设计缺失等它修不好的原因，oms:Status 变更为 `BLOCKED`，标注卡点。
 
 #### Step 5: 打印验尸报告
 
@@ -189,5 +189,6 @@ Response: {响应结构}
 | {AC 1} | ✅ | 接口通 |
 
 ### 下一步决策建议
-- {例如：T-048 已验收，T-049 前置解绑，可立即发起 dispatch Frontend T-049}
+- {例如：T-048 已验收，T-049 前置解绑，可立即发起 oms:dispatch Frontend T-049}
 ```
+

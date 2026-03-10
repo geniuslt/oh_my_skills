@@ -1,4 +1,4 @@
----
+﻿---
 name: prompt-engineering
 description: 提示词工程最佳实践 — 指导 Agent 编写和优化 Prompt，包含角色设定、思维链 (CoT)、少样本 (Few-Shot)、结构化输出防幻觉等技巧。当用户要求设计 prompt、写提示词、生成 prompt、优化 prompt 或写 system prompt 时触发。
 ---
@@ -124,3 +124,4 @@ description: 提示词工程最佳实践 — 指导 Agent 编写和优化 Prompt
 ---
 
 > 💡 当生成完该 Prompt 之后，你可以主动询问用户是否需要直接在当前会话中「试运行」一下这个 Prompt。
+

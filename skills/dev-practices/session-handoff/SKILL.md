@@ -1,4 +1,4 @@
----
+﻿---
 name: session-handoff
 description: 会话上下文交接 — 当对话过长、上下文接近上限或回复质量下降时，采集项目状态快照并生成交接文档和新会话启动提示词。适用于切换会话、新开对话、上下文溢出、延续工作等场景。
 ---
@@ -25,7 +25,7 @@ description: 会话上下文交接 — 当对话过长、上下文接近上限�
 1. **Git 状态**
    ```bash
    git branch --show-current          # 当前分支
-   git status --short                 # 未提交变更
+   git oms:status --short                 # 未提交变更
    git log --oneline -5               # 最近 5 条提交
    git diff --stat HEAD               # 变更统计
    ```
@@ -71,7 +71,7 @@ description: 会话上下文交接 — 当对话过长、上下文接近上限�
 {git log --oneline -5}
 
 **未提交变更：**
-{git status --short，如无则写"工作区干净"}
+{git oms:status --short，如无则写"工作区干净"}
 
 ## 任务看板快照
 {TASK_BOARD Current Sprint 内容，如无则写"项目未使用 TASK_BOARD"}
@@ -143,3 +143,4 @@ description: 会话上下文交接 — 当对话过长、上下文接近上限�
 - **工作区有未提交变更** → 在提示词末尾加警告：`⚠️ 当前有未提交变更，建议先 git stash 或 commit`
 - **用户附加了备注** → 备注作为"立即执行"第一条，优先级最高
 - **没有 TASK_BOARD** → 跳过看板快照，重点依赖 git log 和对话历史
+

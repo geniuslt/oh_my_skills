@@ -1,6 +1,6 @@
----
+﻿---
 name: project-management
-description: 全局项目管理与复盘 — 快速总览当前项目的进展，查阅阻塞项；在当前阶段竣工时将日志安全封存归档并开启新一轮开发周期 (Sprint)。包含两个核心子命令：status（查看进度报表）和 sprint-start（启动新 Sprint）。
+description: 全局项目管理与复盘 — 快速总览当前项目的进展，查阅阻塞项；在当前阶段竣工时将日志安全封存归档并开启新一轮开发周期 (Sprint)。包含两个核心子命令：oms:status（查看进度报表）和 oms:sprint-start（启动新 Sprint）。
 ---
 
 # Skill: Project Management（全局项目管理）
@@ -13,14 +13,14 @@ description: 全局项目管理与复盘 — 快速总览当前项目的进展�
 
 | 命令 | 用途 | 常见发生期 | 示例 |
 |------|------|------------|------|
-| `status` | 快速查看项目当前进度报表 | 任何想查岗时 | status |
-| `sprint-start [名称]` | 归档结转上个迭代，启动新 Sprint | 阶段切换时 | sprint-start "Phase 3" |
+| `oms:status` | 快速查看项目当前进度报表 | 任何想查岗时 | oms:status |
+| `oms:sprint-start [名称]` | 归档结转上个迭代，启动新 Sprint | 阶段切换时 | oms:sprint-start "Phase 3" |
 
 ---
 
-## 一、Status（进度查看）
+## 一、oms:Status（进度查看）
 
-快速穿透读取项目当前的运作网，输出格式化、带指标性的体检报告。当用户使用 `status` 或询问“项目当前进度如何”时触发。
+快速穿透读取项目当前的运作网，输出格式化、带指标性的体检报告。当用户使用 `oms:status` 或询问“项目当前进度如何”时触发。
 
 ### 执行步骤
 
@@ -53,14 +53,14 @@ description: 全局项目管理与复盘 — 快速总览当前项目的进展�
 ### ⚠️ 系统警报 (Risk/Blockers)
 - {列出卡住整个项目的阻塞项，或最近反馈无法接续的报错}
 
-### 建议的第一行动 (Next Dispatch)
-1. 💡 优先级最高: 执行 `dispatch {角色} {排期靠最前、且依赖全满足的TODO}` — {对应的任务名称}
+### 建议的第一行动 (Next oms:Dispatch)
+1. 💡 优先级最高: 执行 `oms:dispatch {角色} {排期靠最前、且依赖全满足的TODO}` — {对应的任务名称}
 ```
 
 > **特殊分支预判**：
 > - 如果找不到 `TASK_BOARD.md` → 引导用户使用 `init-agent-project` 并用 `project-discovery` 打底。
-> - 如果所有记录均已经是 DONE 且无 TODO → 告知大圆满，强烈建议运行 `sprint-start` 进行归档封号。
-> - 如果目前任务池里什么执行任务都没有（可能在非常靠前的构思阶段） → 提示当前处于构思空窗期，可以用 `conceive` 或 `blueprint` 生成看板。
+> - 如果所有记录均已经是 DONE 且无 TODO → 告知大圆满，强烈建议运行 `oms:sprint-start` 进行归档封号。
+> - 如果目前任务池里什么执行任务都没有（可能在非常靠前的构思阶段） → 提示当前处于构思空窗期，可以用 `oms:conceive` 或 `oms:blueprint` 生成看板。
 
 ---
 
@@ -102,5 +102,6 @@ description: 全局项目管理与复盘 — 快速总览当前项目的进展�
 **待作战包:** {N} 个（其中包含 {遗留数} 个从上期转移的陈年战果）
 **记忆宫殿刷新:** 旧有的 `inbox/` 和 `logs/` 杂草已被铲除，妥善保存在了 `archive/`。当前上下文极端干净！
 
-**即将起飞的航线:** 使用 dispatch {推荐角色} {刚洗出的首个P0任务ID}。
+**即将起飞的航线:** 使用 oms:dispatch {推荐角色} {刚洗出的首个P0任务ID}。
 ```
+

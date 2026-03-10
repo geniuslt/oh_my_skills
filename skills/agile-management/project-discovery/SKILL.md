@@ -1,6 +1,6 @@
----
+﻿---
 name: project-discovery
-description: 项目前期探索与规划 — 从构思阶段的头脑风暴，到输出愿景文档，再到与 PM 合作敲定蓝图（PRD与初始看板）。包含两个子命令：conceive（构思发想）和 blueprint（敲定蓝图）。
+description: 项目前期探索与规划 — 从构思阶段的头脑风暴，到输出愿景文档，再到与 PM 合作敲定蓝图（PRD与初始看板）。包含两个子命令：oms:conceive（构思发想）和 oms:blueprint（敲定蓝图）。
 ---
 
 # Skill: Project Discovery（项目探索与规划）
@@ -13,21 +13,21 @@ description: 项目前期探索与规划 — 从构思阶段的头脑风暴，�
 
 | 命令 | 用途 | 核心角色 | 交付物 |
 |------|------|----------|--------|
-| `conceive` | 头脑风暴与需求探索 | Researcher | 愿景文档 |
-| `blueprint` | 规划需求并生成 TASK_BOARD | PM | PRD, TASK_BOARD |
+| `oms:conceive` | 头脑风暴与需求探索 | Researcher | 愿景文档 |
+| `oms:blueprint` | 规划需求并生成 TASK_BOARD | PM | PRD, TASK_BOARD |
 
 ---
 
-## 一、Conceive（构思发想）
+## 一、oms:Conceive（构思发想）
 
-与 Researcher 角色进行头脑风暴，将模糊的想法转化为有依据的愿景文档。当用户说“我有个想法”或使用 `conceive` 命令时触发。
+与 Researcher 角色进行头脑风暴，将模糊的想法转化为有依据的愿景文档。当用户说“我有个想法”或使用 `oms:conceive` 命令时触发。
 
 ### 执行步骤
 
 #### Step 1: 检查 Researcher 角色
 
 1. 检查 `.agents/profiles/researcher.md` 是否存在
-2. 如果不存在，提示用户运行 `init-agent-project add-role researcher` 创建
+2. 如果不存在，提示用户运行 `oms:add-role researcher` 创建
 3. 读取 Researcher 的 Profile 文件作为角色上下文
 
 #### Step 2: 启动探索对话
@@ -83,14 +83,14 @@ description: 项目前期探索与规划 — 从构思阶段的头脑风暴，�
 ```
 ✅ 愿景文档已生成: docs/0_discovery/vision_{项目名}.md
 
-📌 下一步: 使用 blueprint 命令，将愿景转化为可执行的产品计划
+📌 下一步: 使用 oms:blueprint 命令，将愿景转化为可执行的产品计划
 ```
 
 ---
 
-## 二、Blueprint（敲定蓝图）
+## 二、oms:Blueprint（敲定蓝图）
 
-与 PM 角色合作，承接愿景文档，产出结构化的 PRD 并填充初始的 TASK_BOARD。当用户运行 `blueprint` 时触发。
+与 PM 角色合作，承接愿景文档，产出结构化的 PRD 并填充初始的 TASK_BOARD。当用户运行 `oms:blueprint` 时触发。
 
 ### 执行步骤
 
@@ -98,7 +98,7 @@ description: 项目前期探索与规划 — 从构思阶段的头脑风暴，�
 
 1. 检查 `.agents/profiles/pm.md` 是否存在，不存在则提示创建
 2. 读取 `docs/0_discovery/` 下的愿景文档作为输入
-3. 如果愿景文档不存在，提示先运行 `conceive`
+3. 如果愿景文档不存在，提示先运行 `oms:conceive`
 
 #### Step 2: 启动规划流程
 
@@ -111,7 +111,7 @@ description: 项目前期探索与规划 — 从构思阶段的头脑风暴，�
 
 #### Step 3: 生成 PRD
 
-输出到 `docs/1_prd/{功能名}.md`，格式参考 `project-planning` Skill 中的 PRD 模板。**必须包含 YAML 状态机标记（如 `status: READY_FOR_DEV`）**。
+输出到 `docs/1_prd/{功能名}.md`，格式参考 `project-planning` Skill 中的 PRD 模板。**必须包含 YAML 状态机标记（如 `oms:status: READY_FOR_DEV`）**。
 
 #### Step 4: 填充 TASK_BOARD
 
@@ -123,14 +123,14 @@ description: 项目前期探索与规划 — 从构思阶段的头脑风暴，�
 
 扫描 TASK_BOARD 中各任务行的 Owner 列，检查对应的 `.agents/profiles/{role}.md` 是否存在：
 
-- 全部存在 → 直接提示可以开始使用 `project-orchestration` skill 的 `dispatch`
+- 全部存在 → 直接提示可以开始使用 `project-orchestration` skill 的 `oms:dispatch`
 - 缺失角色 → 列出缺失项，提示：
 ```
 ⚠️ 以下角色尚未创建:
-- frontend → init-agent-project add-role frontend
-- backend  → init-agent-project add-role backend
+- frontend → oms:add-role frontend
+- backend  → oms:add-role backend
 
-请先添加所需角色，再执行 dispatch
+请先添加所需角色，再执行 oms:dispatch
 ```
 
 #### Step 6: 触发断点防污染 (Session Sweeping)
@@ -140,4 +140,5 @@ description: 项目前期探索与规划 — 从构思阶段的头脑风暴，�
 > 🛑 **[环境硬管控] 当前规划已完结，上下文缓存已满荷。**
 > 为避免随后在深入代码开发时产生“宏观需求幻觉”和内存污染，强烈建议您：
 > 1. **立即放弃当前对话池，新建一个干净的 Agent 会话 (Clear Context)**。
-> 2. 在新对话中直接使用 `dispatch {分类} {任务ID}` 开始执行阶段！
+> 2. 在新对话中直接使用 `oms:dispatch {分类} {任务ID}` 开始执行阶段！
+

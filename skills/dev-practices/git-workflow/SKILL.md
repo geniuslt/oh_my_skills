@@ -1,4 +1,4 @@
----
+﻿---
 name: git-workflow
 description: Git 工作流规范 — 包括 commit message 格式（Conventional Commits）、分支命名与策略、PR/MR 规范、合并策略等。适用于 git commit、创建分支、提交代码、代码合并和版本管理。
 ---
@@ -161,3 +161,4 @@ git push -u origin feature/T-023-profile-edit
 - ❌ 不要提交大文件（用 Git LFS 或 CDN）
 - ❌ 不要把不相关的修改混在一个 commit 里
 - ❌ 不要用无意义的 commit message（`fix`, `update`, `wip`）
+
