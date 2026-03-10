@@ -1,7 +1,10 @@
 ﻿---
 name: project-management
-description: 全局项目管理与复盘 — 快速总览当前项目的进展，查阅阻塞项；在当前阶段竣工时将日志安全封存归档并开启新一轮开发周期 (Sprint)。包含两个核心子命令：oms:status（查看进度报表）和 oms:sprint-start（启动新 Sprint）。
+description: 作为项目经理，负责管理需求梳理、任务拆解（Backlog）、进度追踪以及文档更新等宏观管理工作。
+globs: ["docs/master/TASK_BOARD.md", "task.md", "README.md"]
 ---
+需要进行任务分配、进度核对或生成 Sprint 计划时激活：
+“/skill project-management 帮我将当前的待办事项转化为具体的子任务，并更新 TASK_BOARD.md”
 
 # Skill: Project Management（全局项目管理）
 
@@ -15,6 +18,17 @@ description: 全局项目管理与复盘 — 快速总览当前项目的进展�
 |------|------|------------|------|
 | `oms:status` | 快速查看项目当前进度报表 | 任何想查岗时 | oms:status |
 | `oms:sprint-start [名称]` | 归档结转上个迭代，启动新 Sprint | 阶段切换时 | oms:sprint-start "Phase 3" |
+
+---
+
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：项目管理技能的格式刚性约束。
+
+- **框架/库版本**: 全局文档标准 (Markdown)
+- **强制要求**:
+  1. 必须优先读取项目根目录或指定 docs 目录下的看板文件。
+  2. 任务状态更新（如 TODO -> IN_PROGRESS）必须写盘，不允许仅仅是在对话中口述。
 
 ---
 

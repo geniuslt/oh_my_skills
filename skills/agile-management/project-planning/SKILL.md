@@ -1,11 +1,23 @@
 ﻿---
 name: project-planning
-description: 项目规划与需求分析 — 从模糊想法或构思阶段愿景文档到可执行计划的系统化方法论。输出带有机器可读 YAML 状态标记的 PRD 并填充 TASK_BOARD 依赖图。适用于 PM 角色在 oms:blueprint 阶段主导使用。
+description: 在项目开发前或阶段性重构前使用。负责输出详尽的技术实现方案，将宏大概念落地为可执行路径。计划的系统化方法论。输出带有机器可读 YAML 状态标记的 PRD 并填充 TASK_BOARD 依赖图。适用于 PM 角色在 oms:blueprint 阶段主导使用。
+globs: ["docs/planning/*.md", "architecture.md"]
 ---
 
 # Skill: Project Planning（项目规划）
 
 帮助 Agent（通常是 PM 角色）将早期模糊的需求或前期的愿景文档，严谨地转化为清晰、可执行且带依赖锁的项目计划。
+
+---
+
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：架构规划类的底层原则。
+
+- **框架/库版本**: 中立，但需在生成的文档中绑定当前系统真实依赖的精细版本。
+- **强制要求**:
+  1. 规划书必须要有风险点（Risk Assessment）的单独分栏。
+  2. 不可一上来就生成代码，必须先用文字+Mermaid（可选）达成共识。
 
 ---
 

@@ -1,9 +1,30 @@
 ---
 name: coding-standards
-description: 通用编码规范 — 跨语言的代码质量标准，包括命名约定、函数设计、错误处理、注释规范、代码组织和安全实践。适用于代码编写、代码审查（Code Review）、重构和 Clean Code 改善。
+description: 开发过程中随时调用，提供项目级别或语言级别的代码风格审查与格式化建议，确保代码提交符合团队规约。
+globs: ["src/**/*.{ts,tsx,js,jsx}", "lib/**/*.dart", "app/**/*.swift"]
 ---
 
-# Skill: Coding Standards（编码规范）
+## 使用方式
+
+```
+在写代码遇到风格拿捏不准，或者代码 Review 前激活：
+“/skill coding-standards 帮我 Review 一下这个组件的代码规范”
+```
+
+---
+
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：代码规范检查的基准。
+
+- **框架/库版本**: 各语言的主流 Linter 规范（如 ESLint, Prettier, SwiftLint 等）。
+- **强制要求**:
+  1. 必须指出具体的违规行数和规约名称。
+  2. 必须给出修改后的代码片段，不要纯文字说教。
+
+---
+
+# 核心关注点
 
 适用于所有编程语言和项目类型的通用编码规范。
 
@@ -108,6 +129,33 @@ function processOrder(order) {
 1. 标准库 / 语言内置
 2. 第三方库
 3. 项目内部模块（按层级远到近）
+
+---
+
+## 注意事项
+
+- 不要陷入诸如“单引号还是双引号”这种已有 Prettier 代劳的无意义争论。
+- 重点关注**逻辑可读性**、**魔法数字**、**过度嵌套**以及**错误处理机制**。
+
+---
+
+## Few-Shot 最佳范例 (Examples)
+
+### 🟢 正向范例 (Do)
+```typescript
+// 规范：提取魔法数字，使用有意义的常量名
+const MAX_RETRY_COUNT = 3;
+if (retryCount >= MAX_RETRY_COUNT) {
+  throw new Error('Max retries reached');
+}
+```
+
+### 🔴 反向范例 (Don't)
+```typescript
+if (retryCount >= 3) { // 错误：魔法数字 3 缺乏业务语义
+  throw new Error('Max retries reached');
+}
+```
 
 ---
 

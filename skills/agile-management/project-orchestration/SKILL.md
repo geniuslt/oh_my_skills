@@ -1,6 +1,7 @@
 ﻿---
-name: project-orchestration
-description: 项目核心分发与验收 — 这是全生命周期流转的核心调度引擎。包含两个高频调用的子命令：oms:dispatch（分发派单，基于看板装载上下文唤醒具体执行 Agent）和 oms:verify（验收交付成果，对照 AC 条目判定是否通过并更新状态链）。
+name: agent-orchestration
+description: 作为主理人/领航员，调度分配具体的技能任务给其他具体角色的 AI，完成 Inbox brief 投递并更新看板。
+globs: ["docs/master/TASK_BOARD.md", ".agents/memory/inbox/*.md"]
 ---
 
 # Skill: Project Orchestration（任务分发与验收）
@@ -13,14 +14,26 @@ description: 项目核心分发与验收 — 这是全生命周期流转的核�
 
 ## 子命令一览
 
-| 命令 | 用途 | 示例 |
-|------|------|------|
-| `oms:dispatch [角色] [任务ID]` | 将任务分发给专家 Agent | oms:dispatch Frontend T-049 |
-| `oms:verify [任务ID]` | 验收 Agent 完成的任务 | oms:verify T-048 |
+主理人发起任务调度或确认验收时触发。通常你通过以下命令显式指挥该 Agent：
+- `oms:dispatch [角色] [任务ID]`：创建带有测试要求的前溯简报 (Inbox brief) 并更新看板，通知对应角色去执行任务。
+- `oms:verify [任务ID]`：对已完成的 Inbox brief 进行验收并在看板上记录状态。
+- `oms:status`：生成当期的状态总结。
+- `oms:sprint-start`：收尾当前阶段，启动新的 Sprint 开发循环。
 
 ---
 
-## 一、oms:Dispatch（任务分发）
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：必须严格遵循的工作流操作底线。
+
+- **框架/库版本**: Oh My Skills 标准工作流 v1.0
+- **强制要求**:
+  1. 生成 Inbox brief 时，**必须包含**验证环境/测试用例。
+  2. 调度动作之前，必须先读取 `TASK_BOARD.md` 的当前状态，确认无锁定或阻塞。
+
+---
+
+## 执行步骤一、oms:Dispatch（任务分发）
 
 将一个任务标准化地分发给对应 Agent，创建结构完整的 Inbox 简报，并更新任务看板状态。一旦分发完成，就唤醒目标 Agent 开始执行代码或具体工作。
 

@@ -1,6 +1,7 @@
 ﻿---
 name: init-agent-project
-description: 初始化 Agent 协作项目脚手架 — 创建扁平化 profiles 角色池、隔离式 memory 工作区、TASK_BOARD 任务看板。支持按需动态添加角色（oms:add-role）。适用于搭建新项目、启动多 Agent 协作。
+description: 在全新空目录或只有基础模板的目录中调用，用于快速初始化标准的代码库骨架结构及配置必备工具链。
+globs: ["package.json", "Cargo.toml", "go.mod", "pom.xml"]
 ---
 
 # Skill: Init Agent Project（初始化项目脚手架）
@@ -12,13 +13,24 @@ description: 初始化 Agent 协作项目脚手架 — 创建扁平化 profiles 
 ## 使用方式
 
 ```
-init-agent-project              # 初始化新项目脚手架
-oms:add-role pm  # 按需添加角色
+在空目录下准备起步时激活：
+“/skill init-agent-project 帮我初始化一个标准带 Tailwind 的 Next.js 工程结构”
 ```
 
 ---
 
-## 子命令一：Init（项目初始化）
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：脚手架搭建原则。
+
+- **框架/库版本**: 识别当前用户要求的框架生态环境。
+- **强制要求**:
+  1. 必须使用非交互式脚手架命令（如带 `--yes` 或预设模板）。
+  2. 搭建完成后必须补充生成 `.gitignore` 和 README 骨架。
+
+---
+
+## 核心执行流程
 
 ### Step 1: 收集项目信息
 
@@ -127,9 +139,26 @@ oms:add-role [角色名] --stack [技术栈]
 
 ## 注意事项
 
+- **切勿阻塞等待**：如果遇到需要用户确认的操作环节（如 npm init 的问卷），必须寻找提供默认值的 CLI 参数绕道。
+- 如果用户没有指定包管理器，必须询问用户的倾向（npm/yarn/pnpm 或 pip/poetry 等）然后再执行。
 - 初始化时**仅创建 Orchestrator**，不预生成任何开发角色
 - 所有角色 Profile 统一存放在 `.agents/profiles/` 目录下，**不再使用** `engineering_track/`、`intelligence_track/` 等嵌套分类
 - 如果项目已存在 `.agents/` 目录，警告用户并询问是否覆盖
 - 所有模板内容从 `agent-orchestration/references/` 引用，保持单一数据源
 - `oms:add-role` 前检查 `.agents/profiles/` 下是否已存在同名文件，避免覆盖
 
+---
+
+## Few-Shot 最佳范例 (Examples)
+
+### 🟢 正向范例 (Do)
+```bash
+# 规范：使用非交互式命令一步到位创建项目模板
+npx create-next-app@latest my-app --typescript --tailwind --eslint --app --src-dir --import-alias "@/*"
+```
+
+### 🔴 反向范例 (Don't)
+```bash
+npx create-react-app my-app
+（错误：不仅使用了过时且被官方废弃的 CRA，而且可能触发交互式问询阻塞 Agent）
+```

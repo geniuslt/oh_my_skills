@@ -1,20 +1,32 @@
 ﻿---
 name: git-workflow
-description: Git 工作流规范 — 包括 commit message 格式（Conventional Commits）、分支命名与策略、PR/MR 规范、合并策略等。适用于 git commit、创建分支、提交代码、代码合并和版本管理。
+description: 在执行代码版本控制操作（如生成 Commit Message、解决合并冲突、发起 PR/MR）时调用，确保符合团队版本管理规范。
+globs: [".git/*", "COMMIT_EDITMSG", ".github/workflows/*"]
+---
+在完成代码编写准备提交，或者解决复杂分支冲突时激活：
+“/skill git-workflow 查看所有 git diff 并帮我生成符合规范的提交说明”
+```
+
 ---
 
-# Skill: Git Workflow
+## Technical Stack & Constraints (技术栈与约束)
 
-Git 版本控制的工作流规范和最佳实践。
+> 💡 **提示**：Git 流程规范。
+
+- **框架/库版本**: Git, Conventional Commits v1.0.0
+- **强制要求**:
+  1. Commit Message 必须符合 `<type>(<scope>): <subject>` 格式。
+  2. 生成提交信息前必须先通过 `git diff` 读取实际变更，严禁编造。
 
 ---
 
-## 提交信息格式（Conventional Commits）
+## 典型的执行流提交信息格式（Conventional Commits）
 
 ```
 <type>(<scope>): <subject>
 
 <body>
+{{ ... }}
 
 <footer>
 ```
@@ -154,6 +166,31 @@ git push -u origin feature/T-023-profile-edit
 
 ---
 
+## 注意事项
+
+- 当 diff 极其巨大时，切勿在一个 commit 里面杂糅多种功能，请提醒用户使用 `git add -p` 拆分 commit。
+- 绝不执行 `git push -f` 除非用户明确用加粗大写的指令强制要求，并在执行前发出极其严厉的破坏性警告机制。
+
+---
+
+## Few-Shot 最佳范例 (Examples)
+
+### 🟢 正向范例 (Do)
+```text
+feat(auth): 增加基于 JWT 的双因素认证流程
+- 新增 TOTP 验证接口
+- 调整了 user 表的 schema
+```
+
+### 🔴 反向范例 (Don't)
+```text
+Update files
+fix some bugs and added 2fa
+（错误：缺乏类型、作用域前缀，也没有分条列出改动细节）
+```
+
+---
+
 ## 常见陷阱
 
 - ❌ 不要 `git push --force` 到共享分支（`main`/`develop`）
@@ -161,4 +198,3 @@ git push -u origin feature/T-023-profile-edit
 - ❌ 不要提交大文件（用 Git LFS 或 CDN）
 - ❌ 不要把不相关的修改混在一个 commit 里
 - ❌ 不要用无意义的 commit message（`fix`, `update`, `wip`）
-

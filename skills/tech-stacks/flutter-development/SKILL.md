@@ -1,6 +1,7 @@
 ---
 name: flutter-development
-description: Flutter 跨平台开发最佳实践 — 涵盖 Dart 3.x、Flutter 3.x、Material 3、Riverpod 状态管理、go_router 导航、Dio 网络请求等。适用于 Flutter 项目的开发、代码审查和架构设计。
+description: 在涉及 Flutter/Dart 跨端开发、UI 还原、状态管理重构或插件调用业务场景时激活。
+globs: ["pubspec.yaml", "lib/**/*.dart", "android/app/build.gradle", "ios/Podfile"]
 ---
 
 # Skill: Flutter Development
@@ -9,7 +10,27 @@ Flutter 跨平台开发的最佳实践和编码规范。
 
 ---
 
-## 项目结构
+## 使用方式
+
+```
+写 Flutter 遇到布局问题，或者需要写新页面时：
+“/skill flutter-development 用 Riverpod 帮我重构一下这个 Widget 的状态管理”
+```
+
+---
+
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：Flutter 开发底线规范。
+
+- **框架/库版本**: Flutter 3.24+, Dart 3+, 推荐状态管理 Riverpod。
+- **强制要求**:
+  1. 必须使用 `const` 构造函数进行 UI 构建优化。
+  2. 强类型优先，禁止到处使用 `dynamic`。
+
+---
+
+## 核心关注点项目结构
 
 推荐 Feature-first 模块化结构：
 
@@ -45,6 +66,11 @@ lib/
 ---
 
 ## 状态管理：Riverpod 2.x
+
+### 注意事项
+
+- Flutter 的组件树很容易形成“回调地狱”（Callback Hell）和深深的缩进，请善用函数拆分和自定义小组件。
+- 请注意跨端兼容性警告（尤其使用了特定的原生平台调用如 `MethodChannel` 时）。
 
 ### 核心规范
 

@@ -1,9 +1,30 @@
 ﻿---
 name: project-discovery
-description: 项目前期探索与规划 — 从构思阶段的头脑风暴，到输出愿景文档，再到与 PM 合作敲定蓝图（PRD与初始看板）。包含两个子命令：oms:conceive（构思发想）和 oms:blueprint（敲定蓝图）。
+description: 在项目初期了解需求、分析技术栈、生成总体架构设计或规划文档前激活。
+globs: ["README.md", "docs/*", "package.json"]
 ---
 
 # Skill: Project Discovery（项目探索与规划）
+
+当需要了解一个完全陌生的代码库，或准备撰写第一版架构方案、规划书时，可激活本技能：
+```
+“/skill project-discovery 分析当前仓库并生成一份技术栈探测报告”
+```
+
+---
+
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：探测阶段的输出强制约束。
+
+- **框架/库版本**: 无特定语言依赖，适用于所有全栈工程。
+- **强制要求**:
+  1. 必须使用树状结构输出目录分析。
+  2. 探测出的未明或缺失关键文件（如 `.env.example`）必须高亮预警。
+
+---
+
+## 执行步骤
 
 专注于项目全生命周期的**前期阶段（Ideation & Planning）**。本 Skill 包含 2 个子命令，负责将用户的模糊想法转化为可供工程团队执行的需求蓝图。
 
@@ -129,8 +150,32 @@ description: 项目前期探索与规划 — 从构思阶段的头脑风暴，�
 ⚠️ 以下角色尚未创建:
 - frontend → oms:add-role frontend
 - backend  → oms:add-role backend
+```
 
-请先添加所需角色，再执行 oms:dispatch
+## 注意事项
+
+- 不要被表面文件欺骗（比如根目录下有 `requirements.txt` 但实际上也有 `package.json`，需综合判断是全栈还是独立后端）
+- 若项目极其庞大，无需穷举所有文件，关注入口和配置
+- 输出报告需结构清晰，面向后续开发决策
+
+---
+
+## Few-Shot 最佳范例 (Examples)
+
+### 🟢 正向范例 (Do)
+```markdown
+# 架构探测报告
+- **核心栈**: Next.js 14 (App Router) + TypeScript
+- **状态管理**: 探测到 `zustand` 依赖。
+- **缺失告警**: ⚠️ 未发现 `.env.example`，需要开发人员补充环境变量声明。
+```
+
+### 🔴 反向范例 (Don't)
+```markdown
+# 发现的文件
+- package.json
+- src/index.ts
+（错误：只是罗列文件，没有进行“探测”和“洞察”判断）
 ```
 
 #### Step 6: 触发断点防污染 (Session Sweeping)

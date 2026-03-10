@@ -55,7 +55,8 @@
 | ID | Task | Owner | Status | Priority | Dependencies | AC |
 |----|------|-------|--------|----------|--------------|-----|
 | T-008 | 探索 Agent 技能定义业界最佳实践 | Skills Engineer | DONE | P0 | — | 分析 Cursor rules、GitHub Copilot 配置等业界标准，总结报告并更新规则体系 |
-| T-009 | 对照 Backlog 确立优先级并创建新 Skill | Orchestrator | TODO | P1 | T-008 | 基于最佳实践调研后，规划 B-001~B-004 的执行顺序或添加新的必要技能 |
+| T-010 | 重构现有的所有 Skills 以匹配最佳实践 | Skills Engineer | DONE | P0 | T-008 | 将 `skills/` 和 `community/` 下所有旧的 SKILL.md 改造成包含 globs、技术栈门槛及 Few-shot 范本的形式 |
+| T-009 | 对照 Backlog 确立优先级并创建新 Skill | Orchestrator | TODO | P1 | T-010 | 基于最佳实践确立后，规划 B-001~B-004 的执行顺序或添加新的必要技能 |
 
 ---
 
@@ -101,3 +102,5 @@
 - **[Orchestrator → Skills Engineer]** T-008 已分发：探索 Agent 技能定义业界最佳实践
 - **[Skills Engineer → Orchestrator]** T-008 验收退回 — 用户指出缺少对 Claude 和 Gemini 最佳实践的探索，需要补充调研。
 - **[Skills Engineer → Orchestrator]** T-008 二次验收通过 — 补充了对 Claude Code (XML Tags, CLAUDE.md) 和 Google Gemini (PTCF 模型, Workspace-wide Context) 的调研分析并更新到了报告中。
+- **[Orchestrator → Skills Engineer]** T-010 已分发：重构现有的所有 Skills 以匹配最佳实践
+- **[Skills Engineer → Orchestrator]** T-010 验收通过 — 完成了全局十数个 SKILL.md 文件的翻新，全量引入 YAML globs, 技术栈约束和正反 Few-Shot 范例。结构检查 0 错误通过。

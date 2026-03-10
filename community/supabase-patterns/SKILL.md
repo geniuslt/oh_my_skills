@@ -1,6 +1,7 @@
 ---
 name: supabase-patterns
 description: Supabase 开发全栈最佳实践指南 — 标准化 Edge Functions 编写、RLS (行级安全) 策略设计、以及数据库 Migration 流水线。涵盖鉴权验证、异常处理与类型安全。
+globs: ["supabase/functions/**/*.ts", "supabase/migrations/**/*.sql", "src/**/supabase*.ts"]
 ---
 
 # Skill: Supabase Patterns
@@ -14,6 +15,18 @@ description: Supabase 开发全栈最佳实践指南 — 标准化 Edge Function
 - "设计数据库表和 RLS"
 - "生成数据库 Migration 脚本"
 请参考并遵守本指南。
+```
+
+---
+
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：Supabase 安全与架构底线。
+
+- **框架/库版本**: Supabase CLI, Deno, PostgreSQL.
+- **强制要求**:
+  1. 必须使用 `Deno.env.get` 读取环境变量，禁止使用 `process.env`。
+  2. 建表脚本必须连同开启 RLS 的 `ALTER TABLE` 一同生成。
 
 ---
 
@@ -88,6 +101,29 @@ if (error || !user) throw new Error('Unauthorized')
 
 - **环境变量**：Deno 运行环境中无法读取普通 Node `process.env`，必须使用 `Deno.env.get()`。
 - **Service Role 权限**：若 Edge Function 初始化 Supabase Client 传入了 `SUPABASE_SERVICE_ROLE_KEY`，该 Client 将拥有无视 RLS 的超级上帝权限。请不要将用户侧的查询和提权查询混在一个 Client 实例内，以免数据穿透。
+
+---
+
+## Few-Shot 最佳范例 (Examples)
+
+### 🟢 正向范例 (Do)
+```sql
+-- 规范：建表后立刻开启 RLS 保护
+CREATE TABLE public.profiles (
+  id uuid references auth.users not null primary key,
+  username text unique
+);
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+```
+
+### 🔴 反向范例 (Don't)
+```sql
+-- 错误：建表后光秃秃的，导致所有匿名用户都可以读写你的数据
+CREATE TABLE public.profiles (
+  id uuid references auth.users not null primary key,
+  username text unique
+);
+```
 
 ---
 

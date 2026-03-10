@@ -1,6 +1,7 @@
 ---
 name: miniprogram-development
-description: 微信小程序原生开发最佳实践 — 涵盖 WXML/WXSS/JS(TS)、自定义组件、分包加载、性能优化、wx API 等。适用于微信小程序的开发、代码审查和架构设计。
+description: 微信小程序 / 跨端小程序 (Taro/UniApp) 开发与调试场景时专属激活。
+globs: ["project.config.json", "ext.json", "sitemap.json", "src/**/*.vue", "src/**/*.wxml"]
 ---
 
 # Skill: 微信小程序开发
@@ -8,6 +9,28 @@ description: 微信小程序原生开发最佳实践 — 涵盖 WXML/WXSS/JS(TS)
 微信小程序原生开发的最佳实践和编码规范。
 
 ---
+
+## 使用方式
+
+```
+开发小程序页面、写 WXML 或者调试真机兼容问题时：
+“/skill miniprogram-development 看看我的 app.json 和页面配置，帮我做一个自定义的 NavigationBar”
+```
+
+---
+
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：小程序开发的严格域限制标准。
+
+- **框架/库版本**: 微信原生小程序 API、UniApp (Vue3) 或 Taro (React)。
+- **强制要求**:
+  1. 不可使用 `window`、`document` 等浏览器专属 BOM/DOM API。
+  2. 包体积超过 2MB 时必须建议用户引入分包（Subpackage）策略。
+
+---
+
+## 独特环境指南
 
 ## 项目结构
 
@@ -82,6 +105,11 @@ Component({
   }
 });
 ```
+
+### 注意事项
+
+- 小程序对并发请求数量有严格限制（10条），切忌在循环中发起网络请求。
+- 注意隐私协议声明规则，任何获客 / 收集信息的接口（如手机号、地理位置）前都需确保前置说明。
 
 ### 组件通信
 

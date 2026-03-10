@@ -1,6 +1,7 @@
 ﻿---
 name: prompt-engineering
-description: 提示词工程最佳实践 — 指导 Agent 编写和优化 Prompt，包含角色设定、思维链 (CoT)、少样本 (Few-Shot)、结构化输出防幻觉等技巧。当用户要求设计 prompt、写提示词、生成 prompt、优化 prompt 或写 system prompt 时触发。
+description: 专门负责编写、优化和重构各类 LLM 的 Prompt（提示词），在需要生成复杂指令或构建基于大模型的流程时激活。
+globs: ["prompt*.md", "rules/*.md", ".github/copilot-instructions.md", ".cursorrules"]
 ---
 
 # Skill: prompt-engineering (提示词工程)
@@ -8,6 +9,26 @@ description: 提示词工程最佳实践 — 指导 Agent 编写和优化 Prompt
 帮助 Agent 为自身或其他 AI 系统编写高质量、可控、低幻觉的 Prompt。无论是生成 System Prompt 还是单次对话的 User Prompt，都应遵循本 Skill 提供的方法论，确保模型输出符合预期。
 
 ## 使用方式
+
+```
+需要给 AI 或特定模型编写复杂指令，或感觉现有指令效果不好时激活：
+“/skill prompt-engineering 帮我重构一下这段分析日志的 prompt”
+```
+
+---
+
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：编写有效 Prompt 的黄金法则。
+
+- **框架/库版本**: 通用 LLM 最佳实践 (遵循 Markdown, XML 等结构化标签)。
+- **强制要求**:
+  1. 必须提供 `<example>` 标签以进行 Few-shot 展示。
+  2. 约束和负面指令必须明确且具体（避免“不要废话”等模糊表达）。
+
+---
+
+## 核心指导原则
 
 当检测到用户有以下意图时触发本 Skill：
 - 「帮我写一个 prompt...」
@@ -33,7 +54,7 @@ description: 提示词工程最佳实践 — 指导 Agent 编写和优化 Prompt
 
 **指令生成建议：**
 - **任务目标 (`Objective`)**：明确说明最终产出是什么（例如：分析一份日志报告、起草一份邮件）。
-- **背景信息 (`Context`)**：提供任务相关的约束条件、历史信息或专业名词解释。
+- **背景信息 (`Context`)：** 提供任务相关的约束条件、历史信息或专业名词解释。
 > **原则**：不要假设模型知道没有写在 Prompt 里的内容。
 
 ### Step 3: 思维链设计 (Chain of Thought - CoT)
@@ -109,9 +130,32 @@ description: 提示词工程最佳实践 — 指导 Agent 编写和优化 Prompt
 
 ## 注意事项
 
+- **切忌冗长**：Prompt 不是写散文，每一句都必须对输出有实质约束作用。
+- **避免隐式逻辑**：如果推导过程复杂，必须在 Prompt 中加入 `Chain of Thought (CoT)` 的要求（例如“请一步步思考并先输出你的思考过程”）。
+- **防御性思维**：必须考虑到大模型出现幻觉的可能，并在 Prompt 最后重申关键约束（“记住：你绝不要生成代码以外的任何解释文字”）。
 - **切忌复杂化**：并不是每个问题都需要 CoT 或 Few-shot，针对简单的任务只需把目标描述清楚即可。
 - **过度约束反噬**：当赋予了过多的负面约束（「不要...不要...」）时，有时会导致模型表现下降。优先指明「要做什么」而不是「不要做什么」。
 - **版本迭代**：提醒用户 Prompt 工程是一个迭代的过程，第一版产出后需要根据实际运行的 bad case 进一步调整。
+
+---
+
+## Few-Shot 最佳范例 (Examples)
+
+### 🟢 正向范例 (Do)
+```xml
+<instruction>
+请审核代码。你的输出必须符合以下 JSON 格式，绝不要包含多余的 markdown 或前言。
+</instruction>
+<example>
+{ "status": "pass", "comments": [] }
+</example>
+```
+
+### 🔴 反向范例 (Don't)
+```markdown
+帮我看看代码，不要废话，给我 json。
+（错误：太口语化，没有给出准确的格式示例和强化标签隔离，容易失控）
+```
 
 ---
 

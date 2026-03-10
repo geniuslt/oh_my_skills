@@ -1,6 +1,27 @@
 ---
 name: ios-development
-description: iOS 原生开发最佳实践 — 涵盖 Swift 5.x+、SwiftUI、UIKit、MVVM 架构、Combine/async-await、Swift Package Manager 等。适用于 iOS/iPadOS 原生应用的开发、代码审查和架构设计。
+description: 专门针对 Apple 全家桶生态 (iOS/macOS) 的 Swift 和 SwiftUI 开发任务时激活。
+globs: ["*.xcodeproj/**", "*.xcworkspace/**", "Package.swift", "**/*.swift"]
+---
+
+## 使用方式
+
+```
+在接手 iOS 原生开发或者需要写 Swift 代码时激活：
+“/skill ios-development 帮我把这个 UIKit 页面用 SwiftUI 重构一下，使用 MVVM 架构”
+```
+
+---
+
+## Technical Stack & Constraints (技术栈与约束)
+
+> 💡 **提示**：Swift / SwiftUI 开发标准准则。
+
+- **框架/库版本**: Swift 5.10+, iOS 16.0+, SwiftUI 优先。
+- **强制要求**:
+  1. 必须优先依赖系统自带或者 Swift Package Manager (SPM) 生态。
+  2. View 层代码必须轻量，业务逻辑必须抽离到 ViewModel (ObservableObject / @Observable)。
+
 ---
 
 # Skill: iOS Development
@@ -9,7 +30,7 @@ iOS 原生开发的最佳实践和编码规范。
 
 ---
 
-## 项目结构
+## 开发导向项目结构
 
 推荐结合 MVVM + Clean Architecture：
 
@@ -183,3 +204,41 @@ xcodebuild test -scheme MyApp -destination 'platform=iOS Simulator,name=iPhone 1
 - ❌ 不要把敏感信息放在 Info.plist 或硬编码在源码中
 - ❌ 不要忽略内存管理（`[weak self]` in closures）
 - ❌ 不要忽略 Accessibility（添加 `.accessibilityLabel`）
+
+---
+
+## 注意事项
+
+- 老旧项目的 UIKit 和 SwiftUI 混编时，请注意 `UIHostingController` 引起的内存泄露及生命周期问题。
+- 注意权限声明：任何调用蓝牙、相册、定位等敏感 API 前必须确认 `Info.plist` 已配置。
+
+---
+
+## Few-Shot 最佳范例 (Examples)
+
+### 🟢 正向范例 (Do)
+```swift
+@Observable
+final class UserViewModel {
+    var name: String = ""
+    
+    // ViewModel 隔离了副作用和网络逻辑，SwiftUI 只要绑定 name 即可
+    func fetchUser() async {
+        // ...
+    }
+}
+```
+
+### 🔴 反向范例 (Don't)
+```swift
+struct UserView: View {
+    @State var name: String = ""
+    
+    var body: some View {
+        Text(name)
+          .onAppear {
+              // 错误：在 View 中直接塞入大量网络请求导致 UI 和逻辑严重耦合
+          }
+    }
+}
+```
