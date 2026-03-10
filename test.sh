@@ -127,7 +127,7 @@ fi
 skill_dirs=()
 while IFS= read -r dir; do
     [ -n "$dir" ] && skill_dirs+=("$dir")
-done < <(find "$SKILLS_SOURCE" -mindepth 1 -maxdepth 1 -type d ! -name ".system" | sort)
+done < <(find "$SKILLS_SOURCE" -name "SKILL.md" -exec dirname {} \; | grep -v "/\.system" | sort -u)
 
 if [ ${#skill_dirs[@]} -eq 0 ]; then
     echo -e "  ${YELLOW}⚠️ skills/ 下没有找到任何 Skill 目录${NC}"

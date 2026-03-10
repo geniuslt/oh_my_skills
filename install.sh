@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# Oh My Skills — 全局安装脚本 (Global Install Script for bash)
+# 用途：编译并合并全局配置，增量投递到全局工具目录。
+# 用法：./install.sh
+
+set -e
+
+WORKING_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RULES_SOURCE="$WORKING_DIR/rules"
+SKILLS_SOURCE="$WORKING_DIR/skills"
+BIN_DIR="$WORKING_DIR/bin"
+HOME_DIR="$HOME"
+
+print_step() {
+    echo -e "  $1 $2"
+}
+
+merge_global_rules() {
+    local target_file="$1"
+    local content="$2"
+    local start_marker="# ─── Begin Oh My Skills ───"
+    local end_marker="# ─── End Oh My Skills ───"
+    
+    mkdir -p "$(dirname "$target_file")"
+    
+    if [ ! -f "$target_file" ]; then
+        echo -e "$start_marker\n$content\n$end_marker" > "$target_file"
+        return
+    fi
+    
+    if grep -q "$start_marker" "$target_file"; then
+        # Replace the block
+        local tmp=$(mktemp)
+        awk -v s="$start_marker" -v e="$end_marker" -v c="$content" '
+            $0 ~ s { print s; print c; print e; skip=1; next }
+            $0 ~ e { skip=0; next }
+            !skip { print }
+        ' "$target_file" > "$tmp"
+        mv "$tmp" "$target_file"
+    else
+        # Append
+        echo -e "\n\n$start_marker\n$content\n$end_marker" >> "$target_file"
+    fi
+}
+
+# ── 1. 清理并初始化 ────────────────────────────────────────────────────────
+
+rm -rf "$BIN_DIR"
+mkdir -p "$BIN_DIR"
+print_step "🧹" "清理并初始化 bin/ 目录"
+
+# ── 2. 读取并合并 Rules ────────────────────────────────────────────────────
+
+GLOBAL_RULES_CONTENT="# Oh My Skills — Global Rules\n# 由 install.sh 自动生成，核心内容始终生效\n# ─────────────────────────────────────────────\n"
+HAS_RULES=false
+
+if [ -d "$RULES_SOURCE" ]; then
+    for file in "$RULES_SOURCE"/*.md; do
+        if [ -f "$file" ]; then
+            filename=$(basename -- "$file")
+            basename="${filename%.*}"
+            GLOBAL_RULES_CONTENT+="\n## $basename\n\n"
+            GLOBAL_RULES_CONTENT+=$(cat "$file")
+            GLOBAL_RULES_CONTENT+="\n\n"
+            HAS_RULES=true
+        fi
+    done
+fi
+
+# ── 3. 产物生成与全局安装 ──────────────────────────────────────────────────
+
+echo -e "\n  📦 开始生成特定工具适配文件并执行全局安装 (Global Install)...\n"
+
+# 3.1 Cursor
+mkdir -p "$BIN_DIR/cursor/.cursor/rules"
+if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/cursor/.cursorrules"; fi
+if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$BIN_DIR/cursor/.cursor/rules/" 2>/dev/null || true; fi
+mkdir -p "$HOME_DIR/.cursor/skills"
+if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.cursor/skills/" 2>/dev/null || true; fi
+print_step "✅" "Cursor 适配文件已生成，全局 Skills 已合并"
+
+# 3.2 Windsurf
+mkdir -p "$BIN_DIR/windsurf"
+if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/windsurf/.windsurfrules"; fi
+print_step "✅" "Windsurf 适配文件已生成"
+
+# 3.3 Copilot
+mkdir -p "$BIN_DIR/copilot/.github"
+if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/copilot/.github/copilot-instructions.md"; fi
+mkdir -p "$HOME_DIR/.copilot/skills"
+if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.copilot/skills/" 2>/dev/null || true; fi
+print_step "✅" "GitHub Copilot 适配文件已生成，全局 Skills 已合并"
+
+# 3.4 Claude Code
+mkdir -p "$BIN_DIR/claude"
+if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/claude/CLAUDE.md"; fi
+mkdir -p "$HOME_DIR/.claude/skills"
+if [ "$HAS_RULES" = true ]; then merge_global_rules "$HOME_DIR/.claude/CLAUDE.md" "$GLOBAL_RULES_CONTENT"; fi
+if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.claude/skills/" 2>/dev/null || true; fi
+print_step "✅" "Claude Code 适配文件已生成，全局配置及 Skills 已合并"
+
+# 3.5 Antigravity
+mkdir -p "$BIN_DIR/antigravity/.agents/rules" "$BIN_DIR/antigravity/.agents/skills"
+if [ "$HAS_RULES" = true ]; then cp -R "$RULES_SOURCE"/* "$BIN_DIR/antigravity/.agents/rules/" 2>/dev/null || true; fi
+if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$BIN_DIR/antigravity/.agents/skills/" 2>/dev/null || true; fi
+mkdir -p "$HOME_DIR/.agents/rules" "$HOME_DIR/.agents/skills"
+if [ "$HAS_RULES" = true ]; then cp -R "$RULES_SOURCE"/* "$HOME_DIR/.agents/rules/" 2>/dev/null || true; fi
+if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.agents/skills/" 2>/dev/null || true; fi
+print_step "✅" "Antigravity 适配文件已生成，全局配置及 Skills 已合并"
+
+# 3.6 Gemini CLI
+mkdir -p "$BIN_DIR/gemini"
+if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/gemini/system_prompt.txt"; fi
+mkdir -p "$HOME_DIR/.gemini/skills"
+if [ "$HAS_RULES" = true ]; then merge_global_rules "$HOME_DIR/.gemini/system_prompt.txt" "$GLOBAL_RULES_CONTENT"; fi
+if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.gemini/skills/" 2>/dev/null || true; fi
+print_step "✅" "Gemini CLI 适配文件已生成，全局配置及 Skills 已合并"
+
+# ── 4. 清理 ────────────────────────────────────────────────────────────────
+find "$BIN_DIR" -name "TEST_SCENARIOS.md" -type f -delete 2>/dev/null || true
+
+# ── 5. 完成 ────────────────────────────────────────────────────────────────
+echo -e "\n  ╔═════════════════════════════════════════════════╗"
+echo -e "  ║        🚀 Installation Complete! Global Updated!        ║"
+echo -e "  ╚═════════════════════════════════════════════════╝\n"

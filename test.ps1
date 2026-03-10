@@ -84,7 +84,7 @@ if (-not (Test-Path $SkillsSource)) {
     exit 1
 }
 
-$skillDirs = Get-ChildItem -Path $SkillsSource -Directory | Where-Object { $_.Name -ne ".system" } | Sort-Object Name
+$skillDirs = Get-ChildItem -Path $SkillsSource -Filter "SKILL.md" -Recurse | Select-Object -ExpandProperty Directory | Where-Object { $_.FullName -notmatch "\\\.system" } | Sort-Object Name -Unique
 
 if ($skillDirs.Count -eq 0) {
     Write-Host "  ⚠️ skills/ 下没有找到任何 Skill 目录" -ForegroundColor Yellow
