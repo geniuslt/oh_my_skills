@@ -148,6 +148,31 @@ if ($hasRules) { Merge-GlobalRules (Join-Path $GeminiGlobal "system_prompt.txt")
 if (Test-Path $SkillsSource) { Merge-Skills (Join-Path $GeminiGlobal "skills") }
 Write-Step "✅" "Gemini CLI 适配文件已生成，全局配置及 Skills 已合并"
 
+# 3.7 Roo Code / Codex
+$CodexAdapter = Join-Path $BinDir "codex"
+New-Item -ItemType Directory -Path $CodexAdapter -Force | Out-Null
+if ($hasRules) { 
+    Set-Content -Path (Join-Path $CodexAdapter ".roorules") -Value $GlobalRulesContent -Encoding UTF8
+    
+    $CodexAgentsDir = Join-Path $CodexAdapter ".codex"
+    New-Item -ItemType Directory -Path $CodexAgentsDir -Force | Out-Null
+    Set-Content -Path (Join-Path $CodexAgentsDir "AGENTS.md") -Value $GlobalRulesContent -Encoding UTF8
+}
+
+# Global Install (Roo Code):
+$RooGlobal = Join-Path $HomeDir ".roo"
+$RooRulesGlobal = Join-Path $RooGlobal "rules"
+if (-not (Test-Path $RooRulesGlobal)) { New-Item -ItemType Directory -Path $RooRulesGlobal -Force | Out-Null }
+if ($hasRules) { Set-Content -Path (Join-Path $RooRulesGlobal "oh_my_skills_global.md") -Value $GlobalRulesContent -Encoding UTF8 }
+if (Test-Path $SkillsSource) { Merge-Skills (Join-Path $RooGlobal "skills") }
+
+# Global Install (Codex plugin):
+$CodexGlobal = Join-Path $HomeDir ".codex"
+if (-not (Test-Path $CodexGlobal)) { New-Item -ItemType Directory -Path $CodexGlobal -Force | Out-Null }
+if ($hasRules) { Merge-GlobalRules (Join-Path $CodexGlobal "AGENTS.md") $GlobalRulesContent }
+
+Write-Step "✅" "Roo Code & Codex 适配文件已生成，全局配置及 Skills 已合并"
+
 # ── 4. 清理测试文件 ────────────────────────────────────────────────────────
 Get-ChildItem -Path $BinDir -Recurse -Filter "TEST_SCENARIOS.md" | Remove-Item -Force
 Write-Step "🧹" "已清理 bin/ 中的测试文件"
@@ -158,4 +183,4 @@ Write-Host "`n  ╔════════════════════�
 Write-Host "  ║        🚀 Installation Complete! Global Updated!        ║" -ForegroundColor Green
 Write-Host "  ╚═════════════════════════════════════════════════╝`n" -ForegroundColor Green
 Write-Host "  各工具开箱即用配置文件生成至 bin/ 目录。"
-Write-Host "  并已【合并式无感覆盖】本机用户态大模型配置目录: ~/.claude, ~/.copilot, ~/.cursor, ~/.gemini, ~/.agents 等`n"
+Write-Host "  并已【合并式无感覆盖】本机用户态大模型配置目录: ~/.claude, ~/.copilot, ~/.cursor, ~/.gemini, ~/.agents, ~/.roo, ~/.codex 等`n"

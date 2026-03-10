@@ -116,6 +116,21 @@ if [ "$HAS_RULES" = true ]; then merge_global_rules "$HOME_DIR/.gemini/system_pr
 if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.gemini/skills/" 2>/dev/null || true; fi
 print_step "✅" "Gemini CLI 适配文件已生成，全局配置及 Skills 已合并"
 
+# 3.7 Roo Code / Codex
+mkdir -p "$BIN_DIR/codex/.codex"
+if [ "$HAS_RULES" = true ]; then 
+    echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/codex/.roorules"
+    echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/codex/.codex/AGENTS.md"
+fi
+# Global Install (Roo Code):
+mkdir -p "$HOME_DIR/.roo/rules" "$HOME_DIR/.roo/skills"
+if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$HOME_DIR/.roo/rules/oh_my_skills_global.md"; fi
+if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.roo/skills/" 2>/dev/null || true; fi
+# Global Install (Codex plugin):
+mkdir -p "$HOME_DIR/.codex"
+if [ "$HAS_RULES" = true ]; then merge_global_rules "$HOME_DIR/.codex/AGENTS.md" "$GLOBAL_RULES_CONTENT"; fi
+print_step "✅" "Roo Code & Codex 适配文件已生成，全局配置及 Skills 已合并"
+
 # ── 4. 清理 ────────────────────────────────────────────────────────────────
 find "$BIN_DIR" -name "TEST_SCENARIOS.md" -type f -delete 2>/dev/null || true
 

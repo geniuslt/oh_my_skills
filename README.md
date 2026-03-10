@@ -13,6 +13,7 @@
 | **Cursor** | `~/.cursor/skills/` | ✅ |
 | **Gemini CLI** | `~/.gemini/skills/` | ✅ |
 | **Antigravity** | `.agents/skills/` | ✅ |
+| **Roo Code / Codex** | `~/.roo/skills/`, `~/.codex/` | ✅ |
 
 ## 使用方法
 
