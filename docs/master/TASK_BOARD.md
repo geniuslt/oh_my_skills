@@ -59,7 +59,7 @@
 | T-009 | 对照 Backlog 确立优先级并创建新 Skill | Orchestrator | DONE | P1 | T-010 | 基于最佳实践确立后，规划 B-001~B-004 的执行顺序并转为具体任务 |
 | T-011 | 新增 Skill: `api-design` | Skills Engineer | TODO | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 |
 | T-012 | 新增 Skill: `database-design` | Skills Engineer | TODO | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 |
-| T-015 | 新增 Skill: `unity-development` | Skills Engineer | TODO | P1 | T-010 | 制定 Unity/C# 架构规范、MonoBehaviour 生命周期最佳实践及游戏逻辑与表现分离原则 |
+| T-015 | 新增 Skill: `unity-development` | Skills Engineer | DONE | P1 | T-010 | 制定 Unity/C# 架构规范、MonoBehaviour 生命周期最佳实践及游戏逻辑与表现分离原则 |
 | T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | TODO | P2 | T-010 | 定义单元测试/集成测试编写规范、Mock 策略和基本测试断言标准 |
 | T-014 | 新增 Skill: `docker-deployment` | Skills Engineer | TODO | P2 | T-010 | 制定标准的 Dockerfile 构建多阶段模板与 CI/CD 流水线挂载规范 |
 
@@ -108,3 +108,4 @@
 - **[User → Orchestrator]** T-009 执行流转：基于最佳实践确立后，规划 B-001~B-004 的执行顺序并创建新任务。
 - **[Orchestrator → Self]** T-009 执行完毕 — 已清点 B-001 至 B-004。决定优先建立底层架构思维 (`api-design` 和 `database-design`，定为 P1)，然后是质量保障 (`testing-strategy`) 和交付 (`docker-deployment`) 定为 P2。已作为 T-011 至 T-014 加入到当前 Sprint！
 - **[User → Orchestrator]** 用户要求暂缓 T-011，提议新增 Unity 开发专属技能。已录入为 **T-015** (`unity-development`) 并置入当前 Sprint 的 P1 池。
+- **[Skills Engineer → Orchestrator]** T-015 验收通过 — 编写了专门针对 Unity 和 C# 游戏开发的技能规范，明确了架构与性能红线并写了正反面 Few-Shot 范例。测试通过。
