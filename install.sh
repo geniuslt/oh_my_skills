@@ -74,9 +74,8 @@ echo -e "\n  📦 开始生成特定工具适配文件并执行全局安装 (Glo
 # 3.1 Cursor
 mkdir -p "$BIN_DIR/cursor/.cursor/rules"
 if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/cursor/.cursorrules"; fi
-if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$BIN_DIR/cursor/.cursor/rules/" 2>/dev/null || true; fi
-mkdir -p "$HOME_DIR/.cursor/skills"
-if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.cursor/skills/" 2>/dev/null || true; fi
+if [ -d "$SKILLS_SOURCE" ]; then merge_skills "$BIN_DIR/cursor/.cursor/rules"; fi
+if [ -d "$SKILLS_SOURCE" ]; then merge_skills "$HOME_DIR/.cursor/skills"; fi
 print_step "✅" "Cursor 适配文件已生成，全局 Skills 已合并"
 
 # 3.2 Windsurf
@@ -87,33 +86,30 @@ print_step "✅" "Windsurf 适配文件已生成"
 # 3.3 Copilot
 mkdir -p "$BIN_DIR/copilot/.github"
 if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/copilot/.github/copilot-instructions.md"; fi
-mkdir -p "$HOME_DIR/.copilot/skills"
-if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.copilot/skills/" 2>/dev/null || true; fi
+if [ -d "$SKILLS_SOURCE" ]; then merge_skills "$HOME_DIR/.copilot/skills"; fi
 print_step "✅" "GitHub Copilot 适配文件已生成，全局 Skills 已合并"
 
 # 3.4 Claude Code
 mkdir -p "$BIN_DIR/claude"
 if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/claude/CLAUDE.md"; fi
-mkdir -p "$HOME_DIR/.claude/skills"
 if [ "$HAS_RULES" = true ]; then merge_global_rules "$HOME_DIR/.claude/CLAUDE.md" "$GLOBAL_RULES_CONTENT"; fi
-if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.claude/skills/" 2>/dev/null || true; fi
+if [ -d "$SKILLS_SOURCE" ]; then merge_skills "$HOME_DIR/.claude/skills"; fi
 print_step "✅" "Claude Code 适配文件已生成，全局配置及 Skills 已合并"
 
 # 3.5 Antigravity
-mkdir -p "$BIN_DIR/antigravity/.agents/rules" "$BIN_DIR/antigravity/.agents/skills"
+mkdir -p "$BIN_DIR/antigravity/.agents/rules"
 if [ "$HAS_RULES" = true ]; then cp -R "$RULES_SOURCE"/* "$BIN_DIR/antigravity/.agents/rules/" 2>/dev/null || true; fi
-if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$BIN_DIR/antigravity/.agents/skills/" 2>/dev/null || true; fi
-mkdir -p "$HOME_DIR/.agents/rules" "$HOME_DIR/.agents/skills"
+if [ -d "$SKILLS_SOURCE" ]; then merge_skills "$BIN_DIR/antigravity/.agents/skills"; fi
+mkdir -p "$HOME_DIR/.agents/rules"
 if [ "$HAS_RULES" = true ]; then cp -R "$RULES_SOURCE"/* "$HOME_DIR/.agents/rules/" 2>/dev/null || true; fi
-if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.agents/skills/" 2>/dev/null || true; fi
+if [ -d "$SKILLS_SOURCE" ]; then merge_skills "$HOME_DIR/.agents/skills"; fi
 print_step "✅" "Antigravity 适配文件已生成，全局配置及 Skills 已合并"
 
 # 3.6 Gemini CLI
 mkdir -p "$BIN_DIR/gemini"
 if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/gemini/system_prompt.txt"; fi
-mkdir -p "$HOME_DIR/.gemini/skills"
 if [ "$HAS_RULES" = true ]; then merge_global_rules "$HOME_DIR/.gemini/system_prompt.txt" "$GLOBAL_RULES_CONTENT"; fi
-if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.gemini/skills/" 2>/dev/null || true; fi
+if [ -d "$SKILLS_SOURCE" ]; then merge_skills "$HOME_DIR/.gemini/skills"; fi
 print_step "✅" "Gemini CLI 适配文件已生成，全局配置及 Skills 已合并"
 
 # 3.7 Roo Code / Codex
@@ -123,9 +119,9 @@ if [ "$HAS_RULES" = true ]; then
     echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/codex/.codex/AGENTS.md"
 fi
 # Global Install (Roo Code):
-mkdir -p "$HOME_DIR/.roo/rules" "$HOME_DIR/.roo/skills"
+mkdir -p "$HOME_DIR/.roo/rules"
 if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$HOME_DIR/.roo/rules/oh_my_skills_global.md"; fi
-if [ -d "$SKILLS_SOURCE" ]; then cp -R "$SKILLS_SOURCE"/* "$HOME_DIR/.roo/skills/" 2>/dev/null || true; fi
+if [ -d "$SKILLS_SOURCE" ]; then merge_skills "$HOME_DIR/.roo/skills"; fi
 # Global Install (Codex plugin):
 mkdir -p "$HOME_DIR/.codex"
 if [ "$HAS_RULES" = true ]; then merge_global_rules "$HOME_DIR/.codex/AGENTS.md" "$GLOBAL_RULES_CONTENT"; fi

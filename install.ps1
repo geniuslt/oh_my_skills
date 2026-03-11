@@ -48,10 +48,11 @@ function Merge-GlobalRules($TargetFile, $Content) {
 }
 
 function Merge-Skills($TargetDir) {
-    if (-not (Test-Path $TargetDir)) {
-        New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
+    if (Test-Path $TargetDir) {
+        Remove-Item -Path $TargetDir -Recurse -Force | Out-Null
     }
-    Get-ChildItem -Path $SkillsSource -Exclude ".system" | Copy-Item -Destination $TargetDir -Recurse -Force -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
+    Get-ChildItem -Path $SkillsSource -Exclude ".system" | Copy-Item -Destination $TargetDir -Recurse -Force
 }
 
 function Merge-Rules($TargetDir) {
