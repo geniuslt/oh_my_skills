@@ -43,12 +43,12 @@ cp templates/SKILL.template.md skills/my-new-skill/SKILL.md
 
 | 技能名称 | 目录 | 描述 |
 | :--- | :--- | :--- |
+| [oms-discovery-blueprint（敲定蓝图）](skills/agile-management/discovery-blueprint/SKILL.md) | `skills/agile-management/discovery-blueprint` | 落实规划需求并生成 TASK_BOARD。基于愿景文档，与 PM 角色合作产出 PRD 与初始看板。 |
+| [oms-discovery-conceive（构思发想）](skills/agile-management/discovery-conceive/SKILL.md) | `skills/agile-management/discovery-conceive` | 头脑风暴与需求探索。在项目初期，与 Researcher 角色合作，将模糊的想法转化为有依据的愿景文档。 |
 | [oms-orch-dispatch（任务分发）](skills/agile-management/orch-dispatch/SKILL.md) | `skills/agile-management/orch-dispatch` | 作为主理人/领航员，调度分配具体的技能任务给其他具体角色的 AI，创建带有测试要求的前溯简报 (Inbox brief) 并唤醒目标角色执行任务。 |
 | [oms-orch-sprint-start（阶段迭代）](skills/agile-management/orch-sprint-start/SKILL.md) | `skills/agile-management/orch-sprint-start` | 收尾当前开发阶段，归档 TASK_BOARD 历史日志，启动新的 Sprint 迭代开发。 |
 | [oms-orch-status（状态播报）](skills/agile-management/orch-status/SKILL.md) | `skills/agile-management/orch-status` | 基于 TASK_BOARD 生成当前 Sprint 周期的执行状态、阻塞进度反馈及验收报告摘要。 |
 | [oms-orch-verify（任务验收）](skills/agile-management/orch-verify/SKILL.md) | `skills/agile-management/orch-verify` | 验收指定 Agent 完成的任务日志与代码修改，判定结果并同步更新 TASK_BOARD 状态。 |
-| [Project Discovery（项目探索与规划）](skills/agile-management/project-discovery/SKILL.md) | `skills/agile-management/project-discovery` | 在项目初期了解需求、分析技术栈、生成总体架构设计或规划文档前激活。 |
-| [Project Management（全局项目管理）](skills/agile-management/project-management/SKILL.md) | `skills/agile-management/project-management` | 作为项目经理，负责管理需求梳理、任务拆解（Backlog）、进度追踪以及文档更新等宏观管理工作。 |
 | [Project Planning（项目规划）](skills/agile-management/project-planning/SKILL.md) | `skills/agile-management/project-planning` | 在项目开发前或阶段性重构前使用。负责输出详尽的技术实现方案，将宏大概念落地为可执行路径。计划的系统化方法论。输出带有机器可读 YAML 状态标记的 PRD 并填充 TASK_BOARD 依赖图。适用于 PM 角色在 oms:blueprint 阶段主导使用。 |
 
 ### Dev Practices
@@ -65,6 +65,7 @@ cp templates/SKILL.template.md skills/my-new-skill/SKILL.md
 | 技能名称 | 目录 | 描述 |
 | :--- | :--- | :--- |
 | [Init Agent Project（初始化项目脚手架）](skills/scaffold/init-agent-project/SKILL.md) | `skills/scaffold/init-agent-project` | 在全新空目录或只有基础模板的目录中调用，用于快速初始化标准的代码库骨架结构及配置必备工具链。 |
+| [oms-scaffold-add-role（按需添加角色）](skills/scaffold/add-role/SKILL.md) | `skills/scaffold/add-role` | 按需添加角色。在项目推进的任何阶段，动态向 .agents/profiles/ 添加新角色卡片。 |
 
 ### Community Skills
 
@@ -88,6 +89,7 @@ cp templates/SKILL.template.md skills/my-new-skill/SKILL.md
 | [vue-element-plus](community/vue-element-plus/SKILL.md) | `community/vue-element-plus` | 封装 Vue 3 + Element Plus 的最佳实践，指导 AI Agent 编写高质量的 UI 组件。在生成中后台页面、表单、表格等涉及 Element Plus 的组件时触发。 |
 
 <!-- SKILLS_INDEX_END -->
+
 
 
 

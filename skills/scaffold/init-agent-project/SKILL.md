@@ -75,64 +75,9 @@ docs/
 ✅ 项目脚手架已就绪
 
 📌 建议的下一步操作：
-1. 有了想法？ → 使用 agent-orchestration 的 oms:conceive 命令启动头脑风暴
-2. 需求已明确？ → 使用 agent-orchestration 的 oms:blueprint 命令规划任务
-3. 需要新角色？ → 使用 oms:add-role [角色名] 按需添加
-```
-
----
-
-## 子命令二：Add Role（按需添加角色）
-
-在项目推进的任何阶段，动态向 `.agents/profiles/` 添加新角色。
-
-### 使用方式
-
-```
-oms:add-role [角色名]
-oms:add-role [角色名] --stack [技术栈]
-```
-
-### Step 1: 确认角色信息
-
-识别角色名称，匹配以下预设角色（如命中则使用预设模板）：
-
-| 角色名 | 身份 | 典型阶段 |
-|--------|------|----------|
-| `researcher` | 市场 / 需求分析师 | 构思阶段 (oms:conceive) |
-| `pm` | 产品经理 | 规划阶段 (oms:blueprint) |
-| `architect` | 系统架构师 | 技术方案阶段 |
-| `backend` | 后端工程师 | 开发阶段 |
-| `frontend` | 前端工程师 | 开发阶段 |
-| `flutter` | Flutter 工程师 | 开发阶段 |
-| `ios` | iOS 工程师 | 开发阶段 |
-| `brain` | AI / Prompt 专家 | 开发阶段 |
-| `qa` | 质量保障工程师 | 测试阶段 |
-| `designer` | UI/UX 设计师 | 设计阶段 |
-
-如果角色名不在预设列表中，使用**通用角色模板**生成，并询问用户补充：
-- 该角色的一句话核心职责
-- 该角色的权限边界（允许/禁止修改的目录）
-
-### Step 2: 生成 Profile 文件
-
-在 `.agents/profiles/` 下直接创建 `{角色名}.md`：
-
-```
-.agents/profiles/{角色名}.md
-```
-
-文件内容参考 `agent-orchestration/references/role-card-templates.md` 中对应的角色模板。
-
-> **关键规则**：Profile 文件名即角色标识符。后续 `oms:dispatch` 命令通过文件名来定位角色。
-
-### Step 3: 确认输出
-
-```
-✅ 角色 [{角色名}] 已添加
-
-📄 Profile 文件: .agents/profiles/{角色名}.md
-📌 使用方式: oms:dispatch {角色名} {任务ID}
+1. 有了想法？ → 使用 agent-orchestration 的 oms-discovery-conceive 命令启动头脑风暴
+2. 需求已明确？ → 使用 agent-orchestration 的 oms-discovery-blueprint 命令规划任务
+3. 需要新角色？ → 使用 oms-scaffold-add-role [角色名] 按需添加
 ```
 
 ---
@@ -145,7 +90,6 @@ oms:add-role [角色名] --stack [技术栈]
 - 所有角色 Profile 统一存放在 `.agents/profiles/` 目录下，**不再使用** `engineering_track/`、`intelligence_track/` 等嵌套分类
 - 如果项目已存在 `.agents/` 目录，警告用户并询问是否覆盖
 - 所有模板内容从 `agent-orchestration/references/` 引用，保持单一数据源
-- `oms:add-role` 前检查 `.agents/profiles/` 下是否已存在同名文件，避免覆盖
 
 ---
 
