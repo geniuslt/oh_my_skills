@@ -62,11 +62,12 @@ function Merge-Skills-Flat($TargetDir) {
     New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
     
     Get-ChildItem -Path $SkillsSource -Filter "SKILL.md" -Recurse | ForEach-Object {
-        $skillName = $_.Directory.Name
-        # If the parent directory is 'skills', use the file name (though SKILL.md is not expected at root of skills)
-        if ($skillName -eq "skills") { $skillName = $_.BaseName }
-        $destinationFile = Join-Path $TargetDir "$skillName.md"
-        Copy-Item -Path $_.FullName -Destination $destinationFile -Force
+        $skillDir = $_.Directory
+        $skillName = $skillDir.Name
+        if ($skillName -ne "skills") {
+            # Copy the entire skill folder to the TargetDir
+            Copy-Item -Path $skillDir.FullName -Destination $TargetDir -Recurse -Force
+        }
     }
 }
 

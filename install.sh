@@ -59,13 +59,11 @@ merge_skills_flat() {
     mkdir -p "$target_dir"
     if [ -d "$SKILLS_SOURCE" ]; then
         find "$SKILLS_SOURCE" -name "SKILL.md" -not -path "*/\.system/*" | while read -r file; do
-            # Extract parent directory name
-            local parent_dir=$(basename "$(dirname "$file")")
-            local skill_name="$parent_dir"
-            if [ "$skill_name" = "skills" ]; then
-                skill_name="SKILL"
+            local parent_dir=$(dirname "$file")
+            local skill_name=$(basename "$parent_dir")
+            if [ "$skill_name" != "skills" ]; then
+                cp -R "$parent_dir" "$target_dir/"
             fi
-            cp -f "$file" "$target_dir/${skill_name}.md"
         done
     fi
 }
