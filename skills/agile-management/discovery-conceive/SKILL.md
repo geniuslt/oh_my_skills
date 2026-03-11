@@ -51,7 +51,12 @@ globs: ["README.md", "docs/*", "package.json"]
 
 ### Step 3: 输出愿景文档
 
-将对话结果整理为结构化文档，存放于 `docs/0_discovery/`：
+根据当前是**新项目起盘**还是**老项目追加新特性**，进行差异化输出：
+
+- **若是全新项目**: 生成全局愿景文档，存放于 `docs/0_discovery/vision_{项目名}.md`
+- **若是现有项目新增特性**: **绝对不要覆盖**全局愿景，生成增量特征愿景，存放于 `docs/0_discovery/vision_feature_{特性名}.md`
+
+将对话结果整理为结构化文档：
 
 ```markdown
 # 愿景文档: {项目名称}
@@ -89,8 +94,8 @@ globs: ["README.md", "docs/*", "package.json"]
 输出完成后，**必须立即终止执行**，打印以下竣工词，把控制权绝对交还给用户：
 
 ```
-✅ 愿景文档已生成: docs/0_discovery/vision_{项目名}.md
+✅ 愿景文档已生成: docs/0_discovery/vision_[feature_]{名称}.md
 
 🛑 **[阶段完结锁]** 构思发想阶段已彻底结束，请阅览上方文档。
-📌 下一步: 若您认为愿景已足够清晰，请**另起对话**或直接输入 `oms-discovery-blueprint`，将愿景转化为可执行的产品计划 (PRD)。
+📌 下一步: 若您认为愿景已足够清晰，请**另起对话**或直接输入 `oms-discovery-blueprint`，将愿景转化为可追加执行的产品规划 (PRD)。
 ```

@@ -35,7 +35,8 @@ globs: ["docs/master/TASK_BOARD.md", ".agents/memory/inbox/*.md", ".agents/memor
 必须执行以下死法则，作为 Quality Gates 拦截劣质交付，严禁主观放水：
 1. **逐条通缉**：提取 Inbox 简报中的每一条 AC（验收标准），对照工作日志。
 2. **主动索证**：如果 AC 提到修改了源文件，Orchestrator 必须主动调用终端或工具命令直接拉取文件核实，绝不可仅凭日志就相信它是正确的。
-3. **强制跑本**：如果是可执行项目（脚本、App构建环境），有能力执行测试脚本（如 `test.ps1`, `npm run build`）就**强制执行**。一旦控制台抛红，直接打回。
+3. **强制查阅规约 (Code Review)**：如果提交包含代码库修改，除了核对 AC外，你**必须**读取并运用 `skills/dev-practices/coding-standards/SKILL.md` 中的规范进行 Code Review，如果格式或最佳实践不达标（如缺少注释、日志格式不对），即便功能跑通也要予以扣分警告。
+4. **强制跑本**：如果是可执行项目（脚本、App构建环境），有能力执行测试脚本（如 `test.ps1`, `npm run build`）就**强制执行**。一旦控制台抛红，直接打回。
 
 对每条 AC 逐一给出判定：
 - ✅ PASS — 满足且验明正身。

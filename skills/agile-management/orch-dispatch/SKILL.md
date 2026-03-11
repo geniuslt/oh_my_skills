@@ -80,6 +80,11 @@ Response: {响应结构}
 ## 测试要求
 在 `{测试目录}/` 下创建 ≥{N} 个测试
 
+## 遵循规范 (Guidelines)
+开始编码前，请**务必调用你的工具自行阅读**以下相关规约（如果有）：
+- `skills/dev-practices/coding-standards/SKILL.md` (必读的通用代码规约)
+- `skills/tech-stacks/{相关栈}/SKILL.md` (如适用于当前任务)
+
 ## 验收标准 (AC)
 - [ ] {可量化的验收条件 1}
 - [ ] {可量化的验收条件 2}

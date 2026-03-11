@@ -82,10 +82,10 @@ globs: ["docs/1_prd/*.md", "docs/master/TASK_BOARD.md", "docs/specs/*", "docs/ar
 当设计全部敲定后，执行最终的文件罗列修改：
 
 #### 1. 保存架构与模块规范
-根据技术栈性质，写入到 `docs/2_architecture/architecture.md` 以及对应的数据结构文件如 `docs/2_architecture/data_models.md`。
+根据技术栈性质，写入到 `docs/2_architecture/architecture.md` 以及对应的数据结构文件如 `docs/2_architecture/data_models.md`。**增量规则**：如果这些设计源文件已存在，必须以**追加/合并**（追加新的表字段或模块）的方式修改，不可全盘覆盖或删除项目原有的基建内容。
 
 #### 2. 保存接口/契约规范
-写入到 `docs/specs/api_specs.md` 或 `docs/specs/system_interfaces.md`。
+写入到 `docs/specs/api_specs.md` 或 `docs/specs/system_interfaces.md`。**增量规则**：必须将新设计的接口**追加 (Append)** 到文件的对应归类下，绝对禁止删除仍在使用的其他老接口文档。
 
 #### 3. 细化与更新 TASK_BOARD 任务依赖
 

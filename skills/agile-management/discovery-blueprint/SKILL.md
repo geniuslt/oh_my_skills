@@ -146,9 +146,13 @@ dependencies: []
 {质量要求、风险或待决问题}
 ```
 
-#### 2. TASK_BOARD 填充 (`docs/master/TASK_BOARD.md`)
+#### 2. TASK_BOARD 填充/追加 (`docs/master/TASK_BOARD.md`)
 
-基于规划，把梳理出的 WBS 注入到任务看板中。
+基于规划，把梳理出的 WBS 注入到全局任务看板中。
+
+**🚨 增量更新红线规则**：
+- **若是全新项目**（`TASK_BOARD.md` 不存在）：创建全新看板模板，包含 Sprint 和 Backlog 区块。
+- **若是现有项目**（`TASK_BOARD.md` 已存在）：**绝对不要**覆盖或大改原有运转中的看板内容。只需将本次 WBS 产出的新任务行，**直接追加 (Append)** 到已有看板最下方的 `## 🧊 Backlog (积压与暂缓)` 表格末尾即可。
 
 要求：
 1. **oms:Status 全部为 TODO**
