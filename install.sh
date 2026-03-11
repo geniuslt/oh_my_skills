@@ -43,6 +43,33 @@ merge_global_rules() {
     fi
 }
 
+merge_skills() {
+    local target_dir="$1"
+    rm -rf "$target_dir"
+    mkdir -p "$target_dir"
+    if [ -d "$SKILLS_SOURCE" ]; then
+        # Exclude .system dir if exists and copy contents
+        find "$SKILLS_SOURCE" -mindepth 1 -maxdepth 1 -not -name ".system" -exec cp -R {} "$target_dir/" \;
+    fi
+}
+
+merge_skills_flat() {
+    local target_dir="$1"
+    rm -rf "$target_dir"
+    mkdir -p "$target_dir"
+    if [ -d "$SKILLS_SOURCE" ]; then
+        find "$SKILLS_SOURCE" -name "SKILL.md" -not -path "*/\.system/*" | while read -r file; do
+            # Extract parent directory name
+            local parent_dir=$(basename "$(dirname "$file")")
+            local skill_name="$parent_dir"
+            if [ "$skill_name" = "skills" ]; then
+                skill_name="SKILL"
+            fi
+            cp -f "$file" "$target_dir/${skill_name}.md"
+        done
+    fi
+}
+
 # ── 1. 清理并初始化 ────────────────────────────────────────────────────────
 
 rm -rf "$BIN_DIR"
@@ -93,8 +120,8 @@ print_step "✅" "GitHub Copilot 适配文件已生成，全局 Skills 已合并
 mkdir -p "$BIN_DIR/claude"
 if [ "$HAS_RULES" = true ]; then echo -e "$GLOBAL_RULES_CONTENT" > "$BIN_DIR/claude/CLAUDE.md"; fi
 if [ "$HAS_RULES" = true ]; then merge_global_rules "$HOME_DIR/.claude/CLAUDE.md" "$GLOBAL_RULES_CONTENT"; fi
-if [ -d "$SKILLS_SOURCE" ]; then merge_skills "$HOME_DIR/.claude/skills"; fi
-print_step "✅" "Claude Code 适配文件已生成，全局配置及 Skills 已合并"
+if [ -d "$SKILLS_SOURCE" ]; then merge_skills_flat "$HOME_DIR/.claude/skills"; fi
+print_step "✅" "Claude Code 适配文件已生成，全局配置及 Skills 已合并 (Flattened 扁平化处理)"
 
 # 3.5 Antigravity
 mkdir -p "$BIN_DIR/antigravity/.agents/rules"

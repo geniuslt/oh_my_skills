@@ -55,6 +55,21 @@ function Merge-Skills($TargetDir) {
     Get-ChildItem -Path $SkillsSource -Exclude ".system" | Copy-Item -Destination $TargetDir -Recurse -Force
 }
 
+function Merge-Skills-Flat($TargetDir) {
+    if (Test-Path $TargetDir) {
+        Remove-Item -Path $TargetDir -Recurse -Force | Out-Null
+    }
+    New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
+    
+    Get-ChildItem -Path $SkillsSource -Filter "SKILL.md" -Recurse | ForEach-Object {
+        $skillName = $_.Directory.Name
+        # If the parent directory is 'skills', use the file name (though SKILL.md is not expected at root of skills)
+        if ($skillName -eq "skills") { $skillName = $_.BaseName }
+        $destinationFile = Join-Path $TargetDir "$skillName.md"
+        Copy-Item -Path $_.FullName -Destination $destinationFile -Force
+    }
+}
+
 function Merge-Rules($TargetDir) {
     if (-not (Test-Path $TargetDir)) {
         New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
@@ -126,8 +141,8 @@ if ($hasRules) { Set-Content -Path (Join-Path $ClaudeAdapter "CLAUDE.md") -Value
 # Global Install:
 $ClaudeGlobal = Join-Path $HomeDir ".claude"
 if ($hasRules) { Merge-GlobalRules (Join-Path $ClaudeGlobal "CLAUDE.md") $GlobalRulesContent }
-if (Test-Path $SkillsSource) { Merge-Skills (Join-Path $ClaudeGlobal "skills") }
-Write-Step "✅" "Claude Code 适配文件已生成，全局配置及 Skills 已合并"
+if (Test-Path $SkillsSource) { Merge-Skills-Flat (Join-Path $ClaudeGlobal "skills") }
+Write-Step "✅" "Claude Code 适配文件已生成，全局配置及 Skills 已合并 (Flattened 扁平化处理)"
 
 # 3.5 Antigravity
 $AntigravityAdapter = Join-Path $BinDir "antigravity\.agents"
