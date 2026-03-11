@@ -1,5 +1,5 @@
 ﻿---
-name: project-management
+name: "oms:project-management"
 description: 作为项目经理，负责管理需求梳理、任务拆解（Backlog）、进度追踪以及文档更新等宏观管理工作。
 globs: ["docs/master/TASK_BOARD.md", "task.md", "README.md"]
 ---
@@ -118,4 +118,5 @@ globs: ["docs/master/TASK_BOARD.md", "task.md", "README.md"]
 
 **即将起飞的航线:** 使用 oms:dispatch {推荐角色} {刚洗出的首个P0任务ID}。
 ```
+
 

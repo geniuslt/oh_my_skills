@@ -1,5 +1,5 @@
 ﻿---
-name: session-handoff
+name: "oms:session-handoff"
 description: 在长周期开发任务暂缓、或当前对话遇到上下文长度瓶颈需要切换新窗户时激活，生成状态日志以便下一次启动时完美恢复记忆。
 globs: [".agents/memory/logs/*.md", "handoff.md"]
 ---
@@ -182,4 +182,5 @@ globs: [".agents/memory/logs/*.md", "handoff.md"]
 - **工作区有未提交变更** → 在提示词末尾加警告：`⚠️ 当前有未提交变更，建议先 git stash 或 commit`
 - **用户附加了备注** → 备注作为"立即执行"第一条，优先级最高
 - **没有 TASK_BOARD** → 跳过看板快照，重点依赖 git log 和对话历史
+
 

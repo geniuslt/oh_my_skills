@@ -1,5 +1,5 @@
 ﻿---
-name: project-planning
+name: "oms:project-planning"
 description: 在项目开发前或阶段性重构前使用。负责输出详尽的技术实现方案，将宏大概念落地为可执行路径。计划的系统化方法论。输出带有机器可读 YAML 状态标记的 PRD 并填充 TASK_BOARD 依赖图。适用于 PM 角色在 oms:blueprint 阶段主导使用。
 globs: ["docs/planning/*.md", "architecture.md"]
 ---
@@ -165,4 +165,5 @@ dependencies: []
 - **珍惜探索成果**：如果用户已经在探索期输出了洋洋洒洒的愿景分析（在 `docs/0_discovery/`），不要在这个 Skill 开始时还问“你想做个什么东西”，应表现出你已充分阅读并吸收了业务上下文。
 - **YAML 格式严谨**：Frontmatter 的首尾必须是三个短划线 `---`，这是后续自动化调度状态机的开关。
 - **防止死锁**：仔细审查 WBS 的依赖链，不要出现循环依赖（如 T1 依赖 T2，T2 依赖 T1）。
+
 
