@@ -1,5 +1,5 @@
-﻿---
-name: oms:unity-development
+---
+name: unity-development
 description: 专门针对 Unity / C# 开发场景激活，涵盖架构规范、MonoBehaviour 生命周期最佳实践及游戏逻辑与表现分离原则。当用户要求编写 Unity 脚本、场景逻辑、组件通信或架构重构时激活。
 globs: ["*.cs", "*.unity", "*.prefab", "*.asset", "Assets/**/*.cs"]
 ---
@@ -186,4 +186,3 @@ public class BadPlayer : MonoBehaviour
 
 - [Unity 性能优化官方指南](https://docs.unity3d.com/Manual/BestPracticeUnderstandingPerformanceInUnity.html)
 - [C# 编码公约 (Microsoft)](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
-

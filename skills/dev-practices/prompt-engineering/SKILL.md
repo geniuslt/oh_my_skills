@@ -1,5 +1,5 @@
 ﻿---
-name: oms:prompt-engineering
+name: prompt-engineering
 description: 专门负责编写、优化和重构各类 LLM 的 Prompt（提示词），在需要生成复杂指令或构建基于大模型的流程时激活。
 globs: ["prompt*.md", "rules/*.md", ".github/copilot-instructions.md", ".cursorrules"]
 ---
@@ -168,5 +168,4 @@ globs: ["prompt*.md", "rules/*.md", ".github/copilot-instructions.md", ".cursorr
 ---
 
 > 💡 当生成完该 Prompt 之后，你可以主动询问用户是否需要直接在当前会话中「试运行」一下这个 Prompt。
-
 

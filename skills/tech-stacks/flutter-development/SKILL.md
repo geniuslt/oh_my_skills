@@ -1,5 +1,5 @@
-﻿---
-name: oms:flutter-development
+---
+name: flutter-development
 description: 在涉及 Flutter/Dart 跨端开发、UI 还原、状态管理重构或插件调用业务场景时激活。
 globs: ["pubspec.yaml", "lib/**/*.dart", "android/app/build.gradle", "ios/Podfile"]
 ---
@@ -172,4 +172,3 @@ flutter build apk --debug
 - ❌ 不要忘记 `dispose()` TextEditingController / ScrollController
 - ❌ 不要用 `print()` 调试，使用 `debugPrint()` 或 `logger`
 - ❌ 不要硬编码字符串（国际化用 `AppLocalizations`）
-

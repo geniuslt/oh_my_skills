@@ -1,5 +1,5 @@
-﻿---
-name: oms:supabase-patterns
+---
+name: supabase-patterns
 description: Supabase 开发全栈最佳实践指南 — 标准化 Edge Functions 编写、RLS (行级安全) 策略设计、以及数据库 Migration 流水线。涵盖鉴权验证、异常处理与类型安全。
 globs: ["supabase/functions/**/*.ts", "supabase/migrations/**/*.sql", "src/**/supabase*.ts"]
 ---
@@ -131,4 +131,3 @@ CREATE TABLE public.profiles (
 
 - [Supabase Edge Functions Docs](https://supabase.com/docs/guides/functions)
 - [Supabase RLS Documentation](https://supabase.com/docs/guides/auth/row-level-security)
-
