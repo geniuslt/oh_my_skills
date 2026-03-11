@@ -116,57 +116,72 @@ globs: ["docs/planning/*.md", "docs/0_discovery/*.md", "docs/master/TASK_BOARD.m
 
 将以上分析的成果落地。**必须严格遵守格式，包含状态机标记，机器要解析！**
 
-#### 1. PRD 产出 (`docs/1_prd/{功能标识}.md`)
+#### Step 2: 输出精益产品规划 (Lean PRD)
 
-要求头部**必须**包含 YAML Frontmatter 标记：
+在收集齐必备要素后，基于 JTBD 和已发想的愿景，根据项目情况生成/更新 `docs/1_prd/prd_[feature_]{名称}.md`。
+
+**Lean PRD 必须始终保持精简、聚焦，只关注“为什么做”以及“做的价值”。**
+
+#### Lean PRD 结构模板：
 
 ```markdown
----
-id: PRD-{简写标识}
-oms:status: READY_FOR_DEV
-dependencies: []
----
+# [产品/功能名称] Lean PRD
 
-# PRD: {产品/功能名称}
-
-> **版本:** v1.0
-> **作者:** PM
+> **状态:** Draft / In Review / Approved
+> **负责人:** {Product Manager}
 > **日期:** {今天日期}
 
-## 1. 概述与目标
-{前置步骤梳理出的背景、目标、核心指标}
+## 1. 核心目标 (Objective & Value)
+*回顾 Conceive 阶段：用户雇佣我们完成什么 Job？这能为公司带来什么价值？*
+- **问题 (Problem)**: {要解决的核心痛点}
+- **价值主张 (Value Proposition)**: {一句话描述核心价值}
 
-## 2. 功能需求
-{Step 2 产出的 User Stories}
+## 2. 核心受众 (Target Personas)
+*谁会用这个功能？什么情境下？*
+- **Persona 1**: 
+- **Persona 2**: 
 
-## 3. 任务拆解与依赖
-{Step 3 产出的 WBS 表格}
+## 3. 用户故事地图核心骨架 (Story Mapping Backbone)
+*用户完整走过产品，或完成这个 Feature 的粗略核心路径 (Activities)。*
+- [Activity 1] -> [Activity 2] -> [Activity 3]
 
-## 4. 非功能性与开放问题
-{质量要求、风险或待决问题}
+## 4. 成功指标 (Success Metrics / KPIs)
+*我们怎么知道这个功能做成功了？必须是可量化的真实依据。*
+- 核心指标 1: 
+- 核心指标 2: 
+
+## 5. 绝对不做 (Out-of-Scope / Non-Goals)
+*明确为了保障本次 MVP，有哪些看似相关但这次绝对不碰的事情。这是防止蔓延的底线！*
+- ❌ 绝对不做：{功能A} 
+- ❌ 绝对不做：{范围B} 
 ```
 
-#### 2. TASK_BOARD 填充/追加 (`docs/master/TASK_BOARD.md`)
-
-基于规划，把梳理出的 WBS 注入到全局任务看板中。
-
-**🚨 增量更新红线规则**：
-- **若是全新项目**（`TASK_BOARD.md` 不存在）：创建全新看板模板，包含 Sprint 和 Backlog 区块。
-- **若是现有项目**（`TASK_BOARD.md` 已存在）：**绝对不要**覆盖或大改原有运转中的看板内容。只需将本次 WBS 产出的新任务行，**直接追加 (Append)** 到已有看板最下方的 `## 🧊 Backlog (积压与暂缓)` 表格末尾即可。
-
-要求：
-1. **oms:Status 全部为 TODO**
-2. **Owner 和 Dependencies 必须对齐**
-
-格式示例：
-```markdown
-| ID | Task | Owner | oms:Status | Priority | Dependencies | AC / Notes |
-|----|------|-------|--------|----------|--------------|------------|
-| T-101 | 设计技术规范 | architect | TODO | P0 | — | AC1, AC2... |
-| T-102 | 开发 Login API | backend | TODO | P0 | T-101 | 详见US描述 |
-```
+**🔒 CHECKPOINT — PRD 输出完成后必须暂停，等待用户对功能定义无异议。不允许自动进入步骤 3。**
 
 ---
+
+### Step 3: 进行任务规划与 MoSCoW 优先级排序 (WBS)
+
+获得 PRD 确认后，运用 **User Story Mapping (用户故事地图)** 和 **MoSCoW (必须有/应该有/可以有/绝没有)** 进行史诗级任务大拆解。
+
+**规则**：
+1. **Epic (大目标)** -> 下分 **User Activity (用户动线/子目标)** -> 下分 **User Story (用户故事/具体工单)**
+2. Story 必须严格按照标准敏捷范式书写：`作为 [角色]，我想要 [功能]，以便于 [商业价值/收益]`
+3. 必须对所有的 Story 执行冷血的 MoSCoW 评估。**本次排期进 `TASK_BOARD.md` 的，只允许有 `Must have` (MVP必需品)和少数最核心的 `Should have`。其余的直接丢进 Backlog 沉睡。**
+
+#### 步骤 3 的执行与更新 `TASK_BOARD.md`
+
+将提炼出的高优 (Must Have / Should Have) User Story，转化为粗粒度的开发任务行，**更新至** `docs/master/TASK_BOARD.md` 的 **Backlog (待办/积压)** 区域。
+
+**写入规则 (追加模式)**：
+1. **如果是新项目**：创建 `TASK_BOARD.md`，并在 Backlog 区域写入。
+2. **如果是已有项目追加新特性**：打开现有的 `TASK_BOARD.md`，在底部的 Backlog 或对应 Epic 区域**追加(Append)**新增的任务行。**绝对禁止覆盖或删除任何其它历史任务、进行中任务或栏目流转。**
+
+**任务行结构示例**:
+```markdown
+- [ ] [Feature] T-XXX: {名称} - {粗略验收标准/需求描述} | oms:Status=TODO | oms:Priority=P0_Must_Have | oms:Dependencies=[]
+```
+*注：这里的 T-XXX 是你要为新任务分配的流水号。优先向后顺延。*
 
 ### Step 6: 识别所需角色与完结交接 (Hard Stop)
 
