@@ -1,5 +1,5 @@
 ﻿---
-name: git-workflow
+name: oms:git-workflow
 description: 在执行代码版本控制操作（如生成 Commit Message、解决合并冲突、发起 PR/MR）时调用，确保符合团队版本管理规范。
 globs: [".git/*", "COMMIT_EDITMSG", ".github/workflows/*"]
 ---
@@ -198,3 +198,4 @@ fix some bugs and added 2fa
 - ❌ 不要提交大文件（用 Git LFS 或 CDN）
 - ❌ 不要把不相关的修改混在一个 commit 里
 - ❌ 不要用无意义的 commit message（`fix`, `update`, `wip`）
+

@@ -1,5 +1,5 @@
----
-name: vue-element-plus
+﻿---
+name: oms:vue-element-plus
 description: 封装 Vue 3 + Element Plus 的最佳实践，指导 AI Agent 编写高质量的 UI 组件。在生成中后台页面、表单、表格等涉及 Element Plus 的组件时触发。
 globs: ["src/**/*.vue", "src/**/*.ts"]
 ---
@@ -82,3 +82,4 @@ const props = defineProps(['modelValue']);
 const emit = defineEmits(['update:modelValue']);
 </script>
 ```
+

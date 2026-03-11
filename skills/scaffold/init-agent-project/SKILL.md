@@ -1,5 +1,5 @@
 ﻿---
-name: init-agent-project
+name: oms:init-agent-project
 description: 在全新空目录或只有基础模板的目录中调用，用于快速初始化标准的代码库骨架结构及配置必备工具链。
 globs: ["package.json", "Cargo.toml", "go.mod", "pom.xml"]
 ---
@@ -162,3 +162,4 @@ npx create-next-app@latest my-app --typescript --tailwind --eslint --app --src-d
 npx create-react-app my-app
 （错误：不仅使用了过时且被官方废弃的 CRA，而且可能触发交互式问询阻塞 Agent）
 ```
+

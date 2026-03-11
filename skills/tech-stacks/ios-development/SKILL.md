@@ -1,5 +1,5 @@
----
-name: ios-development
+﻿---
+name: oms:ios-development
 description: 专门针对 Apple 全家桶生态 (iOS/macOS) 的 Swift 和 SwiftUI 开发任务时激活。
 globs: ["*.xcodeproj/**", "*.xcworkspace/**", "Package.swift", "**/*.swift"]
 ---
@@ -220,7 +220,7 @@ xcodebuild test -scheme MyApp -destination 'platform=iOS Simulator,name=iPhone 1
 ```swift
 @Observable
 final class UserViewModel {
-    var name: String = ""
+    var name: oms:String = ""
     
     // ViewModel 隔离了副作用和网络逻辑，SwiftUI 只要绑定 name 即可
     func fetchUser() async {
@@ -232,7 +232,7 @@ final class UserViewModel {
 ### 🔴 反向范例 (Don't)
 ```swift
 struct UserView: View {
-    @State var name: String = ""
+    @State var name: oms:String = ""
     
     var body: some View {
         Text(name)
@@ -242,3 +242,4 @@ struct UserView: View {
     }
 }
 ```
+

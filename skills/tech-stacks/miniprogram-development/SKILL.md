@@ -1,5 +1,5 @@
----
-name: miniprogram-development
+﻿---
+name: oms:miniprogram-development
 description: 微信小程序 / 跨端小程序 (Taro/UniApp) 开发与调试场景时专属激活。
 globs: ["project.config.json", "ext.json", "sitemap.json", "src/**/*.vue", "src/**/*.wxml"]
 ---
@@ -249,3 +249,4 @@ const login = () => {
 - ❌ 不要使用已废弃的 API（如 `wx.getUserInfo` 已改为 `wx.getUserProfile`）
 - ❌ 不要在小程序中直接调用第三方域名（需在后台配置合法域名）
 - ❌ 不要忽略体验评分（开发者工具 → 审计 → 体验评分）
+

@@ -1,5 +1,5 @@
 ﻿---
-name: project-discovery
+name: oms:project-discovery
 description: 在项目初期了解需求、分析技术栈、生成总体架构设计或规划文档前激活。
 globs: ["README.md", "docs/*", "package.json"]
 ---
@@ -186,4 +186,5 @@ globs: ["README.md", "docs/*", "package.json"]
 > 为避免随后在深入代码开发时产生“宏观需求幻觉”和内存污染，强烈建议您：
 > 1. **立即放弃当前对话池，新建一个干净的 Agent 会话 (Clear Context)**。
 > 2. 在新对话中直接使用 `oms:dispatch {分类} {任务ID}` 开始执行阶段！
+
 

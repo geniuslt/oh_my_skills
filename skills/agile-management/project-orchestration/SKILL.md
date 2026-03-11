@@ -1,5 +1,5 @@
 ﻿---
-name: agent-orchestration
+name: oms:agent-orchestration
 description: 作为主理人/领航员，调度分配具体的技能任务给其他具体角色的 AI，完成 Inbox brief 投递并更新看板。
 globs: ["docs/master/TASK_BOARD.md", ".agents/memory/inbox/*.md"]
 ---
@@ -204,4 +204,5 @@ Response: {响应结构}
 ### 下一步决策建议
 - {例如：T-048 已验收，T-049 前置解绑，可立即发起 oms:dispatch Frontend T-049}
 ```
+
 

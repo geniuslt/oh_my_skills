@@ -1,5 +1,5 @@
----
-name: coding-standards
+﻿---
+name: oms:coding-standards
 description: 开发过程中随时调用，提供项目级别或语言级别的代码风格审查与格式化建议，确保代码提交符合团队规约。
 globs: ["src/**/*.{ts,tsx,js,jsx}", "lib/**/*.dart", "app/**/*.swift"]
 ---
@@ -166,3 +166,4 @@ if (retryCount >= 3) { // 错误：魔法数字 3 缺乏业务语义
 - **SQL 注入防护**：使用参数化查询
 - **XSS 防护**：对用户输入进行转义
 - **依赖安全**：定期更新依赖，关注安全公告
+
