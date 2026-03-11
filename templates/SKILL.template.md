@@ -1,5 +1,5 @@
 ﻿---
-name: "oms:my-skill-name"
+name: oms-my-skill-name
 description: 一句话描述 — Agent 用这个来判断是否需要激活此 skill。务必包含高频触发关键词（例如："编写前端代码", "数据库 Migration"）。
 globs: ["*.ts", "*.tsx", "src/frontend/**"] # Cursor 等编辑器的触发路径匹配 (可选，按需修改)
 ---
@@ -70,4 +70,5 @@ globs: ["*.ts", "*.tsx", "src/frontend/**"] # Cursor 等编辑器的触发路径
 ---
 
 > 💡 **别忘了**创建 `TEST_SCENARIOS.md`！参考 `templates/TEST_SCENARIOS.template.md` 模板为你的 Skill 编写至少 1 个测试场景。
+
 
