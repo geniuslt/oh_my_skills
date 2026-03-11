@@ -1,7 +1,7 @@
 ---
 name: oms-discovery-architecture
 description: 承接 PRD 需求，与 Architect 角色合作，产出系统架构设计、数据库表结构 (Schema) 及核心 API 接口契约说明 (Specs)。
-globs: ["docs/1_prd/*.md", "docs/master/TASK_BOARD.md", "docs/specs/*", "docs/architecture/*"]
+globs: ["docs/1_prd/*.md", "docs/master/TASK_BOARD.md", "docs/specs/*", "docs/architecture/*", "package.json", "go.mod", "Cargo.toml", "requirements.txt"]
 ---
 
 # Skill: oms-discovery-architecture（敲定技术架构）
@@ -39,14 +39,17 @@ globs: ["docs/1_prd/*.md", "docs/master/TASK_BOARD.md", "docs/specs/*", "docs/ar
 2. 完整阅读 `docs/1_prd/` 目录下的最新产品需求文档。
 3. 浏览当前的 `docs/master/TASK_BOARD.md` 看看 PM 给出的粗略 WBS 结构。
 
-### Step 2: 确认宏观架构与技术栈
+### Step 2: 探测现有代码库与技术选型
 
-与用户（或默认根据团队惯例）确认：
-- **核心框架**: 如前端 Vue/React，后端 Node/Go/Python 等。
-- **数据库选型**: 关系型 (MySQL/PG) 还是非关系型 (MongoDB)？
-- **部署结构**: 是单体应用、Serverless 还是微服务？
+如果当前是在已有项目上做架构设计（即非空仓库），你必须先**主动阅读源码和配置**：
+1. 分析根目录下的依赖清单（如 `package.json`, `go.mod`, `pom.xml`, `requirements.txt` 等），推断已有的技术栈。
+2. 抽样阅读现有的接口和数据模型目录结构，了解团队的代码风格和基础设施。
+3. 根据 PRD 需求与现有基柱，向用户确认**核心技术栈决策**：
+   - **核心生态**: 如依然沿用已有的 React/Node.js 或引入新的微服务？
+   - **数据库**: 是复用现有的 MySQL 还是需要新的 Redis/MongoDB 库？
+   - **基础设施**: 需不需要新增消息队列或其他中间件？
 
-**🔒 CHECKPOINT — 总结你理解的技术栈底座，等待用户确认无误后再继续。**
+**🔒 CHECKPOINT — 总结你探测到的现有技术底座以及对新架构的选型建议，等待用户确认无误后再继续。**
 
 ### Step 3: 设计数据核心 (Database Schema)
 
