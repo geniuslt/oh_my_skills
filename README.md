@@ -43,6 +43,7 @@ cp templates/SKILL.template.md skills/my-new-skill/SKILL.md
 
 | 技能名称 | 目录 | 描述 |
 | :--- | :--- | :--- |
+| [oms-discovery-architecture（敲定技术架构）](skills/agile-management/discovery-architecture/SKILL.md) | `skills/agile-management/discovery-architecture` | 承接 PRD 需求，与 Architect 角色合作，产出系统架构设计、数据库表结构 (Schema) 及核心 API 接口契约说明 (Specs)。 |
 | [oms-discovery-blueprint（敲定蓝图）](skills/agile-management/discovery-blueprint/SKILL.md) | `skills/agile-management/discovery-blueprint` | 落实规划需求并生成 TASK_BOARD。基于愿景文档，与 PM 角色合作产出 PRD 与初始看板。 |
 | [oms-discovery-conceive（构思发想）](skills/agile-management/discovery-conceive/SKILL.md) | `skills/agile-management/discovery-conceive` | 头脑风暴与需求探索。在项目初期，与 Researcher 角色合作，将模糊的想法转化为有依据的愿景文档。 |
 | [oms-orch-dispatch（任务分发）](skills/agile-management/orch-dispatch/SKILL.md) | `skills/agile-management/orch-dispatch` | 作为主理人/领航员，调度分配具体的技能任务给其他具体角色的 AI，创建带有测试要求的前溯简报 (Inbox brief) 并唤醒目标角色执行任务。 |
@@ -89,6 +90,7 @@ cp templates/SKILL.template.md skills/my-new-skill/SKILL.md
 | [vue-element-plus](community/vue-element-plus/SKILL.md) | `community/vue-element-plus` | 封装 Vue 3 + Element Plus 的最佳实践，指导 AI Agent 编写高质量的 UI 组件。在生成中后台页面、表单、表格等涉及 Element Plus 的组件时触发。 |
 
 <!-- SKILLS_INDEX_END -->
+
 
 
 
