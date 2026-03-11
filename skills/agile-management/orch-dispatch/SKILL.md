@@ -83,6 +83,7 @@ Response: {响应结构}
 ## 遵循规范 (Guidelines)
 开始编码前，请**务必调用你的工具自行阅读**以下相关规约（如果有）：
 - `skills/dev-practices/coding-standards/SKILL.md` (必读的通用代码规约)
+- `skills/git-workflow/SKILL.md` (必读的 Git 提交与分支规范)
 - `skills/tech-stacks/{相关栈}/SKILL.md` (如适用于当前任务)
 
 ## 验收标准 (AC)
@@ -123,7 +124,7 @@ Response: {响应结构}
    - A. 完成后修改全局 `TASK_BOARD.md`，将自己任务的 oms:Status 设为 `DONE`。
    - B. 修改自身 Inbox 工单 (`.agents/memory/inbox/{ROLE}_{TASK_ID}.md`) 顶部的 `oms:status` 为 `DONE`，形成单体状态闭环。
    - C. 完成后写入自身的执行日志到 `.agents/memory/logs/{TASK_ID}_{role}_{YYYYMMDD}.md`。
-   - D. Git 提交代码与文档。
+   - D. 严格遵循 `skills/git-workflow/SKILL.md` 的规范（特别是 Conventional Commits 格式）提交 Git 代码与文档。
    - E. 打印任务圆满完成或遭遇阻塞的反馈报告。
 
 ### Step 6: 坐镇等待并协助验查 (Orchestrator Loop)
