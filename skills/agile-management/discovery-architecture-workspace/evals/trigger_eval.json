@@ -1,0 +1,82 @@
+[
+  {
+    "query": "PRD 写完了在 docs/1_prd/ 下面，现在需要做技术架构设计，帮我规划数据库 schema 和 API 接口",
+    "should_trigger": true
+  },
+  {
+    "query": "我们的 Unity 项目需要做一下子系统模块划分，战斗系统、背包系统这些要怎么组织代码结构",
+    "should_trigger": true
+  },
+  {
+    "query": "项目用的是 Flutter + Riverpod，PRD 已经确认了，现在该做状态管理架构设计了，全局状态和页面状态怎么划分",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我做一下技术选型评审，Go 后端的微服务要怎么拆分，API gateway 怎么设计",
+    "should_trigger": true
+  },
+  {
+    "query": "prd_feature_chat.md 已经有了，现在要做系统设计，需要产出接口契约文档和数据模型定义，后端是 Spring Boot + MySQL",
+    "should_trigger": true
+  },
+  {
+    "query": "我需要为这个 React Native app 做架构规划，包括导航方案、网络层封装和本地缓存策略",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我把 PRD 里的需求翻译成技术方案，要包含 ER 图和接口清单",
+    "should_trigger": true
+  },
+  {
+    "query": "做完 blueprint 了，下一步应该是 architecture 对吧？帮我开始技术架构阶段",
+    "should_trigger": true
+  },
+  {
+    "query": "Unreal Engine 5 的项目，需要规划 gameplay 的模块架构和数据持久化方案",
+    "should_trigger": true
+  },
+  {
+    "query": "项目还没开始，我只是有个模糊的想法，想做一个外卖 app，你能帮我理一理思路吗",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我把 LoginScreen 的 UI 写一下，用 Flutter 的 Material 3 组件",
+    "should_trigger": false
+  },
+  {
+    "query": "我需要写一个 Dockerfile 来部署我的 Node.js 服务，帮我配置一下多阶段构建",
+    "should_trigger": false
+  },
+  {
+    "query": "git log 看起来很乱，帮我整理一下 commit history，合并几个小提交",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我写一个 Python 脚本来批量处理 CSV 文件，提取 email 列然后去重",
+    "should_trigger": false
+  },
+  {
+    "query": "API 接口返回 500 错误了，帮我 debug 一下这个 Express 路由的代码",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我做产品需求分析，把用户故事拆解成 WBS 任务看板",
+    "should_trigger": false
+  },
+  {
+    "query": "给我这个项目写单元测试，覆盖 UserService 里的所有公共方法",
+    "should_trigger": false
+  },
+  {
+    "query": "数据库查询太慢了，帮我看看这个 SQL 怎么优化索引",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我设置 GitHub Actions 的 CI/CD 流水线，自动跑测试和部署",
+    "should_trigger": false
+  },
+  {
+    "query": "我想了解一下微服务架构和单体架构的优缺点对比，纯知识性问题",
+    "should_trigger": false
+  }
+]
