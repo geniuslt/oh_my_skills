@@ -2,7 +2,7 @@
 
 > **用途:** 集中管理所有 Skill 开发任务，唯一真相源 (SSOT)
 > **维护者:** Orchestrator
-> **最后更新:** 2026-03-09 14:51
+> **最后更新:** 2026-03-12
 
 ---
 
@@ -47,6 +47,8 @@
 | 日期 | 决策 | 原因 |
 |------|------|------|
 | 2026-03-10 | 将探索更优体验作为第一主任务 | 用户期望探索业界最佳实践，提升技能质量 |
+| 2026-03-12 | 存量 Skill 升级优先于新增 Skill | 现有 Skill 质量参差不齐，需先用 Skill-Creator Eval 闭环升级存量，T-011~T-014 暂缓 |
+| 2026-03-12 | 修复 .system 覆盖风险列为 P0 前置 | install.ps1 的 Merge-Skills-Flat 会将 OpenAI 版 skill-creator 覆盖到 ~/.claude/skills/，必须先修复 |
 
 ---
 
@@ -57,11 +59,16 @@
 | T-008 | 探索 Agent 技能定义业界最佳实践 | Skills Engineer | DONE | P0 | — | 分析 Cursor rules、GitHub Copilot 配置等业界标准，总结报告并更新规则体系 |
 | T-010 | 重构现有的所有 Skills 以匹配最佳实践 | Skills Engineer | DONE | P0 | T-008 | 将 `skills/` 和 `community/` 下所有旧的 SKILL.md 改造成包含 globs、技术栈门槛及 Few-shot 范本的形式 |
 | T-009 | 对照 Backlog 确立优先级并创建新 Skill | Orchestrator | DONE | P1 | T-010 | 基于最佳实践确立后，规划 B-001~B-004 的执行顺序并转为具体任务 |
-| T-011 | 新增 Skill: `api-design` | Skills Engineer | TODO | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 |
-| T-012 | 新增 Skill: `database-design` | Skills Engineer | TODO | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 |
 | T-015 | 新增 Skill: `unity-development` | Skills Engineer | DONE | P1 | T-010 | 制定 Unity/C# 架构规范、MonoBehaviour 生命周期最佳实践及游戏逻辑与表现分离原则 |
-| T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | TODO | P2 | T-010 | 定义单元测试/集成测试编写规范、Mock 策略和基本测试断言标准 |
-| T-014 | 新增 Skill: `docker-deployment` | Skills Engineer | TODO | P2 | T-010 | 制定标准的 Dockerfile 构建多阶段模板与 CI/CD 流水线挂载规范 |
+| T-016 | 清理仓库 `.system/` 中的 OpenAI 版 skill-creator 和 skill-installer | Skills Engineer | DONE | P0 | — | 移除 `skills/.system/skill-creator/` 和 `skills/.system/skill-installer/`，确保不影响其他 AI 工具 |
+| T-017 | 修复 `install.ps1` 的 `Merge-Skills-Flat` 为增量合并 | Skills Engineer | TODO | P0 | T-016 | `Merge-Skills-Flat` 不再删除整个 `~/.claude/skills/`，改为增量覆盖本仓库管理的 Skill；运行后官方 Skill-Creator 不被覆盖 |
+| T-018 | 使用 Skill-Creator 升级 `discovery-architecture` | Skills Engineer | TODO | P0 | T-017 | 走完 Skill-Creator 改进闭环；内容对齐架构设计最佳实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
+| T-019 | 使用 Skill-Creator 升级 `add-role` | Skills Engineer | TODO | P0 | T-017 | 走完 Skill-Creator 改进闭环；每个预设角色有结构化模板；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
+| T-020 | 使用 Skill-Creator 升级 `unity-development` | Skills Engineer | TODO | P1 | T-017 | 走完 Skill-Creator 改进闭环；覆盖 Addressables/UniTask/DOTS 等进阶实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
+| T-011 | 新增 Skill: `api-design` | Skills Engineer | DEFERRED | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 (暂缓：优先完成存量升级) |
+| T-012 | 新增 Skill: `database-design` | Skills Engineer | DEFERRED | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 (暂缓：优先完成存量升级) |
+| T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | DEFERRED | P2 | T-010 | 定义单元测试/集成测试编写规范、Mock 策略和基本测试断言标准 (暂缓：优先完成存量升级) |
+| T-014 | 新增 Skill: `docker-deployment` | Skills Engineer | DEFERRED | P2 | T-010 | 制定标准的 Dockerfile 构建多阶段模板与 CI/CD 流水线挂载规范 (暂缓：优先完成存量升级) |
 
 ---
 
@@ -79,6 +86,7 @@
 |----|------|----------|-------|
 | B-005 | 实现 Skill 依赖声明 | P3 | SKILL.md 支持声明前置 Skill |
 | B-006 | 实现 Skill 版本机制 | P3 | 支持语义化版本号 |
+| B-007 | 推广 Skill-Creator 升级流程至其余 16 个 Skill | P1 | 待 T-018~T-020 验证流程有效后启动 |
 
 ---
 
@@ -109,3 +117,9 @@
 - **[Orchestrator → Self]** T-009 执行完毕 — 已清点 B-001 至 B-004。决定优先建立底层架构思维 (`api-design` 和 `database-design`，定为 P1)，然后是质量保障 (`testing-strategy`) 和交付 (`docker-deployment`) 定为 P2。已作为 T-011 至 T-014 加入到当前 Sprint！
 - **[User → Orchestrator]** 用户要求暂缓 T-011，提议新增 Unity 开发专属技能。已录入为 **T-015** (`unity-development`) 并置入当前 Sprint 的 P1 池。
 - **[Skills Engineer → Orchestrator]** T-015 验收通过 — 编写了专门针对 Unity 和 C# 游戏开发的技能规范，明确了架构与性能红线并写了正反面 Few-Shot 范例。测试通过。
+
+### 2026-03-12
+- **[User → Orchestrator]** 发现 `~/.claude/skills/skill-creator` 被仓库 `.system/` 中的 OpenAI Codex 版本覆盖，已手动从 GitHub anthropics/skills 拉取官方版本修复。
+- **[Orchestrator]** 完成 Skill 审视与工程化升级的 Conceive (PR/FAQ) 和 Blueprint (PRD + WBS) 规划。新增 T-016~T-020 共 5 个任务，T-011~T-014 状态调整为 DEFERRED。
+- **[决策]** 存量 Skill 升级采用 Anthropic 官方 Skill-Creator 的「改进现有 Skill」模式，每个 Skill 走完整 Eval 驱动闭环。
+- **[Orchestrator → Skills Engineer]** T-016 已分发：清理仓库 `.system/` 中的 OpenAI 版 skill-creator 和 skill-installer
