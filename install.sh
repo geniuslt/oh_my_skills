@@ -45,24 +45,29 @@ merge_global_rules() {
 
 merge_skills() {
     local target_dir="$1"
-    rm -rf "$target_dir"
     mkdir -p "$target_dir"
     if [ -d "$SKILLS_SOURCE" ]; then
-        # Exclude .system dir if exists and copy contents
-        find "$SKILLS_SOURCE" -mindepth 1 -maxdepth 1 -not -name ".system" -exec cp -R {} "$target_dir/" \;
+        for skill_item in "$SKILLS_SOURCE"/*/; do
+            local item_name=$(basename "$skill_item")
+            if [ "$item_name" = ".system" ]; then continue; fi
+            local dest="$target_dir/$item_name"
+            if [ -d "$dest" ]; then rm -rf "$dest"; fi
+            cp -R "$skill_item" "$dest"
+        done
     fi
 }
 
 merge_skills_flat() {
     local target_dir="$1"
-    rm -rf "$target_dir"
     mkdir -p "$target_dir"
     if [ -d "$SKILLS_SOURCE" ]; then
         find "$SKILLS_SOURCE" -name "SKILL.md" -not -path "*/\.system/*" | while read -r file; do
             local parent_dir=$(dirname "$file")
             local skill_name=$(basename "$parent_dir")
             if [ "$skill_name" != "skills" ]; then
-                cp -R "$parent_dir" "$target_dir/"
+                local dest="$target_dir/$skill_name"
+                if [ -d "$dest" ]; then rm -rf "$dest"; fi
+                cp -R "$parent_dir" "$dest"
             fi
         done
     fi

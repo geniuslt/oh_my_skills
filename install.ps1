@@ -48,25 +48,32 @@ function Merge-GlobalRules($TargetFile, $Content) {
 }
 
 function Merge-Skills($TargetDir) {
-    if (Test-Path $TargetDir) {
-        Remove-Item -Path $TargetDir -Recurse -Force | Out-Null
+    if (-not (Test-Path $TargetDir)) {
+        New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
     }
-    New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
-    Get-ChildItem -Path $SkillsSource -Exclude ".system" | Copy-Item -Destination $TargetDir -Recurse -Force
+    Get-ChildItem -Path $SkillsSource -Exclude ".system" | ForEach-Object {
+        $dest = Join-Path $TargetDir $_.Name
+        if (Test-Path $dest) {
+            Remove-Item -Path $dest -Recurse -Force | Out-Null
+        }
+        Copy-Item -Path $_.FullName -Destination $dest -Recurse -Force
+    }
 }
 
 function Merge-Skills-Flat($TargetDir) {
-    if (Test-Path $TargetDir) {
-        Remove-Item -Path $TargetDir -Recurse -Force | Out-Null
+    if (-not (Test-Path $TargetDir)) {
+        New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
     }
-    New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
-    
+
     Get-ChildItem -Path $SkillsSource -Filter "SKILL.md" -Recurse | ForEach-Object {
         $skillDir = $_.Directory
         $skillName = $skillDir.Name
         if ($skillName -ne "skills") {
-            # Copy the entire skill folder to the TargetDir
-            Copy-Item -Path $skillDir.FullName -Destination $TargetDir -Recurse -Force
+            $dest = Join-Path $TargetDir $skillName
+            if (Test-Path $dest) {
+                Remove-Item -Path $dest -Recurse -Force | Out-Null
+            }
+            Copy-Item -Path $skillDir.FullName -Destination $dest -Recurse -Force
         }
     }
 }

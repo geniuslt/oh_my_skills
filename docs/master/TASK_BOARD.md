@@ -61,7 +61,7 @@
 | T-009 | 对照 Backlog 确立优先级并创建新 Skill | Orchestrator | DONE | P1 | T-010 | 基于最佳实践确立后，规划 B-001~B-004 的执行顺序并转为具体任务 |
 | T-015 | 新增 Skill: `unity-development` | Skills Engineer | DONE | P1 | T-010 | 制定 Unity/C# 架构规范、MonoBehaviour 生命周期最佳实践及游戏逻辑与表现分离原则 |
 | T-016 | 清理仓库 `.system/` 中的 OpenAI 版 skill-creator 和 skill-installer | Skills Engineer | DONE | P0 | — | 移除 `skills/.system/skill-creator/` 和 `skills/.system/skill-installer/`，确保不影响其他 AI 工具 |
-| T-017 | 修复 `install.ps1` 的 `Merge-Skills-Flat` 为增量合并 | Skills Engineer | TODO | P0 | T-016 | `Merge-Skills-Flat` 不再删除整个 `~/.claude/skills/`，改为增量覆盖本仓库管理的 Skill；运行后官方 Skill-Creator 不被覆盖 |
+| T-017 | 修复 `install.ps1` 的 `Merge-Skills-Flat` 为增量合并 | Skills Engineer | DONE | P0 | T-016 | `Merge-Skills-Flat` 不再删除整个 `~/.claude/skills/`，改为增量覆盖本仓库管理的 Skill；运行后官方 Skill-Creator 不被覆盖 |
 | T-018 | 使用 Skill-Creator 升级 `discovery-architecture` | Skills Engineer | TODO | P0 | T-017 | 走完 Skill-Creator 改进闭环；内容对齐架构设计最佳实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
 | T-019 | 使用 Skill-Creator 升级 `add-role` | Skills Engineer | TODO | P0 | T-017 | 走完 Skill-Creator 改进闭环；每个预设角色有结构化模板；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
 | T-020 | 使用 Skill-Creator 升级 `unity-development` | Skills Engineer | TODO | P1 | T-017 | 走完 Skill-Creator 改进闭环；覆盖 Addressables/UniTask/DOTS 等进阶实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
@@ -123,3 +123,5 @@
 - **[Orchestrator]** 完成 Skill 审视与工程化升级的 Conceive (PR/FAQ) 和 Blueprint (PRD + WBS) 规划。新增 T-016~T-020 共 5 个任务，T-011~T-014 状态调整为 DEFERRED。
 - **[决策]** 存量 Skill 升级采用 Anthropic 官方 Skill-Creator 的「改进现有 Skill」模式，每个 Skill 走完整 Eval 驱动闭环。
 - **[Orchestrator → Skills Engineer]** T-016 已分发：清理仓库 `.system/` 中的 OpenAI 版 skill-creator 和 skill-installer
+- **[Skills Engineer → Orchestrator]** T-016 验收通过 — 移除 `skills/.system/` 全部内容，`.gitignore` 添加防护，测试 17/17 通过
+- **[Orchestrator → Skills Engineer]** T-017 已分发：修复 `install.ps1` / `install.sh` 的 Merge-Skills 系列函数为增量合并
