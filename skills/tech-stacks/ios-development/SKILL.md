@@ -1,246 +1,174 @@
-﻿---
+---
 name: oms-ios-development
-description: 专门针对 Apple 全家桶生态 (iOS/macOS) 的 Swift 和 SwiftUI 开发任务时激活。
-globs: ["*.xcodeproj/**", "*.xcworkspace/**", "Package.swift", "**/*.swift"]
+description: Apple 平台（iOS/macOS/visionOS）Swift 和 SwiftUI 开发专家级指导。涵盖 SwiftUI 声明式 UI、MVVM 架构设计、TCA（The Composable Architecture）模块化架构、Combine 响应式数据流、async/await 结构化并发、URLSession 网络层封装、Swift Package Manager 依赖管理、XCTest 单元测试与 UI 测试、Core Data/SwiftData 持久化、Keychain 安全存储、App Store 审核合规。当用户编写 SwiftUI 视图、设计 ViewModel 架构、使用 TCA 构建模块、处理 Combine 数据流、封装网络请求、编写测试用例、配置 CI/CD、或准备 App Store 提审时激活。即使用户未明确提及 iOS，只要涉及 SwiftUI、@Observable、@StateObject、ObservableObject、TCA、Reducer、Store、Combine、Publisher、async/await、Actor、URLSession、XCTest、SwiftData、Core Data、Keychain、Info.plist、Xcode、SPM 等关键词也应激活。
+globs: ["*.xcodeproj/**", "*.xcworkspace/**", "Package.swift", "**/*.swift", "*.xctestplan", "**/*.xcstrings", "*.entitlements", "*.xcconfig"]
 ---
 
-## 使用方式
+# Skill: ios-development
 
-```
-在接手 iOS 原生开发或者需要写 Swift 代码时激活：
-“/skill ios-development 帮我把这个 UIKit 页面用 SwiftUI 重构一下，使用 MVVM 架构”
-```
+指导 AI Assistant 在 Apple 平台项目中生成高质量、架构清晰、类型安全的 Swift 代码。
 
----
+## 适用场景
 
-## Technical Stack & Constraints (技术栈与约束)
-
-> 💡 **提示**：Swift / SwiftUI 开发标准准则。
-
-- **框架/库版本**: Swift 5.10+, iOS 16.0+, SwiftUI 优先。
-- **强制要求**:
-  1. 必须优先依赖系统自带或者 Swift Package Manager (SPM) 生态。
-  2. View 层代码必须轻量，业务逻辑必须抽离到 ViewModel (ObservableObject / @Observable)。
-
----
-
-# Skill: iOS Development
-
-iOS 原生开发的最佳实践和编码规范。
+当对话涉及以下任何主题时，自动应用本规范：
+- SwiftUI 声明式 UI 设计与组合
+- MVVM 架构设计与 ViewModel 模式
+- TCA（The Composable Architecture）模块化架构
+- Combine 响应式数据流与 async/await 并发
+- URLSession 网络层与 API Client 封装
+- Swift Package Manager 依赖管理
+- XCTest 单元测试与 UI 测试
+- Core Data / SwiftData 持久化方案
+- App Store 审核合规与隐私清单
 
 ---
 
-## 开发导向项目结构
+## 技术栈与约束
 
-推荐结合 MVVM + Clean Architecture：
+- **框架版本**: Swift 5.10+ / iOS 16+ / SwiftUI 优先
+- **核心原则**:
 
-```
-MyApp/
-├── App/
-│   ├── MyAppApp.swift            # @main 入口
-│   ├── AppDelegate.swift         # 如需 UIKit 生命周期
-│   └── ContentView.swift         # 根视图
-│
-├── Core/                         # 跨功能基础层
-│   ├── Network/                  # URLSession 封装 / API Client
-│   ├── Storage/                  # UserDefaults / Keychain / CoreData
-│   ├── Extensions/               # Swift 扩展
-│   └── Utils/                    # 工具函数
-│
-├── Features/                     # 功能模块
-│   ├── Auth/
-│   │   ├── Models/               # 数据模型（Codable）
-│   │   ├── Services/             # 网络/数据服务
-│   │   ├── ViewModels/           # ObservableObject
-│   │   └── Views/                # SwiftUI Views
-│   └── Home/
-│       ├── Models/
-│       ├── Services/
-│       ├── ViewModels/
-│       └── Views/
-│
-├── Shared/                       # 共享 UI 组件
-│   ├── Components/               # 可复用 View
-│   └── Styles/                   # ViewModifier、Color+
-│
-├── Resources/
-│   ├── Assets.xcassets
-│   └── Localizable.xcstrings
-│
-└── Tests/
-    ├── UnitTests/
-    └── UITests/
-```
+### 1. View 层轻量化
+SwiftUI View 的 `body` 只负责声明 UI 结构和绑定状态。所有业务逻辑、网络请求、数据处理必须抽离到 ViewModel（`@Observable` / `ObservableObject`）。好处：View 保持可预览（Preview），逻辑可独立测试。
+
+### 2. 结构化并发优先
+优先使用 `async/await` 而非 Combine 的 Publisher 链（Swift 5.5+）。Combine 保留用于响应式流场景（如搜索框防抖、WebSocket）。UI 更新必须在 `@MainActor` 上执行。
+
+### 3. 协议驱动设计
+所有外部依赖（网络、存储、传感器）通过 Protocol 抽象，ViewModel 依赖 Protocol 而非具体实现。这是 Swift 测试的基石——Protocol 让 Mock 注入成为可能。
+
+### 4. 安全第一
+敏感信息（Token、密钥）存储在 Keychain，禁止使用 UserDefaults。不在源码或 Info.plist 中硬编码任何凭据。使用 xcconfig 管理不同环境的配置。
+
+### 5. SPM 优先
+依赖管理优先使用 Swift Package Manager。避免引入重量级第三方库，Apple 原生 API 能满足的场景不引入外部依赖。
 
 ---
 
-## SwiftUI 规范
+## 进阶主题速查
 
-### View 设计原则
+以下主题的详细指南请参阅 `references/` 目录。在遇到相关需求时，读取对应文件获取完整规范。
 
-- 每个 View 保持**小而聚焦**，超过 50 行考虑拆分子 View
-- 使用 `@StateObject` 创建 ViewModel，`@ObservedObject` 接收注入
-- 用 `@Environment` 和 `@EnvironmentObject` 传递全局依赖
-- 列表使用 `List` 或 `LazyVStack`，不用 `VStack + ForEach` 渲染长列表
+| 主题 | 参考文件 | 何时读取 |
+|------|----------|----------|
+| SwiftUI 与 TCA 架构 | `references/swiftui-tca.md` | 涉及 TCA Reducer/Store、模块化架构 |
+| Combine 数据流 | `references/combine.md` | 涉及 Publisher、响应式流、防抖搜索 |
+| App Store 审核 | `references/appstore-review.md` | 涉及提审准备、隐私清单、合规检查 |
+| 网络层与安全 | `references/networking.md` | 涉及 API Client、Token 管理、证书固定 |
+| 测试策略 | `references/testing.md` | 涉及 XCTest、Mock 注入、UI 测试 |
 
-### ViewModel 模式
+---
 
+## 执行步骤
+
+### Step 1: 需求分析与架构选型
+- 明确功能在 Feature-first 目录中的位置（`Features/{Name}/`）
+- 选择架构（MVVM 适合中小项目，TCA 适合复杂模块化项目）
+- 判断最低支持版本（决定可用 API：`@Observable` 需 iOS 17+）
+
+### Step 2: 数据层设计
+- 定义 Model（`Codable` struct）
+- 封装 Service Protocol 和实现（网络/存储）
+- ViewModel 通过初始化注入 Service Protocol
+
+### Step 3: 代码生成
+- ViewModel 标记 `@MainActor`，`@Published` 属性用 `private(set)` 限制外部修改
+- View 使用 `@StateObject` 创建、`@ObservedObject` 接收注入
+- 超过 50 行的 View 拆分子 View
+- 列表使用 `List` / `LazyVStack`，不用 `VStack + ForEach` 渲染长列表
+
+### Step 4: 测试与审核
+- ViewModel 单元测试覆盖核心流程
+- 使用 Protocol Mock 注入依赖
+- 提审前检查 App Store 审核清单（见 `references/appstore-review.md`）
+
+---
+
+## Few-Shot 范例
+
+### 正向范例 (Do)
 ```swift
+// 逻辑层：ViewModel 隔离业务逻辑，Protocol 依赖注入，可独立测试
 @MainActor
-final class AuthViewModel: ObservableObject {
+final class UserProfileViewModel: ObservableObject {
     @Published private(set) var user: User?
     @Published private(set) var isLoading = false
     @Published var error: AppError?
 
-    private let authService: AuthServiceProtocol
+    private let userService: UserServiceProtocol
 
-    init(authService: AuthServiceProtocol = AuthService()) {
-        self.authService = authService
+    init(userService: UserServiceProtocol = UserService()) {
+        self.userService = userService
     }
 
-    func signIn(email: String, password: String) async {
+    func loadProfile() async {
         isLoading = true
         defer { isLoading = false }
-        
+
         do {
-            user = try await authService.signIn(email: email, password: password)
+            user = try await userService.fetchProfile()
         } catch {
             self.error = AppError(error)
         }
     }
 }
-```
 
----
+// 表现层：View 只绑定状态，不含业务逻辑
+struct UserProfileView: View {
+    @StateObject private var viewModel = UserProfileViewModel()
 
-## 异步编程
-
-- **优先使用 `async/await`**，而非 Combine 的 Publisher（Swift 5.5+）
-- 网络请求使用 `URLSession` 的 async API
-- 需要响应式流时使用 `AsyncSequence` 或 Combine
-- UI 更新确保在 `@MainActor` 上执行
-
----
-
-## 网络层
-
-```swift
-protocol APIClient {
-    func request<T: Decodable>(_ endpoint: Endpoint) async throws -> T
-}
-
-struct URLSessionAPIClient: APIClient {
-    private let session: URLSession
-    private let decoder: JSONDecoder
-    
-    func request<T: Decodable>(_ endpoint: Endpoint) async throws -> T {
-        let (data, response) = try await session.data(for: endpoint.urlRequest)
-        guard let httpResponse = response as? HTTPURLResponse,
-              (200...299).contains(httpResponse.statusCode) else {
-            throw APIError.invalidResponse
-        }
-        return try decoder.decode(T.self, from: data)
-    }
-}
-```
-
-- 使用 `Endpoint` 枚举集中管理 API 路径
-- 敏感信息存储在 Keychain，不用 UserDefaults
-- Base URL 通过 xcconfig / Environment 配置
-
----
-
-## 依赖管理
-
-- **优先使用 Swift Package Manager (SPM)**
-- 常用依赖：
-  - 网络：`Alamofire`（复杂场景）或原生 `URLSession`
-  - 图片：`Kingfisher` / `SDWebImage`
-  - 键值存储：`KeychainAccess`
-  - Lint：`SwiftLint`
-
----
-
-## 测试规范
-
-- 使用 Protocol 实现依赖注入，便于 Mock
-- ViewModel 必须有单元测试
-- 使用 `XCTest` + `async` 测试异步方法
-- 命名：`test_方法名_场景_预期结果`
-
-```swift
-func test_signIn_withValidCredentials_returnsUser() async throws {
-    let mockService = MockAuthService()
-    let viewModel = AuthViewModel(authService: mockService)
-    
-    await viewModel.signIn(email: "test@test.com", password: "pass")
-    
-    XCTAssertNotNil(viewModel.user)
-    XCTAssertFalse(viewModel.isLoading)
-}
-```
-
----
-
-## 构建与检查
-
-```bash
-# SwiftLint（必须 0 error）
-swiftlint lint
-
-# 构建
-xcodebuild build -scheme MyApp -destination 'platform=iOS Simulator,name=iPhone 16'
-
-# 测试
-xcodebuild test -scheme MyApp -destination 'platform=iOS Simulator,name=iPhone 16'
-```
-
----
-
-## 常见陷阱
-
-- ❌ 不要在 SwiftUI View body 中执行副作用（用 `.task {}` 或 `.onAppear {}`）
-- ❌ 不要强制解包 `!`，使用 `guard let` / `if let`
-- ❌ 不要把敏感信息放在 Info.plist 或硬编码在源码中
-- ❌ 不要忽略内存管理（`[weak self]` in closures）
-- ❌ 不要忽略 Accessibility（添加 `.accessibilityLabel`）
-
----
-
-## 注意事项
-
-- 老旧项目的 UIKit 和 SwiftUI 混编时，请注意 `UIHostingController` 引起的内存泄露及生命周期问题。
-- 注意权限声明：任何调用蓝牙、相册、定位等敏感 API 前必须确认 `Info.plist` 已配置。
-
----
-
-## Few-Shot 最佳范例 (Examples)
-
-### 🟢 正向范例 (Do)
-```swift
-@Observable
-final class UserViewModel {
-    var name: oms-String = ""
-    
-    // ViewModel 隔离了副作用和网络逻辑，SwiftUI 只要绑定 name 即可
-    func fetchUser() async {
-        // ...
-    }
-}
-```
-
-### 🔴 反向范例 (Don't)
-```swift
-struct UserView: View {
-    @State var name: oms-String = ""
-    
     var body: some View {
-        Text(name)
-          .onAppear {
-              // 错误：在 View 中直接塞入大量网络请求导致 UI 和逻辑严重耦合
-          }
+        Group {
+            if viewModel.isLoading {
+                ProgressView()
+            } else if let user = viewModel.user {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(user.name).font(.title)
+                    Text(user.email).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .task { await viewModel.loadProfile() }
+        .alert(item: $viewModel.error) { error in
+            Alert(title: Text(error.localizedDescription))
+        }
     }
 }
 ```
 
+### 反向范例 (Don't)
+```swift
+// View 中直接发起网络请求、解析 JSON、管理状态 — 全部耦合
+struct BadUserView: View {
+    @State var userName: String = ""
+    @State var isLoading = false
 
+    var body: some View {
+        VStack {
+            Text(userName)
+        }
+        .onAppear {
+            isLoading = true
+            // 错误 1：View 中直接网络请求
+            URLSession.shared.dataTask(with: URL(string: "https://api.example.com/user")!) { data, _, _ in
+                // 错误 2：非主线程更新 UI
+                if let data = data {
+                    let json = try! JSONSerialization.jsonObject(with: data) as! [String: Any]
+                    userName = json["name"] as! String // 错误 3：强制解包
+                }
+                isLoading = false
+            }.resume()
+        }
+    }
+}
+```
+
+---
+
+## 参考资料
+
+- [SwiftUI 官方文档](https://developer.apple.com/documentation/swiftui)
+- [Swift 编程语言](https://docs.swift.org/swift-book/)
+- [TCA 官方仓库](https://github.com/pointfreeco/swift-composable-architecture)
+- [App Store 审核指南](https://developer.apple.com/app-store/review/guidelines/)
+- [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)

@@ -75,8 +75,8 @@
 | ID | Task | Owner | Status | Priority | Dependencies | AC |
 |----|------|-------|--------|----------|--------------|-----|
 | T-021a | 批量升级第 1 批：核心工作流 Skill（orch-dispatch、orch-verify、discovery-blueprint、discovery-conceive） | Skills Engineer | DONE | P0 | T-020 | 4 个核心工作流 Skill 走完 Skill-Creator 升级闭环，补充 references/，每个 pass_rate ≥ 85% |
-| T-021b | 批量升级第 2 批：开发实践 Skill（git-workflow、coding-standards、prompt-engineering、session-handoff） | Skills Engineer | TODO | P1 | T-021a | 4 个开发实践 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
-| T-021c | 批量升级第 3 批：技术栈 Skill（flutter-development、ios-development、miniprogram-development） | Skills Engineer | TODO | P1 | T-021a | 3 个技术栈 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
+| T-021b | 批量升级第 2 批：开发实践 Skill（git-workflow、coding-standards、prompt-engineering、session-handoff） | Skills Engineer | DONE | P1 | T-021a | 4 个开发实践 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
+| T-021c | 批量升级第 3 批：技术栈 Skill（flutter-development、ios-development、miniprogram-development） | Skills Engineer | DONE | P1 | T-021a | 3 个技术栈 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
 | T-021d | 批量升级第 4 批：脚手架 + 社区 Skill（init-agent-project、vue-element-plus、supabase-patterns） | Skills Engineer | TODO | P2 | T-021a | 3 个 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
 | T-021e | 批量升级第 5 批：轻量 Orch Skill（orch-sprint-start、orch-status） | Skills Engineer | TODO | P2 | T-021a | 2 个轻量 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
 | T-011 | 新增 Skill: `api-design` | Skills Engineer | TODO | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 |
@@ -101,6 +101,8 @@
 | T-019 | Skill-Creator 升级 `add-role` | Skills Engineer | 2026-03-12 | 10 个结构化角色模板 + references/role-templates.md |
 | T-020 | Skill-Creator 升级 `unity-development` | Skills Engineer | 2026-03-13 | 6 个 references/ + 4 个测试场景 + 16 个进阶关键词 |
 | T-021a | 批量升级第 1 批核心工作流 Skill | Skills Engineer | 2026-03-13 | 4 个 Skill 升级 + 7 个 references/ + Few-Shot 正反范例 |
+| T-021b | 批量升级第 2 批开发实践 Skill | Skills Engineer | 2026-03-13 | 4 个 Skill 升级 + 11 个 references/ + Few-Shot 正反范例 |
+| T-021c | 批量升级第 3 批技术栈 Skill | Skills Engineer | 2026-03-13 | 3 个 Skill 升级 + 15 个 references/ + Few-Shot 正反范例 |
 
 ---
 
@@ -164,3 +166,6 @@
 - **[决策]** T-021 拆分为 T-021a~e 共 5 批次：核心工作流 → 开发实践 → 技术栈 → 脚手架+社区 → 轻量 Orch
 - **[Orchestrator → Skills Engineer]** T-021a 已分发：批量升级第 1 批核心工作流 Skill（orch-dispatch、orch-verify、discovery-blueprint、discovery-conceive）
 - **[Skills Engineer → Orchestrator]** T-021a 验收通过 — 4 个核心工作流 Skill 全部完成升级，新增 7 个 references/ 参考文件，每个 SKILL.md < 300 行，全部包含正反 Few-Shot 范例
+- **[Orchestrator → Skills Engineer]** T-021b 已分发：批量升级第 2 批开发实践 Skill（git-workflow、coding-standards、prompt-engineering、session-handoff）
+- **[Skills Engineer → Orchestrator]** T-021b 验收通过 — 4 个开发实践 Skill 全部升级，新增 11 个 references/ 参考文件（Orchestrator 补全收尾）
+- **[Orchestrator → Skills Engineer]** T-021c 已分发：批量升级第 3 批技术栈 Skill（flutter-development、ios-development、miniprogram-development）
