@@ -2,7 +2,7 @@
 
 > **用途:** 集中管理所有 Skill 开发任务，唯一真相源 (SSOT)
 > **维护者:** Orchestrator
-> **最后更新:** 2026-03-12
+> **最后更新:** 2026-03-13
 
 ---
 
@@ -36,39 +36,53 @@
 
 ---
 
-## Current Sprint: Phase 3 - 标准化提效 & 最佳实践沉淀 🚀 IN PROGRESS
+## ~~Phase 3 - 标准化提效 & 最佳实践沉淀~~ ✅ DONE — 2026-03-13
 
-> **目标:** 结合 Backlog，进一步完成现有 skills 的优化及新 skill 的撰写，让其更标准和高效。
-> **策略:** 对 skill 的使用方式和内容最佳实践进行探索，对齐业界最佳实践。
-> **启动日期:** 2026-03-10
+> **归档摘要:** 完成 9/9 个活跃任务 | 0 个阻塞 | 4 个 DEFERRED 结转至 Phase 4 | 2026-03-13 归档
+> **遗留任务:** T-011 ~ T-014（DEFERRED，结转至 Phase 4）
+
+### 完成内容
+- 业界最佳实践调研（Cursor Rules、GitHub Copilot、Claude Code、Gemini）
+- 全量 Skill 重构（YAML globs、技术栈门槛、Few-Shot 范例）
+- 新增 `unity-development` Skill
+- 清理 `.system/` OpenAI Codex 版本 + 修复 install 脚本增量合并
+- Skill-Creator Eval 驱动升级：`discovery-architecture`、`add-role`、`unity-development` 三个试点完成
+
+### 关键决策
+- 存量 Skill 升级优先于新增 Skill
+- 采用 Anthropic 官方 Skill-Creator 的 Eval 驱动闭环模式
+
+---
+
+## Current Sprint: Phase 4 - 技能生态扩展 & 全量升级推广 🚀 IN PROGRESS
+
+> **目标:** 激活 Phase 3 暂缓的新增 Skill，同时基于 T-018~T-020 验证成功的 Skill-Creator 升级流程，推广至其余存量 Skill。
+> **策略:** 新增 Skill 与存量升级并行推进，优先完成 P1 级新增 Skill，同步批量推广 Skill-Creator 升级。
+> **启动日期:** 2026-03-13
 
 ### 关键决策
 
 | 日期 | 决策 | 原因 |
 |------|------|------|
-| 2026-03-10 | 将探索更优体验作为第一主任务 | 用户期望探索业界最佳实践，提升技能质量 |
-| 2026-03-12 | 存量 Skill 升级优先于新增 Skill | 现有 Skill 质量参差不齐，需先用 Skill-Creator Eval 闭环升级存量，T-011~T-014 暂缓 |
-| 2026-03-12 | 修复 .system 覆盖风险列为 P0 前置 | install.ps1 的 Merge-Skills-Flat 会将 OpenAI 版 skill-creator 覆盖到 ~/.claude/skills/，必须先修复 |
+| 2026-03-13 | 从 Backlog 提拔 B-007 为 T-021 | T-018~T-020 验证了 Skill-Creator 升级流程有效，可以推广至其余 Skill |
+| 2026-03-13 | 激活 T-011 ~ T-014 | 存量升级已完成试点，暂缓原因已消除，恢复新增 Skill 任务 |
+| 2026-03-13 | T-021 拆分为 T-021a~e 共 5 批次 | 16 个待升级 Skill 按类别分批推进，降低单次交付风险 |
 
 ---
 
-### Sprint 3 任务列表
+### Sprint 4 任务列表
 
 | ID | Task | Owner | Status | Priority | Dependencies | AC |
 |----|------|-------|--------|----------|--------------|-----|
-| T-008 | 探索 Agent 技能定义业界最佳实践 | Skills Engineer | DONE | P0 | — | 分析 Cursor rules、GitHub Copilot 配置等业界标准，总结报告并更新规则体系 |
-| T-010 | 重构现有的所有 Skills 以匹配最佳实践 | Skills Engineer | DONE | P0 | T-008 | 将 `skills/` 和 `community/` 下所有旧的 SKILL.md 改造成包含 globs、技术栈门槛及 Few-shot 范本的形式 |
-| T-009 | 对照 Backlog 确立优先级并创建新 Skill | Orchestrator | DONE | P1 | T-010 | 基于最佳实践确立后，规划 B-001~B-004 的执行顺序并转为具体任务 |
-| T-015 | 新增 Skill: `unity-development` | Skills Engineer | DONE | P1 | T-010 | 制定 Unity/C# 架构规范、MonoBehaviour 生命周期最佳实践及游戏逻辑与表现分离原则 |
-| T-016 | 清理仓库 `.system/` 中的 OpenAI 版 skill-creator 和 skill-installer | Skills Engineer | DONE | P0 | — | 移除 `skills/.system/skill-creator/` 和 `skills/.system/skill-installer/`，确保不影响其他 AI 工具 |
-| T-017 | 修复 `install.ps1` 的 `Merge-Skills-Flat` 为增量合并 | Skills Engineer | DONE | P0 | T-016 | `Merge-Skills-Flat` 不再删除整个 `~/.claude/skills/`，改为增量覆盖本仓库管理的 Skill；运行后官方 Skill-Creator 不被覆盖 |
-| T-018 | 使用 Skill-Creator 升级 `discovery-architecture` | Skills Engineer | DONE | P0 | T-017 | 走完 Skill-Creator 改进闭环；内容对齐架构设计最佳实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
-| T-019 | 使用 Skill-Creator 升级 `add-role` | Skills Engineer | DONE | P0 | T-017 | 走完 Skill-Creator 改进闭环；每个预设角色有结构化模板；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
-| T-020 | 使用 Skill-Creator 升级 `unity-development` | Skills Engineer | DONE | P1 | T-017 | 走完 Skill-Creator 改进闭环；覆盖 Addressables/UniTask/DOTS 等进阶实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
-| T-011 | 新增 Skill: `api-design` | Skills Engineer | DEFERRED | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 (暂缓：优先完成存量升级) |
-| T-012 | 新增 Skill: `database-design` | Skills Engineer | DEFERRED | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 (暂缓：优先完成存量升级) |
-| T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | DEFERRED | P2 | T-010 | 定义单元测试/集成测试编写规范、Mock 策略和基本测试断言标准 (暂缓：优先完成存量升级) |
-| T-014 | 新增 Skill: `docker-deployment` | Skills Engineer | DEFERRED | P2 | T-010 | 制定标准的 Dockerfile 构建多阶段模板与 CI/CD 流水线挂载规范 (暂缓：优先完成存量升级) |
+| T-021a | 批量升级第 1 批：核心工作流 Skill（orch-dispatch、orch-verify、discovery-blueprint、discovery-conceive） | Skills Engineer | DONE | P0 | T-020 | 4 个核心工作流 Skill 走完 Skill-Creator 升级闭环，补充 references/，每个 pass_rate ≥ 85% |
+| T-021b | 批量升级第 2 批：开发实践 Skill（git-workflow、coding-standards、prompt-engineering、session-handoff） | Skills Engineer | TODO | P1 | T-021a | 4 个开发实践 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
+| T-021c | 批量升级第 3 批：技术栈 Skill（flutter-development、ios-development、miniprogram-development） | Skills Engineer | TODO | P1 | T-021a | 3 个技术栈 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
+| T-021d | 批量升级第 4 批：脚手架 + 社区 Skill（init-agent-project、vue-element-plus、supabase-patterns） | Skills Engineer | TODO | P2 | T-021a | 3 个 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
+| T-021e | 批量升级第 5 批：轻量 Orch Skill（orch-sprint-start、orch-status） | Skills Engineer | TODO | P2 | T-021a | 2 个轻量 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
+| T-011 | 新增 Skill: `api-design` | Skills Engineer | TODO | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 |
+| T-012 | 新增 Skill: `database-design` | Skills Engineer | TODO | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 |
+| T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | TODO | P2 | T-010 | 定义单元测试/集成测试编写规范、Mock 策略和基本测试断言标准 |
+| T-014 | 新增 Skill: `docker-deployment` | Skills Engineer | TODO | P2 | T-010 | 制定标准的 Dockerfile 构建多阶段模板与 CI/CD 流水线挂载规范 |
 
 ---
 
@@ -77,6 +91,16 @@
 | ID | Task | Owner | Completed | Notes |
 |----|------|-------|-----------|-------|
 | (Phase 1 & Phase 2 全部任务) | 见上方归档 | — | 2026-03-10 | 前两期清点完毕 |
+| T-008 | 探索 Agent 技能定义业界最佳实践 | Skills Engineer | 2026-03-10 | 含 Cursor、Copilot、Claude、Gemini 最佳实践调研 |
+| T-009 | 对照 Backlog 确立优先级并创建新 Skill | Orchestrator | 2026-03-10 | 规划 B-001~B-004 → T-011~T-014 |
+| T-010 | 重构现有的所有 Skills 以匹配最佳实践 | Skills Engineer | 2026-03-10 | YAML globs + 技术栈门槛 + Few-Shot 范例 |
+| T-015 | 新增 Skill: `unity-development` | Skills Engineer | 2026-03-10 | Unity/C# 架构规范与游戏逻辑分离 |
+| T-016 | 清理仓库 `.system/` 中的 OpenAI 版 | Skills Engineer | 2026-03-12 | 移除 skill-creator/skill-installer + .gitignore 防护 |
+| T-017 | 修复 install 脚本增量合并 | Skills Engineer | 2026-03-12 | 4 个 Merge-Skills 函数改为增量覆盖 |
+| T-018 | Skill-Creator 升级 `discovery-architecture` | Skills Engineer | 2026-03-12 | 3 个 references/ + Eval 100% + Trigger 100% |
+| T-019 | Skill-Creator 升级 `add-role` | Skills Engineer | 2026-03-12 | 10 个结构化角色模板 + references/role-templates.md |
+| T-020 | Skill-Creator 升级 `unity-development` | Skills Engineer | 2026-03-13 | 6 个 references/ + 4 个测试场景 + 16 个进阶关键词 |
+| T-021a | 批量升级第 1 批核心工作流 Skill | Skills Engineer | 2026-03-13 | 4 个 Skill 升级 + 7 个 references/ + Few-Shot 正反范例 |
 
 ---
 
@@ -86,7 +110,6 @@
 |----|------|----------|-------|
 | B-005 | 实现 Skill 依赖声明 | P3 | SKILL.md 支持声明前置 Skill |
 | B-006 | 实现 Skill 版本机制 | P3 | 支持语义化版本号 |
-| B-007 | 推广 Skill-Creator 升级流程至其余 16 个 Skill | P1 | 待 T-018~T-020 验证流程有效后启动 |
 
 ---
 
@@ -133,3 +156,11 @@
 
 ### 2026-03-13
 - **[Orchestrator → Skills Engineer]** T-020 已分发：使用 Skill-Creator 升级 `unity-development`
+- **[Skills Engineer → Orchestrator]** T-020 验收通过 — Description 扩展到 9 个触发场景 + 16 个进阶关键词，新增 6 个 references/ 参考指南，测试场景从 1 扩展到 4 个
+
+### 2026-03-13
+- **[Sprint 切换]** Phase 3 全部竣工（9/9 活跃任务完成），归档封存。Phase 4「技能生态扩展 & 全量升级推广」启动！
+- **[Backlog → Sprint]** B-007 提拔为 T-021，T-011~T-014 从 DEFERRED 恢复为 TODO
+- **[决策]** T-021 拆分为 T-021a~e 共 5 批次：核心工作流 → 开发实践 → 技术栈 → 脚手架+社区 → 轻量 Orch
+- **[Orchestrator → Skills Engineer]** T-021a 已分发：批量升级第 1 批核心工作流 Skill（orch-dispatch、orch-verify、discovery-blueprint、discovery-conceive）
+- **[Skills Engineer → Orchestrator]** T-021a 验收通过 — 4 个核心工作流 Skill 全部完成升级，新增 7 个 references/ 参考文件，每个 SKILL.md < 300 行，全部包含正反 Few-Shot 范例
