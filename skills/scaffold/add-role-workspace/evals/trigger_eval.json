@@ -1,0 +1,82 @@
+[
+  {
+    "query": "帮我添加一个后端工程师角色，我们项目是 Node.js + Express + MongoDB 的技术栈",
+    "should_trigger": true
+  },
+  {
+    "query": "我需要给项目配一个产品经理，负责写 PRD 和管理需求优先级",
+    "should_trigger": true
+  },
+  {
+    "query": "oms-scaffold-add-role architect --stack 'Go microservices'",
+    "should_trigger": true
+  },
+  {
+    "query": "项目快要进入测试阶段了，我需要一个 QA 工程师角色来负责测试策略和自动化测试",
+    "should_trigger": true
+  },
+  {
+    "query": "能不能帮我创建一个 DevOps 角色？我们需要有人专门负责 CI/CD 流水线和容器编排",
+    "should_trigger": true
+  },
+  {
+    "query": "给 .agents/profiles/ 里面添加一个新的 Flutter 工程师 Profile，用 Bloc 做状态管理",
+    "should_trigger": true
+  },
+  {
+    "query": "我想补充一个 AI Prompt 专家角色到团队里，帮忙设计 LLM 集成方案",
+    "should_trigger": true
+  },
+  {
+    "query": "add role designer，负责出 UI 设计规范和组件库文档",
+    "should_trigger": true
+  },
+  {
+    "query": "现在团队里缺一个 iOS 开发，帮我配置一个 iOS 工程师的角色卡片",
+    "should_trigger": true
+  },
+  {
+    "query": "需要新增一个安全审计师角色来做代码安全扫描和渗透测试报告",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我把 LoginScreen 的 UI 写一下，用 Flutter 的 Material 3 组件",
+    "should_trigger": false
+  },
+  {
+    "query": "PRD 写完了在 docs/1_prd/ 下面，现在需要做技术架构设计，帮我规划数据库 Schema",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我修改 .agents/profiles/backend.md 里面的权限边界，加上允许修改 config/ 目录",
+    "should_trigger": false
+  },
+  {
+    "query": "git log 看起来很乱，帮我整理一下 commit history，用 Conventional Commits 格式",
+    "should_trigger": false
+  },
+  {
+    "query": "我想探索一下业界的 Agent 技能定义最佳实践，看看 Cursor Rules 和 GitHub Copilot 怎么做的",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我写一个 Express 的 middleware 来做请求日志记录和错误处理",
+    "should_trigger": false
+  },
+  {
+    "query": "把当前 Sprint 的任务看板更新一下，T-015 标记为 DONE",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我分发一个任务给后端工程师，让他去实现用户注册接口，用 oms-orch-dispatch backend T-025",
+    "should_trigger": false
+  },
+  {
+    "query": "项目还没开始，我只是有个模糊的想法想做一个社交 App，能帮我做一下市场调研吗",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我写单元测试覆盖 UserService 的所有公共方法，用 Jest 框架",
+    "should_trigger": false
+  }
+]

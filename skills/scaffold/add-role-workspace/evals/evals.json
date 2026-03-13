@@ -1,0 +1,89 @@
+{
+  "skill_name": "oms-scaffold-add-role",
+  "evals": [
+    {
+      "id": 1,
+      "name": "preset-backend-with-stack",
+      "prompt": "帮我添加一个后端工程师角色，我们项目用的是 Go + Gin + PostgreSQL",
+      "expected_output": "生成 .agents/profiles/backend.md，包含完整 4 段式结构，技能树中包含 Go/Gin/PostgreSQL 相关内容",
+      "assertions": [
+        {
+          "name": "has_core_directive",
+          "description": "输出包含「核心指令」段落，含一句话身份定位",
+          "check": "output contains '## 1. 核心指令' section with identity description"
+        },
+        {
+          "name": "has_permission_boundary",
+          "description": "输出包含「权限边界」段落，含至少 1 条允许和 1 条禁止规则",
+          "check": "output contains '## 2. 权限边界' with [允许] and [禁止] rules"
+        },
+        {
+          "name": "has_skill_tree",
+          "description": "输出包含「技能树」段落，列出核心技术能力",
+          "check": "output contains '## 3. 技能树' with technical skills list"
+        },
+        {
+          "name": "has_workflow",
+          "description": "输出包含「标准作业流」段落，含 3-5 个执行步骤",
+          "check": "output contains '## 4. 标准作业流' with numbered steps"
+        },
+        {
+          "name": "stack_specific",
+          "description": "技能树中包含用户指定的技术栈（Go/Gin/PostgreSQL），而非通用占位符",
+          "check": "output mentions Go, Gin, or PostgreSQL in skill tree section"
+        },
+        {
+          "name": "correct_file_path",
+          "description": "文件创建在 .agents/profiles/backend.md",
+          "check": "output creates file at .agents/profiles/backend.md"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "preset-flutter-default",
+      "prompt": "我需要一个 Flutter 工程师，项目用 Riverpod 做状态管理",
+      "expected_output": "生成 .agents/profiles/flutter.md，包含完整 4 段式结构，状态管理部分提及 Riverpod",
+      "assertions": [
+        {
+          "name": "has_four_sections",
+          "description": "输出包含完整的 4 个标准段落",
+          "check": "output contains all four sections: 核心指令, 权限边界, 技能树, 标准作业流"
+        },
+        {
+          "name": "riverpod_mentioned",
+          "description": "技能树或标准作业流中提及 Riverpod",
+          "check": "output mentions Riverpod in skill tree or workflow"
+        },
+        {
+          "name": "flutter_specific_permissions",
+          "description": "权限边界包含 Flutter 相关目录（如 lib/、pubspec.yaml）",
+          "check": "output mentions lib/ or pubspec.yaml in permission boundary"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "custom-role-devops",
+      "prompt": "帮我创建一个 DevOps 工程师角色，负责 CI/CD 流水线和基础设施管理",
+      "expected_output": "DevOps 不在预设列表中，应使用通用角色框架进行引导式提问或直接基于描述生成，输出仍为完整 4 段式结构",
+      "assertions": [
+        {
+          "name": "has_four_sections",
+          "description": "即使是非预设角色，也必须输出完整 4 段式结构",
+          "check": "output contains all four sections: 核心指令, 权限边界, 技能树, 标准作业流"
+        },
+        {
+          "name": "devops_relevant_skills",
+          "description": "技能树包含 CI/CD、Docker、Kubernetes 或基础设施相关内容",
+          "check": "output mentions CI/CD, Docker, Kubernetes, or infrastructure in skill tree"
+        },
+        {
+          "name": "has_permission_boundary",
+          "description": "权限边界包含允许和禁止规则",
+          "check": "output contains [允许] and [禁止] permission rules"
+        }
+      ]
+    }
+  ]
+}

@@ -63,7 +63,7 @@
 | T-016 | 清理仓库 `.system/` 中的 OpenAI 版 skill-creator 和 skill-installer | Skills Engineer | DONE | P0 | — | 移除 `skills/.system/skill-creator/` 和 `skills/.system/skill-installer/`，确保不影响其他 AI 工具 |
 | T-017 | 修复 `install.ps1` 的 `Merge-Skills-Flat` 为增量合并 | Skills Engineer | DONE | P0 | T-016 | `Merge-Skills-Flat` 不再删除整个 `~/.claude/skills/`，改为增量覆盖本仓库管理的 Skill；运行后官方 Skill-Creator 不被覆盖 |
 | T-018 | 使用 Skill-Creator 升级 `discovery-architecture` | Skills Engineer | DONE | P0 | T-017 | 走完 Skill-Creator 改进闭环；内容对齐架构设计最佳实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
-| T-019 | 使用 Skill-Creator 升级 `add-role` | Skills Engineer | TODO | P0 | T-017 | 走完 Skill-Creator 改进闭环；每个预设角色有结构化模板；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
+| T-019 | 使用 Skill-Creator 升级 `add-role` | Skills Engineer | DONE | P0 | T-017 | 走完 Skill-Creator 改进闭环；每个预设角色有结构化模板；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
 | T-020 | 使用 Skill-Creator 升级 `unity-development` | Skills Engineer | TODO | P1 | T-017 | 走完 Skill-Creator 改进闭环；覆盖 Addressables/UniTask/DOTS 等进阶实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
 | T-011 | 新增 Skill: `api-design` | Skills Engineer | DEFERRED | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 (暂缓：优先完成存量升级) |
 | T-012 | 新增 Skill: `database-design` | Skills Engineer | DEFERRED | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 (暂缓：优先完成存量升级) |
@@ -127,3 +127,5 @@
 - **[Orchestrator → Skills Engineer]** T-017 已分发：修复 `install.ps1` / `install.sh` 的 Merge-Skills 系列函数为增量合并
 - **[Skills Engineer → Orchestrator]** T-017 验收通过 — 4 个 Merge-Skills 函数全部改为增量覆盖，外部 Skill 不被误删，测试 17/17 通过
 - **[Orchestrator → Skills Engineer]** T-018 已分发：使用 Skill-Creator 升级 `discovery-architecture`
+- **[Skills Engineer → Orchestrator]** T-018 验收通过 — Description 优化覆盖 6 类技术栈 + 7 类触发场景，新增 3 个 references/ 参考指南，Eval 100% + Trigger 100%
+- **[Orchestrator → Skills Engineer]** T-019 已分发：使用 Skill-Creator 升级 `add-role`
