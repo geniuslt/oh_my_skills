@@ -64,7 +64,7 @@
 | T-017 | 修复 `install.ps1` 的 `Merge-Skills-Flat` 为增量合并 | Skills Engineer | DONE | P0 | T-016 | `Merge-Skills-Flat` 不再删除整个 `~/.claude/skills/`，改为增量覆盖本仓库管理的 Skill；运行后官方 Skill-Creator 不被覆盖 |
 | T-018 | 使用 Skill-Creator 升级 `discovery-architecture` | Skills Engineer | DONE | P0 | T-017 | 走完 Skill-Creator 改进闭环；内容对齐架构设计最佳实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
 | T-019 | 使用 Skill-Creator 升级 `add-role` | Skills Engineer | DONE | P0 | T-017 | 走完 Skill-Creator 改进闭环；每个预设角色有结构化模板；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
-| T-020 | 使用 Skill-Creator 升级 `unity-development` | Skills Engineer | TODO | P1 | T-017 | 走完 Skill-Creator 改进闭环；覆盖 Addressables/UniTask/DOTS 等进阶实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
+| T-020 | 使用 Skill-Creator 升级 `unity-development` | Skills Engineer | DONE | P1 | T-017 | 走完 Skill-Creator 改进闭环；覆盖 Addressables/UniTask/DOTS 等进阶实践；Eval pass_rate ≥ 85%；Description Optimization 触发率 ≥ 90% |
 | T-011 | 新增 Skill: `api-design` | Skills Engineer | DEFERRED | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 (暂缓：优先完成存量升级) |
 | T-012 | 新增 Skill: `database-design` | Skills Engineer | DEFERRED | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 (暂缓：优先完成存量升级) |
 | T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | DEFERRED | P2 | T-010 | 定义单元测试/集成测试编写规范、Mock 策略和基本测试断言标准 (暂缓：优先完成存量升级) |
@@ -129,3 +129,7 @@
 - **[Orchestrator → Skills Engineer]** T-018 已分发：使用 Skill-Creator 升级 `discovery-architecture`
 - **[Skills Engineer → Orchestrator]** T-018 验收通过 — Description 优化覆盖 6 类技术栈 + 7 类触发场景，新增 3 个 references/ 参考指南，Eval 100% + Trigger 100%
 - **[Orchestrator → Skills Engineer]** T-019 已分发：使用 Skill-Creator 升级 `add-role`
+- **[Skills Engineer → Orchestrator]** T-019 验收通过 — 10 个预设角色全部有 4 段式结构化模板，通用角色引导升级为 5 步框架，新增 references/role-templates.md
+
+### 2026-03-13
+- **[Orchestrator → Skills Engineer]** T-020 已分发：使用 Skill-Creator 升级 `unity-development`

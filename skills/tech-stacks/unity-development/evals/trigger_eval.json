@@ -1,0 +1,82 @@
+[
+  {
+    "query": "我在用 Unity 2022 做一个动作手游，现在需要写一个技能系统，每个技能有冷却时间、伤害值和对应的动画，技能释放时要播放特效预制体。帮我设计一下架构并写出核心代码。",
+    "should_trigger": true
+  },
+  {
+    "query": "我的 Unity 项目里有个 bug，在 Update 里调用 GetComponent 导致帧率很低，大概只有 20fps 左右，怎么优化比较好？代码我贴在下面了。",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我用 Addressables 写一个 Unity 的武器皮肤加载系统，玩家在商城买了皮肤后从服务器下载并应用到角色身上，要注意内存管理不能泄漏。",
+    "should_trigger": true
+  },
+  {
+    "query": "unity 里面用 coroutine 做异步加载总是遇到奇怪的 bug，听说 UniTask 更好用？能帮我把现有的 coroutine 代码改成 unitask 吗，主要是网络请求和资源加载部分。",
+    "should_trigger": true
+  },
+  {
+    "query": "我们游戏需要一个弹幕系统，场景里同时有几千颗子弹在飞，用 MonoBehaviour 扛不住了。听说 ECS 能搞定这种大规模实体？帮我写个 DOTS 版本的子弹移动和碰撞检测。",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我写一个 Unity 的 Custom Inspector，我有一个 ScriptableObject 存关卡数据（敌人波次、出生点坐标、Boss 配置），想在 Inspector 面板上做个可视化编辑器让策划好用一点。",
+    "should_trigger": true
+  },
+  {
+    "query": "我在做一个 URP 项目的溶解效果 shader，用 Shader Graph 做了一半但是边缘的发光效果总是不对。能帮我看看节点连接有没有问题吗？我想要那种从脚底开始向上溶解带橙色火焰边缘的效果。",
+    "should_trigger": true
+  },
+  {
+    "query": "请帮我搭建一个 Unity 角色的动画状态机，包括 Idle、Walk、Run、Jump、Fall、Land、Attack 这些状态，需要用 Blend Tree 处理移动速度的渐变过渡。另外攻击动画需要支持多种武器切换。",
+    "should_trigger": true
+  },
+  {
+    "query": "unity editor 扩展开发，我想做一个 EditorWindow 来批量修改场景里所有灯光的参数，包括颜色、强度和阴影设置，要支持 undo 撤销操作。",
+    "should_trigger": true
+  },
+  {
+    "query": "我们的 Unity 手游 AssetBundle 管理一团糟，资源老是加载不出来或者内存爆掉。想迁移到 Addressables 系统，有没有完整的迁移方案和最佳实践？",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我用 Python Flask 写一个 REST API 后端，需要连接 PostgreSQL 数据库做用户注册和登录功能，要有 JWT token 验证。",
+    "should_trigger": false
+  },
+  {
+    "query": "我的 React 项目用了 zustand 做状态管理，但是组件重渲染太多了，帮我优化一下 store 的 selector 写法。",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我写一个 Flutter 的购物车页面，要用 Riverpod 管理状态，支持增减数量和删除商品，底部显示总价。",
+    "should_trigger": false
+  },
+  {
+    "query": "我在用 Unreal Engine 5 做一个射击游戏，蓝图里面的 AI 行为树总是不按预期工作，敌人不会追踪玩家。能帮我看看 Blackboard 配置哪里有问题吗？",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我用 Godot 的 GDScript 写一个平台跳跃游戏的角色控制器，要支持二段跳、墙蹬和冲刺。",
+    "should_trigger": false
+  },
+  {
+    "query": "我需要用 Docker Compose 部署一个 Node.js + Redis + MongoDB 的微服务架构，帮我写 docker-compose.yml 和各个服务的 Dockerfile。",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我用 C# 写一个 ASP.NET Core Web API 项目，需要 Entity Framework Core 连接 SQL Server，做一个商品 CRUD 接口。注意要用 Repository Pattern。",
+    "should_trigger": false
+  },
+  {
+    "query": "我在做数据分析，有一个 CSV 文件大概 50 万行的销售数据，帮我用 pandas 做数据清洗然后用 matplotlib 画几个柱状图和折线图。",
+    "should_trigger": false
+  },
+  {
+    "query": "我的 iOS SwiftUI 项目里 NavigationStack 的路由管理很混乱，有时候 pop 回去页面状态丢失了。帮我重构一下导航架构用 Coordinator Pattern。",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我配置一个 GitHub Actions CI/CD 流水线，在 push 到 main 分支时自动运行 pytest 测试，测试通过后部署到 AWS Lambda。",
+    "should_trigger": false
+  }
+]
