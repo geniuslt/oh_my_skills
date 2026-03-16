@@ -77,8 +77,8 @@
 | T-021a | 批量升级第 1 批：核心工作流 Skill（orch-dispatch、orch-verify、discovery-blueprint、discovery-conceive） | Skills Engineer | DONE | P0 | T-020 | 4 个核心工作流 Skill 走完 Skill-Creator 升级闭环，补充 references/，每个 pass_rate ≥ 85% |
 | T-021b | 批量升级第 2 批：开发实践 Skill（git-workflow、coding-standards、prompt-engineering、session-handoff） | Skills Engineer | DONE | P1 | T-021a | 4 个开发实践 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
 | T-021c | 批量升级第 3 批：技术栈 Skill（flutter-development、ios-development、miniprogram-development） | Skills Engineer | DONE | P1 | T-021a | 3 个技术栈 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
-| T-021d | 批量升级第 4 批：脚手架 + 社区 Skill（init-agent-project、vue-element-plus、supabase-patterns） | Skills Engineer | TODO | P2 | T-021a | 3 个 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
-| T-021e | 批量升级第 5 批：轻量 Orch Skill（orch-sprint-start、orch-status） | Skills Engineer | TODO | P2 | T-021a | 2 个轻量 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
+| T-021d | 批量升级第 4 批：脚手架 + 社区 Skill（init-agent-project、vue-element-plus、supabase-patterns） | Skills Engineer | DONE | P2 | T-021a | 3 个 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
+| T-021e | 批量升级第 5 批：轻量 Orch Skill（orch-sprint-start、orch-status） | Skills Engineer | IN_PROGRESS | P2 | T-021a | 2 个轻量 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
 | T-011 | 新增 Skill: `api-design` | Skills Engineer | TODO | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 |
 | T-012 | 新增 Skill: `database-design` | Skills Engineer | TODO | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 |
 | T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | TODO | P2 | T-010 | 定义单元测试/集成测试编写规范、Mock 策略和基本测试断言标准 |
@@ -169,3 +169,5 @@
 - **[Orchestrator → Skills Engineer]** T-021b 已分发：批量升级第 2 批开发实践 Skill（git-workflow、coding-standards、prompt-engineering、session-handoff）
 - **[Skills Engineer → Orchestrator]** T-021b 验收通过 — 4 个开发实践 Skill 全部升级，新增 11 个 references/ 参考文件（Orchestrator 补全收尾）
 - **[Orchestrator → Skills Engineer]** T-021c 已分发：批量升级第 3 批技术栈 Skill（flutter-development、ios-development、miniprogram-development）
+- **[Skills Engineer → Orchestrator]** T-021c 验收通过 — 3 个技术栈 Skill 全部升级，新增 15 个 references/，收尾 5 连完整
+- **[Orchestrator → Skills Engineer]** T-021d + T-021e 并行分发：第 4 批脚手架+社区 Skill + 第 5 批轻量 Orch Skill
