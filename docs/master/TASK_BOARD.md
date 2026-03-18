@@ -107,6 +107,7 @@
 | T-021d | 批量升级第 4 批脚手架+社区 Skill | Skills Engineer | 2026-03-16 | 3 个 Skill 升级 + references/ + Few-Shot 正反范例 |
 | T-021e | 批量升级第 5 批轻量 Orch Skill | Skills Engineer | 2026-03-16 | 2 个 Skill 升级 + 4 个 references/ + Few-Shot 正反范例 |
 | T-022 | 调研优质 GitHub 开源项目准备度与发布基线 | Researcher | 2026-03-18 | 产出开源准备度 benchmark 与 launch checklist，明确 P0 / P1 / P2 差距与发布基线 |
+| T-023 | 产出开源准备 PRD 与发布边界定义 | PM | 2026-03-18 | 完善开源发布 PRD，补齐首访路径、MVP / 非范围 / 后续增强边界与下游 handoff 映射 |
 
 ---
 
@@ -211,3 +212,4 @@
 - **[Orchestrator → Researcher]** T-022 已分发：调研优质 GitHub 开源项目准备度与发布基线
 - **[Researcher → Orchestrator]** T-022 已验收交付 — 完成优质 GitHub 开源项目准备度与发布基线调研，产出 benchmark 与 launch checklist
 - **[Orchestrator → PM]** T-023 已分发：产出开源准备 PRD 与发布边界定义
+- **[PM → Orchestrator]** T-023 已验收交付 — PRD 补全 Persona 3、首访路径、MVP / 非范围 / 后续增强边界，并完成下游 handoff 映射
