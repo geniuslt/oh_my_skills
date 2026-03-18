@@ -95,7 +95,7 @@
 | ID | Task | Owner | Status | Priority | Dependencies | AC |
 |----|------|-------|--------|----------|--------------|-----|
 | T-023a | 锁定仓库模块边界与目录职责 | Architect | DONE | P0 | T-023 | `docs/2_architecture/architecture.md` 模块拓扑与职责边界 |
-| T-023b | 锁定 Install / Validation / Eval 系统契约 | Architect | TODO | P0 | T-023a | `docs/specs/system_interfaces.md` Level 0 / Level 2 / Release Gate 契约 |
+| T-023b | 锁定 Install / Validation / Eval 系统契约 | Architect | DONE | P0 | T-023a | `docs/specs/system_interfaces.md` Install Pipeline、Level 0 / Level 1 / Level 2 与 Release Gate Shell 契约 |
 | T-023c | 定义发布门禁与变更类型验证策略 | Architect | TODO | P0 | T-023b | 发布前 Gate A-E 与验证映射 |
 | T-023d | 将技术契约映射到 QA / CI / docs 落地任务 | Architect | TODO | P0 | T-023c | 技术设计到实现任务的依赖说明 |
 | T-024 | 明确开源合规与社区健康文件方案 | PM | TODO | P0 | T-023 | `LICENSE` / `SECURITY` / `CODE_OF_CONDUCT` / `CONTRIBUTING` 需求说明，以及 README 首访入口约束 |
@@ -232,3 +232,5 @@
 - **[Backlog → Sprint]** 开源发布准备任务激活：T-023a ~ T-039 提拔为 Phase 5 活动任务
 - **[Orchestrator → Architect]** T-023a 已分发：锁定仓库模块边界与目录职责
 - **[Architect → Orchestrator]** T-023a 已验收交付 — 架构文档补全 6 层模块边界、流向与下游 handoff，且未越权定稿系统契约
+- **[Orchestrator → Architect]** T-023b 已分发：锁定 Install / Validation / Eval 系统契约，并补齐 Level 1 Validation 与 Release Gate Shell 边界
+- **[Architect → Orchestrator]** T-023b 已验收交付 — `system_interfaces.md` 补齐 Install Pipeline、Level 0 / Level 1 / Level 2 与 Release Gate Shell 契约，且未越权定稿 Gate A-E
