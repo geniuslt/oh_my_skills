@@ -204,22 +204,170 @@ oms:status: Draft
 - 只定义发布总验收的接口壳层，不定稿 `Gate A-E`
 - 不把变更类型验证策略写死到本任务内，交由 `T-023c` 承接
 
-## 6. 变更类型到验证策略映射
+## 6. Final Release Gate 契约
 
-> 说明：本节仅保留最小映射口径，供 `T-023c` 继续细化，不在本任务内固化最终门禁规则。
+### `[Gate A: Open Source Health]`
 
-| 变更类型 | 说明 | 必跑验证 |
-|------|------|------|
-| `docs_only` | 只改 README / docs / 社区健康文件 | Level 0（如涉及 Skill 文档）、Release Gate Shell |
-| `install_pipeline` | 改 `install.*` 或 `scripts/` | Level 0 + Level 1 + Release Gate Shell |
-| `skill_content` | 改 `skills/` / `community/` / `templates/` | Level 0 + Level 2 + Release Gate Shell |
-| `release_candidate` | 准备正式对外发布 | Level 0 + Level 1 + Level 2 + Release Gate Shell |
+**目标**
+- 确认仓库具备公开开源的合法性与协作底座。
 
-## 7. 技术实现任务映射
+**输入证据**
+- `LICENSE`
+- `SECURITY.md`
+- `CODE_OF_CONDUCT.md`
+- `CONTRIBUTING.md`
+- Issue / PR 模板状态
 
-为避免实现阶段理解偏差，技术任务应优先围绕以下契约拆解：
+**通过条件**
+- 四个社区健康文件均存在且可从仓库根目录或一级入口到达。
+- Issue / PR 模板具备最小可用状态，且可从仓库一级入口发现。
 
-- `T-023a` 锁定模块边界与目录职责
-- `T-023b` 锁定 Install / Validation / Eval 契约
-- `T-023c` 锁定 Release Gate 与变更类型映射
-- `T-023d` 将技术契约映射到 QA smoke / CI / docs 落地任务
+**阻断条件**
+- 任一必需社区健康文件缺失。
+- Issue / PR 模板缺失或完全不可发现。
+- 仓库无法向外部用户明确说明安全或贡献入口。
+
+**warning 处理**
+- `README` 中的入口说明不完整但文件已齐全，可记录为 `WARN`，不单独阻断 `Gate A`。
+
+### `[Gate B: First-Visit Flow]`
+
+**目标**
+- 确认陌生访客能在首访路径中快速理解项目、安装入口与示例入口。
+
+**输入证据**
+- `README.md`
+- `docs/` 导航状态
+- 首访路径说明
+- 示例入口可见性
+
+**通过条件**
+- README 首屏包含一句话定位、目标用户、合法性说明、Quick Start、示例入口与支持入口。
+- 首访路径能闭环覆盖「理解 -> 安装 -> 找到示例」。
+
+**阻断条件**
+- README 无法在首屏建立项目定位。
+- 关键入口不可见或互相断裂。
+
+**warning 处理**
+- 文案可优化但路径可达时，按 `WARN` 记录，不直接阻断。
+
+### `[Gate C: Install & Verify]`
+
+**目标**
+- 确认安装链路与仓库级验证链路在干净环境中可重复执行。
+
+**输入证据**
+- `install.ps1`
+- `install.sh`
+- `test.ps1`
+- `test.sh`
+- `Level 0 Validation` 结果
+- `Level 1 Validation` 结果
+
+**通过条件**
+- `install.ps1` 和 `install.sh` 在目标平台 smoke 通过。
+- `Level 0 Validation` 与 `Level 1 Validation` 均达到 `PASS`。
+
+**阻断条件**
+- 任一安装脚本失败。
+- 任一仓库级 smoke 失败。
+- 平台差异导致核心路径不可复现。
+
+**warning 处理**
+- 非核心差异不影响安装主链路时，可记录 `WARN`，但必须在后续任务中显式修复或验证。
+
+### `[Gate D: Skill Quality]`
+
+**目标**
+- 确认本次改动涉及的 Skill 在内容质量上达到可发布基线。
+
+**输入证据**
+- `Level 2 Validation` 结果
+- `TEST_SCENARIOS.md`
+- `evals/evals.json`
+- `benchmark.*`
+- `feedback.json`
+- `eval_assessment.md`
+
+**通过条件**
+- 涉及的 Skill 都具备有效 `TEST_SCENARIOS.md`。
+- 关键 Skill 的 eval / benchmark / feedback 证据达到预期门槛。
+
+**阻断条件**
+- 缺少 eval 证据或 baseline。
+- 核心场景未覆盖或评分低于阈值。
+
+**warning 处理**
+- 个别 trigger 波动但总体指标可接受时，可记录 `WARN`，不直接判定失败。
+
+### `[Gate E: Publish Confidence]`
+
+**目标**
+- 汇总所有发布前证据，判断仓库是否具备对外发布信心。
+
+**输入证据**
+- `Gate A` ~ `Gate D` 的结果
+- `CI` 状态
+- blockers / warnings 列表
+
+**通过条件**
+- 所有上游 Gate 均无阻断项。
+- blockers = `0`。
+- 证据包足以支撑后续 `T-023d` 落地执行。
+
+**阻断条件**
+- 任一上游 Gate 为 `BLOCKED`。
+- 仍存在未解释的关键风险或证据缺口。
+
+**warning 处理**
+- 允许存在非阻断 warning，但必须显式进入后续执行任务的待办或验证清单。
+
+## 7. Gate Decision Output Contract
+
+### `[Decision Output Contract]`
+
+**输出状态**
+- `READY`：所有门禁通过，仓库可进入下一阶段发布执行。
+- `NOT_READY`：存在可修复缺口，但当前不满足对外发布条件。
+- `BLOCKED`：存在必须先行修复的阻断项。
+
+**判定归因规则**
+- `READY` 仅在 `Gate A` ~ `Gate E` 全部无阻断且 blockers = `0` 时输出。
+- `NOT_READY` 用于存在 warning 或待补证据但仍可继续推进的情形。
+- `BLOCKED` 用于任一核心 Gate 无法通过或关键证据缺失的情形。
+
+**证据包归档**
+- 所有 blocker、warning 与 gate 结果应汇总为可交接的证据包索引，供 `T-023d`、`T-025`、`T-026`、`T-027`、`T-030`、`T-036` 直接消费。
+
+## 8. 变更类型到验证策略映射
+
+> 说明：本节定义最终门禁下的验证映射，供 `T-023d` 继续细化为 QA、CI 与 docs 落地任务。
+
+| 变更类型 | 最小必跑验证 | 可选增强验证 | 升级为 `release_candidate` 的条件 |
+|------|------|------|------|
+| `docs_only` | `Gate A`、`Gate B`，如涉及 Skill 文档则加 `Gate D` 的最小证据 | 追加 README walkthrough 与链接可达性检查 | README / docs 首访闭环成立，且无阻断 warning |
+| `install_pipeline` | `Gate C`、`Gate E`，并要求 `Level 0` + `Level 1` 通过 | 跨平台重复安装与路径边界回归 | 干净环境安装与验证稳定通过，无 blocker |
+| `skill_content` | `Gate C`、`Gate D`、`Gate E`，并要求 `Level 0` + `Level 2` 通过 | trigger eval、benchmark 对比、人工复核 | 核心 Skill 质量证据满足预期，且不引入新阻断项 |
+| `release_candidate` | `Gate A` ~ `Gate E` 全量执行 | 追加 CI、walkthrough 与发布前人工复核 | 所有 Gate 通过，blockers = `0`，warnings 可追踪可接受 |
+
+## 9. 下游 handoff
+
+### `T-023d` 的输入边界
+- 将 `Gate A-E` 与决策状态映射到 QA smoke、CI、docs 的执行任务。
+- 把 `READY / NOT_READY / BLOCKED` 结果转成可执行的工作清单与依赖说明。
+
+### `T-025` 的输入边界
+- 依据 `Gate A` 的社区健康文件要求落地 `LICENSE`、`SECURITY.md`、`CODE_OF_CONDUCT.md`。
+
+### `T-026` 的输入边界
+- 依据 `Gate A` 和 `Gate B` 的入口要求补齐 `CONTRIBUTING.md`、Issue 模板、PR 模板。
+
+### `T-027` 的输入边界
+- 依据 `Gate B` 的首访闭环要求重构 README 叙事与入口结构。
+
+### `T-030` 的输入边界
+- 依据 `Gate C` 的安装与验证要求设计安装复现、Quick Start 验证与 smoke checklist。
+
+### `T-036` 的输入边界
+- 依据 `Gate E` 的总验收口径定义发布前验收标准与 smoke checklist。
