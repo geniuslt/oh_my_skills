@@ -94,7 +94,7 @@
 
 | ID | Task | Owner | Status | Priority | Dependencies | AC |
 |----|------|-------|--------|----------|--------------|-----|
-| T-023a | 锁定仓库模块边界与目录职责 | Architect | TODO | P0 | T-023 | `docs/2_architecture/architecture.md` 模块拓扑与职责边界 |
+| T-023a | 锁定仓库模块边界与目录职责 | Architect | DONE | P0 | T-023 | `docs/2_architecture/architecture.md` 模块拓扑与职责边界 |
 | T-023b | 锁定 Install / Validation / Eval 系统契约 | Architect | TODO | P0 | T-023a | `docs/specs/system_interfaces.md` Level 0 / Level 2 / Release Gate 契约 |
 | T-023c | 定义发布门禁与变更类型验证策略 | Architect | TODO | P0 | T-023b | 发布前 Gate A-E 与验证映射 |
 | T-023d | 将技术契约映射到 QA / CI / docs 落地任务 | Architect | TODO | P0 | T-023c | 技术设计到实现任务的依赖说明 |
@@ -229,3 +229,4 @@
 - **[Sprint 切换]** Phase 4 竣工（6/10 活跃任务完成），归档封存。Phase 5「开源发布准备与首访闭环落地」启动！
 - **[结转]** 4 项任务移回 Backlog：T-011 (TODO), T-012 (TODO), T-013 (TODO), T-014 (TODO)
 - **[Backlog → Sprint]** 开源发布准备任务激活：T-023a ~ T-039 提拔为 Phase 5 活动任务
+- **[Orchestrator → Architect]** T-023a 已分发：锁定仓库模块边界与目录职责
