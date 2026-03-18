@@ -106,6 +106,7 @@
 | T-021c | 批量升级第 3 批技术栈 Skill | Skills Engineer | 2026-03-13 | 3 个 Skill 升级 + 15 个 references/ + Few-Shot 正反范例 |
 | T-021d | 批量升级第 4 批脚手架+社区 Skill | Skills Engineer | 2026-03-16 | 3 个 Skill 升级 + references/ + Few-Shot 正反范例 |
 | T-021e | 批量升级第 5 批轻量 Orch Skill | Skills Engineer | 2026-03-16 | 2 个 Skill 升级 + 4 个 references/ + Few-Shot 正反范例 |
+| T-022 | 调研优质 GitHub 开源项目准备度与发布基线 | Researcher | 2026-03-18 | 产出开源准备度 benchmark 与 launch checklist，明确 P0 / P1 / P2 差距与发布基线 |
 
 ---
 
@@ -115,6 +116,32 @@
 |----|------|----------|-------|
 | B-005 | 实现 Skill 依赖声明 | P3 | SKILL.md 支持声明前置 Skill |
 | B-006 | 实现 Skill 版本机制 | P3 | 支持语义化版本号 |
+
+### 开源发布准备 Backlog
+
+| ID | Task | Owner | Status | Priority | Dependencies | Notes |
+|----|------|-------|--------|----------|--------------|-------|
+| T-023 | 产出开源准备 PRD 与发布边界定义 | PM | DONE | P0 | T-022 | PRD 文档 + MVP / 非范围 / 后续增强定义，交接给 T-023a ~ T-023d |
+| T-023a | 锁定仓库模块边界与目录职责 | Architect | TODO | P0 | T-023 | `docs/2_architecture/architecture.md` 模块拓扑与职责边界 |
+| T-023b | 锁定 Install / Validation / Eval 系统契约 | Architect | TODO | P0 | T-023a | `docs/specs/system_interfaces.md` Level 0 / Level 2 / Release Gate 契约 |
+| T-023c | 定义发布门禁与变更类型验证策略 | Architect | TODO | P0 | T-023b | 发布前 Gate A-E 与验证映射 |
+| T-023d | 将技术契约映射到 QA / CI / docs 落地任务 | Architect | TODO | P0 | T-023c | 技术设计到实现任务的依赖说明 |
+| T-024 | 明确开源合规与社区健康文件方案 | PM | TODO | P0 | T-023 | `LICENSE` / `SECURITY` / `CODE_OF_CONDUCT` / `CONTRIBUTING` 需求说明，以及 README 首访入口约束 |
+| T-025 | 落地 `LICENSE`、`SECURITY.md`、`CODE_OF_CONDUCT.md` | Skills Engineer | TODO | P0 | T-024, T-023c | 根目录社区健康文件 |
+| T-026 | 落地 `CONTRIBUTING.md`、Issue 模板、PR 模板 | Skills Engineer | TODO | P0 | T-024, T-023c | `CONTRIBUTING.md` + `.github/` 模板 |
+| T-027 | 重构 README 首访闭环与核心叙事 | Skills Engineer | TODO | P0 | T-023a, T-023c | 新版 README |
+| T-028 | 设计「一人项目」端到端示例方案 | PM | TODO | P0 | T-023 | 示例范围、首访路径、阶段映射、验收标准 |
+| T-029 | 落地端到端示例文档与配套内容 | Skills Engineer | TODO | P0 | T-028, T-027, T-023a | 示例文档 / 示例流程 |
+| T-030 | 设计安装复现与 Quick Start 验证方案 | QA | TODO | P0 | T-023b, T-023d | 测试矩阵 / 验证清单 |
+| T-031 | 执行安装复现、Quick Start 验证并提交问题清单 | QA | TODO | P0 | T-025, T-026, T-027, T-029, T-030 | 验证报告 / Bug 清单 |
+| T-032 | 修复安装与首访路径中的阻塞问题 | Skills Engineer | TODO | P0 | T-031 | 文档 / 脚本修复 |
+| T-033 | 补强多工具支持说明与推荐路径 | Skills Engineer | TODO | P1 | T-027, T-023a | README 支持矩阵增强 |
+| T-034 | 建立 docs 入口与学习路径导航 | PM | TODO | P1 | T-027, T-029, T-023a | docs 信息架构说明，覆盖开始使用 / 深入理解 / 贡献 / 维护 |
+| T-035 | 落地 docs 入口页与导航文档 | Skills Engineer | TODO | P1 | T-034 | `docs/index` 或等价入口 |
+| T-036 | 定义发布前验收标准与 smoke checklist | QA | TODO | P1 | T-030, T-032, T-023c | 发布前验收清单 |
+| T-037 | 接入基础 CI 检查 | Skills Engineer | TODO | P1 | T-036 | CI 配置 |
+| T-038 | 规划 `Roadmap` / `Changelog` / `Release notes` 结构 | PM | TODO | P1 | T-023, T-023c | 版本叙事方案，明确后续增强与发布节奏 |
+| T-039 | 落地 `ROADMAP.md` / `CHANGELOG.md` 入口 | Skills Engineer | TODO | P1 | T-038 | 路线图 / 变更入口 |
 
 ---
 
@@ -183,3 +210,4 @@
 - **[Orchestrator]** 新增 T-022（Researcher）草案：调研优质 GitHub 开源项目准备度与发布基线，当前状态为 `TODO`，待正式分发
 - **[Orchestrator → Researcher]** T-022 已分发：调研优质 GitHub 开源项目准备度与发布基线
 - **[Researcher → Orchestrator]** T-022 已验收交付 — 完成优质 GitHub 开源项目准备度与发布基线调研，产出 benchmark 与 launch checklist
+- **[Orchestrator → PM]** T-023 已分发：产出开源准备 PRD 与发布边界定义
