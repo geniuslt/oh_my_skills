@@ -2,7 +2,7 @@
 
 > **用途:** 集中管理所有 Skill 开发任务，唯一真相源 (SSOT)
 > **维护者:** Orchestrator
-> **最后更新:** 2026-03-13
+> **最后更新:** 2026-03-18
 
 ---
 
@@ -83,6 +83,7 @@
 | T-012 | 新增 Skill: `database-design` | Skills Engineer | TODO | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 |
 | T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | TODO | P2 | T-010 | 定义单元测试/集成测试编写规范、Mock 策略和基本测试断言标准 |
 | T-014 | 新增 Skill: `docker-deployment` | Skills Engineer | TODO | P2 | T-010 | 制定标准的 Dockerfile 构建多阶段模板与 CI/CD 流水线挂载规范 |
+| T-022 | 调研优质 GitHub 开源项目准备度与发布基线 | Researcher | DONE | P1 | — | 输出开源准备度调研报告、发布前清单和当前仓库差距分析，明确开源前必须项与可迭代项 |
 
 ---
 
@@ -176,3 +177,9 @@
 
 ### 2026-03-16
 - **[Skills Engineer → Orchestrator]** T-021e 验收通过 — 2 个轻量 Orch Skill 全部升级（orch-sprint-start、orch-status），新增 4 个 references/，每个 SKILL.md < 300 行，收尾 5 连完整
+
+### 2026-03-18
+- **[User → Orchestrator]** 提出将仓库调整为优质 GitHub 开源项目，并要求先起草开源准备度调研任务
+- **[Orchestrator]** 新增 T-022（Researcher）草案：调研优质 GitHub 开源项目准备度与发布基线，当前状态为 `TODO`，待正式分发
+- **[Orchestrator → Researcher]** T-022 已分发：调研优质 GitHub 开源项目准备度与发布基线
+- **[Researcher → Orchestrator]** T-022 已验收交付 — 完成优质 GitHub 开源项目准备度与发布基线调研，产出 benchmark 与 launch checklist
