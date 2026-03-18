@@ -54,11 +54,15 @@
 
 ---
 
-## Current Sprint: Phase 4 - 技能生态扩展 & 全量升级推广 🚀 IN PROGRESS
+## ~~Phase 4 - 技能生态扩展 & 全量升级推广~~ ✅ DONE — 2026-03-18
 
-> **目标:** 激活 Phase 3 暂缓的新增 Skill，同时基于 T-018~T-020 验证成功的 Skill-Creator 升级流程，推广至其余存量 Skill。
-> **策略:** 新增 Skill 与存量升级并行推进，优先完成 P1 级新增 Skill，同步批量推广 Skill-Creator 升级。
-> **启动日期:** 2026-03-13
+> **归档摘要:** 完成 6/10 个活跃任务 | 0 个阻塞 | 4 个 TODO 移回 Backlog | 2026-03-18 归档
+> **遗留任务:** T-011 ~ T-014（TODO，移回 Backlog 待后续恢复）
+
+### 完成内容
+- 完成 5 批次存量 Skill 升级推广（T-021a ~ T-021e），覆盖核心工作流、开发实践、技术栈、脚手架、社区与轻量 Orch。
+- 将 Skill-Creator 升级闭环推广到剩余存量 Skill，补齐 references/、Few-Shot 与 Eval 驱动的交付规范。
+- 完成 `T-022` 开源准备度调研，产出 benchmark 与 launch checklist，为公开开源阶段提供输入。
 
 ### 关键决策
 
@@ -70,20 +74,46 @@
 
 ---
 
-### Sprint 4 任务列表
+## Current Sprint: Phase 5 - 开源发布准备与首访闭环落地 🚀 IN PROGRESS
+
+> **目标:** 围绕公开开源的最小可发布基线，完成产品边界、技术契约、社区健康文件、README 首访闭环、示例、验证与 CI 的主线串联。
+> **策略:** 按 P0 关键路径推进：先完成 `T-023a` ~ `T-023d` 的架构与契约设计，再并行推进 PM、Skills Engineer、QA 的落地任务，最后补齐 P1 增强项。
+> **启动日期:** 2026-03-18
+
+### 关键决策
+
+| 日期 | 决策 | 原因 |
+|------|------|------|
+| 2026-03-18 | 将 `T-011` ~ `T-014` 从 Phase 4 移回 Backlog | 避免新增 Skill 与开源发布主线争夺执行上下文 |
+| 2026-03-18 | 激活 `T-023a` ~ `T-039` 为 Phase 5 活动任务 | `T-022` / `T-023` 已完成，开源发布准备已具备进入落地阶段的前置 |
+| 2026-03-18 | Phase 5 优先打通 P0 release gate，再处理 P1 增强项 | 先满足最小可发布基线，避免过早分散到增强项 |
+
+---
+
+### Sprint 5 任务列表
 
 | ID | Task | Owner | Status | Priority | Dependencies | AC |
 |----|------|-------|--------|----------|--------------|-----|
-| T-021a | 批量升级第 1 批：核心工作流 Skill（orch-dispatch、orch-verify、discovery-blueprint、discovery-conceive） | Skills Engineer | DONE | P0 | T-020 | 4 个核心工作流 Skill 走完 Skill-Creator 升级闭环，补充 references/，每个 pass_rate ≥ 85% |
-| T-021b | 批量升级第 2 批：开发实践 Skill（git-workflow、coding-standards、prompt-engineering、session-handoff） | Skills Engineer | DONE | P1 | T-021a | 4 个开发实践 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
-| T-021c | 批量升级第 3 批：技术栈 Skill（flutter-development、ios-development、miniprogram-development） | Skills Engineer | DONE | P1 | T-021a | 3 个技术栈 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
-| T-021d | 批量升级第 4 批：脚手架 + 社区 Skill（init-agent-project、vue-element-plus、supabase-patterns） | Skills Engineer | DONE | P2 | T-021a | 3 个 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
-| T-021e | 批量升级第 5 批：轻量 Orch Skill（orch-sprint-start、orch-status） | Skills Engineer | DONE | P2 | T-021a | 2 个轻量 Skill 走完升级闭环，补充 references/，每个 pass_rate ≥ 85% |
-| T-011 | 新增 Skill: `api-design` | Skills Engineer | TODO | P1 | T-010 | 定义 RESTful/GraphQL API 设计规范、错误处理格式及接口出入参最佳实践 |
-| T-012 | 新增 Skill: `database-design` | Skills Engineer | TODO | P1 | T-010 | 指导数据库结构设计、字段命名规范、主键策略及 Migration 最佳实践 |
-| T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | TODO | P2 | T-010 | 定义单元测试/集成测试编写规范、Mock 策略和基本测试断言标准 |
-| T-014 | 新增 Skill: `docker-deployment` | Skills Engineer | TODO | P2 | T-010 | 制定标准的 Dockerfile 构建多阶段模板与 CI/CD 流水线挂载规范 |
-| T-022 | 调研优质 GitHub 开源项目准备度与发布基线 | Researcher | DONE | P1 | — | 输出开源准备度调研报告、发布前清单和当前仓库差距分析，明确开源前必须项与可迭代项 |
+| T-023a | 锁定仓库模块边界与目录职责 | Architect | TODO | P0 | T-023 | `docs/2_architecture/architecture.md` 模块拓扑与职责边界 |
+| T-023b | 锁定 Install / Validation / Eval 系统契约 | Architect | TODO | P0 | T-023a | `docs/specs/system_interfaces.md` Level 0 / Level 2 / Release Gate 契约 |
+| T-023c | 定义发布门禁与变更类型验证策略 | Architect | TODO | P0 | T-023b | 发布前 Gate A-E 与验证映射 |
+| T-023d | 将技术契约映射到 QA / CI / docs 落地任务 | Architect | TODO | P0 | T-023c | 技术设计到实现任务的依赖说明 |
+| T-024 | 明确开源合规与社区健康文件方案 | PM | TODO | P0 | T-023 | `LICENSE` / `SECURITY` / `CODE_OF_CONDUCT` / `CONTRIBUTING` 需求说明，以及 README 首访入口约束 |
+| T-025 | 落地 `LICENSE`、`SECURITY.md`、`CODE_OF_CONDUCT.md` | Skills Engineer | TODO | P0 | T-024, T-023c | 根目录社区健康文件 |
+| T-026 | 落地 `CONTRIBUTING.md`、Issue 模板、PR 模板 | Skills Engineer | TODO | P0 | T-024, T-023c | `CONTRIBUTING.md` + `.github/` 模板 |
+| T-027 | 重构 README 首访闭环与核心叙事 | Skills Engineer | TODO | P0 | T-023a, T-023c | 新版 README |
+| T-028 | 设计「一人项目」端到端示例方案 | PM | TODO | P0 | T-023 | 示例范围、首访路径、阶段映射、验收标准 |
+| T-029 | 落地端到端示例文档与配套内容 | Skills Engineer | TODO | P0 | T-028, T-027, T-023a | 示例文档 / 示例流程 |
+| T-030 | 设计安装复现与 Quick Start 验证方案 | QA | TODO | P0 | T-023b, T-023d | 测试矩阵 / 验证清单 |
+| T-031 | 执行安装复现、Quick Start 验证并提交问题清单 | QA | TODO | P0 | T-025, T-026, T-027, T-029, T-030 | 验证报告 / Bug 清单 |
+| T-032 | 修复安装与首访路径中的阻塞问题 | Skills Engineer | TODO | P0 | T-031 | 文档 / 脚本修复 |
+| T-033 | 补强多工具支持说明与推荐路径 | Skills Engineer | TODO | P1 | T-027, T-023a | README 支持矩阵增强 |
+| T-034 | 建立 docs 入口与学习路径导航 | PM | TODO | P1 | T-027, T-029, T-023a | docs 信息架构说明，覆盖开始使用 / 深入理解 / 贡献 / 维护 |
+| T-035 | 落地 docs 入口页与导航文档 | Skills Engineer | TODO | P1 | T-034 | `docs/index` 或等价入口 |
+| T-036 | 定义发布前验收标准与 smoke checklist | QA | TODO | P1 | T-030, T-032, T-023c | 发布前验收清单 |
+| T-037 | 接入基础 CI 检查 | Skills Engineer | TODO | P1 | T-036 | CI 配置 |
+| T-038 | 规划 `Roadmap` / `Changelog` / `Release notes` 结构 | PM | TODO | P1 | T-023, T-023c | 版本叙事方案，明确后续增强与发布节奏 |
+| T-039 | 落地 `ROADMAP.md` / `CHANGELOG.md` 入口 | Skills Engineer | TODO | P1 | T-038 | 路线图 / 变更入口 |
 
 ---
 
@@ -118,31 +148,14 @@
 | B-005 | 实现 Skill 依赖声明 | P3 | SKILL.md 支持声明前置 Skill |
 | B-006 | 实现 Skill 版本机制 | P3 | 支持语义化版本号 |
 
-### 开源发布准备 Backlog
+### Phase 4 结转 Backlog
 
 | ID | Task | Owner | Status | Priority | Dependencies | Notes |
 |----|------|-------|--------|----------|--------------|-------|
-| T-023 | 产出开源准备 PRD 与发布边界定义 | PM | DONE | P0 | T-022 | PRD 文档 + MVP / 非范围 / 后续增强定义，交接给 T-023a ~ T-023d |
-| T-023a | 锁定仓库模块边界与目录职责 | Architect | TODO | P0 | T-023 | `docs/2_architecture/architecture.md` 模块拓扑与职责边界 |
-| T-023b | 锁定 Install / Validation / Eval 系统契约 | Architect | TODO | P0 | T-023a | `docs/specs/system_interfaces.md` Level 0 / Level 2 / Release Gate 契约 |
-| T-023c | 定义发布门禁与变更类型验证策略 | Architect | TODO | P0 | T-023b | 发布前 Gate A-E 与验证映射 |
-| T-023d | 将技术契约映射到 QA / CI / docs 落地任务 | Architect | TODO | P0 | T-023c | 技术设计到实现任务的依赖说明 |
-| T-024 | 明确开源合规与社区健康文件方案 | PM | TODO | P0 | T-023 | `LICENSE` / `SECURITY` / `CODE_OF_CONDUCT` / `CONTRIBUTING` 需求说明，以及 README 首访入口约束 |
-| T-025 | 落地 `LICENSE`、`SECURITY.md`、`CODE_OF_CONDUCT.md` | Skills Engineer | TODO | P0 | T-024, T-023c | 根目录社区健康文件 |
-| T-026 | 落地 `CONTRIBUTING.md`、Issue 模板、PR 模板 | Skills Engineer | TODO | P0 | T-024, T-023c | `CONTRIBUTING.md` + `.github/` 模板 |
-| T-027 | 重构 README 首访闭环与核心叙事 | Skills Engineer | TODO | P0 | T-023a, T-023c | 新版 README |
-| T-028 | 设计「一人项目」端到端示例方案 | PM | TODO | P0 | T-023 | 示例范围、首访路径、阶段映射、验收标准 |
-| T-029 | 落地端到端示例文档与配套内容 | Skills Engineer | TODO | P0 | T-028, T-027, T-023a | 示例文档 / 示例流程 |
-| T-030 | 设计安装复现与 Quick Start 验证方案 | QA | TODO | P0 | T-023b, T-023d | 测试矩阵 / 验证清单 |
-| T-031 | 执行安装复现、Quick Start 验证并提交问题清单 | QA | TODO | P0 | T-025, T-026, T-027, T-029, T-030 | 验证报告 / Bug 清单 |
-| T-032 | 修复安装与首访路径中的阻塞问题 | Skills Engineer | TODO | P0 | T-031 | 文档 / 脚本修复 |
-| T-033 | 补强多工具支持说明与推荐路径 | Skills Engineer | TODO | P1 | T-027, T-023a | README 支持矩阵增强 |
-| T-034 | 建立 docs 入口与学习路径导航 | PM | TODO | P1 | T-027, T-029, T-023a | docs 信息架构说明，覆盖开始使用 / 深入理解 / 贡献 / 维护 |
-| T-035 | 落地 docs 入口页与导航文档 | Skills Engineer | TODO | P1 | T-034 | `docs/index` 或等价入口 |
-| T-036 | 定义发布前验收标准与 smoke checklist | QA | TODO | P1 | T-030, T-032, T-023c | 发布前验收清单 |
-| T-037 | 接入基础 CI 检查 | Skills Engineer | TODO | P1 | T-036 | CI 配置 |
-| T-038 | 规划 `Roadmap` / `Changelog` / `Release notes` 结构 | PM | TODO | P1 | T-023, T-023c | 版本叙事方案，明确后续增强与发布节奏 |
-| T-039 | 落地 `ROADMAP.md` / `CHANGELOG.md` 入口 | Skills Engineer | TODO | P1 | T-038 | 路线图 / 变更入口 |
+| T-011 | 新增 Skill: `api-design` | Skills Engineer | TODO | P1 | T-010 | 从 Phase 4 结转，待开源发布主线收敛后恢复 |
+| T-012 | 新增 Skill: `database-design` | Skills Engineer | TODO | P1 | T-010 | 从 Phase 4 结转，待开源发布主线收敛后恢复 |
+| T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | TODO | P2 | T-010 | 从 Phase 4 结转，待开源发布主线收敛后恢复 |
+| T-014 | 新增 Skill: `docker-deployment` | Skills Engineer | TODO | P2 | T-010 | 从 Phase 4 结转，待开源发布主线收敛后恢复 |
 
 ---
 
@@ -213,3 +226,6 @@
 - **[Researcher → Orchestrator]** T-022 已验收交付 — 完成优质 GitHub 开源项目准备度与发布基线调研，产出 benchmark 与 launch checklist
 - **[Orchestrator → PM]** T-023 已分发：产出开源准备 PRD 与发布边界定义
 - **[PM → Orchestrator]** T-023 已验收交付 — PRD 补全 Persona 3、首访路径、MVP / 非范围 / 后续增强边界，并完成下游 handoff 映射
+- **[Sprint 切换]** Phase 4 竣工（6/10 活跃任务完成），归档封存。Phase 5「开源发布准备与首访闭环落地」启动！
+- **[结转]** 4 项任务移回 Backlog：T-011 (TODO), T-012 (TODO), T-013 (TODO), T-014 (TODO)
+- **[Backlog → Sprint]** 开源发布准备任务激活：T-023a ~ T-039 提拔为 Phase 5 活动任务
