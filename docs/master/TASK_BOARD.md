@@ -101,7 +101,7 @@
 | T-024 | 明确开源合规与社区健康文件方案 | PM | DONE | P0 | T-023 | `LICENSE` / `SECURITY` / `CODE_OF_CONDUCT` / `CONTRIBUTING` 需求说明，以及 README 首访入口约束 |
 | T-025 | 落地 `LICENSE`、`SECURITY.md`、`CODE_OF_CONDUCT.md` | Skills Engineer | DONE | P0 | T-024, T-023c | 根目录社区健康文件 |
 | T-026 | 落地 `CONTRIBUTING.md`、Issue 模板、PR 模板 | Skills Engineer | DONE | P0 | T-024, T-023c | `CONTRIBUTING.md` + `.github/` 模板 |
-| T-027 | 重构 README 首访闭环与核心叙事 | Skills Engineer | TODO | P0 | T-023a, T-023c | 新版 README |
+| T-027 | 重构 README 首访闭环与核心叙事 | Skills Engineer | DONE | P0 | T-023a, T-023c | README 首访闭环、License / Security / Contributing / Support / Example 入口与 Quick Start |
 | T-028 | 设计「一人项目」端到端示例方案 | PM | TODO | P0 | T-023 | 示例范围、首访路径、阶段映射、验收标准 |
 | T-029 | 落地端到端示例文档与配套内容 | Skills Engineer | TODO | P0 | T-028, T-027, T-023a | 示例文档 / 示例流程 |
 | T-030 | 设计安装复现与 Quick Start 验证方案 | QA | TODO | P0 | T-023b, T-023d | 测试矩阵 / 验证清单 |
@@ -145,6 +145,7 @@
 | T-024 | 明确开源合规与社区健康文件方案 | PM | 2026-03-19 | PRD 补齐社区健康文件方案、README 首访入口约束与 T-025 / T-026 / T-027 handoff |
 | T-025 | 落地 `LICENSE`、`SECURITY.md`、`CODE_OF_CONDUCT.md` | Skills Engineer | 2026-03-19 | 根目录补齐 `MIT License`、`SECURITY.md`、`CODE_OF_CONDUCT.md`，满足 `Gate A` 一级可发现要求 |
 | T-026 | 落地 `CONTRIBUTING.md`、Issue 模板、PR 模板 | Skills Engineer | 2026-03-19 | 补齐 `CONTRIBUTING.md`、Issue 模板、PR 模板，满足贡献入口与模板可发现要求 |
+| T-027 | 重构 README 首访闭环与核心叙事 | Skills Engineer | 2026-03-19 | 重构 `README.md` 首屏叙事，补齐 `License` / `Security` / `Contributing` / `Support` / `Example` 一级入口，并保留 `T-029` 示例挂点 |
 
 ---
 
@@ -255,3 +256,5 @@
 - **[Skills Engineer → Orchestrator]** T-025 已验收交付 — 根目录补齐 `MIT License`、`SECURITY.md`、`CODE_OF_CONDUCT.md`，满足 `Gate A` 一级可发现要求
 - **[Orchestrator → Skills Engineer]** T-026 已分发：落地 `CONTRIBUTING.md`、Issue 模板、PR 模板，补齐贡献入口与提交模板
 - **[Skills Engineer → Orchestrator]** T-026 已验收交付 — `CONTRIBUTING.md`、Issue 模板、PR 模板已就位，满足贡献入口与模板可发现要求
+- **[Orchestrator → Skills Engineer]** T-027 已分发：重构 README 首访闭环与核心叙事，并以 `README.md` 串联合法性、Quick Start、示例与支持入口
+- **[Skills Engineer → Orchestrator]** T-027 已验收交付 — `README.md` 已重构为首访第一解释层，首屏可见定位、许可、Quick Start 与 `Support` / `Example` 入口；`test.ps1` 通过
