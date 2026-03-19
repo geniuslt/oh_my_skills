@@ -371,3 +371,44 @@ oms:status: Draft
 
 ### `T-036` 的输入边界
 - 依据 `Gate E` 的总验收口径定义发布前验收标准与 smoke checklist。
+
+## 10. 执行映射与顺序
+
+### `Gate → Task` 映射
+
+| Gate / 输出 | 直接承接任务 | 责任角色 | 主要产物 |
+|------|------|------|------|
+| `Gate A` | `T-025`, `T-026` | Skills Engineer | 社区健康文件、贡献入口与模板 |
+| `Gate B` | `T-027` | Skills Engineer | README 首访闭环与核心叙事 |
+| `Gate C` | `T-030`, `T-031`, `T-032` | QA / Skills Engineer | 安装验证矩阵、执行报告、修复项 |
+| `Gate D` | `T-029`, `T-031` | Skills Engineer / QA | 示例内容、eval 证据、问题清单 |
+| `Gate E` | `T-036`, `T-023d` 后续落地输出 | QA / Architect | 发布前验收清单、最终 smoke checklist |
+| `READY` | `T-023d` 后续分发依据 | Architect / Orchestrator | 可执行工作清单与依赖解绑定 |
+| `NOT_READY` | `T-030`, `T-031`, `T-032` | QA / Skills Engineer | 待补证据列表与修复链路 |
+| `BLOCKED` | `T-025`, `T-026`, `T-027` 及其上游回流 | PM / Skills Engineer / QA | 阻塞说明与返修要求 |
+
+### 证据归属
+
+- `PM` 负责产品基线、首访叙事与范围边界证据，主要供 `Gate B`、`Gate E` 消费。
+- `Skills Engineer` 负责社区健康文件、README、示例和 Skill 内容证据，主要供 `Gate A`、`Gate B`、`Gate D` 消费。
+- `QA` 负责安装复现、smoke、验收清单与问题报告证据，主要供 `Gate C`、`Gate E` 消费。
+- `Architect` 负责把门禁结果、决策状态和证据包索引转成任务映射，供 `T-023d` 及后续任务使用。
+
+### 执行顺序
+
+| 类型 | 链路 | 说明 |
+|------|------|------|
+| 并行组 1 | `T-025` + `T-026` | 都由 `Gate A` 驱动，且可共享社区健康文件与模板规范的前置判断。 |
+| 并行组 2 | `T-027` + `T-029` | 都由 `Gate B` / `Gate D` 驱动，但产物分属 README 与示例内容，可并行推进。 |
+| 串行链路 1 | `T-023d` → `T-030` → `T-031` → `T-032` | 先把门禁映射成 QA 方案，再执行验证，再修复阻塞。 |
+| 串行链路 2 | `T-023d` → `T-036` | 先固化发布前验收口径，再形成 smoke checklist。 |
+
+### 任务消费边界
+
+- `T-025` 消费 `Gate A` 的社区健康文件要求，输出根目录合法性底座。
+- `T-026` 消费 `Gate A` 与 `Gate B` 的入口要求，输出 `CONTRIBUTING.md` 和 issue / PR 模板。
+- `T-027` 消费 `Gate B` 的首访闭环要求，输出 README 首屏叙事和导航。
+- `T-030` 消费 `Gate C` 的安装与验证要求，输出测试矩阵与验证清单。
+- `T-031` 消费 `T-030` 的验证方案与 `T-025` / `T-026` / `T-027` / `T-029` 的执行证据，输出验证报告与问题清单。
+- `T-032` 消费 `T-031` 的阻塞项，输出文档和脚本修复。
+- `T-036` 消费 `Gate E` 的总验收口径与前序证据，输出最终 smoke checklist。
