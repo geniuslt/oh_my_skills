@@ -98,7 +98,7 @@
 | T-023b | 锁定 Install / Validation / Eval 系统契约 | Architect | DONE | P0 | T-023a | `docs/specs/system_interfaces.md` Install Pipeline、Level 0 / Level 1 / Level 2 与 Release Gate Shell 契约 |
 | T-023c | 定义发布门禁与变更类型验证策略 | Architect | DONE | P0 | T-023b | 发布前 Gate A-E、决策状态与 4 类变更类型验证映射 |
 | T-023d | 将技术契约映射到 QA / CI / docs 落地任务 | Architect | DONE | P0 | T-023c | Gate A-E 到 QA / CI / docs 执行任务的映射与依赖说明 |
-| T-024 | 明确开源合规与社区健康文件方案 | PM | TODO | P0 | T-023 | `LICENSE` / `SECURITY` / `CODE_OF_CONDUCT` / `CONTRIBUTING` 需求说明，以及 README 首访入口约束 |
+| T-024 | 明确开源合规与社区健康文件方案 | PM | DONE | P0 | T-023 | `LICENSE` / `SECURITY` / `CODE_OF_CONDUCT` / `CONTRIBUTING` 需求说明，以及 README 首访入口约束 |
 | T-025 | 落地 `LICENSE`、`SECURITY.md`、`CODE_OF_CONDUCT.md` | Skills Engineer | TODO | P0 | T-024, T-023c | 根目录社区健康文件 |
 | T-026 | 落地 `CONTRIBUTING.md`、Issue 模板、PR 模板 | Skills Engineer | TODO | P0 | T-024, T-023c | `CONTRIBUTING.md` + `.github/` 模板 |
 | T-027 | 重构 README 首访闭环与核心叙事 | Skills Engineer | TODO | P0 | T-023a, T-023c | 新版 README |
@@ -142,6 +142,7 @@
 | T-023b | 锁定 Install / Validation / Eval 系统契约 | Architect | 2026-03-18 | `system_interfaces.md` 补齐 Install Pipeline、Level 0 / Level 1 / Level 2 与 Release Gate Shell 契约 |
 | T-023c | 定义发布门禁与变更类型验证策略 | Architect | 2026-03-18 | `system_interfaces.md` 定稿 Gate A-E、READY / NOT_READY / BLOCKED 决策状态与 4 类变更类型验证映射 |
 | T-023d | 将技术契约映射到 QA / CI / docs 落地任务 | Architect | 2026-03-19 | `system_interfaces.md` 补齐 Gate → Task 映射、证据归属与执行顺序 |
+| T-024 | 明确开源合规与社区健康文件方案 | PM | 2026-03-19 | PRD 补齐社区健康文件方案、README 首访入口约束与 T-025 / T-026 / T-027 handoff |
 
 ---
 
@@ -241,3 +242,7 @@
 - **[Architect → Orchestrator]** T-023c 已验收交付 — `system_interfaces.md` 定稿 Gate A-E、READY / NOT_READY / BLOCKED 决策状态与 4 类变更类型验证映射，并保留 `T-023d` 承接边界
 - **[Orchestrator → Architect]** T-023d 已分发：将 Gate A-E、决策状态与验证映射落到 QA / CI / docs 执行任务
 - **[Architect → Orchestrator]** T-023d 已验收交付 — `system_interfaces.md` 补齐 Gate → Task 映射、证据归属与执行顺序，并保持下游任务可直接承接
+- **[Orchestrator → PM]** T-024 已分发：明确开源合规与社区健康文件方案，并补齐 README 首访入口约束
+
+### 2026-03-19
+- **[PM → Orchestrator]** T-024 已验收交付 — PRD 补齐社区健康文件方案、README 首访入口约束与 `T-025` / `T-026` / `T-027` handoff
