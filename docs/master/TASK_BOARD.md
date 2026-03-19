@@ -139,6 +139,8 @@
 | T-022 | 调研优质 GitHub 开源项目准备度与发布基线 | Researcher | 2026-03-18 | 产出开源准备度 benchmark 与 launch checklist，明确 P0 / P1 / P2 差距与发布基线 |
 | T-023 | 产出开源准备 PRD 与发布边界定义 | PM | 2026-03-18 | 完善开源发布 PRD，补齐首访路径、MVP / 非范围 / 后续增强边界与下游 handoff 映射 |
 | T-023a | 锁定仓库模块边界与目录职责 | Architect | 2026-03-18 | 完善架构分层、目录职责、模块间流向与 T-023b ~ T-023d 的 handoff 输入 |
+| T-023b | 锁定 Install / Validation / Eval 系统契约 | Architect | 2026-03-18 | `system_interfaces.md` 补齐 Install Pipeline、Level 0 / Level 1 / Level 2 与 Release Gate Shell 契约 |
+| T-023c | 定义发布门禁与变更类型验证策略 | Architect | 2026-03-18 | `system_interfaces.md` 定稿 Gate A-E、READY / NOT_READY / BLOCKED 决策状态与 4 类变更类型验证映射 |
 
 ---
 
