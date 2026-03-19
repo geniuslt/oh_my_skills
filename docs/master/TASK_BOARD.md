@@ -144,6 +144,7 @@
 | T-023d | 将技术契约映射到 QA / CI / docs 落地任务 | Architect | 2026-03-19 | `system_interfaces.md` 补齐 Gate → Task 映射、证据归属与执行顺序 |
 | T-024 | 明确开源合规与社区健康文件方案 | PM | 2026-03-19 | PRD 补齐社区健康文件方案、README 首访入口约束与 T-025 / T-026 / T-027 handoff |
 | T-025 | 落地 `LICENSE`、`SECURITY.md`、`CODE_OF_CONDUCT.md` | Skills Engineer | 2026-03-19 | 根目录补齐 `MIT License`、`SECURITY.md`、`CODE_OF_CONDUCT.md`，满足 `Gate A` 一级可发现要求 |
+| T-026 | 落地 `CONTRIBUTING.md`、Issue 模板、PR 模板 | Skills Engineer | 2026-03-19 | 补齐 `CONTRIBUTING.md`、Issue 模板、PR 模板，满足贡献入口与模板可发现要求 |
 
 ---
 
