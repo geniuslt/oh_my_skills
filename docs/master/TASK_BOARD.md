@@ -279,4 +279,3 @@
 - **[PM → Orchestrator]** T-038 已验收交付 — 新增版本叙事结构方案，明确 `Roadmap` / `Changelog` / `Release notes` 的职责边界、链接关系与 `T-039` 落地约束
 - **[Orchestrator → Skills Engineer]** T-039 已分发：落地 `ROADMAP.md`、`CHANGELOG.md` 与 README 入口，承接版本叙事结构方案但不改写当前发布 blocker 结论
 - **[Skills Engineer → Orchestrator]** T-039 已验收交付 — 新增 `ROADMAP.md`、`CHANGELOG.md` 与 README 入口，补齐版本叙事公开入口，同时保留 Windows 补验 blocker 的既有口径
-- **[Skills Engineer → Orchestrator]** T-039 已验收交付 — 新增 `ROADMAP.md`、`CHANGELOG.md` 与 README 入口，补齐版本叙事公开入口，同时保留 Windows 补验 blocker 的既有口径
