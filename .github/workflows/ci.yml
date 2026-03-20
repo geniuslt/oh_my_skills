@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  linux-smoke:
+    name: Linux Smoke
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Confirm Bash
+        shell: bash
+        run: bash --version
+
+      - name: Run structure validation
+        shell: bash
+        run: bash ./test.sh
+
+      - name: Run install -> test smoke
+        shell: bash
+        run: |
+          HOME_DIR="$(mktemp -d)"
+          HOME="$HOME_DIR" bash ./install.sh
+          HOME="$HOME_DIR" bash ./test.sh
+
+  windows-smoke:
+    name: Windows Smoke
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Confirm PowerShell
+        shell: pwsh
+        run: $PSVersionTable.PSVersion
+
+      - name: Run structure validation
+        shell: pwsh
+        run: ./test.ps1
+
+      - name: Run install smoke
+        shell: pwsh
+        run: ./install.ps1

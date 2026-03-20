@@ -111,9 +111,10 @@
 | T-034 | 建立 docs 入口与学习路径导航 | PM | TODO | P1 | T-027, T-029, T-023a | docs 信息架构说明，覆盖开始使用 / 深入理解 / 贡献 / 维护 |
 | T-035 | 落地 docs 入口页与导航文档 | Skills Engineer | TODO | P1 | T-034 | `docs/index` 或等价入口 |
 | T-036 | 定义发布前验收标准与 smoke checklist | QA | DONE | P1 | T-030, T-032, T-023c | 发布前验收清单 |
-| T-037 | 接入基础 CI 检查 | Skills Engineer | TODO | P1 | T-036 | CI 配置 |
+| T-037 | 接入基础 CI 检查 | Skills Engineer | DONE | P1 | T-036 | CI 配置 |
 | T-038 | 规划 `Roadmap` / `Changelog` / `Release notes` 结构 | PM | TODO | P1 | T-023, T-023c | 版本叙事方案，明确后续增强与发布节奏 |
 | T-039 | 落地 `ROADMAP.md` / `CHANGELOG.md` 入口 | Skills Engineer | TODO | P1 | T-038 | 路线图 / 变更入口 |
+| T-040 | 在 Windows + PowerShell 环境补验安装与验证链路 | QA | DEFERRED | P0 | T-031, T-032, T-036 | Windows 补验报告 / Gate C blocker 结论 |
 
 ---
 
@@ -270,3 +271,7 @@
 - **[Skills Engineer → Orchestrator]** T-032 已验收交付 — `test.sh` 已移除 `local -n` 依赖并在 bash 3.2.57 下复验通过；`HOME="$(mktemp -d)" bash ./install.sh && bash ./test.sh` 最短链路执行成功，已回写 TASK_BOARD / Inbox / 执行日志
 - **[Orchestrator → QA]** T-036 已分发：基于 T-030/T-031/T-032 的最新结论定义发布前验收标准与 smoke checklist，显式区分已验证项、待重跑项和环境补验项
 - **[QA → Orchestrator]** T-036 已完成交付 — 新增发布前 smoke checklist 与验收标准文档，明确区分已验证项、待重跑项与 Windows 环境补验项，并完成 TASK_BOARD / Inbox 回写
+- **[Orchestrator → QA]** T-040 已分发：在具备 PowerShell 的 Windows 环境中补验 `install.ps1` / `test.ps1`，用于解除 Gate C 的最后 blocker；`T-037` 待本次结果通过后再派发
+- **[User → Orchestrator]** T-040 暂缓执行：当前机器不再承担 Windows 补验，改为后续在具备 PowerShell 的 Windows 环境中恢复；当前 Sprint 先继续推进非 Windows 依赖任务
+- **[Orchestrator → Skills Engineer]** T-037 已分发：接入基础 GitHub Actions CI，固化 Unix-like 主链路并接入 non-blocking 的 Windows runner
+- **[Skills Engineer → Orchestrator]** T-037 已验收交付 — 新增 GitHub Actions 基础 CI，Linux 自动覆盖 `test.sh` 与 `install.sh -> test.sh` 主链路，Windows runner 已接入并按 non-blocking 策略执行 PowerShell smoke
