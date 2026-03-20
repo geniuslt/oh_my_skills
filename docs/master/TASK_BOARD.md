@@ -105,7 +105,7 @@
 | T-028 | 设计「一人项目」端到端示例方案 | PM | DONE | P0 | T-023 | 示例范围、首访路径、阶段映射、验收标准 |
 | T-029 | 落地端到端示例文档与配套内容 | Skills Engineer | DONE | P0 | T-028, T-027, T-023a | 示例文档 / 示例流程 |
 | T-030 | 设计安装复现与 Quick Start 验证方案 | QA | DONE | P0 | T-023b, T-023d | 测试矩阵 / 验证清单 |
-| T-031 | 执行安装复现、Quick Start 验证并提交问题清单 | QA | TODO | P0 | T-025, T-026, T-027, T-029, T-030 | 验证报告 / Bug 清单 |
+| T-031 | 执行安装复现、Quick Start 验证并提交问题清单 | QA | DONE | P0 | T-025, T-026, T-027, T-029, T-030 | 验证报告 / Bug 清单 |
 | T-032 | 修复安装与首访路径中的阻塞问题 | Skills Engineer | TODO | P0 | T-031 | 文档 / 脚本修复 |
 | T-033 | 补强多工具支持说明与推荐路径 | Skills Engineer | TODO | P1 | T-027, T-023a | README 支持矩阵增强 |
 | T-034 | 建立 docs 入口与学习路径导航 | PM | TODO | P1 | T-027, T-029, T-023a | docs 信息架构说明，覆盖开始使用 / 深入理解 / 贡献 / 维护 |
@@ -264,3 +264,5 @@
 - **[Orchestrator → Skills Engineer]** T-029 已分发：落地端到端示例文档与配套内容，承接 `T-028` 故事线并替换 README `Example` 挂点
 - **[Orchestrator → QA]** T-030 已分发：设计安装复现与 Quick Start 验证方案，沉淀 `Gate C` 的测试矩阵与验证清单
 - **[Skills Engineer → Orchestrator]** T-029 已验收交付 — 新增 `docs/examples/reading-list-walkthrough.md`，更新 `README.md` 的 `Example` 入口，并完成 `TASK_BOARD` / Inbox / 执行日志回写
+- **[Orchestrator → QA]** T-031 已分发：执行安装复现、Quick Start 验证并提交问题清单，额外纳入 Unix-like 下 `bash test.sh` 的 bash 兼容性专项验证
+- **[QA → Orchestrator]** T-031 已完成验证交付 — `install.sh` 在临时 `HOME` 下执行成功，`bash ./test.sh` 因 bash 3.2 / `local -n` 兼容性阻断，Windows 路径因缺少 PowerShell 运行时保持 `BLOCKED`，已回写报告、问题清单与执行日志
