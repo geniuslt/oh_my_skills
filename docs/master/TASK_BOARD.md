@@ -103,7 +103,7 @@
 | T-026 | 落地 `CONTRIBUTING.md`、Issue 模板、PR 模板 | Skills Engineer | DONE | P0 | T-024, T-023c | `CONTRIBUTING.md` + `.github/` 模板 |
 | T-027 | 重构 README 首访闭环与核心叙事 | Skills Engineer | DONE | P0 | T-023a, T-023c | README 首访闭环、License / Security / Contributing / Support / Example 入口与 Quick Start |
 | T-028 | 设计「一人项目」端到端示例方案 | PM | DONE | P0 | T-023 | 示例范围、首访路径、阶段映射、验收标准 |
-| T-029 | 落地端到端示例文档与配套内容 | Skills Engineer | IN_PROGRESS | P0 | T-028, T-027, T-023a | 示例文档 / 示例流程 |
+| T-029 | 落地端到端示例文档与配套内容 | Skills Engineer | DONE | P0 | T-028, T-027, T-023a | 示例文档 / 示例流程 |
 | T-030 | 设计安装复现与 Quick Start 验证方案 | QA | DONE | P0 | T-023b, T-023d | 测试矩阵 / 验证清单 |
 | T-031 | 执行安装复现、Quick Start 验证并提交问题清单 | QA | TODO | P0 | T-025, T-026, T-027, T-029, T-030 | 验证报告 / Bug 清单 |
 | T-032 | 修复安装与首访路径中的阻塞问题 | Skills Engineer | TODO | P0 | T-031 | 文档 / 脚本修复 |
@@ -263,3 +263,4 @@
 ### 2026-03-20
 - **[Orchestrator → Skills Engineer]** T-029 已分发：落地端到端示例文档与配套内容，承接 `T-028` 故事线并替换 README `Example` 挂点
 - **[Orchestrator → QA]** T-030 已分发：设计安装复现与 Quick Start 验证方案，沉淀 `Gate C` 的测试矩阵与验证清单
+- **[Skills Engineer → Orchestrator]** T-029 已验收交付 — 新增 `docs/examples/reading-list-walkthrough.md`，更新 `README.md` 的 `Example` 入口，并完成 `TASK_BOARD` / Inbox / 执行日志回写

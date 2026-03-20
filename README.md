@@ -42,11 +42,11 @@
 
 ## Example
 
-当前仓库还没有把完整的端到端示例正式落地，示例入口将由后续 `T-029` 承接。为了避免虚构内容，这里先保留一个明确挂点：
+如果你想看一条真正串起来的示例主线，可以直接从这里进入「个人阅读清单」walkthrough：
 
-- 后续示例会围绕「点子 -> 需求 -> 项目管理 -> 开发 -> 测试 -> 上线」的主链路展开。
-- 在示例正式到位之前，先阅读 [开源发布 PRD](docs/1_prd/prd_feature_open-source-launch.md)、[架构说明](docs/2_architecture/architecture.md) 和 [系统契约](docs/specs/system_interfaces.md) 来理解边界。
-- 如果你想看当前可复用的真实资产，可以先从 `skills/` 下任意一个 `SKILL.md` 开始。
+- 先用 [示例主文档](docs/examples/reading-list-walkthrough.md) 看完整故事线，再回头对照各阶段对应的 Skill。
+- 阅读顺序建议是：`Quick Start` -> `Example` -> 单个 `SKILL.md`，这样最容易先建立全局感，再深入细节。
+- 这个示例只展示方法论和交接形状，不写完整业务代码，适合首次访问者快速理解「点子 -> 需求 -> 项目管理 -> 开发 -> 测试 -> 上线」的主链路。
 
 ## Support
 
