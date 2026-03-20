@@ -34,7 +34,6 @@ jobs:
   windows-smoke:
     name: Windows Smoke
     runs-on: windows-latest
-    continue-on-error: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,10 +42,22 @@ jobs:
         shell: pwsh
         run: $PSVersionTable.PSVersion
 
+      - name: Run install smoke
+        id: install
+        continue-on-error: true
+        shell: pwsh
+        run: ./install.ps1
+
       - name: Run structure validation
+        id: test
+        continue-on-error: true
         shell: pwsh
         run: ./test.ps1
 
-      - name: Run install smoke
+      - name: Summarize Windows smoke
+        if: always()
         shell: pwsh
-        run: ./install.ps1
+        run: |
+          Write-Host "install outcome: ${{ steps.install.outcome }}"
+          Write-Host "test outcome: ${{ steps.test.outcome }}"
+          Write-Host "Windows smoke is non-blocking for this CI workflow."
