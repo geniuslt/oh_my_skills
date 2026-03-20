@@ -106,7 +106,7 @@
 | T-029 | 落地端到端示例文档与配套内容 | Skills Engineer | DONE | P0 | T-028, T-027, T-023a | 示例文档 / 示例流程 |
 | T-030 | 设计安装复现与 Quick Start 验证方案 | QA | DONE | P0 | T-023b, T-023d | 测试矩阵 / 验证清单 |
 | T-031 | 执行安装复现、Quick Start 验证并提交问题清单 | QA | DONE | P0 | T-025, T-026, T-027, T-029, T-030 | 验证报告 / Bug 清单 |
-| T-032 | 修复安装与首访路径中的阻塞问题 | Skills Engineer | TODO | P0 | T-031 | 文档 / 脚本修复 |
+| T-032 | 修复安装与首访路径中的阻塞问题 | Skills Engineer | DONE | P0 | T-031 | 文档 / 脚本修复 |
 | T-033 | 补强多工具支持说明与推荐路径 | Skills Engineer | TODO | P1 | T-027, T-023a | README 支持矩阵增强 |
 | T-034 | 建立 docs 入口与学习路径导航 | PM | TODO | P1 | T-027, T-029, T-023a | docs 信息架构说明，覆盖开始使用 / 深入理解 / 贡献 / 维护 |
 | T-035 | 落地 docs 入口页与导航文档 | Skills Engineer | TODO | P1 | T-034 | `docs/index` 或等价入口 |
@@ -266,3 +266,5 @@
 - **[Skills Engineer → Orchestrator]** T-029 已验收交付 — 新增 `docs/examples/reading-list-walkthrough.md`，更新 `README.md` 的 `Example` 入口，并完成 `TASK_BOARD` / Inbox / 执行日志回写
 - **[Orchestrator → QA]** T-031 已分发：执行安装复现、Quick Start 验证并提交问题清单，额外纳入 Unix-like 下 `bash test.sh` 的 bash 兼容性专项验证
 - **[QA → Orchestrator]** T-031 已完成验证交付 — `install.sh` 在临时 `HOME` 下执行成功，`bash ./test.sh` 因 bash 3.2 / `local -n` 兼容性阻断，Windows 路径因缺少 PowerShell 运行时保持 `BLOCKED`，已回写报告、问题清单与执行日志
+- **[Orchestrator → Skills Engineer]** T-032 已分发：修复 `test.sh` 在 bash 3.2 下的兼容性阻塞，恢复 Unix-like `Quick Start` 验证链路；Windows 运行时缺失保留为环境前置
+- **[Skills Engineer → Orchestrator]** T-032 已验收交付 — `test.sh` 已移除 `local -n` 依赖并在 bash 3.2.57 下复验通过；`HOME="$(mktemp -d)" bash ./install.sh && bash ./test.sh` 最短链路执行成功，已回写 TASK_BOARD / Inbox / 执行日志

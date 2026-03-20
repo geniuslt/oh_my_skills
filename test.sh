@@ -36,7 +36,7 @@ test_skill() {
     # ── 检查 1: SKILL.md 是否存在 ──
     if [ ! -f "$skill_file" ]; then
         errors+=("缺少 SKILL.md")
-        print_result "$skill_name" errors warnings
+        print_result "$skill_name" 1 0 "缺少 SKILL.md" ""
         return
     fi
 
@@ -84,29 +84,43 @@ test_skill() {
         fi
     fi
 
-    print_result "$skill_name" errors warnings
+    local error_count=${#errors[@]}
+    local warning_count=${#warnings[@]}
+    local error_detail=""
+    local warning_detail=""
+    local warning
+
+    if [ "$error_count" -gt 0 ]; then
+        error_detail=$(IFS="; "; echo "${errors[*]}")
+    fi
+
+    if [ "$warning_count" -gt 0 ]; then
+        warning_detail="结构合规"
+        for warning in "${warnings[@]}"; do
+            warning_detail="${warning_detail} | ⚠️ ${warning}"
+        done
+    fi
+
+    print_result "$skill_name" "$error_count" "$warning_count" "$error_detail" "$warning_detail"
 }
 
 print_result() {
     local name="$1"
-    local -n err_ref="$2"
-    local -n warn_ref="$3"
+    local err_count="${2:-0}"
+    local warn_count="${3:-0}"
+    local err_detail="${4:-}"
+    local warn_detail="${5:-}"
 
     local padded_name
     padded_name=$(printf "%-28s" "$name")
 
-    if [ ${#err_ref[@]} -gt 0 ]; then
+    if [ "$err_count" -gt 0 ]; then
         ((ERROR_COUNT++))
-        local detail
-        detail=$(IFS="; "; echo "${err_ref[*]}")
-        echo -e "  ${RED}❌ ${padded_name} — ${detail}${NC}"
-    elif [ ${#warn_ref[@]} -gt 0 ]; then
+        echo -e "  ${RED}❌ ${padded_name} — ${err_detail}${NC}"
+    elif [ "$warn_count" -gt 0 ]; then
         ((WARN_COUNT++))
         ((PASS_COUNT++))
-        local detail
-        detail=$(printf "; ⚠️ %s" "${warn_ref[@]}")
-        detail="结构合规 | ⚠️ ${detail:5}"
-        echo -e "  ${YELLOW}✅ ${padded_name} — ${detail}${NC}"
+        echo -e "  ${YELLOW}✅ ${padded_name} — ${warn_detail}${NC}"
     else
         ((PASS_COUNT++))
         echo -e "  ${GREEN}✅ ${padded_name} — 全部通过${NC}"

@@ -20,6 +20,7 @@
   - 代码位置: [`test.sh`](../../test.sh):92-93
   - bash 版本: `/bin/bash 3.2.57(1)-release`
 - 建议承接任务: `T-032`
+- 当前状态: 已由 `T-032` 修复并在 `bash ./test.sh` 与 `HOME="$(mktemp -d)" bash ./install.sh && bash ./test.sh` 链路中复验通过
 
 ### Q-031-002
 
@@ -50,4 +51,3 @@
   - 缺少 `TEST_SCENARIOS.md`: `skills/agile-management/discovery-architecture/SKILL.md`, `skills/agile-management/discovery-blueprint/SKILL.md`, `skills/agile-management/discovery-conceive/SKILL.md`, `skills/agile-management/orch-dispatch/SKILL.md`, `skills/agile-management/orch-sprint-start/SKILL.md`, `skills/agile-management/orch-status/SKILL.md`, `skills/agile-management/orch-verify/SKILL.md`, `skills/dev-practices/coding-standards/SKILL.md`, `skills/dev-practices/git-workflow/SKILL.md`, `skills/dev-practices/session-handoff/SKILL.md`, `skills/scaffold/add-role/SKILL.md`, `skills/scaffold/init-agent-project/SKILL.md`, `skills/tech-stacks/flutter-development/SKILL.md`, `skills/tech-stacks/ios-development/SKILL.md`, `skills/tech-stacks/miniprogram-development/SKILL.md`
   - `TEST_SCENARIOS.md` 缺少 `## 场景`: `community/supabase-patterns/SKILL.md`, `skills/tech-stacks/unity-development/SKILL.md`
 - 建议承接任务: `T-036`
-
