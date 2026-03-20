@@ -110,7 +110,7 @@
 | T-033 | 补强多工具支持说明与推荐路径 | Skills Engineer | TODO | P1 | T-027, T-023a | README 支持矩阵增强 |
 | T-034 | 建立 docs 入口与学习路径导航 | PM | TODO | P1 | T-027, T-029, T-023a | docs 信息架构说明，覆盖开始使用 / 深入理解 / 贡献 / 维护 |
 | T-035 | 落地 docs 入口页与导航文档 | Skills Engineer | TODO | P1 | T-034 | `docs/index` 或等价入口 |
-| T-036 | 定义发布前验收标准与 smoke checklist | QA | TODO | P1 | T-030, T-032, T-023c | 发布前验收清单 |
+| T-036 | 定义发布前验收标准与 smoke checklist | QA | DONE | P1 | T-030, T-032, T-023c | 发布前验收清单 |
 | T-037 | 接入基础 CI 检查 | Skills Engineer | TODO | P1 | T-036 | CI 配置 |
 | T-038 | 规划 `Roadmap` / `Changelog` / `Release notes` 结构 | PM | TODO | P1 | T-023, T-023c | 版本叙事方案，明确后续增强与发布节奏 |
 | T-039 | 落地 `ROADMAP.md` / `CHANGELOG.md` 入口 | Skills Engineer | TODO | P1 | T-038 | 路线图 / 变更入口 |
@@ -268,3 +268,5 @@
 - **[QA → Orchestrator]** T-031 已完成验证交付 — `install.sh` 在临时 `HOME` 下执行成功，`bash ./test.sh` 因 bash 3.2 / `local -n` 兼容性阻断，Windows 路径因缺少 PowerShell 运行时保持 `BLOCKED`，已回写报告、问题清单与执行日志
 - **[Orchestrator → Skills Engineer]** T-032 已分发：修复 `test.sh` 在 bash 3.2 下的兼容性阻塞，恢复 Unix-like `Quick Start` 验证链路；Windows 运行时缺失保留为环境前置
 - **[Skills Engineer → Orchestrator]** T-032 已验收交付 — `test.sh` 已移除 `local -n` 依赖并在 bash 3.2.57 下复验通过；`HOME="$(mktemp -d)" bash ./install.sh && bash ./test.sh` 最短链路执行成功，已回写 TASK_BOARD / Inbox / 执行日志
+- **[Orchestrator → QA]** T-036 已分发：基于 T-030/T-031/T-032 的最新结论定义发布前验收标准与 smoke checklist，显式区分已验证项、待重跑项和环境补验项
+- **[QA → Orchestrator]** T-036 已完成交付 — 新增发布前 smoke checklist 与验收标准文档，明确区分已验证项、待重跑项与 Windows 环境补验项，并完成 TASK_BOARD / Inbox 回写
