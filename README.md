@@ -6,7 +6,7 @@
 
 采用 `MIT License` 公开发布，并已补齐 `Security`、`Contributing` 等社区健康文件入口。
 
-[License](LICENSE) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Support](#support) · [Example](#example)
+[License](LICENSE) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Support](#support) · [Example](#example) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## 这里适合谁
 
@@ -57,6 +57,15 @@
 3. 安全相关问题请直接走 [Security](SECURITY.md)。
 
 当前仓库没有单独的客服系统或讨论平台承诺，支持入口以文档和 Issue 流程为准。
+
+## Roadmap & Changelog
+
+如果你已经理解仓库定位，并想继续判断项目是否在持续推进，可以继续看这两个入口：
+
+- [ROADMAP.md](ROADMAP.md): 关注项目接下来会往哪里走，以及当前优先级的方向性判断。
+- [CHANGELOG.md](CHANGELOG.md): 关注已经对外可感知的关键变化，帮助你快速理解近阶段更新。
+
+当前 `Release notes` 仍只保留结构规划，正式单次发布说明会在后续具备稳定发布节奏后再补齐。
 
 ## Contributing
 

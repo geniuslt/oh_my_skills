@@ -113,7 +113,7 @@
 | T-036 | 定义发布前验收标准与 smoke checklist | QA | DONE | P1 | T-030, T-032, T-023c | 发布前验收清单 |
 | T-037 | 接入基础 CI 检查 | Skills Engineer | DONE | P1 | T-036 | CI 配置 |
 | T-038 | 规划 `Roadmap` / `Changelog` / `Release notes` 结构 | PM | DONE | P1 | T-023, T-023c | 版本叙事方案，明确后续增强与发布节奏 |
-| T-039 | 落地 `ROADMAP.md` / `CHANGELOG.md` 入口 | Skills Engineer | TODO | P1 | T-038 | 路线图 / 变更入口 |
+| T-039 | 落地 `ROADMAP.md` / `CHANGELOG.md` 入口 | Skills Engineer | DONE | P1 | T-038 | 路线图 / 变更入口 |
 | T-040 | 在 Windows + PowerShell 环境补验安装与验证链路 | QA | DEFERRED | P0 | T-031, T-032, T-036 | Windows 补验报告 / Gate C blocker 结论 |
 
 ---
@@ -277,3 +277,6 @@
 - **[Skills Engineer → Orchestrator]** T-037 已验收交付 — 新增 GitHub Actions 基础 CI，Linux 自动覆盖 `test.sh` 与 `install.sh -> test.sh` 主链路，Windows runner 已接入并按 non-blocking 策略执行 PowerShell smoke
 - **[Orchestrator → PM]** T-038 已分发：规划 `Roadmap` / `Changelog` / `Release notes` 的版本叙事结构，并为 `T-039` 提供可直接落地的 handoff
 - **[PM → Orchestrator]** T-038 已验收交付 — 新增版本叙事结构方案，明确 `Roadmap` / `Changelog` / `Release notes` 的职责边界、链接关系与 `T-039` 落地约束
+- **[Orchestrator → Skills Engineer]** T-039 已分发：落地 `ROADMAP.md`、`CHANGELOG.md` 与 README 入口，承接版本叙事结构方案但不改写当前发布 blocker 结论
+- **[Skills Engineer → Orchestrator]** T-039 已验收交付 — 新增 `ROADMAP.md`、`CHANGELOG.md` 与 README 入口，补齐版本叙事公开入口，同时保留 Windows 补验 blocker 的既有口径
+- **[Skills Engineer → Orchestrator]** T-039 已验收交付 — 新增 `ROADMAP.md`、`CHANGELOG.md` 与 README 入口，补齐版本叙事公开入口，同时保留 Windows 补验 blocker 的既有口径
