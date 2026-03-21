@@ -107,8 +107,8 @@
 | T-030 | 设计安装复现与 Quick Start 验证方案 | QA | DONE | P0 | T-023b, T-023d | 测试矩阵 / 验证清单 |
 | T-031 | 执行安装复现、Quick Start 验证并提交问题清单 | QA | DONE | P0 | T-025, T-026, T-027, T-029, T-030 | 验证报告 / Bug 清单 |
 | T-032 | 修复安装与首访路径中的阻塞问题 | Skills Engineer | DONE | P0 | T-031 | 文档 / 脚本修复 |
-| T-033 | 补强多工具支持说明与推荐路径 | Skills Engineer | TODO | P1 | T-027, T-023a | README 支持矩阵增强 |
-| T-034 | 建立 docs 入口与学习路径导航 | PM | TODO | P1 | T-027, T-029, T-023a | docs 信息架构说明，覆盖开始使用 / 深入理解 / 贡献 / 维护 |
+| T-033 | 补强多工具支持说明与推荐路径 | Skills Engineer | IN_PROGRESS | P1 | T-027, T-023a | README 支持矩阵增强 |
+| T-034 | 建立 docs 入口与学习路径导航 | PM | DONE | P1 | T-027, T-029, T-023a | docs 信息架构说明，覆盖开始使用 / 深入理解 / 贡献 / 维护 |
 | T-035 | 落地 docs 入口页与导航文档 | Skills Engineer | TODO | P1 | T-034 | `docs/index` 或等价入口 |
 | T-036 | 定义发布前验收标准与 smoke checklist | QA | DONE | P1 | T-030, T-032, T-023c | 发布前验收清单 |
 | T-037 | 接入基础 CI 检查 | Skills Engineer | DONE | P1 | T-036 | CI 配置 |
@@ -279,3 +279,6 @@
 - **[PM → Orchestrator]** T-038 已验收交付 — 新增版本叙事结构方案，明确 `Roadmap` / `Changelog` / `Release notes` 的职责边界、链接关系与 `T-039` 落地约束
 - **[Orchestrator → Skills Engineer]** T-039 已分发：落地 `ROADMAP.md`、`CHANGELOG.md` 与 README 入口，承接版本叙事结构方案但不改写当前发布 blocker 结论
 - **[Skills Engineer → Orchestrator]** T-039 已验收交付 — 新增 `ROADMAP.md`、`CHANGELOG.md` 与 README 入口，补齐版本叙事公开入口，同时保留 Windows 补验 blocker 的既有口径
+- **[Orchestrator → Skills Engineer]** T-033 已分发：补强 README 多工具支持说明与推荐路径，在不稀释首访主链路的前提下增强工具决策信息
+- **[Orchestrator → PM]** T-034 已分发：规划 docs 入口与学习路径导航，为 `T-035` 提供可直接落地的信息架构 handoff
+- **[PM → Orchestrator]** T-034 已验收交付 — 新建 docs 入口与学习路径导航 IA，明确 `docs/index.md`、四类路径与 `T-035` 落地约束
