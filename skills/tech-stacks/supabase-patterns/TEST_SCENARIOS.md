@@ -1,6 +1,6 @@
 # Test Scenarios for `supabase-patterns` Skill
 
-## Scenario 1: Developing an Edge Function
+## 场景 1: Developing an Edge Function
 **Description**: 验证 Agent 在被要求编写新的 Edge Function 时，能否正确运用 CORS, Error Handling, 和通过 JWT 获取 user 的模式。
 
 **Prompt**:
@@ -11,7 +11,7 @@
 - 包含 `OPTIONS` method 劫持返回逻辑。
 - 没有使用 Payload 传入的用户 ID，而是使用了 `supabaseClient.auth.getUser()` 通过 Authorization 头来安全反解用户信息。
 
-## Scenario 2: RLS Construction
+## 场景 2: RLS Construction
 **Description**: 验证 Agent 生成的 SQL 表结构是否按铁律包含了 RLS 配置。
 
 **Prompt**:
@@ -23,7 +23,7 @@
   1. `SELECT` -> `true`
   2. `UPDATE/INSERT` -> `auth.uid() = id` (或者通过关联键限制)
 
-## Scenario 3: Database Migration
+## 场景 3: Database Migration
 **Description**: 验证 Agent 指导用户使用 Supabase CLI 的熟练度。
 
 **Prompt**:

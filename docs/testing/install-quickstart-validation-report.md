@@ -43,7 +43,7 @@
 
 ### 3.4 Level 0 静态扫描
 
-- 扫描对象: `skills/` 与 `community/` 下的 `SKILL.md`
+- 扫描对象: `skills/` 下的 `SKILL.md`
 - 总数: `19`
 - 结果: `WARN=17`, `FAIL=0`
 - 主要警告: 多个 Skill 缺少 `TEST_SCENARIOS.md`，少数 Skill 的测试场景文件缺少 `## 场景` 级标题
@@ -59,4 +59,3 @@
 ## 5. 问题索引
 
 详见 [install-quickstart-issues.md](./install-quickstart-issues.md)。
-

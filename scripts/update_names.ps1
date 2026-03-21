@@ -1,4 +1,4 @@
-$files = Get-ChildItem -Path "skills", "community", "templates" -Filter "SKILL*.md" -Recurse
+$files = Get-ChildItem -Path "skills", "templates" -Filter "SKILL*.md" -Recurse
 foreach ($file in $files) {
     $content = Get-Content $file.FullName -Raw
     if ($content -match 'name: "oms:([a-zA-Z0-9-]+)"') {

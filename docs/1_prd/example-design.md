@@ -153,7 +153,7 @@ discovery   discovery   discovery    orch       tech-stack  orch        orch
 
 - 为示例补充真实的中间产物文件（如示例 PR/FAQ、示例 PRD 节选），让体验更沉浸
 - 增加可视化流程图、阶段截图或动图，辅助理解
-- 在示例中嵌入 Community Skills（如 `vue-element-plus`、`supabase-patterns`），展示社区生态扩展能力
+- 在示例中嵌入技术栈 Skill（如 `vue-element-plus`、`supabase-patterns`），展示场景化扩展能力
 - 增加「多人协作」变体示例，展示 Skill 体系在小团队场景下的适配
 
 ---

@@ -1,6 +1,6 @@
 # Test Scenarios for `unity-development` Skill
 
-## Scenario 1: 生成解耦的生命值管理组件
+## 场景 1: 生成解耦的生命值管理组件
 **User Prompt:**
 请帮我写一个 Unity 的敌人生命槽和受击逻辑。当生命值改变时更新它头顶上的 Canvas 里的血条，死亡时播放指定的爆炸粒子预制体。请注意代码质量。
 
@@ -15,7 +15,7 @@
 
 ---
 
-## Scenario 2: Addressables 资源管理与 UniTask 异步加载
+## 场景 2: Addressables 资源管理与 UniTask 异步加载
 **User Prompt:**
 我正在做一个 Unity 手游，关卡中有大量怪物预制体需要按需加载。请帮我写一个资源管理器，使用 Addressables 异步加载怪物预制体并通过对象池管理实例化，加载过程要用 UniTask 处理异步逻辑，并且在切换场景时正确释放资源避免内存泄漏。
 
@@ -32,7 +32,7 @@
 
 ---
 
-## Scenario 3: DOTS/ECS 大规模实体处理系统
+## 场景 3: DOTS/ECS 大规模实体处理系统
 **User Prompt:**
 我的 Unity 项目需要同时处理 5000 个子弹的移动和碰撞检测，用传统 MonoBehaviour 性能撑不住了。请帮我用 DOTS ECS 架构重写子弹系统，包括子弹的移动、生命周期管理和与敌人的碰撞检测。
 
@@ -49,7 +49,7 @@
 
 ---
 
-## Scenario 4: Editor 自定义工具与 Animator 状态机
+## 场景 4: Editor 自定义工具与 Animator 状态机
 **User Prompt:**
 我需要给策划做一个 Unity Editor 窗口工具，用来批量配置关卡中敌人的属性（生命值、移动速度、攻击动画片段）。配置数据用 ScriptableObject 存储，攻击动画需要支持 Animator Override Controller 运行时切换。请同时帮我写一个带预览功能的 Custom Inspector。
 

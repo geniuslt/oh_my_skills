@@ -41,7 +41,7 @@
 
 - 分类: `warning`
 - 平台: Repo-wide / Level 0 静态扫描
-- 影响范围: `skills/` 与 `community/` 的结构验证覆盖度
+- 影响范围: `skills/` 的结构验证覆盖度
 - 复现步骤:
   1. 复用 `Level 0 Validation` 口径对 `SKILL.md`、`TEST_SCENARIOS.md` 做手工扫描
   2. 统计缺失测试场景文件和场景标题的条目
@@ -49,5 +49,5 @@
 - 实际结果: `19` 个 Skill 扫描结果中出现 `17` 个 warning，`0` 个 failure
 - 证据:
   - 缺少 `TEST_SCENARIOS.md`: `skills/agile-management/discovery-architecture/SKILL.md`, `skills/agile-management/discovery-blueprint/SKILL.md`, `skills/agile-management/discovery-conceive/SKILL.md`, `skills/agile-management/orch-dispatch/SKILL.md`, `skills/agile-management/orch-sprint-start/SKILL.md`, `skills/agile-management/orch-status/SKILL.md`, `skills/agile-management/orch-verify/SKILL.md`, `skills/dev-practices/coding-standards/SKILL.md`, `skills/dev-practices/git-workflow/SKILL.md`, `skills/dev-practices/session-handoff/SKILL.md`, `skills/scaffold/add-role/SKILL.md`, `skills/scaffold/init-agent-project/SKILL.md`, `skills/tech-stacks/flutter-development/SKILL.md`, `skills/tech-stacks/ios-development/SKILL.md`, `skills/tech-stacks/miniprogram-development/SKILL.md`
-  - `TEST_SCENARIOS.md` 缺少 `## 场景`: `community/supabase-patterns/SKILL.md`, `skills/tech-stacks/unity-development/SKILL.md`
+  - `TEST_SCENARIOS.md` 缺少 `## 场景`: `skills/tech-stacks/supabase-patterns/SKILL.md`, `skills/tech-stacks/unity-development/SKILL.md`
 - 建议承接任务: `T-036`

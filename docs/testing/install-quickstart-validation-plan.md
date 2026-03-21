@@ -55,7 +55,7 @@
 - `name` / `description` 是否存在
 - 是否存在执行步骤章节
 - 是否存在 `TEST_SCENARIOS.md`
-- `skills/` 与 `community/` 中的目标 Skill 是否能被结构化扫描
+- `skills/` 中的目标 Skill 是否能被结构化扫描
 
 记录口径：
 - `PASS`: 结构完整，继续进入 Level 1

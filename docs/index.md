@@ -25,6 +25,7 @@
 
 - [开源发布 PRD](1_prd/prd_feature_open-source-launch.md)
 - [一人项目示例设计](1_prd/example-design.md)
+- [Skill Quality Signals](best-practices/skill-quality-signals.md)
 - [架构说明](2_architecture/architecture.md)
 - [系统契约](specs/system_interfaces.md)
 

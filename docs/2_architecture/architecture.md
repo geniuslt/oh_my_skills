@@ -27,7 +27,7 @@
 
 ```mermaid
 graph TD
-    A[Source Assets Layer\nrules/ skills/ community/ templates/] --> B[Build & Install Layer\ninstall.ps1 install.sh scripts/ bin/]
+    A[Source Assets Layer\nrules/ skills/ templates/] --> B[Build & Install Layer\ninstall.ps1 install.sh scripts/ bin/]
     A --> C[Static Validation Layer\ntest.ps1 test.sh]
     A --> D[Skill Quality Eval Layer\nSkill-Creator Eval / benchmark / feedback]
     B --> E[Distribution Artifacts\nuser global dirs]
@@ -46,12 +46,11 @@ graph TD
 **目录**
 - `rules/`
 - `skills/`
-- `community/`
 - `templates/`
 
 **职责**
 - 保存仓库的原始内容资产
-- 定义全局规则、核心 Skill、社区 Skill 与模板骨架
+- 定义全局规则、正式 Skill 与模板骨架
 - 为安装、验证、发布层提供唯一可信输入
 
 **不负责**

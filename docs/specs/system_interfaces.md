@@ -18,7 +18,6 @@ oms:status: Draft
 **输入**
 - `rules/`
 - `skills/`
-- `community/`
 - `templates/`
 - 用户本机 `HOME` 目录中的目标工具路径
 
@@ -52,7 +51,7 @@ oms:status: Draft
 - `Static Validation`
 
 **输入**
-- `skills/` 与 `community/` 下的 Skill 目录
+- `skills/` 下的 Skill 目录
 - `SKILL.md`
 - `TEST_SCENARIOS.md`
 
