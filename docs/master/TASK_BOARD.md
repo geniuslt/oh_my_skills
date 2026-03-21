@@ -2,7 +2,7 @@
 
 > **用途:** 集中管理所有 Skill 开发任务，唯一真相源 (SSOT)
 > **维护者:** Orchestrator
-> **最后更新:** 2026-03-20
+> **最后更新:** 2026-03-21
 
 ---
 
@@ -74,10 +74,18 @@
 
 ---
 
-## Current Sprint: Phase 5 - 开源发布准备与首访闭环落地 🚀 IN PROGRESS
+## ~~Phase 5 - 开源发布准备与首访闭环落地~~ ✅ DONE — 2026-03-21
 
-> **目标:** 围绕公开开源的最小可发布基线，完成产品边界、技术契约、社区健康文件、README 首访闭环、示例、验证与 CI 的主线串联。
-> **策略:** 按 P0 关键路径推进：先完成 `T-023a` ~ `T-023d` 的架构与契约设计，再并行推进 PM、Skills Engineer、QA 的落地任务，最后补齐 P1 增强项。
+> **归档摘要:** 完成 20/20 个活跃任务 | 0 个阻塞 | 1 个 DEFERRED 移回 Backlog | 2026-03-21 归档
+> **遗留任务:** T-040（DEFERRED，移回 Backlog，待具备 PowerShell 的 Windows 环境后恢复）
+
+### 完成内容
+- 完成 `T-023a` ~ `T-023d` 的架构与契约设计，锁定 Gate A-E、系统契约、验证层级与 QA / CI / docs 的映射关系。
+- 完成社区健康文件、README 首访闭环、端到端示例、安装复现与阻塞修复，打通公开开源的最小可发布主链路。
+- 完成发布前 smoke checklist、基础 GitHub Actions CI、Roadmap / Changelog 入口与 docs 导航体系，补齐持续维护与递进阅读层。
+
+> **原 Sprint 目标:** 围绕公开开源的最小可发布基线，完成产品边界、技术契约、社区健康文件、README 首访闭环、示例、验证与 CI 的主线串联。
+> **原 Sprint 策略:** 按 P0 关键路径推进：先完成 `T-023a` ~ `T-023d` 的架构与契约设计，再并行推进 PM、Skills Engineer、QA 的落地任务，最后补齐 P1 增强项。
 > **启动日期:** 2026-03-18
 
 ### 关键决策
@@ -118,6 +126,13 @@
 
 ---
 
+## No Active Sprint
+
+> **状态:** 当前无活跃 Sprint
+> **说明:** Phase 5 已归档封存。下一阶段是否启动，待主理人确认新的迭代目标后再决定。
+
+---
+
 ## Completed Tasks
 
 | ID | Task | Owner | Completed | Notes |
@@ -147,6 +162,18 @@
 | T-025 | 落地 `LICENSE`、`SECURITY.md`、`CODE_OF_CONDUCT.md` | Skills Engineer | 2026-03-19 | 根目录补齐 `MIT License`、`SECURITY.md`、`CODE_OF_CONDUCT.md`，满足 `Gate A` 一级可发现要求 |
 | T-026 | 落地 `CONTRIBUTING.md`、Issue 模板、PR 模板 | Skills Engineer | 2026-03-19 | 补齐 `CONTRIBUTING.md`、Issue 模板、PR 模板，满足贡献入口与模板可发现要求 |
 | T-027 | 重构 README 首访闭环与核心叙事 | Skills Engineer | 2026-03-19 | 重构 `README.md` 首屏叙事，补齐 `License` / `Security` / `Contributing` / `Support` / `Example` 一级入口，并保留 `T-029` 示例挂点 |
+| T-028 | 设计「一人项目」端到端示例方案 | PM | 2026-03-19 | 新建 `example-design.md`，明确故事线、阶段映射与 T-029 Handoff |
+| T-029 | 落地端到端示例文档与配套内容 | Skills Engineer | 2026-03-20 | 新增 `reading-list-walkthrough.md` 并更新 README 示例入口 |
+| T-030 | 设计安装复现与 Quick Start 验证方案 | QA | 2026-03-20 | 新增安装与 Quick Start 验证方案文档 |
+| T-031 | 执行安装复现、Quick Start 验证并提交问题清单 | QA | 2026-03-20 | 完成 Unix-like / Windows 验证结论与问题清单沉淀 |
+| T-032 | 修复安装与首访路径中的阻塞问题 | Skills Engineer | 2026-03-20 | 修复 bash 3.2 兼容性，恢复 Unix-like 最短验证链路 |
+| T-033 | 补强多工具支持说明与推荐路径 | Skills Engineer | 2026-03-21 | README 多工具说明增强为“支持 + 推荐路径 + 场景判断” |
+| T-034 | 建立 docs 入口与学习路径导航 | PM | 2026-03-21 | 新建 docs 导航 IA，明确四类路径与 `T-035` handoff |
+| T-035 | 落地 docs 入口页与导航文档 | Skills Engineer | 2026-03-21 | 新增 `docs/index.md` 作为 docs 单一入口页 |
+| T-036 | 定义发布前验收标准与 smoke checklist | QA | 2026-03-20 | 新增发布前 smoke checklist 与验收标准文档 |
+| T-037 | 接入基础 CI 检查 | Skills Engineer | 2026-03-20 | 新增基础 GitHub Actions CI，固化 Linux 主链路并接入 non-blocking Windows runner |
+| T-038 | 规划 `Roadmap` / `Changelog` / `Release notes` 结构 | PM | 2026-03-20 | 新增版本叙事结构方案，明确 `T-039` handoff |
+| T-039 | 落地 `ROADMAP.md` / `CHANGELOG.md` 入口 | Skills Engineer | 2026-03-20 | 新增 `ROADMAP.md`、`CHANGELOG.md` 与 README 入口 |
 
 ---
 
@@ -165,6 +192,12 @@
 | T-012 | 新增 Skill: `database-design` | Skills Engineer | TODO | P1 | T-010 | 从 Phase 4 结转，待开源发布主线收敛后恢复 |
 | T-013 | 新增 Skill: `testing-strategy` | Skills Engineer | TODO | P2 | T-010 | 从 Phase 4 结转，待开源发布主线收敛后恢复 |
 | T-014 | 新增 Skill: `docker-deployment` | Skills Engineer | TODO | P2 | T-010 | 从 Phase 4 结转，待开源发布主线收敛后恢复 |
+
+### Phase 5 结转 Backlog
+
+| ID | Task | Owner | Status | Priority | Dependencies | Notes |
+|----|------|-------|--------|----------|--------------|-------|
+| T-040 | 在 Windows + PowerShell 环境补验安装与验证链路 | QA | DEFERRED | P0 | T-031, T-032, T-036 | 从 Phase 5 结转，待具备 PowerShell 的 Windows 环境后恢复执行 |
 
 ---
 
@@ -285,3 +318,6 @@
 - **[Skills Engineer → Orchestrator]** T-033 已验收交付 — README 多工具支持说明已补强为“支持 + 推荐路径 + 场景判断”，并保持首访主链路简洁
 - **[Orchestrator → Skills Engineer]** T-035 已分发：落地 `docs/index.md` 作为 docs 单一入口页，承接 IA 中的四类学习路径并保持与 README 首访层分工清晰
 - **[Skills Engineer → Orchestrator]** T-035 已验收交付 — 新增 `docs/index.md` 作为 docs 单一入口页，覆盖 `开始使用 / 深入理解 / 贡献 / 维护` 四条路径，并按 README 首访层分工保持轻量导航
+### 2026-03-21
+- **[Sprint 切换]** Phase 5 竣工（20/20 活跃任务完成），归档封存。当前暂不启动新迭代，等待主理人确认下一阶段范围。
+- **[DEFERRED 处置]** T-040 维持 `DEFERRED`，并移回 Backlog：待具备 PowerShell 的 Windows 环境后恢复执行
