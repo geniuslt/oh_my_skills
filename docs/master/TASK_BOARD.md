@@ -109,7 +109,7 @@
 | T-032 | 修复安装与首访路径中的阻塞问题 | Skills Engineer | DONE | P0 | T-031 | 文档 / 脚本修复 |
 | T-033 | 补强多工具支持说明与推荐路径 | Skills Engineer | DONE | P1 | T-027, T-023a | README 支持矩阵增强 |
 | T-034 | 建立 docs 入口与学习路径导航 | PM | DONE | P1 | T-027, T-029, T-023a | docs 信息架构说明，覆盖开始使用 / 深入理解 / 贡献 / 维护 |
-| T-035 | 落地 docs 入口页与导航文档 | Skills Engineer | TODO | P1 | T-034 | `docs/index` 或等价入口 |
+| T-035 | 落地 docs 入口页与导航文档 | Skills Engineer | DONE | P1 | T-034 | `docs/index` 或等价入口 |
 | T-036 | 定义发布前验收标准与 smoke checklist | QA | DONE | P1 | T-030, T-032, T-023c | 发布前验收清单 |
 | T-037 | 接入基础 CI 检查 | Skills Engineer | DONE | P1 | T-036 | CI 配置 |
 | T-038 | 规划 `Roadmap` / `Changelog` / `Release notes` 结构 | PM | DONE | P1 | T-023, T-023c | 版本叙事方案，明确后续增强与发布节奏 |
@@ -283,3 +283,5 @@
 - **[Orchestrator → PM]** T-034 已分发：规划 docs 入口与学习路径导航，为 `T-035` 提供可直接落地的信息架构 handoff
 - **[PM → Orchestrator]** T-034 已验收交付 — 新建 docs 入口与学习路径导航 IA，明确 `docs/index.md`、四类路径与 `T-035` 落地约束
 - **[Skills Engineer → Orchestrator]** T-033 已验收交付 — README 多工具支持说明已补强为“支持 + 推荐路径 + 场景判断”，并保持首访主链路简洁
+- **[Orchestrator → Skills Engineer]** T-035 已分发：落地 `docs/index.md` 作为 docs 单一入口页，承接 IA 中的四类学习路径并保持与 README 首访层分工清晰
+- **[Skills Engineer → Orchestrator]** T-035 已验收交付 — 新增 `docs/index.md` 作为 docs 单一入口页，覆盖 `开始使用 / 深入理解 / 贡献 / 维护` 四条路径，并按 README 首访层分工保持轻量导航

@@ -125,6 +125,7 @@
 2. [架构说明](docs/2_architecture/architecture.md)
 3. [系统契约](docs/specs/system_interfaces.md)
 4. [Community Skills 说明](community/README.md)
+5. [docs 入口与学习路径](docs/index.md)
 
 ## Skill 索引
 
