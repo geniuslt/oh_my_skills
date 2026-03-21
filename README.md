@@ -92,6 +92,15 @@
 
 ## Tool Support
 
+如果你还在选从哪个工具开始，可以先按使用习惯挑入口：
+
+- 编辑器里工作为主，优先看 `Cursor` 或 `GitHub Copilot`。
+- 终端里工作为主，优先看 `Claude Code` 或 `Gemini CLI`。
+- 想在仓库工作区里直接验证 `.agents/skills/` 的协作方式，可以看 `Antigravity`。
+- 已经在用 `Roo Code / Codex` 生态，就直接走对应的用户级 Skills 路径。
+
+如果你不确定，就先把 `Quick Start` 跑通，再回到这里按工具习惯选择；这些入口只是不同的接入面，不是互斥方案。
+
 | 工具 | 用户级 Skills 路径 | 状态 |
 |------|---|---|
 | **Claude Code** | `~/.claude/skills/` | ✅ |
@@ -100,6 +109,13 @@
 | **Gemini CLI** | `~/.gemini/skills/` | ✅ |
 | **Antigravity** | `.agents/skills/` | ✅ |
 | **Roo Code / Codex** | `~/.roo/skills/`, `~/.codex/` | ✅ |
+
+补充说明：
+
+- `Claude Code`、`Cursor`、`Copilot` 和 `Gemini CLI` 更适合把仓库 Skills 当成日常工作流的一部分来使用。
+- `Antigravity` 更适合在仓库工作区内验证 `skills/` 与 `.agents/` 这套分发约定。
+- `Roo Code / Codex` 更适合已经在对应生态里工作的用户，直接复用现有用户级目录。
+- 无论从哪个工具开始，最终都应回到仓库主路径 `Quick Start -> Example -> Support` 去理解完整体验。
 
 ## 推荐阅读
 
