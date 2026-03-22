@@ -61,13 +61,52 @@ get_workspace_dir() {
     printf '%s\n' "$parent_dir/${skill_name}-workspace"
 }
 
-detect_quality() {
+has_eval_spec() {
     local skill_dir="$1"
     local workspace_dir
     workspace_dir=$(get_workspace_dir "$skill_dir")
 
-    if [ -d "$skill_dir/evals" ] || [ -f "$workspace_dir/eval_assessment.md" ]; then
-        printf '%s\n' "Eval-Backed"
+    if [ -d "$skill_dir/evals" ] || [ -d "$workspace_dir/evals" ]; then
+        return 0
+    fi
+
+    return 1
+}
+
+find_verified_report() {
+    local skill_dir="$1"
+    local workspace_dir
+    workspace_dir=$(get_workspace_dir "$skill_dir")
+    local candidates=(
+        "$skill_dir/benchmark.md"
+        "$skill_dir/benchmark.json"
+        "$skill_dir/grading.json"
+        "$skill_dir/feedback.json"
+        "$skill_dir/timing.json"
+        "$workspace_dir/benchmark.md"
+        "$workspace_dir/benchmark.json"
+        "$workspace_dir/grading.json"
+        "$workspace_dir/feedback.json"
+        "$workspace_dir/timing.json"
+    )
+    local candidate
+
+    for candidate in "${candidates[@]}"; do
+        if [ -f "$candidate" ]; then
+            printf '%s\n' "$candidate"
+            return 0
+        fi
+    done
+
+    return 1
+}
+
+detect_quality() {
+    local skill_dir="$1"
+    if find_verified_report "$skill_dir" >/dev/null; then
+        printf '%s\n' "Eval-Verified"
+    elif has_eval_spec "$skill_dir"; then
+        printf '%s\n' "Eval-Ready"
     elif [ -f "$skill_dir/TEST_SCENARIOS.md" ]; then
         printf '%s\n' "Scenario-Tested"
     else
@@ -81,16 +120,23 @@ get_evidence_links() {
     local workspace_dir
     workspace_dir=$(get_workspace_dir "$skill_dir")
     local workspace_rel=${workspace_dir#"$WORKING_DIR/"}
+    local verified_report
+    verified_report=$(find_verified_report "$skill_dir" 2>/dev/null || true)
     local evidence=()
 
     if [ -f "$skill_dir/TEST_SCENARIOS.md" ]; then
-        evidence+=("[Tests]($rel_path/TEST_SCENARIOS.md)")
+        evidence+=("[Scenarios]($rel_path/TEST_SCENARIOS.md)")
     fi
     if [ -d "$skill_dir/evals" ]; then
-        evidence+=("[Evals]($rel_path/evals/)")
+        evidence+=("[Eval Spec]($rel_path/evals/)")
+    elif [ -d "$workspace_dir/evals" ]; then
+        evidence+=("[Eval Spec]($workspace_rel/evals/)")
     fi
     if [ -f "$workspace_dir/eval_assessment.md" ]; then
-        evidence+=("[Assessment]($workspace_rel/eval_assessment.md)")
+        evidence+=("[Review]($workspace_rel/eval_assessment.md)")
+    fi
+    if [ -n "$verified_report" ]; then
+        evidence+=("[Verified Report](${verified_report#"$WORKING_DIR/"})")
     fi
 
     if [ ${#evidence[@]} -eq 0 ]; then
@@ -130,15 +176,25 @@ build_quality_snapshot() {
     total_skills=$(find "$WORKING_DIR/skills" -name "SKILL.md" | grep -v "/\.system" | wc -l | tr -d ' ')
     local tests_count
     tests_count=$(find "$WORKING_DIR/skills" -name "TEST_SCENARIOS.md" | wc -l | tr -d ' ')
-    local eval_count
-    eval_count=$(
+    local eval_ready_count
+    eval_ready_count=$(
         {
             find "$WORKING_DIR/skills" -name "SKILL.md" | grep -v "/\.system" | sort | while read -r skill_md; do
                 local skill_dir
                 skill_dir=$(dirname "$skill_md")
-                local workspace_dir
-                workspace_dir=$(get_workspace_dir "$skill_dir")
-                if [ -d "$skill_dir/evals" ] || [ -f "$workspace_dir/eval_assessment.md" ]; then
+                if has_eval_spec "$skill_dir"; then
+                    echo "$skill_dir"
+                fi
+            done
+        } | sort -u | wc -l | tr -d ' '
+    )
+    local eval_verified_count
+    eval_verified_count=$(
+        {
+            find "$WORKING_DIR/skills" -name "SKILL.md" | grep -v "/\.system" | sort | while read -r skill_md; do
+                local skill_dir
+                skill_dir=$(dirname "$skill_md")
+                if find_verified_report "$skill_dir" >/dev/null; then
                     echo "$skill_dir"
                 fi
             done
@@ -146,17 +202,20 @@ build_quality_snapshot() {
     )
 
     local tests_percent=0
-    local eval_percent=0
+    local eval_ready_percent=0
+    local eval_verified_percent=0
     if [ "$total_skills" -gt 0 ]; then
         tests_percent=$((tests_count * 100 / total_skills))
-        eval_percent=$((eval_count * 100 / total_skills))
+        eval_ready_percent=$((eval_ready_count * 100 / total_skills))
+        eval_verified_percent=$((eval_verified_count * 100 / total_skills))
     fi
 
     cat <<EOF
 - Total Skills: \`$total_skills\`
 - Scenario-Tested: \`$tests_count / $total_skills\` (\`$tests_percent%\`)
-- Eval-Backed: \`$eval_count / $total_skills\` (\`$eval_percent%\`)
-- Smoke Signals: [CI Workflow](.github/workflows/ci.yml) · [Validation Report](docs/testing/install-quickstart-validation-report.md)
+- Eval-Ready: \`$eval_ready_count / $total_skills\` (\`$eval_ready_percent%\`)
+- Eval-Verified: \`$eval_verified_count / $total_skills\` (\`$eval_verified_percent%\`)
+- Smoke Signals: [CI Workflow](.github/workflows/ci.yml)
 EOF
 }
 

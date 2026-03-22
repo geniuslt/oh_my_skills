@@ -42,9 +42,9 @@
 
 ## Why Trust This Repo
 
-- 设计方法参考 Anthropic 官方关于 prompt engineering、XML tags、examples、evaluations 和 Claude memory 的公开文档。
-- 质量信号按 `Structured`、`Scenario-Tested`、`Eval-Backed` 三层公开呈现。
-- 不宣称 Anthropic 官方背书；更准确的表述是：`aligned with Anthropic best-practice workflow`。
+- Skill 设计参考 Anthropic 公开最佳实践，尤其是 prompt engineering、XML tags、examples、evaluations 和 Claude memory 相关文档。
+- 质量信号按 `Structured`、`Scenario-Tested`、`Eval-Ready`、`Eval-Verified` 四层公开呈现。
+- 真实跑过的验证结果和人工评审会明确区分，不把“准备好评估”误写成“已经验证完成”。
 
 更完整说明见 [Skill Quality Signals](docs/best-practices/skill-quality-signals.md)。
 
@@ -54,7 +54,8 @@
 
 - Total Skills: `19`
 - Scenario-Tested: `4 / 19` (`21%`)
-- Eval-Backed: `3 / 19` (`15%`)
+- Eval-Ready: `3 / 19` (`15%`)
+- Eval-Verified: `0 / 19` (`0%`)
 - Smoke Signals: [CI Workflow](.github/workflows/ci.yml)
 
 <!-- QUALITY_SNAPSHOT_END -->
@@ -64,10 +65,10 @@
 如果你想先感受仓库里“有证据支撑”的 skill 长什么样，可以先看这几个样板：
 
 - [Prompt Engineering](skills/dev-practices/prompt-engineering/SKILL.md): 带 `TEST_SCENARIOS.md` 的通用方法型 skill。
-- [Unity Development](skills/tech-stacks/unity-development/SKILL.md): 同时具备 `TEST_SCENARIOS.md` 与 `evals/` 的技术栈 skill。
+- [Unity Development](skills/tech-stacks/unity-development/SKILL.md): 同时具备 `TEST_SCENARIOS.md` 与 `Eval Spec` 的技术栈 skill。
 - [Vue Element Plus](skills/tech-stacks/vue-element-plus/SKILL.md): 场景化 UI 技术栈 skill，附带测试场景。
 - [Supabase Patterns](skills/tech-stacks/supabase-patterns/SKILL.md): 面向后端 / 数据层的技术栈 skill，附带测试场景。
-- [Discovery Architecture](skills/agile-management/discovery-architecture/SKILL.md): 已有 `eval_assessment.md` 工件的流程型 skill。
+- [Discovery Architecture](skills/agile-management/discovery-architecture/SKILL.md): 已有 `Eval Spec` 与人工 `Review` 工件的流程型 skill。
 
 ## Example
 
@@ -108,7 +109,7 @@
 
 | 技能名称 | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-discovery-architecture（敲定技术架构）](skills/agile-management/discovery-architecture/SKILL.md) | `ZH` | `Eval-Backed` | [Assessment](skills/agile-management/discovery-architecture-workspace/eval_assessment.md) |
+| [oms-discovery-architecture（敲定技术架构）](skills/agile-management/discovery-architecture/SKILL.md) | `ZH` | `Eval-Ready` | [Eval Spec](skills/agile-management/discovery-architecture-workspace/evals/) · [Review](skills/agile-management/discovery-architecture-workspace/eval_assessment.md) |
 | [oms-discovery-blueprint（敲定产品蓝图）](skills/agile-management/discovery-blueprint/SKILL.md) | `ZH` | `Structured` | - |
 | [oms-discovery-conceive（构思发想）](skills/agile-management/discovery-conceive/SKILL.md) | `ZH` | `Structured` | - |
 | [oms-orch-dispatch（任务分发）](skills/agile-management/orch-dispatch/SKILL.md) | `ZH` | `Structured` | - |
@@ -122,14 +123,14 @@
 | :--- | :--- | :--- | :--- |
 | [oms-coding-standards（编码规范）](skills/dev-practices/coding-standards/SKILL.md) | `ZH` | `Structured` | - |
 | [oms-git-workflow（Git 版本管理）](skills/dev-practices/git-workflow/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-prompt-engineering（提示词工程）](skills/dev-practices/prompt-engineering/SKILL.md) | `ZH` | `Scenario-Tested` | [Tests](skills/dev-practices/prompt-engineering/TEST_SCENARIOS.md) |
+| [oms-prompt-engineering（提示词工程）](skills/dev-practices/prompt-engineering/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](skills/dev-practices/prompt-engineering/TEST_SCENARIOS.md) |
 | [oms-session-handoff（会话交接）](skills/dev-practices/session-handoff/SKILL.md) | `ZH` | `Structured` | - |
 
 ### Scaffold
 
 | 技能名称 | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-scaffold-add-role（按需添加角色）](skills/scaffold/add-role/SKILL.md) | `ZH` | `Eval-Backed` | [Assessment](skills/scaffold/add-role-workspace/eval_assessment.md) |
+| [oms-scaffold-add-role（按需添加角色）](skills/scaffold/add-role/SKILL.md) | `ZH` | `Eval-Ready` | [Eval Spec](skills/scaffold/add-role-workspace/evals/) · [Review](skills/scaffold/add-role-workspace/eval_assessment.md) |
 | [oms-init-agent-project（初始化项目脚手架）](skills/scaffold/init-agent-project/SKILL.md) | `ZH` | `Structured` | - |
 
 ### Tech Stacks
@@ -139,8 +140,8 @@
 | [flutter-development](skills/tech-stacks/flutter-development/SKILL.md) | `ZH` | `Structured` | - |
 | [ios-development](skills/tech-stacks/ios-development/SKILL.md) | `ZH` | `Structured` | - |
 | [miniprogram-development](skills/tech-stacks/miniprogram-development/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-supabase-patterns（Supabase 全栈最佳实践）](skills/tech-stacks/supabase-patterns/SKILL.md) | `ZH` | `Scenario-Tested` | [Tests](skills/tech-stacks/supabase-patterns/TEST_SCENARIOS.md) |
-| [unity-development](skills/tech-stacks/unity-development/SKILL.md) | `ZH` | `Eval-Backed` | [Tests](skills/tech-stacks/unity-development/TEST_SCENARIOS.md) · [Evals](skills/tech-stacks/unity-development/evals/) |
-| [oms-vue-element-plus（Vue 3 + Element Plus 最佳实践）](skills/tech-stacks/vue-element-plus/SKILL.md) | `ZH` | `Scenario-Tested` | [Tests](skills/tech-stacks/vue-element-plus/TEST_SCENARIOS.md) |
+| [oms-supabase-patterns（Supabase 全栈最佳实践）](skills/tech-stacks/supabase-patterns/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](skills/tech-stacks/supabase-patterns/TEST_SCENARIOS.md) |
+| [unity-development](skills/tech-stacks/unity-development/SKILL.md) | `ZH` | `Eval-Ready` | [Scenarios](skills/tech-stacks/unity-development/TEST_SCENARIOS.md) · [Eval Spec](skills/tech-stacks/unity-development/evals/) |
+| [oms-vue-element-plus（Vue 3 + Element Plus 最佳实践）](skills/tech-stacks/vue-element-plus/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](skills/tech-stacks/vue-element-plus/TEST_SCENARIOS.md) |
 
 <!-- SKILLS_INDEX_END -->

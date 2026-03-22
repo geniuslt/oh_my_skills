@@ -19,6 +19,40 @@ function Get-WorkspaceAssessmentPath($skillDir) {
     return Join-Path $workspaceDir "eval_assessment.md"
 }
 
+function Get-WorkspaceDir($skillDir) {
+    $workspaceName = "$($skillDir.Name)-workspace"
+    return Join-Path $skillDir.Parent.FullName $workspaceName
+}
+
+function Test-HasEvalSpec($skillDir) {
+    $workspaceDir = Get-WorkspaceDir $skillDir
+    return (Test-Path (Join-Path $skillDir.FullName "evals")) -or (Test-Path (Join-Path $workspaceDir "evals"))
+}
+
+function Get-VerifiedReportPath($skillDir) {
+    $workspaceDir = Get-WorkspaceDir $skillDir
+    $candidates = @(
+        (Join-Path $skillDir.FullName "benchmark.md"),
+        (Join-Path $skillDir.FullName "benchmark.json"),
+        (Join-Path $skillDir.FullName "grading.json"),
+        (Join-Path $skillDir.FullName "feedback.json"),
+        (Join-Path $skillDir.FullName "timing.json"),
+        (Join-Path $workspaceDir "benchmark.md"),
+        (Join-Path $workspaceDir "benchmark.json"),
+        (Join-Path $workspaceDir "grading.json"),
+        (Join-Path $workspaceDir "feedback.json"),
+        (Join-Path $workspaceDir "timing.json")
+    )
+
+    foreach ($candidate in $candidates) {
+        if (Test-Path $candidate) {
+            return $candidate
+        }
+    }
+
+    return $null
+}
+
 function Get-Language($content) {
     if ($content -match '(?m)(English Summary|^##\s+English|^##\s+中文|Bilingual|双语)') {
         return "Bilingual"
@@ -30,11 +64,12 @@ function Get-Language($content) {
 }
 
 function Get-Quality($skillDir) {
-    $evalsDir = Join-Path $skillDir.FullName "evals"
-    $assessmentPath = Get-WorkspaceAssessmentPath $skillDir
-
-    if ((Test-Path $evalsDir) -or (Test-Path $assessmentPath)) {
-        return "Eval-Backed"
+    $verifiedReport = Get-VerifiedReportPath $skillDir
+    if ($verifiedReport) {
+        return "Eval-Verified"
+    }
+    if (Test-HasEvalSpec $skillDir) {
+        return "Eval-Ready"
     }
     if (Test-Path (Join-Path $skillDir.FullName "TEST_SCENARIOS.md")) {
         return "Scenario-Tested"
@@ -46,18 +81,31 @@ function Get-Evidence($skillDir, $relPath) {
     $evidence = @()
     $testsPath = Join-Path $skillDir.FullName "TEST_SCENARIOS.md"
     if (Test-Path $testsPath) {
-        $evidence += "[Tests]($relPath/TEST_SCENARIOS.md)"
+        $evidence += "[Scenarios]($relPath/TEST_SCENARIOS.md)"
     }
 
     $evalsDir = Join-Path $skillDir.FullName "evals"
     if (Test-Path $evalsDir) {
-        $evidence += "[Evals]($relPath/evals/)"
+        $evidence += "[Eval Spec]($relPath/evals/)"
+    } else {
+        $workspaceDir = Get-WorkspaceDir $skillDir
+        $workspaceEvals = Join-Path $workspaceDir "evals"
+        if (Test-Path $workspaceEvals) {
+            $workspaceEvalsRel = $workspaceEvals.Substring($WorkingDir.Length + 1) -replace '\\', '/'
+            $evidence += "[Eval Spec]($workspaceEvalsRel/)"
+        }
     }
 
     $assessmentPath = Get-WorkspaceAssessmentPath $skillDir
     if (Test-Path $assessmentPath) {
         $assessmentRel = $assessmentPath.Substring($WorkingDir.Length + 1) -replace '\\', '/'
-        $evidence += "[Assessment]($assessmentRel)"
+        $evidence += "[Review]($assessmentRel)"
+    }
+
+    $verifiedReport = Get-VerifiedReportPath $skillDir
+    if ($verifiedReport) {
+        $verifiedRel = $verifiedReport.Substring($WorkingDir.Length + 1) -replace '\\', '/'
+        $evidence += "[Verified Report]($verifiedRel)"
     }
 
     if ($evidence.Count -eq 0) {
@@ -131,15 +179,18 @@ function Get-QualitySnapshot() {
         $skillRoot = Join-Path $WorkingDir $_.Path
         Test-Path (Join-Path $skillRoot "TEST_SCENARIOS.md")
     }).Count
-    $evalCount = ($skills | Where-Object { $_.Quality -eq "Eval-Backed" }).Count
+    $evalReadyCount = ($skills | Where-Object { $_.Quality -eq "Eval-Ready" -or $_.Quality -eq "Eval-Verified" }).Count
+    $evalVerifiedCount = ($skills | Where-Object { $_.Quality -eq "Eval-Verified" }).Count
     $scenarioRate = if ($total -gt 0) { [math]::Floor(($scenarioCount * 100) / $total) } else { 0 }
-    $evalRate = if ($total -gt 0) { [math]::Floor(($evalCount * 100) / $total) } else { 0 }
+    $evalReadyRate = if ($total -gt 0) { [math]::Floor(($evalReadyCount * 100) / $total) } else { 0 }
+    $evalVerifiedRate = if ($total -gt 0) { [math]::Floor(($evalVerifiedCount * 100) / $total) } else { 0 }
 
     return @(
         "- Total Skills: ``$total``"
         "- Scenario-Tested: ``$scenarioCount / $total`` (``$scenarioRate%``)"
-        "- Eval-Backed: ``$evalCount / $total`` (``$evalRate%``)"
-        "- Smoke Signals: [CI Workflow](.github/workflows/ci.yml) · [Validation Report](docs/testing/install-quickstart-validation-report.md)"
+        "- Eval-Ready: ``$evalReadyCount / $total`` (``$evalReadyRate%``)"
+        "- Eval-Verified: ``$evalVerifiedCount / $total`` (``$evalVerifiedRate%``)"
+        "- Smoke Signals: [CI Workflow](.github/workflows/ci.yml)"
     ) -join "`n"
 }
 
