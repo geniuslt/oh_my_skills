@@ -116,7 +116,6 @@ function Get-SkillList($dir) {
             Title    = Escape-TableText $title
             Category = $category
             Path     = $relPath
-            Desc     = Escape-TableText $description
             Language = Get-Language $content
             Quality  = Get-Quality $_.Directory
             Evidence = Get-Evidence $_.Directory $relPath
@@ -164,12 +163,12 @@ foreach ($group in $groupedSkills) {
 
     $markdown += "### $prettyCategory"
     $markdown += ""
-    $markdown += "| 技能名称 | 目录 | Language | Quality | Evidence | 描述 |"
-    $markdown += "| :--- | :--- | :--- | :--- | :--- | :--- |"
+    $markdown += "| 技能名称 | Language | Quality | Evidence |"
+    $markdown += "| :--- | :--- | :--- | :--- |"
     
     $sortedItems = $group.Group | Sort-Object Title
     foreach ($skill in $sortedItems) {
-        $markdown += "| [$($skill.Title)]($($skill.Path)/SKILL.md) | ``$($skill.Path)`` | ``$($skill.Language)`` | ``$($skill.Quality)`` | $($skill.Evidence) | $($skill.Desc) |"
+        $markdown += "| [$($skill.Title)]($($skill.Path)/SKILL.md) | ``$($skill.Language)`` | ``$($skill.Quality)`` | $($skill.Evidence) |"
     }
     $markdown += ""
 }

@@ -1,35 +1,31 @@
 # Docs Index
 
-`docs/` 是仓库的递进理解层。这里不重复 README 的首访叙事，只负责告诉你下一步该看哪里。
+`docs/` 只保留适合公开阅读的入口说明。首次访问请优先看 [README](../README.md)。
 
-如果你已经看过 [README](../README.md)，可以按下面四条路径继续：
+如果你已经看过 [README](../README.md)，建议按下面的顺序继续：
 
 ## 开始使用
 
-适合想先把仓库跑起来、确认主链路是否可复现的人。
+适合想先判断仓库怎么用的人。
 
 推荐阅读：
 
 - [README](../README.md)
 - [示例主文档](examples/reading-list-walkthrough.md)
-- [安装与 Quick Start 验证方案](testing/install-quickstart-validation-plan.md)
-- [安装与 Quick Start 验证报告](testing/install-quickstart-validation-report.md)
+- [Skill Quality Signals](best-practices/skill-quality-signals.md)
 
-下一步：先把 `Quick Start` 跑通，再回来看 Example。
+下一步：先走 `Quick Start`，再看 Example。
 
-## 深入理解
+## 示例与质量
 
-适合已经知道仓库在做什么，想继续理解设计边界和系统组织的人。
+适合已经知道仓库定位，想进一步判断方法和质量呈现的人。
 
 推荐阅读：
 
-- [开源发布 PRD](1_prd/prd_feature_open-source-launch.md)
-- [一人项目示例设计](1_prd/example-design.md)
+- [示例主文档](examples/reading-list-walkthrough.md)
 - [Skill Quality Signals](best-practices/skill-quality-signals.md)
-- [架构说明](2_architecture/architecture.md)
-- [系统契约](specs/system_interfaces.md)
 
-下一步：如果你关心“为什么这样拆”，先看 PRD，再看架构和契约。
+下一步：如果你更关心可信度，先看质量信号；如果更关心体验，先看 Example。
 
 ## 贡献
 
@@ -44,24 +40,19 @@
 
 下一步：如果你准备参与协作，先按 Contributing 走一遍，再提交 Issue 或 PR。
 
-## 维护
+## 项目状态
 
-适合想判断项目是否持续推进，或者想了解近期变化和发布节奏的人。
+适合想了解仓库是否持续维护的人。
 
 推荐阅读：
 
 - [Roadmap](../ROADMAP.md)
 - [Changelog](../CHANGELOG.md)
-- [发布前 smoke checklist](testing/release-smoke-checklist.md)
-- [发布前验收标准](testing/release-acceptance-criteria.md)
 
 下一步：如果你想看项目接下来往哪走，先看 Roadmap，再看 Changelog。
 
-## 关系说明
+## Maintainer Notes
 
-- `README` 负责首访第一层。
-- `docs/index.md` 负责 docs 的导航层。
-- `Example` 负责方法论 walkthrough。
-- `Roadmap`、`Changelog` 和 `Contributing` 负责维护与协作入口。
+像 `PRD`、架构草稿、系统契约、任务看板、研究记录、验收过程这类内容，主要服务于仓库维护和迭代，不建议把它们当作首次阅读路径。
 
-如果你不确定从哪开始，默认先看 `开始使用`。
+如果你只是第一次来到这个仓库，停在 `README -> Quick Start -> Example -> Contributing` 这条路径就够了。

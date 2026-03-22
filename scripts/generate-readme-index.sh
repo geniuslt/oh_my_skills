@@ -112,11 +112,8 @@ get_table_rows() {
     find "$target_dir" -name "SKILL.md" | grep -v "/\.system" | sort | while read -r skill_md; do
         local skill_dir
         skill_dir=$(dirname "$skill_md")
-        local rel_path=${skill_dir#"$WORKING_DIR/"}
         local title
         title=$(escape_table_text "$(get_title "$skill_md")")
-        local desc
-        desc=$(get_description "$skill_md")
         local language
         language=$(detect_language "$skill_md")
         local quality
@@ -124,7 +121,7 @@ get_table_rows() {
         local evidence
         evidence=$(get_evidence_links "$skill_dir")
 
-        echo "| [$title]($rel_path/SKILL.md) | \`$rel_path\` | \`$language\` | \`$quality\` | $evidence | $desc |"
+        echo "| [$title](${skill_dir#"$WORKING_DIR/"}/SKILL.md) | \`$language\` | \`$quality\` | $evidence |"
     done
 }
 
@@ -215,7 +212,7 @@ if [ -d "$WORKING_DIR/skills" ]; then
         if find "$cat_dir" -name "SKILL.md" | grep -q .; then
             pretty_cat=$(get_pretty_category "$cat_name")
             INDEX_CONTENT+=$'### '"$pretty_cat"$'\n\n'
-            INDEX_CONTENT+=$'| 技能名称 | 目录 | Language | Quality | Evidence | 描述 |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n'
+            INDEX_CONTENT+=$'| 技能名称 | Language | Quality | Evidence |\n| :--- | :--- | :--- | :--- |\n'
             INDEX_CONTENT+=$(get_table_rows "$cat_dir")
             INDEX_CONTENT+=$'\n\n'
         fi
