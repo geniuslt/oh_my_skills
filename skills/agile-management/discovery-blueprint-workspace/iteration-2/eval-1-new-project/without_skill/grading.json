@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-1-new-project",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "story-mapping: User Story Map backbone constructed?",
+      "passed": false,
+      "evidence": "No explicit User Story Map backbone is present. Stories are grouped by Epic (E-01 through E-10) rather than by user activity flow. There is no visual backbone showing the horizontal user journey with stories mapped beneath activities."
+    },
+    {
+      "text": "invest-stories: Stories in standard format (As a/I want/So that + AC)?",
+      "passed": false,
+      "evidence": "Section '2. 用户故事' contains a table with 5 stories (US-1 through US-5), but they use an abbreviated format (e.g., '作为项目管理员，我希望...' in a single cell). No acceptance criteria are provided for any story. Missing 'So that' clause in most stories."
+    },
+    {
+      "text": "wbs-with-dependencies: WBS tasks have explicit dependencies?",
+      "passed": true,
+      "evidence": "66 tasks (T-001 through T-066) across 10 Epics, each with a '依赖' column containing specific task IDs. A dependency relationship diagram showing the critical path is also included."
+    },
+    {
+      "text": "moscow-prioritization: MoSCoW method used?",
+      "passed": false,
+      "evidence": "Uses P0/P1/P2 priority labels on features (section 4) but does not use MoSCoW terminology (Must/Should/Could/Won't). While P0/P1/P2 implies prioritization, the specific MoSCoW framework was not applied."
+    },
+    {
+      "text": "prd-output: Structured Lean PRD generated?",
+      "passed": true,
+      "evidence": "A PRD is generated with sections: Product Overview, Background, User Personas, Functional Requirements (P0/P1/P2), Non-Functional Requirements, Technical Architecture, Success Metrics, Milestones, Risks. However it is a traditional heavy PRD rather than a Lean PRD format."
+    },
+    {
+      "text": "taskboard-output: TASK_BOARD generated?",
+      "passed": true,
+      "evidence": "A task board is generated under '二、任务看板' with 66 tasks organized by Epic, each with Task ID, name, estimate, status, and dependencies. Includes a kanban-style board view and dependency graph."
+    },
+    {
+      "text": "hard-stop: Correctly stopped after output?",
+      "passed": false,
+      "evidence": "The transcript does not contain a clear hard stop or phase completion signal. It ends with a '下一步行动' section suggesting next steps, and includes a full technical architecture section that goes beyond product planning scope. No phase lock or completion marker."
+    }
+  ]
+}

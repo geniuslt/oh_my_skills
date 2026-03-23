@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "skill_name": "discovery-conceive",
+    "skill_path": "/Users/litao/Code/07_tools/oh_my_skills/skills/agile-management/discovery-conceive",
+    "executor_model": "claude-opus-4-6",
+    "analyzer_model": "claude-opus-4-6",
+    "timestamp": "2026-03-23T01:49:06Z",
+    "evals_run": ["fuzzy-idea", "feature-request", "tech-driven"],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_name": "fuzzy-idea",
+      "configuration": "with_skill",
+      "total_tokens": 42742,
+      "duration_seconds": 664.9,
+      "tool_uses": 17,
+      "pass_rate": null
+    },
+    {
+      "eval_name": "fuzzy-idea",
+      "configuration": "without_skill",
+      "total_tokens": 14921,
+      "duration_seconds": 469.9,
+      "tool_uses": 7,
+      "pass_rate": null
+    },
+    {
+      "eval_name": "feature-request",
+      "configuration": "with_skill",
+      "total_tokens": 24845,
+      "duration_seconds": 112.0,
+      "tool_uses": 10,
+      "pass_rate": null
+    },
+    {
+      "eval_name": "feature-request",
+      "configuration": "without_skill",
+      "total_tokens": 14743,
+      "duration_seconds": 120.8,
+      "tool_uses": 9,
+      "pass_rate": null
+    },
+    {
+      "eval_name": "tech-driven",
+      "configuration": "with_skill",
+      "total_tokens": 26133,
+      "duration_seconds": 403.5,
+      "tool_uses": 12,
+      "pass_rate": null
+    },
+    {
+      "eval_name": "tech-driven",
+      "configuration": "without_skill",
+      "total_tokens": 14842,
+      "duration_seconds": 125.6,
+      "tool_uses": 3,
+      "pass_rate": null
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "mean_tokens": 31240,
+      "stddev_tokens": 9783,
+      "mean_duration_seconds": 393.5
+    },
+    "without_skill": {
+      "mean_tokens": 14835,
+      "stddev_tokens": 89,
+      "mean_duration_seconds": 238.8
+    },
+    "delta": {
+      "tokens": "+16405 (+110.6%)",
+      "time_seconds": "+154.7s (+64.8%)",
+      "pass_rate": "N/A (no grading)"
+    }
+  },
+  "notes": [
+    "with_skill 额外消耗的 token 主要来自: (1) 读取 4 个文件 (SKILL.md + jtbd-interview-guide.md + pr-faq-template.md + researcher.md), (2) JTBD 5 维度结构化访谈产生更长输出, (3) 权限拒绝循环导致双方都有膨胀但 with_skill 更多",
+    "eval-1 (fuzzy-idea) with_skill 耗时最长 (665s, 42742 tokens)，因为它完整执行了 JTBD 5 维度探索 + JTBD 总结 + Forces Diagram",
+    "without_skill 的 token 消耗非常稳定 (~14800)，说明没有 skill 时 Claude 的默认行为一致",
+    "注意：权限拒绝循环 (Bash/Write denied) 让所有运行的 token 和时间都有不同程度的膨胀，实际差距可能略小"
+  ]
+}

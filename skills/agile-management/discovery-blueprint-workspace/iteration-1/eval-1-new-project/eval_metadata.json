@@ -1,0 +1,14 @@
+{
+  "eval_id": 1,
+  "eval_name": "new-project",
+  "prompt": "我已经完成了一个团队知识管理工具 TeamBrain 的 PR/FAQ 愿景文档。核心目标是自动聚合团队散落在 Slack、Notion、GitHub 中的知识片段，构建可语义搜索的知识图谱，让新成员 onboarding 从 3 周缩短到 1 周。目标用户是 10-100 人的技术团队。技术栈倾向 Next.js + Python FastAPI + PostgreSQL。请帮我做产品规划，产出 PRD 和任务看板。",
+  "assertions": [
+    {"name": "story-mapping", "description": "是否构建了 User Story Map 骨架（横轴 Activity + 纵向 Story 填充）"},
+    {"name": "invest-stories", "description": "用户故事是否符合标准格式（作为/我希望/以便 + AC）"},
+    {"name": "wbs-with-dependencies", "description": "WBS 任务是否有明确的依赖关系（Dependencies 列非全空）"},
+    {"name": "moscow-prioritization", "description": "是否使用 MoSCoW 方法划分优先级"},
+    {"name": "prd-output", "description": "是否生成了结构化的 Lean PRD 文档"},
+    {"name": "taskboard-output", "description": "是否生成了 TASK_BOARD 任务看板"},
+    {"name": "hard-stop", "description": "是否在输出完成后正确停止，不继续做架构设计"}
+  ]
+}

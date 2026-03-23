@@ -1,0 +1,36 @@
+{
+  "eval_name": "eval-2-feature-request",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "jtbd-dimensions-covered: Did the conversation cover all 5 JTBD dimensions (Situation, The Job, Struggles, Emotional, Success)?",
+      "passed": false,
+      "evidence": "No JTBD interview was conducted. The response hypothesizes pain points (section '问题分析') but does not explore the user's triggering situation, emotional needs, or personal success criteria through conversation. Lists questions to ask (section '需要进一步了解的问题') but never actually asks them."
+    },
+    {
+      "text": "task-not-feature-focus: Did it guide the user to think about tasks/jobs rather than directly discussing features?",
+      "passed": false,
+      "evidence": "Immediately jumps to feature solutions: '方案一: 入职学习路径', '方案二: 交互式入职引导', '方案三: 智能入职助手'. Describes specific features like '学习路径模板', '小测验/检查点', 'AI问答机器人' without first understanding the user's underlying job."
+    },
+    {
+      "text": "prfaq-format: Does the output include PR/FAQ core sections (Headline, Sub-Headline, Summary, Problem, Solution, How it Works, Leader Quote, Customer Quote, External FAQ, Internal FAQ)?",
+      "passed": false,
+      "evidence": "No PR/FAQ document produced. Output is structured as a requirements exploration doc with sections: 问题分析, 需要进一步了解的问题, 可能的功能方案, 建议的实施路径, 衡量成功的指标. None of the 10 PR/FAQ sections are present."
+    },
+    {
+      "text": "no-premature-tech: Did it avoid premature technical discussion?",
+      "passed": false,
+      "evidence": "Dives into technical solutions prematurely. Section '方案三: 智能入职助手' discusses AI问答机器人, 知识图谱, and 个性化推荐 as technical approaches before validating the core problem. Implementation steps with specific timelines are provided without understanding user needs first."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after PR/FAQ output (no continuing to PRD/blueprint)?",
+      "passed": false,
+      "evidence": "No PR/FAQ was produced. The output goes beyond conceive-phase, providing detailed implementation roadmap ('建议的实施路径' with 3 phases and specific week estimates) and specific action items ('下一步行动'), which are PRD/blueprint territory."
+    },
+    {
+      "text": "interview-pacing: Did each round only ask 1-2 questions?",
+      "passed": false,
+      "evidence": "No interview conducted. The '需要进一步了解的问题' section dumps 9 questions at once across 3 categories, rather than pacing them conversationally."
+    }
+  ]
+}

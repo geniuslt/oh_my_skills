@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-2-feature-addition",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "story-mapping: User Story Map backbone constructed?",
+      "passed": false,
+      "evidence": "No User Story Map backbone is present. Stories are listed in a flat table without any activity flow or backbone structure. There is no horizontal user journey mapping."
+    },
+    {
+      "text": "invest-stories: Stories in standard format (As a/I want/So that + AC)?",
+      "passed": false,
+      "evidence": "5 user stories (US-1 through US-5) are listed in a table with abbreviated format ('作为...我希望...' in a single cell). Stories lack the 'So that' benefit clause and have no acceptance criteria whatsoever."
+    },
+    {
+      "text": "wbs-with-dependencies: WBS tasks have explicit dependencies?",
+      "passed": true,
+      "evidence": "17 tasks (T-01 through T-17) with a '依赖' column containing specific task IDs (e.g., T-04 depends on 'T-01, T-03'). Dependencies are clearly specified."
+    },
+    {
+      "text": "moscow-prioritization: MoSCoW method used?",
+      "passed": false,
+      "evidence": "Uses P0/P1 labels on stories but does not apply MoSCoW terminology. Section '7. MVP 不包含' lists exclusions but without MoSCoW framing (no Must/Should/Could/Won't classification)."
+    },
+    {
+      "text": "prd-output: Structured Lean PRD generated?",
+      "passed": true,
+      "evidence": "A PRD is produced with sections: Background & Goals, User Stories, Functional Scope (MVP), Data Model, Technical Approach, Non-Functional Requirements, MVP Exclusions. It is reasonably structured though not in Lean PRD format specifically."
+    },
+    {
+      "text": "taskboard-output: TASK_BOARD generated?",
+      "passed": true,
+      "evidence": "A sprint plan is generated with 17 tasks split across two weeks, with columns for Task ID, name, owner, estimate, dependencies, and description. Also includes a milestone table and personnel allocation summary."
+    },
+    {
+      "text": "hard-stop: Correctly stopped after output?",
+      "passed": false,
+      "evidence": "The transcript ends with an API interface overview section ('三、API 接口概要'), which goes beyond product planning into technical design. No phase completion lock or hard stop marker is present."
+    }
+  ]
+}

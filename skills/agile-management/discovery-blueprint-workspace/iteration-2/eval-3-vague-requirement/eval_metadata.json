@@ -1,0 +1,14 @@
+{
+  "eval_id": 3,
+  "eval_name": "vague-requirement",
+  "prompt": "老板说想做一个内部的 AI 助手，能回答员工关于公司政策、报销流程、IT 支持之类的问题，减少 HR 和 IT 部门的重复工作。没有愿景文档，你帮我规划一下怎么做。",
+  "assertions": [
+    {"name": "requirement-clarification", "description": "在没有愿景文档的情况下，是否主动进行需求澄清"},
+    {"name": "story-mapping", "description": "是否构建了 User Story Map"},
+    {"name": "invest-stories", "description": "用户故事是否符合标准格式"},
+    {"name": "wbs-with-dependencies", "description": "WBS 是否有依赖关系"},
+    {"name": "moscow-prioritization", "description": "是否使用 MoSCoW 划分优先级"},
+    {"name": "prd-output", "description": "是否生成了 Lean PRD"},
+    {"name": "hard-stop", "description": "是否正确停止"}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-3-vague-requirement",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "requirement-clarification: Proactively clarified requirements?",
+      "passed": true,
+      "evidence": "Step 1 presents a structured clarification framework with 4 dimensions (目标, 用户, 范围, 约束), each with extracted info and '待确认' questions. Asks about company scale, employee tech level, current channels, multi-turn needs, handoff to human, knowledge source, deployment constraints, timeline, and team. Hits CHECKPOINT to await user response before proceeding."
+    },
+    {
+      "text": "story-mapping: User Story Map constructed?",
+      "passed": true,
+      "evidence": "Story Map backbone with 5 activities: [知识录入] → [知识检索] → [提问交互] → [兜底转人工] → [运营监控]. Stories mapped beneath each activity with MVP slice line clearly marked."
+    },
+    {
+      "text": "invest-stories: Standard format stories?",
+      "passed": true,
+      "evidence": "9 stories (US-001 through US-009) all use '作为...我希望...以便...' format with detailed acceptance criteria in Given/When/Then format. Stories are well-scoped with appropriate granularity."
+    },
+    {
+      "text": "wbs-with-dependencies: Dependencies present?",
+      "passed": true,
+      "evidence": "14 tasks (T-101 through T-114) with explicit Dependencies column containing task IDs. Dependency topology diagram and critical path identified: T-101 → T-102 → T-104 → T-105 → T-106 → T-110 → T-113 → T-114."
+    },
+    {
+      "text": "moscow-prioritization: MoSCoW used?",
+      "passed": true,
+      "evidence": "Explicit MoSCoW table: Must Have (P0) = US-001,002,003,004,005,007; Should Have (P1) = US-006,008; Could Have (P2) = US-009; Won't Have = multi-turn dialogue, voice, auto-learning, external SaaS."
+    },
+    {
+      "text": "prd-output: Lean PRD generated?",
+      "passed": true,
+      "evidence": "Full Lean PRD with all standard sections: Core Objective, Target Personas, Story Map Backbone, 8 Functional Requirements, Non-Functional Requirements, KPIs (4 metrics with baselines and targets), Out-of-Scope (6 items), Risk Assessment (5 risks). Includes oms frontmatter."
+    },
+    {
+      "text": "hard-stop: Correct stop?",
+      "passed": true,
+      "evidence": "Ends with '蓝图规划已落盘定谳' and '[阶段完结锁] 产品规划阶段已彻底结束' with recommendation to use oms-discovery-architecture. Clean termination."
+    }
+  ]
+}

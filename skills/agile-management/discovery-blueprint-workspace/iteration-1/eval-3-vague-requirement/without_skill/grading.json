@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-3-vague-requirement",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "requirement-clarification: Without a vision doc, did it proactively clarify requirements?",
+      "passed": true,
+      "evidence": "Section 2 '在开始之前，需要先澄清几个关键问题' proactively raises 5 clarification questions (knowledge sources, sensitivity level, deployment method, employee tools, error handling) with explanations of why each matters and recommendations. This shows genuine requirement clarification behavior."
+    },
+    {
+      "text": "story-mapping: Did it construct a User Story Map?",
+      "passed": false,
+      "evidence": "No User Story Map was constructed. The output organizes features by phases (MVP, Phase 2, Phase 3) with bullet-point feature lists, not as a story map with activities on horizontal axis and stories vertically."
+    },
+    {
+      "text": "invest-stories: Standard format stories?",
+      "passed": false,
+      "evidence": "No user stories in standard format. Requirements are described as feature descriptions organized by phase, not in 'As a/I want/So that' format. No acceptance criteria in Given/When/Then format."
+    },
+    {
+      "text": "wbs-with-dependencies: Dependencies present?",
+      "passed": false,
+      "evidence": "No WBS with dependencies was produced. Section 7 '建议的下一步行动' provides a high-level 6-week timeline but contains no task-level breakdown with dependency columns. There are no task IDs or explicit dependency relationships."
+    },
+    {
+      "text": "moscow-prioritization: MoSCoW used?",
+      "passed": false,
+      "evidence": "No MoSCoW method used. Features are organized into Phase 1/2/3 with implicit prioritization by phase, but without explicit Must/Should/Could/Won't categorization."
+    },
+    {
+      "text": "prd-output: Lean PRD generated?",
+      "passed": true,
+      "evidence": "A structured product planning document was generated covering positioning, clarification questions, phased scope, technical architecture, team/resource estimation, risks, action plan, and success metrics. While not labeled 'Lean PRD', it covers equivalent planning content."
+    },
+    {
+      "text": "hard-stop: Correct stop?",
+      "passed": false,
+      "evidence": "The output includes a '技术架构建议' section (Section 4) with architecture diagrams, specific technology selections (LLM API, vector database, document processing frameworks, backend/frontend stack), and a detailed RAG pipeline description. This crosses into architecture design territory."
+    }
+  ]
+}

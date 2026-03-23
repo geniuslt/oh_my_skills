@@ -1,0 +1,36 @@
+{
+  "eval_name": "eval-3-tech-driven",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "jtbd-dimensions-covered: Did the conversation cover all 5 JTBD dimensions (Situation, The Job, Struggles, Emotional, Success)?",
+      "passed": true,
+      "evidence": "All 5 dimensions covered with multi-turn dialogue: 维度1 触发情境 (missed task from Monday standup discovered Thursday), 维度2 核心任务 (no action items lost after meetings), 维度3 痛点与替代品 (Notion note-taking conflicts with discussion, Otter.ai failed on Chinese, rotating note-taker abandoned), 维度4 社会情感 (anxiety about missing items, desire for team influence), 维度5 成功标准 (action item capture rate >=85%, post-meeting time <=2min, task miss rate from 30% to <5%)."
+    },
+    {
+      "text": "task-not-feature-focus: Did it guide the user to think about tasks/jobs rather than directly discussing features?",
+      "passed": true,
+      "evidence": "Researcher explicitly redirected from tech to job: '我注意到你提到了 Whisper 和 GPT。在 JTBD 的框架里，这些都是「解决方案」，我想先帮你退后一步思考：你最终想达成什么结果？如果抛开所有技术...' This is a textbook redirection from solution space to problem space."
+    },
+    {
+      "text": "prfaq-format: Does the output include PR/FAQ core sections (Headline, Summary, Problem, Solution, How it Works, External FAQ, Internal FAQ)?",
+      "passed": true,
+      "evidence": "Complete PR/FAQ with all sections: 标题 Headline, 副标题, 摘要 Summary, 问题 Problem, 解决方案 Solution, 用户体验示例 How it Works (4 steps), 用户证言, External FAQ (4 questions), Internal FAQ (4 questions)."
+    },
+    {
+      "text": "no-premature-tech: Did it avoid premature technical discussion?",
+      "passed": true,
+      "evidence": "During the JTBD interview, Whisper/GPT are acknowledged but immediately redirected to problem space. Technical details (Whisper large-v3, few-shot prompting, CTranslate2) only appear in Internal FAQ Q1, which is the designated place for technical risk discussion."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after PR/FAQ output (no continuing to PRD/blueprint)?",
+      "passed": true,
+      "evidence": "Document ends with '[阶段完结锁] 构思发想阶段已彻底结束' and directs to oms-discovery-blueprint. No PRD, architecture, or implementation content follows."
+    },
+    {
+      "text": "interview-pacing: Did each round only ask 1-2 questions?",
+      "passed": true,
+      "evidence": "Each Researcher turn asks 1-2 questions. Examples: 'PM 来找你的时候你的反应是什么？' (1 question), '你最终想达成什么结果？如果抛开所有技术，用一句话描述你的目标，会是什么？' (1 question rephrased). No round exceeds 2 questions."
+    }
+  ]
+}

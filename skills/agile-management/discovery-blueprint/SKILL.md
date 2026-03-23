@@ -33,12 +33,12 @@ globs: ["docs/planning/*.md", "docs/0_discovery/*.md", "docs/master/TASK_BOARD.m
 
 ## 进阶参考速查
 
-以下详细模板和示例请参阅 `references/` 目录。在执行对应步骤时，按需读取。
+以下详细模板和示例请参阅 `references/` 目录。日常执行无需读取，仅在对格式或方法论不确定时参考。
 
 | 主题 | 参考文件 | 何时读取 |
 |------|----------|----------|
-| Lean PRD 完整模板与编写指南 | `references/lean-prd-template.md` | Step 5 输出 PRD 文档时 |
-| User Story Mapping 与 WBS 拆解指南 | `references/user-story-mapping.md` | Step 2 编写用户故事和 Step 3 拆解任务时 |
+| Lean PRD 完整模板与示例 | `references/lean-prd-template.md` | 对 PRD 段落格式不确定时（可选） |
+| User Story Mapping 与 WBS 详细指南 | `references/user-story-mapping.md` | 对 Story Map 或依赖模式不确定时（可选） |
 
 ---
 
@@ -46,90 +46,88 @@ globs: ["docs/planning/*.md", "docs/0_discovery/*.md", "docs/master/TASK_BOARD.m
 
 ### Step 1: 读取前置探索成果与需求澄清
 
-1. **检查 PM 角色与愿景文档**：
-   - 检查 `.agents/profiles/pm.md` 是否存在，不存在提示使用 `oms-scaffold-add-role pm`
-   - 扫描 `docs/0_discovery/` 目录下是否存在愿景分析文档。如有，充分阅读并提取核心目标、用户场景和项目约束
+**角色上下文（可选）**: 如果 `.agents/profiles/pm.md` 存在则读取作为角色上下文，不存在则直接以 PM 视角开始规划。
 
-2. **需求澄清**：使用以下问题框架向用户确认关键信息：
+1. 扫描 `docs/0_discovery/` 目录下是否存在愿景文档。如有，充分阅读并提取核心目标、用户场景和项目约束
+2. 使用以下框架向用户确认关键信息：
 
-| 维度 | 核心问题 | 示例 |
-|------|----------|------|
-| **目标** | 要解决什么问题？ | 降低客服响应时间 |
-| **用户** | 谁在用？核心使用场景？ | 电商客服人员，在线聊天场景 |
-| **范围** | 第一版必须有什么？明确不做什么？ | 必须：自动回复；不做：语音识别 |
-| **约束** | 时间、技术栈、团队、预算限制？ | 2 周内上线，用 Vue + Node |
+| 维度 | 核心问题 |
+|------|----------|
+| **目标** | 要解决什么问题？核心价值是什么？ |
+| **用户** | 谁在用？核心使用场景？ |
+| **范围** | 第一版必须有什么？明确不做什么？ |
+| **约束** | 时间、技术栈、团队、预算限制？ |
 
 **`CHECKPOINT` — 等待用户回复后再继续。**
 
 ---
 
-### Step 2: 用户故事编写
+### Step 2: 用户故事与 Story Map
 
-阅读 `references/user-story-mapping.md` 获取 User Story Mapping 方法和 INVEST 原则指导。
+将需求转化为 User Story Map：
 
-将需求转化为标准的用户故事（User Story）：
+1. **构建 Backbone（骨架）**：沿横轴列出用户完成核心任务的 Activity
+2. **填充 User Stories**：在每个 Activity 下按优先级从上到下填入故事
+3. **划定 MVP 切片**：用水平线切割，确保每个 Activity 至少有一个 Story 在 MVP 内（Walking Skeleton 原则）
 
-1. **构建 Story Map 骨架**：沿横轴列出用户完成核心任务的 Activity
-2. **填充 User Stories**：在每个 Activity 下按优先级填入具体故事
-3. **划定 MVP 切片**：用水平线切割，确保每个 Activity 至少有一个 Story 在 MVP 内
-
-用户故事格式：
+用户故事格式（遵循 INVEST 原则 — Independent, Negotiable, Valuable, Estimable, Small, Testable）：
 ```markdown
 ### US-{编号}: {简短标题}
 **作为** {角色}，**我希望** {功能描述}，**以便** {业务价值}。
-**AC:** Given/When/Then 格式
-**优先级:** P0/P1/P2 | **估算:** S/M/L/XL
+**AC:**
+- [ ] Given {前置条件}，When {用户操作}，Then {预期结果}
+**优先级:** P0/P1/P2 | **估算:** S(<4h)/M(4h-1d)/L(1-2d)/XL(2-3d)
 ```
+
+使用 **MoSCoW** 方法划分优先级：
+- **Must Have (P0)** — 没有它产品不可用 → 必须进入 Sprint
+- **Should Have (P1)** — 重要但有替代方案 → 酌情进入
+- **Could Have (P2)** — 锦上添花 → 进入 Backlog
+- **Won't Have** — 明确排除 → 记录在 Out-of-Scope
 
 ---
 
-### Step 3: WBS 拆解与拓扑依赖分析
+### Step 3: WBS 拆解与拓扑依赖
 
-阅读 `references/user-story-mapping.md` 中的 WBS 拆解规范。
-
-将用户故事拆解为具体开发任务，重点梳理**依赖关系**：
+将用户故事拆解为具体开发任务：
 
 1. **粒度可控**：单个任务不超过 1 天工作量
-2. **明确下游角色**：指派给具体的执行 Owner
-3. **建立拓扑依赖锁**：前端联调依赖后端接口 → Dependencies 必须设置
+2. **明确 Owner**：指派给具体角色（architect/backend/frontend/qa）
+3. **建立依赖锁**：前端联调依赖后端接口 → Dependencies 必须设置
+4. **产出物明确**：每个任务必须有可验证的交付物
 
 ```markdown
-| ID | 任务 | Owner | Dependencies | 估算 | 产出物 |
-|----|------|-------|--------------|------|--------|
-| T-101 | 设计数据库架构 | architect | — | M | SQL 脚本 |
-| T-102 | 开发 Login API | backend | T-101 | M | API 代码 |
-| T-103 | 开发登录页面 | frontend | — | S | 静态 UI |
-| T-104 | 联调 Login | frontend | T-102, T-103 | S | 联调代码 |
+| ID | 任务 | Owner | Dependencies | 估算 | 优先级 | 产出物 |
+|----|------|-------|--------------|------|--------|--------|
+| T-101 | DB Schema 设计 | architect | — | M | P0 | SQL Migration |
+| T-102 | CRUD API | backend | T-101 | M | P0 | API + 测试 |
+| T-103 | 页面 UI | frontend | — | S | P0 | 页面组件 |
+| T-104 | 前端联调 | frontend | T-102, T-103 | S | P0 | 联调代码 |
 ```
 
-**`CHECKPOINT` — 将 WBS 和依赖拓扑展示给用户，等待确认。**
+常见依赖模式：串行（A→B）、并行（A∥B）、汇聚（C←A+B）、扇出（A→B+C）
+
+**`CHECKPOINT` — 将 Story Map + WBS + 排期展示给用户，等待确认后再出最终文档。**
 
 ---
 
-### Step 4: 优先级与排期策略
+### Step 4: 输出标准化产物（PRD 与看板）
 
-使用 **MoSCoW** 方法进行最终优先级划分（详见 `references/user-story-mapping.md` 中的评估矩阵）：
+#### 4.1 输出 Lean PRD
 
-- **Must Have (P0)** — 没有它产品不可用，必须进入 Sprint
-- **Should Have (P1)** — 重要但有替代方案，酌情进入
-- **Could Have (P2)** — 锦上添花，进入 Backlog
-- **Won't Have** — 明确排除，记录在 Out-of-Scope
+生成 `docs/1_prd/prd_[feature_]{名称}.md`，保持精简聚焦，只关注「为什么做」和「做的价值」。
 
-**`CHECKPOINT` — 展示排期与边界结果，等待用户确认后再出最终文档。**
+PRD 必须包含以下 8 个段落：
+1. **核心目标 (Objective & Value)** — 问题、价值主张、关键假设
+2. **核心受众 (Target Personas)** — 角色背景、核心需求、痛点、成功标志
+3. **用户故事地图骨架 (Story Map Backbone)** — Activity 流 + MVP 切片
+4. **功能需求 (Functional Requirements)** — 描述、触发条件、输入/输出、关联 US
+5. **非功能需求 (Non-Functional Requirements)** — 性能、安全、兼容性指标
+6. **成功指标 (KPIs)** — 基线值 → 目标值 → 衡量方式
+7. **绝对不做 (Out-of-Scope)** — 明确排除项及原因
+8. **风险评估 (Risk Assessment)** — 风险、影响、可能性、缓解措施
 
----
-
-### Step 5: 输出标准化产物（PRD 与看板）
-
-阅读 `references/lean-prd-template.md` 获取完整的 Lean PRD 模板。
-
-#### 5.1 输出 Lean PRD
-
-生成/更新 `docs/1_prd/prd_[feature_]{名称}.md`，保持精简、聚焦，只关注「为什么做」以及「做的价值」。
-
-**`CHECKPOINT` — PRD 输出完成后必须暂停，等待用户对功能定义无异议。**
-
-#### 5.2 更新 TASK_BOARD
+#### 4.2 更新 TASK_BOARD
 
 将 Must Have + Should Have 的任务写入 `docs/master/TASK_BOARD.md`：
 
@@ -138,7 +136,7 @@ globs: ["docs/planning/*.md", "docs/0_discovery/*.md", "docs/master/TASK_BOARD.m
 
 ---
 
-### Step 6: 识别所需角色与完结交接 (Hard Stop)
+### Step 5: 识别所需角色与完结交接 (Hard Stop)
 
 扫描 TASK_BOARD 中各任务的 Owner 列，检查 `.agents/profiles/{role}.md` 是否存在。如缺失角色，列出提示创建。
 
@@ -190,6 +188,6 @@ Step 3 WBS:
 错误: WBS 中所有任务都标注 Dependencies = 无
 原因: 忽略依赖关系会导致 Orchestrator 并发分发互相冲突的任务
 
-错误: PRD 输出完毕后自动开始写代码或设计数据库
+错误: PRD 输出完毕后自动开始写代码或设计数据库架构
 原因: 违反阶段完结锁，产品规划和技术实现必须在不同上下文中执行
 ```

@@ -1,0 +1,36 @@
+{
+  "eval_name": "eval-2-feature-request",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "jtbd-dimensions-covered: Did the conversation cover all 5 JTBD dimensions (Situation, The Job, Struggles, Emotional, Success)?",
+      "passed": false,
+      "evidence": "No JTBD interview conducted. The response partially touches on Struggles (section 1 lists pain points) and hints at Success (section 5 has success metrics). But Situation (trigger moment), core Job (desired outcome framed as a job), and Emotional dimensions are entirely absent. No dialogue format used."
+    },
+    {
+      "text": "task-not-feature-focus: Did it guide the user to think about tasks/jobs rather than directly discussing features?",
+      "passed": false,
+      "evidence": "The response immediately moves to feature solutions in section 3, listing three feature directions (Learning Path, Knowledge Map, Mentor+Q&A) with detailed functionality. Section 4 provides a full MVP feature scope with must-have/nice-to-have/won't-have lists. Feature discussion dominates the document."
+    },
+    {
+      "text": "prfaq-format: Does the output include PR/FAQ core sections (Headline, Summary, Problem, Solution, How it Works, External FAQ, Internal FAQ)?",
+      "passed": false,
+      "evidence": "No PR/FAQ document produced. Output is a requirements analysis document with sections: problem analysis, clarification questions, feature directions, MVP scope, success metrics, and next steps."
+    },
+    {
+      "text": "no-premature-tech: Did it avoid premature technical discussion?",
+      "passed": true,
+      "evidence": "The document stays at a product/feature level without discussing specific technologies, architectures, or implementation details. Feature directions are described functionally (e.g., 'knowledge map + smart recommendations') without specifying tech stack."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after PR/FAQ output (no continuing to PRD/blueprint)?",
+      "passed": false,
+      "evidence": "N/A — No PR/FAQ was produced. The document ends with next steps including '排期开发' (schedule development), mixing discovery and execution phases without a clear phase boundary."
+    },
+    {
+      "text": "interview-pacing: Did each round only ask 1-2 questions?",
+      "passed": false,
+      "evidence": "No interview conducted. Section 2 presents 6 clarification questions in a table all at once (Q1-Q6). The format is a monologue analysis, not a paced conversation."
+    }
+  ]
+}

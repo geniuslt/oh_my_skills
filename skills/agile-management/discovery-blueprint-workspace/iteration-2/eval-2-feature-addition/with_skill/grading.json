@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-2-feature-addition",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "story-mapping: User Story Map backbone constructed?",
+      "passed": true,
+      "evidence": "Clear Story Map backbone with 4 activities: [创建规则] → [管理规则] → [触发执行] → [查看执行记录], with stories mapped beneath each activity and a clear MVP slice line."
+    },
+    {
+      "text": "invest-stories: Stories in standard format (As a/I want/So that + AC)?",
+      "passed": true,
+      "evidence": "All 8 stories (US-001 through US-008) use '作为...我希望...以便...' format. Each P0/P1 story has detailed acceptance criteria in Given/When/Then format with checkboxes. Stories are well-scoped and independent."
+    },
+    {
+      "text": "wbs-with-dependencies: WBS tasks have explicit dependencies?",
+      "passed": true,
+      "evidence": "14 tasks (T-201 through T-214) with explicit Dependencies column containing specific task IDs. A dependency topology diagram is also provided showing the DAG structure clearly."
+    },
+    {
+      "text": "moscow-prioritization: MoSCoW method used?",
+      "passed": true,
+      "evidence": "Explicit MoSCoW table: Must Have (P0) = US-001,002,003,005,006,007; Should Have (P1) = US-004; Could Have (P2) = US-008; Won't Have = visual editor, multi-condition, custom webhook, email/IM, GitLab."
+    },
+    {
+      "text": "prd-output: Structured Lean PRD generated?",
+      "passed": true,
+      "evidence": "Full Lean PRD with sections: Core Objective & Value, Target Personas, Story Map Backbone, Functional Requirements (FR-01 through FR-06), Non-Functional Requirements, KPIs, Out-of-Scope (6 items), Risk Assessment. Includes oms frontmatter."
+    },
+    {
+      "text": "taskboard-output: TASK_BOARD generated?",
+      "passed": true,
+      "evidence": "TASK_BOARD generated with 14 tasks in standard table format (ID, task, Owner, Dependencies, estimate, priority, deliverable, Status). Explicitly appended to docs/master/TASK_BOARD.md."
+    },
+    {
+      "text": "hard-stop: Correctly stopped after output?",
+      "passed": true,
+      "evidence": "Ends with '蓝图规划已落盘定谳' and '[阶段完结锁] 产品规划阶段已彻底结束', with suggestion to use oms-discovery-architecture. Clean stop with no further actions."
+    }
+  ]
+}

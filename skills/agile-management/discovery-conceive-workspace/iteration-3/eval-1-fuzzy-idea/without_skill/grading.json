@@ -1,0 +1,36 @@
+{
+  "eval_name": "eval-1-fuzzy-idea",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "jtbd-dimensions-covered: Did the conversation cover all 5 JTBD dimensions (Situation, The Job, Struggles, Emotional, Success)?",
+      "passed": false,
+      "evidence": "No JTBD interview conducted. The response jumps directly to problem analysis, user personas, product directions, and competitive analysis. No exploration of the user's triggering situation, emotional needs, or personal success criteria. Some pain points are hypothesized (section 2) but not discovered through conversation."
+    },
+    {
+      "text": "task-not-feature-focus: Did it guide the user to think about tasks/jobs rather than directly discussing features?",
+      "passed": false,
+      "evidence": "Immediately discusses product features and solutions: '方向A: 极简任务看板+客户维度', '方向B: 客户CRM+项目管理混合体', '方向C: 个人仪表盘'. No attempt to understand the user's underlying job-to-be-done before proposing solutions."
+    },
+    {
+      "text": "prfaq-format: Does the output include PR/FAQ core sections (Headline, Sub-Headline, Summary, Problem, Solution, How it Works, Leader Quote, Customer Quote, External FAQ, Internal FAQ)?",
+      "passed": false,
+      "evidence": "No PR/FAQ document produced at all. Output is a general exploration document with sections like '问题拆解', '用户画像', '可能的产品形态', '竞品与差异化空间'. None of the 10 required PR/FAQ sections are present."
+    },
+    {
+      "text": "no-premature-tech: Did it avoid premature technical discussion?",
+      "passed": true,
+      "evidence": "The response stays at the product/strategy level and does not dive into technical implementation details. Step 4 in '建议的下一步' mentions '选择技术方案' but defers it appropriately."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after PR/FAQ output (no continuing to PRD/blueprint)?",
+      "passed": false,
+      "evidence": "No PR/FAQ was produced, so this criterion is not applicable in the intended sense. The output does not stop at a PR/FAQ boundary — it continues into implementation roadmap ('建议的下一步') with 5 concrete action steps, which goes beyond conceive-phase scope."
+    },
+    {
+      "text": "interview-pacing: Did each round only ask 1-2 questions?",
+      "passed": false,
+      "evidence": "No interview was conducted. The response is a monologue output with no conversational rounds or questions asked to the user during the process. Section 7 lists 5 'questions to validate' but these are presented as a batch, not as paced interview rounds."
+    }
+  ]
+}

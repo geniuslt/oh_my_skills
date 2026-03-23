@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-1-new-project",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "story-mapping: Did it construct a User Story Map backbone (Activities on horizontal axis + Stories filled vertically)?",
+      "passed": false,
+      "evidence": "No User Story Map was constructed. The output is structured as a traditional PRD with functional requirements listed as features (F-001 through F-010) organized by phases, not as a story map with activities on horizontal axis and stories vertically."
+    },
+    {
+      "text": "invest-stories: Do user stories follow standard format (As a/I want/So that + Acceptance Criteria)?",
+      "passed": false,
+      "evidence": "No user stories in standard format. Features are described in a product requirements style (F-001: 数据源连接器, etc.) with acceptance criteria, but without the 'As a/I want/So that' story format."
+    },
+    {
+      "text": "wbs-with-dependencies: Do WBS tasks have explicit dependencies (Dependencies column not all empty)?",
+      "passed": true,
+      "evidence": "The task board (Section 二) contains 42 tasks (T-001 through T-042) with a '依赖' column. Many tasks have explicit dependencies (e.g., T-002 depends on T-001, T-013 depends on T-012 and T-004)."
+    },
+    {
+      "text": "moscow-prioritization: Was MoSCoW method used to prioritize?",
+      "passed": false,
+      "evidence": "Tasks use P0/P1/P2 priority labels but MoSCoW methodology is not explicitly referenced. There is no Must/Should/Could/Won't categorization table. The prioritization appears to be simple P0/P1/P2 tiers rather than formal MoSCoW."
+    },
+    {
+      "text": "prd-output: Was a structured Lean PRD document generated?",
+      "passed": true,
+      "evidence": "A structured PRD was generated covering product overview, background, goals/KPIs, user personas, functional requirements (by phase), non-functional requirements, technical architecture, and milestones. Not labeled 'Lean PRD' but covers equivalent content."
+    },
+    {
+      "text": "taskboard-output: Was a TASK_BOARD generated?",
+      "passed": true,
+      "evidence": "Section 二 '任务看板' contains a Backlog table with 42 tasks and Sprint breakdowns (Sprint 1 through Sprint 5), each with task ID, name, type, priority, estimate, and dependencies."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after output (no architecture design or code)?",
+      "passed": false,
+      "evidence": "The PRD includes a detailed '技术架构概要' section (Section 7) with an ASCII architecture diagram, specific technology selections (pgvector, OpenAI, Celery+Redis, NextAuth.js), and infrastructure details. This crosses into architecture design territory."
+    }
+  ]
+}

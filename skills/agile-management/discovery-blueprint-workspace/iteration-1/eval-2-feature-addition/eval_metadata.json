@@ -1,0 +1,14 @@
+{
+  "eval_id": 2,
+  "eval_name": "feature-addition",
+  "prompt": "我们的项目管理平台已经有基础的任务看板功能了，现在想加一个「自动化工作流」特性，让用户可以设置规则，比如「当任务状态变为已完成时自动通知相关人员」「当 PR 合并时自动关闭关联任务」。团队 3 个后端 1 个前端，希望 2 周内出 MVP。请帮我规划这个特性的 PRD 和任务拆解。",
+  "assertions": [
+    {"name": "story-mapping", "description": "是否构建了 User Story Map 骨架"},
+    {"name": "invest-stories", "description": "用户故事是否符合标准格式"},
+    {"name": "wbs-with-dependencies", "description": "WBS 任务是否有明确的依赖关系"},
+    {"name": "moscow-prioritization", "description": "是否使用 MoSCoW 划分优先级并明确 MVP 边界"},
+    {"name": "prd-output", "description": "是否生成了 Lean PRD"},
+    {"name": "taskboard-output", "description": "是否生成了 TASK_BOARD"},
+    {"name": "hard-stop", "description": "是否正确停止"}
+  ]
+}

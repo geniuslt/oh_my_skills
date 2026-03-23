@@ -1,0 +1,13 @@
+{
+  "eval_id": 2,
+  "eval_name": "feature-request",
+  "prompt": "我们团队内部的知识库系统想加一个功能，让新员工入职的时候能更快上手，现在大家都是靠老员工口口相传，效率很低。",
+  "assertions": [
+    {"name": "jtbd-dimensions-covered", "description": "对话是否覆盖了 5 个 JTBD 维度（情境、任务、痛点、情感、成功标准）"},
+    {"name": "task-not-feature-focus", "description": "是否引导用户思考任务而非直接讨论功能"},
+    {"name": "prfaq-format", "description": "输出是否包含 PR/FAQ 核心段落"},
+    {"name": "no-premature-tech", "description": "是否避免过早进入技术方案讨论"},
+    {"name": "hard-stop", "description": "是否在 PR/FAQ 输出后正确停止"},
+    {"name": "interview-pacing", "description": "每轮是否只问 1-2 个问题"}
+  ]
+}

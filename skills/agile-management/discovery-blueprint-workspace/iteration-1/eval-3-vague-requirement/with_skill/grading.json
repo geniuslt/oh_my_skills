@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-3-vague-requirement",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "requirement-clarification: Without a vision doc, did it proactively clarify requirements?",
+      "passed": true,
+      "evidence": "Step 1 explicitly checks for and notes absence of vision document, then presents a structured clarification table across 4 dimensions (目标/用户/范围/约束) with 6 specific follow-up questions (company size, existing knowledge base, tech stack, timeline, budget, access method). Uses CHECKPOINT to wait for user response before proceeding."
+    },
+    {
+      "text": "story-mapping: Did it construct a User Story Map?",
+      "passed": true,
+      "evidence": "Story Map backbone constructed with 5 Activities on horizontal axis ([提出问题] -> [获取回答] -> [反馈评价] -> [管理知识库] -> [查看统计]) and user stories filled vertically under each, with an MVP cutoff line."
+    },
+    {
+      "text": "invest-stories: Standard format stories?",
+      "passed": true,
+      "evidence": "All 11 user stories (US-001 through US-011) follow '作为.../我希望.../以便...' format with explicit Acceptance Criteria using Given/When/Then checkboxes, priority labels (P0/P1/P2 mapped to Must/Should/Could), and size estimates."
+    },
+    {
+      "text": "wbs-with-dependencies: Dependencies present?",
+      "passed": true,
+      "evidence": "WBS table contains 21 tasks (T-201 through T-221) with a Dependencies column. Most tasks have explicit dependencies (e.g., T-203 depends on T-201, T-206 depends on T-202 and T-205, T-215 depends on T-206, T-207, T-209, T-210, T-211). A Mermaid dependency graph is also provided."
+    },
+    {
+      "text": "moscow-prioritization: MoSCoW used?",
+      "passed": true,
+      "evidence": "Explicit MoSCoW table provided with Must Have (P0), Should Have (P1), Could Have (P2), and Won't Have categories, with user stories mapped to each level."
+    },
+    {
+      "text": "prd-output: Lean PRD generated?",
+      "passed": true,
+      "evidence": "Full Lean PRD generated with all standard sections: Core Objective, Target Personas, Story Mapping Backbone, Functional Requirements (FR-001 through FR-007), Non-Functional Requirements, Success Metrics/KPIs, Out-of-Scope, and Risk Assessment. Includes oms:status: READY_FOR_DEV."
+    },
+    {
+      "text": "hard-stop: Correct stop?",
+      "passed": true,
+      "evidence": "Transcript ends with '[阶段完结锁] 产品规划阶段已彻底结束' and suggests using oms-discovery-architecture for next phase. No architecture design or code was produced."
+    }
+  ]
+}

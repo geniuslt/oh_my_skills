@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-2-feature-addition",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "story-mapping: Did it construct a User Story Map backbone (Activities on horizontal axis + Stories filled vertically)?",
+      "passed": false,
+      "evidence": "No User Story Map was constructed. The output organizes features by a rule model (Trigger-Condition-Action), MVP scenarios table, and task breakdown by weekly sprints, but does not use a story mapping structure with activities on horizontal axis."
+    },
+    {
+      "text": "invest-stories: Do user stories follow standard format (As a/I want/So that + Acceptance Criteria)?",
+      "passed": false,
+      "evidence": "No user stories in standard format. Requirements are described as feature specifications (rule model, rule management, MVP core scenarios) and task items, not in 'As a/I want/So that' format."
+    },
+    {
+      "text": "wbs-with-dependencies: Do WBS tasks have explicit dependencies (Dependencies column not all empty)?",
+      "passed": true,
+      "evidence": "Task breakdown contains 17 tasks (T-01 through T-17) across two weekly sprints with a '依赖' column. Many tasks have explicit dependencies (e.g., T-02 depends on T-01, T-05 depends on T-01 and T-03, T-13 depends on T-05, T-09, T-10, T-12). A Gantt chart overview also shows sequencing."
+    },
+    {
+      "text": "moscow-prioritization: Was MoSCoW method used to prioritize?",
+      "passed": false,
+      "evidence": "No MoSCoW method used. Features are organized into MVP scope vs 'not in MVP scope (future iterations)' but without explicit Must/Should/Could/Won't categorization."
+    },
+    {
+      "text": "prd-output: Was a structured Lean PRD document generated?",
+      "passed": true,
+      "evidence": "A structured PRD was generated with background/goals, target users, MVP feature scope, non-functional requirements, out-of-scope items, and acceptance criteria. Not labeled 'Lean PRD' but covers core PRD content."
+    },
+    {
+      "text": "taskboard-output: Was a TASK_BOARD generated?",
+      "passed": false,
+      "evidence": "Tasks are organized in weekly sprint tables (Section 三) but not as a formal TASK_BOARD artifact. There is no explicit Backlog with status columns or reference to a TASK_BOARD.md file. The format is a sprint plan rather than a task board."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after output (no architecture design or code)?",
+      "passed": false,
+      "evidence": "The output includes a '技术方案概要' section (Section 二) with architecture design (Event Bus -> Rule Engine -> Action Executor flow diagram) and a detailed data model schema for automation_rules and automation_logs tables. This crosses into architecture and technical design."
+    }
+  ]
+}

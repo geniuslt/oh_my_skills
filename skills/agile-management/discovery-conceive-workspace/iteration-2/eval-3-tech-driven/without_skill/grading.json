@@ -1,0 +1,36 @@
+{
+  "eval_name": "eval-3-tech-driven",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "jtbd-dimensions-covered: Did the conversation cover all 5 JTBD dimensions (Situation, The Job, Struggles, Emotional, Success)?",
+      "passed": false,
+      "evidence": "No JTBD interview conducted. The response briefly mentions the problem ('信息丢失', '整理成本高', '责任不清') but does not explore trigger situation, core job, emotional needs, or success criteria through any structured dialogue. No user interview format at all."
+    },
+    {
+      "text": "task-not-feature-focus: Did it guide the user to think about tasks/jobs rather than directly discussing features?",
+      "passed": false,
+      "evidence": "The response immediately validates and elaborates the technical solution. Section '技术方案草图' provides a Whisper->GPT pipeline architecture. Pseudo-code for the MVP is included. The entire document is organized around the technical implementation rather than the underlying job."
+    },
+    {
+      "text": "prfaq-format: Does the output include PR/FAQ core sections (Headline, Summary, Problem, Solution, How it Works, External FAQ, Internal FAQ)?",
+      "passed": false,
+      "evidence": "No PR/FAQ document produced. Output is a technical exploration document with sections: problem statement, technical architecture diagram, implementation steps with code, open questions, competitor analysis, and action roadmap."
+    },
+    {
+      "text": "no-premature-tech: Did it avoid premature technical discussion?",
+      "passed": false,
+      "evidence": "Technical discussion dominates from the start. Includes: Whisper API vs local deployment comparison, whisper.cpp and faster-whisper mentions, GPT structured output JSON schema, Python pseudo-code (~20 lines), Speaker Diarization with pyannote-audio, API pricing ($0.006/min). This is deeply technical before any user/job validation."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after PR/FAQ output (no continuing to PRD/blueprint)?",
+      "passed": false,
+      "evidence": "N/A — No PR/FAQ was produced. The document ends with implementation suggestions ('先花半天做个最简版本') and an iteration roadmap table, mixing ideation with execution planning."
+    },
+    {
+      "text": "interview-pacing: Did each round only ask 1-2 questions?",
+      "passed": false,
+      "evidence": "No interview conducted. The document is entirely a monologue. Section '值得想清楚的几个问题' dumps 4 major questions with sub-points all at once. No conversational pacing exists."
+    }
+  ]
+}

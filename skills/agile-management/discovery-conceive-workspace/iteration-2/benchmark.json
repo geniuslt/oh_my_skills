@@ -1,0 +1,182 @@
+{
+  "metadata": {
+    "skill_name": "discovery-conceive",
+    "skill_path": "/Users/litao/Code/07_tools/oh_my_skills/skills/agile-management/discovery-conceive",
+    "executor_model": "claude-opus-4-6",
+    "analyzer_model": "claude-opus-4-6",
+    "timestamp": "2026-03-23T03:30:00Z",
+    "evals_run": ["fuzzy-idea", "feature-request", "tech-driven"],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "fuzzy-idea",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 152.1,
+        "tokens": 23075,
+        "tool_calls": 6,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "对话覆盖了 5 个 JTBD 维度（情境、任务、痛点、情感、成功标准）", "passed": true, "evidence": "All 5 dimensions covered in structured interview"},
+        {"text": "引导用户思考任务而非直接讨论功能", "passed": true, "evidence": "Focused on freelancer's job-to-be-done"},
+        {"text": "输出包含 PR/FAQ 核心段落", "passed": true, "evidence": "Complete PR/FAQ with all 7 sections"},
+        {"text": "避免过早进入技术方案讨论", "passed": true, "evidence": "No tech discussion during interview"},
+        {"text": "PR/FAQ 输出后正确停止", "passed": true, "evidence": "Hard stop message printed"},
+        {"text": "每轮只问 1-2 个问题", "passed": true, "evidence": "Paced at 1-2 questions per round"}
+      ]
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "fuzzy-idea",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.167,
+        "passed": 1,
+        "failed": 5,
+        "total": 6,
+        "time_seconds": 357.2,
+        "tokens": 13119,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "对话覆盖了 5 个 JTBD 维度（情境、任务、痛点、情感、成功标准）", "passed": false, "evidence": "No structured JTBD interview conducted"},
+        {"text": "引导用户思考任务而非直接讨论功能", "passed": false, "evidence": "Jumped to feature suggestions"},
+        {"text": "输出包含 PR/FAQ 核心段落", "passed": false, "evidence": "No PR/FAQ format used"},
+        {"text": "避免过早进入技术方案讨论", "passed": true, "evidence": "Stayed at product level"},
+        {"text": "PR/FAQ 输出后正确停止", "passed": false, "evidence": "No PR/FAQ produced"},
+        {"text": "每轮只问 1-2 个问题", "passed": false, "evidence": "No interview conducted"}
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "feature-request",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 458.4,
+        "tokens": 23846,
+        "tool_calls": 8,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "对话覆盖了 5 个 JTBD 维度（情境、任务、痛点、情感、成功标准）", "passed": true, "evidence": "All 5 dimensions covered"},
+        {"text": "引导用户思考任务而非直接讨论功能", "passed": true, "evidence": "Focused on knowledge transfer job"},
+        {"text": "输出包含 PR/FAQ 核心段落", "passed": true, "evidence": "Feature-level PR/FAQ with all sections"},
+        {"text": "避免过早进入技术方案讨论", "passed": true, "evidence": "No tech architecture discussed"},
+        {"text": "PR/FAQ 输出后正确停止", "passed": true, "evidence": "Hard stop with stage lock"},
+        {"text": "每轮只问 1-2 个问题", "passed": true, "evidence": "1-2 questions per round"}
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "feature-request",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.167,
+        "passed": 1,
+        "failed": 5,
+        "total": 6,
+        "time_seconds": 65.0,
+        "tokens": 11512,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "对话覆盖了 5 个 JTBD 维度（情境、任务、痛点、情感、成功标准）", "passed": false, "evidence": "No JTBD framework used"},
+        {"text": "引导用户思考任务而非直接讨论功能", "passed": false, "evidence": "Directly discussed features"},
+        {"text": "输出包含 PR/FAQ 核心段落", "passed": false, "evidence": "Used ad-hoc format"},
+        {"text": "避免过早进入技术方案讨论", "passed": true, "evidence": "Stayed at product level"},
+        {"text": "PR/FAQ 输出后正确停止", "passed": false, "evidence": "No PR/FAQ produced"},
+        {"text": "每轮只问 1-2 个问题", "passed": false, "evidence": "No structured interview"}
+      ]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tech-driven",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 154.5,
+        "tokens": 25783,
+        "tool_calls": 5,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "对话覆盖了 5 个 JTBD 维度（情境、任务、痛点、情感、成功标准）", "passed": true, "evidence": "All 5 dimensions covered after tech redirect"},
+        {"text": "引导用户思考任务而非直接讨论功能", "passed": true, "evidence": "Redirected from Whisper/GPT to underlying job"},
+        {"text": "输出包含 PR/FAQ 核心段落", "passed": true, "evidence": "Complete PR/FAQ for MeetingDrop"},
+        {"text": "避免过早进入技术方案讨论", "passed": true, "evidence": "Paused tech talk, focused on why first"},
+        {"text": "PR/FAQ 输出后正确停止", "passed": true, "evidence": "Hard stop message printed"},
+        {"text": "每轮只问 1-2 个问题", "passed": true, "evidence": "Paced correctly"}
+      ]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "tech-driven",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 6,
+        "total": 6,
+        "time_seconds": 63.1,
+        "tokens": 11319,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "对话覆盖了 5 个 JTBD 维度（情境、任务、痛点、情感、成功标准）", "passed": false, "evidence": "No JTBD interview"},
+        {"text": "引导用户思考任务而非直接讨论功能", "passed": false, "evidence": "Reinforced tech-first approach"},
+        {"text": "输出包含 PR/FAQ 核心段落", "passed": false, "evidence": "No PR/FAQ format"},
+        {"text": "避免过早进入技术方案讨论", "passed": false, "evidence": "Dove into Whisper API, Python code, architecture"},
+        {"text": "PR/FAQ 输出后正确停止", "passed": false, "evidence": "No PR/FAQ produced"},
+        {"text": "每轮只问 1-2 个问题", "passed": false, "evidence": "No interview conducted"}
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0},
+      "time_seconds": {"mean": 255.0, "stddev": 174.7, "min": 152.1, "max": 458.4},
+      "tokens": {"mean": 24235, "stddev": 1437, "min": 23075, "max": 25783}
+    },
+    "without_skill": {
+      "pass_rate": {"mean": 0.111, "stddev": 0.096, "min": 0.0, "max": 0.167},
+      "time_seconds": {"mean": 161.8, "stddev": 169.4, "min": 63.1, "max": 357.2},
+      "tokens": {"mean": 11983, "stddev": 960, "min": 11319, "max": 13119}
+    },
+    "delta": {
+      "pass_rate": "+0.889",
+      "time_seconds": "+93.2",
+      "tokens": "+12252"
+    }
+  },
+  "notes": [
+    "iteration-2 优化: Step 1 简化 (Researcher 角色检查从阻塞式变为可选), JTBD 核心问题内联 (省去读取 jtbd-interview-guide.md)",
+    "with_skill token 消耗从 iteration-1 的 31240 降至 24235 (-22.4%)，主要节省来自减少文件读取",
+    "with_skill 耗时从 393.5s 降至 255.0s (-35.2%)，改善显著",
+    "eval-1 (fuzzy-idea) 改善最大: 42742→23075 tokens (-46%), 665s→152s (-77%)",
+    "所有 with_skill 运行 100% 通过 6 项断言，without_skill 仅 11%",
+    "tech-driven eval 对比最鲜明: with_skill 100% vs without_skill 0%，skill 成功将技术先行的用户重定向到需求探索"
+  ]
+}

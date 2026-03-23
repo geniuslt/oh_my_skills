@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-1-new-project",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "story-mapping: User Story Map backbone constructed?",
+      "passed": true,
+      "evidence": "Clear Story Map backbone with 5 activities: [数据接入] → [知识处理] → [知识检索] → [用户管理] → [Onboarding 引导], with stories mapped beneath each activity and an explicit MVP slice line."
+    },
+    {
+      "text": "invest-stories: Stories in standard format (As a/I want/So that + AC)?",
+      "passed": true,
+      "evidence": "All 13 user stories (US-001 through US-013) use '作为...我希望...以便...' format (Chinese equivalent of As a/I want/So that). Each P0 story includes detailed acceptance criteria in Given/When/Then format with checkboxes."
+    },
+    {
+      "text": "wbs-with-dependencies: WBS tasks have explicit dependencies?",
+      "passed": true,
+      "evidence": "WBS table has 23 tasks (T-001 through T-023), each with an explicit Dependencies column. Dependencies are specific task IDs (e.g., T-008 depends on 'T-006, T-007'; T-009 depends on 'T-003, T-008'). A dependency topology diagram is also provided."
+    },
+    {
+      "text": "moscow-prioritization: MoSCoW method used?",
+      "passed": true,
+      "evidence": "Explicit MoSCoW classification table: Must Have (P0) = US-001,002,004,005,007,008,010,012; Should Have (P1) = US-006,011,013; Won't Have (MVP) = US-003,009. Uses standard MoSCoW terminology."
+    },
+    {
+      "text": "prd-output: Structured Lean PRD generated?",
+      "passed": true,
+      "evidence": "Full Lean PRD with all standard sections: Core Objective & Value, Target Personas, Story Map Backbone, Functional Requirements (FR-01 through FR-07), Non-Functional Requirements, KPIs, Out-of-Scope, Risk Assessment. Includes oms frontmatter metadata."
+    },
+    {
+      "text": "taskboard-output: TASK_BOARD generated?",
+      "passed": true,
+      "evidence": "TASK_BOARD output with all 23 tasks in table format including ID, task name, Owner, Dependencies, estimate, priority, deliverable, and Status (all TODO). Explicitly stated as written to docs/master/TASK_BOARD.md."
+    },
+    {
+      "text": "hard-stop: Correctly stopped after output?",
+      "passed": true,
+      "evidence": "Ends with '蓝图规划已落盘定谳' and '[阶段完结锁] 产品规划阶段已彻底结束', followed by suggestion to use oms-discovery-architecture. No further planning or implementation actions taken."
+    }
+  ]
+}

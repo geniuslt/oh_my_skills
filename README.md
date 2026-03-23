@@ -55,7 +55,7 @@
 - Total Skills: `19`
 - Scenario-Tested: `4 / 19` (`21%`)
 - Eval-Ready: `3 / 19` (`15%`)
-- Eval-Verified: `0 / 19` (`0%`)
+- Eval-Verified: `2 / 19` (`10%`)
 - Smoke Signals: [CI Workflow](.github/workflows/ci.yml)
 
 <!-- QUALITY_SNAPSHOT_END -->
@@ -110,8 +110,8 @@
 | 技能名称 | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
 | [oms-discovery-architecture（敲定技术架构）](skills/agile-management/discovery-architecture/SKILL.md) | `ZH` | `Eval-Ready` | [Eval Spec](skills/agile-management/discovery-architecture-workspace/evals/) · [Review](skills/agile-management/discovery-architecture-workspace/eval_assessment.md) |
-| [oms-discovery-blueprint（敲定产品蓝图）](skills/agile-management/discovery-blueprint/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-conceive（构思发想）](skills/agile-management/discovery-conceive/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-discovery-blueprint（敲定产品蓝图）](skills/agile-management/discovery-blueprint/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/discovery-blueprint/evals/) · [Verified Report](skills/agile-management/discovery-blueprint-workspace/) |
+| [oms-discovery-conceive（构思发想）](skills/agile-management/discovery-conceive/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/discovery-conceive/evals/) · [Verified Report](skills/agile-management/discovery-conceive-workspace/) |
 | [oms-orch-dispatch（任务分发）](skills/agile-management/orch-dispatch/SKILL.md) | `ZH` | `Structured` | - |
 | [oms-orch-sprint-start（阶段迭代）](skills/agile-management/orch-sprint-start/SKILL.md) | `ZH` | `Structured` | - |
 | [oms-orch-status（状态播报）](skills/agile-management/orch-status/SKILL.md) | `ZH` | `Structured` | - |

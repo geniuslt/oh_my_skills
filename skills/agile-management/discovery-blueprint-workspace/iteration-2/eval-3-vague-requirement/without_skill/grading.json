@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-3-vague-requirement",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "requirement-clarification: Proactively clarified requirements?",
+      "passed": true,
+      "evidence": "Section '2. 需要澄清的关键问题' lists 10+ questions across 3 categories (范围与优先级, 用户与渠道, 数据与安全, 预算与资源). Questions cover coverage scope, priority, user volume, channels, multi-language, existing knowledge base, data security, deployment, budget, team, and timeline."
+    },
+    {
+      "text": "story-mapping: User Story Map constructed?",
+      "passed": false,
+      "evidence": "No User Story Map backbone is constructed. The document goes from clarification questions directly to a technical architecture proposal and implementation roadmap (Phase 0-3) without any story mapping activity."
+    },
+    {
+      "text": "invest-stories: Standard format stories?",
+      "passed": false,
+      "evidence": "No user stories are written at all. The document contains no 'As a / I want / So that' format stories and no acceptance criteria. It jumps from requirements questions to technical solution and roadmap."
+    },
+    {
+      "text": "wbs-with-dependencies: Dependencies present?",
+      "passed": false,
+      "evidence": "No WBS task decomposition is present. The document has a Phase-based roadmap (Phase 0-3) with high-level checklist items, but no task IDs, no dependencies, no owner assignments, and no estimates."
+    },
+    {
+      "text": "moscow-prioritization: MoSCoW used?",
+      "passed": false,
+      "evidence": "No MoSCoW prioritization is applied. The phased roadmap implies some priority ordering but does not use Must/Should/Could/Won't terminology or any explicit prioritization framework."
+    },
+    {
+      "text": "prd-output: Lean PRD generated?",
+      "passed": false,
+      "evidence": "No structured PRD is generated. The document is a project planning sketch with background, questions, tech approach options, roadmap, KPIs, and risks, but lacks formal PRD structure (no functional requirements table, no user stories, no non-functional requirements table)."
+    },
+    {
+      "text": "hard-stop: Correct stop?",
+      "passed": false,
+      "evidence": "Ends with '下一步行动' suggesting immediate actions (send to boss, schedule interviews). No phase completion lock or hard stop signal. The output feels like a preliminary proposal rather than a completed planning phase."
+    }
+  ]
+}

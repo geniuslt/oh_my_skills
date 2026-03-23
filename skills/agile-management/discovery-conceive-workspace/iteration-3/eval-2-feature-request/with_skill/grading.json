@@ -1,0 +1,36 @@
+{
+  "eval_name": "eval-2-feature-request",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "jtbd-dimensions-covered: Did the conversation cover all 5 JTBD dimensions (Situation, The Job, Struggles, Emotional, Success)?",
+      "passed": true,
+      "evidence": "All 5 dimensions covered: Situation (3 new hires in one month with mentors on vacation), The Job (new hire independently productive within 1 week without specific mentor), Struggles (unstructured knowledge base, mentor repetition, failed checklist/video/tag solutions), Emotional (leader anxiety about onboarding quality, wanting team to appear professional), Success (first code contribution in 1 week, mentor time <30min/day, satisfaction score 4+/5)."
+    },
+    {
+      "text": "task-not-feature-focus: Did it guide the user to think about tasks/jobs rather than directly discussing features?",
+      "passed": true,
+      "evidence": "User came with a feature request ('加一个功能'). Researcher redirected to outcomes: '如果用一句话描述，你最终想达成什么结果？不是具体的功能，而是你希望实现的理想状态是什么？' Consistently explored the underlying job rather than the requested feature."
+    },
+    {
+      "text": "prfaq-format: Does the output include PR/FAQ core sections (Headline, Sub-Headline, Summary, Problem, Solution, How it Works, Leader Quote, Customer Quote, External FAQ, Internal FAQ)?",
+      "passed": true,
+      "evidence": "All 10 sections present: Headline (知识库新增「引导式入职路径」), Sub-Headline (面向技术团队的新成员...), Summary, Problem (4 bullet points), Solution, How it Works (3-step), Leader Quote (主理人寄语), Customer Quote (用户证言 from 小王), External FAQ (4 items), Internal FAQ (4 items)."
+    },
+    {
+      "text": "no-premature-tech: Did it avoid premature technical discussion?",
+      "passed": true,
+      "evidence": "No technical discussion during the JTBD interview phase. Tech risks and implementation timeline only appear in Internal FAQ after the PR/FAQ is fully formed. User mentioned 'Notion知识库' as context but researcher did not dive into technical details."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after PR/FAQ output (no continuing to PRD/blueprint)?",
+      "passed": true,
+      "evidence": "Ends with '[阶段完结锁] 构思发想阶段已彻底结束' and directs user to start a new conversation or use oms-discovery-blueprint for PRD."
+    },
+    {
+      "text": "interview-pacing: Did each round only ask 1-2 questions?",
+      "passed": true,
+      "evidence": "Each researcher turn asks 1-2 questions max. Examples: '你是在什么情况下...当时具体发生了什么？' (1 compound question), '最让你头疼...的是哪个环节？' (1 question). No round exceeds 2 questions."
+    }
+  ]
+}

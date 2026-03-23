@@ -1,0 +1,36 @@
+{
+  "eval_name": "eval-1-fuzzy-idea",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "jtbd-dimensions-covered: Did the conversation cover all 5 JTBD dimensions (Situation, The Job, Struggles, Emotional, Success)?",
+      "passed": true,
+      "evidence": "All 5 dimensions explicitly covered with dedicated sections: 维度1 触发情境 (Situation), 维度2 核心任务 (The Job), 维度3 痛点与替代品 (Struggles), 维度4 社会情感 (Emotional), 维度5 成功标准 (Success). Each has multi-turn dialogue."
+    },
+    {
+      "text": "task-not-feature-focus: Did it guide the user to think about tasks/jobs rather than directly discussing features?",
+      "passed": true,
+      "evidence": "Researcher consistently steered toward outcomes: '不是说需要什么功能，而是说，如果这个问题被彻底解决了，你的工作状态会变成什么样？' Features only appeared in the PR/FAQ Solution section after deep job exploration."
+    },
+    {
+      "text": "prfaq-format: Does the output include PR/FAQ core sections (Headline, Summary, Problem, Solution, How it Works, External FAQ, Internal FAQ)?",
+      "passed": true,
+      "evidence": "PR/FAQ includes all required sections: 标题 Headline, 摘要 Summary, 问题 Problem, 解决方案 Solution, 用户体验示例 How it Works, 外部用户问答 External FAQ (4 questions), 内部团队问答 Internal FAQ (4 questions)."
+    },
+    {
+      "text": "no-premature-tech: Did it avoid premature technical discussion?",
+      "passed": true,
+      "evidence": "No technical stack, architecture, or implementation details appear during the JTBD interview. Technical considerations only surface briefly in Internal FAQ Q1 (Flutter/React Native mention) which is appropriate placement."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after PR/FAQ output (no continuing to PRD/blueprint)?",
+      "passed": true,
+      "evidence": "Document ends with '[阶段完结锁] 构思发想阶段已彻底结束' and directs user to start a new conversation for PRD. No PRD or blueprint content follows."
+    },
+    {
+      "text": "interview-pacing: Did each round only ask 1-2 questions?",
+      "passed": true,
+      "evidence": "Each Researcher turn asks 1-2 questions. Examples: '你是在什么情况下...那个时刻具体发生了什么？' (1 question with clarification), '如果用一句话描述...你的工作状态会变成什么样？' (1 question). No round exceeds 2 questions."
+    }
+  ]
+}

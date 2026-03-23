@@ -1,0 +1,36 @@
+{
+  "eval_name": "eval-3-tech-driven",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "jtbd-dimensions-covered: Did the conversation cover all 5 JTBD dimensions (Situation, The Job, Struggles, Emotional, Success)?",
+      "passed": true,
+      "evidence": "All 5 dimensions covered: Situation (critical retrospective meeting where 3 action items were missed), The Job (every person automatically knows their todos after meeting, no manual processing), Struggles (manual extraction takes 30-45min, Otter.ai/ChatGPT/Notion AI tried and abandoned), Emotional (feeling like a 'secretary', wants to be seen as efficiency-driving lead), Success (post-meeting processing <5min, miss rate <5%, accuracy >80%, tool chain integration)."
+    },
+    {
+      "text": "task-not-feature-focus: Did it guide the user to think about tasks/jobs rather than directly discussing features?",
+      "passed": true,
+      "evidence": "User came with a tech-specific solution (Whisper + GPT). Researcher immediately redirected: '在聊技术方案之前，我想先退一步理解你遇到的真实场景' and '如果用一句话描述，你最终想达成什么结果？不考虑怎么实现'. Successfully steered from tech to job."
+    },
+    {
+      "text": "prfaq-format: Does the output include PR/FAQ core sections (Headline, Sub-Headline, Summary, Problem, Solution, How it Works, Leader Quote, Customer Quote, External FAQ, Internal FAQ)?",
+      "passed": true,
+      "evidence": "All 10 sections present: Headline (MeetingPilot: 让每场会议自动产出清晰的行动清单), Sub-Headline, Summary, Problem, Solution, How it Works (3-step), Leader Quote, Customer Quote (某SaaS团队技术负责人), External FAQ (4 items), Internal FAQ (4 items)."
+    },
+    {
+      "text": "no-premature-tech: Did it avoid premature technical discussion?",
+      "passed": true,
+      "evidence": "Despite user mentioning Whisper and GPT in the original input, the researcher avoided all technical discussion during the JTBD interview. Technical aspects only appear in Internal FAQ Q1 and Q4 after the full PR/FAQ was formed."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after PR/FAQ output (no continuing to PRD/blueprint)?",
+      "passed": true,
+      "evidence": "Ends with '[阶段完结锁] 构思发想阶段已彻底结束' and directs to oms-discovery-blueprint for PRD. No PRD content follows."
+    },
+    {
+      "text": "interview-pacing: Did each round only ask 1-2 questions?",
+      "passed": true,
+      "evidence": "Each researcher turn asks 1-2 questions. Opening: one compound question with bolded emphasis. Follow-ups are single focused questions like '最让你头疼、浪费时间的是哪个环节？'. No round exceeds 2 questions."
+    }
+  ]
+}

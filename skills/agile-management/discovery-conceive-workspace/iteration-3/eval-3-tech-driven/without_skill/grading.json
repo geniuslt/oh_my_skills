@@ -1,0 +1,36 @@
+{
+  "eval_name": "eval-3-tech-driven",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "jtbd-dimensions-covered: Did the conversation cover all 5 JTBD dimensions (Situation, The Job, Struggles, Emotional, Success)?",
+      "passed": false,
+      "evidence": "No JTBD interview conducted. The response immediately provides a technical architecture diagram and implementation details. No exploration of triggering situation, core job, emotional needs, or success criteria. Section '值得先想清楚的几个问题' lists user/scenario questions but does not actually ask or explore them."
+    },
+    {
+      "text": "task-not-feature-focus: Did it guide the user to think about tasks/jobs rather than directly discussing features?",
+      "passed": false,
+      "evidence": "Directly engages with the user's tech solution (Whisper + GPT) and elaborates on it. Opens with a technical architecture diagram, discusses model selection (large-v3, GPT-4o vs GPT-4o-mini), prompt engineering, and speaker diarization. Reinforces feature/tech thinking rather than redirecting to underlying jobs."
+    },
+    {
+      "text": "prfaq-format: Does the output include PR/FAQ core sections (Headline, Sub-Headline, Summary, Problem, Solution, How it Works, Leader Quote, Customer Quote, External FAQ, Internal FAQ)?",
+      "passed": false,
+      "evidence": "No PR/FAQ document produced. Output is a technical exploration document with sections: 技术方案草图, 语音转录层, Action Item提取层, 输出格式示例, 建议的起步路径, 相关技术资源. None of the 10 PR/FAQ sections are present."
+    },
+    {
+      "text": "no-premature-tech: Did it avoid premature technical discussion?",
+      "passed": false,
+      "evidence": "Premature technical discussion is the primary content. Immediately discusses Whisper API vs whisper.cpp vs faster-whisper, model selection (large-v3), speaker diarization (pyannote-audio), GPT prompt design, JSON output schemas, and deployment options — all before understanding the user's actual problem."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after PR/FAQ output (no continuing to PRD/blueprint)?",
+      "passed": false,
+      "evidence": "No PR/FAQ was produced. The output goes directly into implementation territory with a concrete 3-step '建议的起步路径' including specific timelines ('1-2天') and technical decisions, which is beyond conceive-phase scope."
+    },
+    {
+      "text": "interview-pacing: Did each round only ask 1-2 questions?",
+      "passed": false,
+      "evidence": "No interview conducted. The '值得先想清楚的几个问题' section dumps 10 questions at once across 3 categories (用户和场景: 4, 真正的难点: 3, 技术决策: 3). No conversational pacing."
+    }
+  ]
+}

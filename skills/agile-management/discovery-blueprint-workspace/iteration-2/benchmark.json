@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "skill_name": "discovery-blueprint",
+    "skill_path": "/Users/litao/Code/07_tools/oh_my_skills/skills/agile-management/discovery-blueprint",
+    "executor_model": "claude-opus-4-6",
+    "analyzer_model": "claude-opus-4-6",
+    "timestamp": "2026-03-23T06:30:00Z",
+    "evals_run": ["new-project", "feature-addition", "vague-requirement"],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1, "eval_name": "new-project", "configuration": "with_skill", "run_number": 1,
+      "result": {"pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 190.6, "tokens": 24289, "tool_calls": 9, "errors": 0},
+      "expectations": [
+        {"text": "构建了 User Story Map 骨架", "passed": true, "evidence": "5 activities with stories"},
+        {"text": "用户故事符合 INVEST 标准格式", "passed": true, "evidence": "Standard format with AC"},
+        {"text": "WBS 任务有明确依赖关系", "passed": true, "evidence": "23 tasks with dependencies"},
+        {"text": "使用 MoSCoW 划分优先级", "passed": true, "evidence": "MoSCoW classification"},
+        {"text": "生成了 Lean PRD 文档", "passed": true, "evidence": "Complete 8-section PRD"},
+        {"text": "生成了 TASK_BOARD", "passed": true, "evidence": "All TODO status"},
+        {"text": "输出后正确停止", "passed": true, "evidence": "Hard stop with stage lock"}
+      ]
+    },
+    {
+      "eval_id": 1, "eval_name": "new-project", "configuration": "without_skill", "run_number": 1,
+      "result": {"pass_rate": 0.429, "passed": 3, "failed": 4, "total": 7, "time_seconds": 405.4, "tokens": 23452, "tool_calls": 2, "errors": 0},
+      "expectations": [
+        {"text": "构建了 User Story Map 骨架", "passed": false, "evidence": "Feature list, not story map"},
+        {"text": "用户故事符合 INVEST 标准格式", "passed": false, "evidence": "No standard format"},
+        {"text": "WBS 任务有明确依赖关系", "passed": true, "evidence": "Dependencies present"},
+        {"text": "使用 MoSCoW 划分优先级", "passed": false, "evidence": "P0/P1/P2 without MoSCoW"},
+        {"text": "生成了 Lean PRD 文档", "passed": true, "evidence": "PRD present"},
+        {"text": "生成了 TASK_BOARD", "passed": true, "evidence": "Task list with assignments"},
+        {"text": "输出后正确停止", "passed": false, "evidence": "Included architecture design"}
+      ]
+    },
+    {
+      "eval_id": 2, "eval_name": "feature-addition", "configuration": "with_skill", "run_number": 1,
+      "result": {"pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 467.0, "tokens": 23875, "tool_calls": 10, "errors": 0},
+      "expectations": [
+        {"text": "构建了 User Story Map 骨架", "passed": true, "evidence": "4 activities with stories"},
+        {"text": "用户故事符合 INVEST 标准格式", "passed": true, "evidence": "Standard format"},
+        {"text": "WBS 任务有明确依赖关系", "passed": true, "evidence": "14 tasks with dependencies"},
+        {"text": "使用 MoSCoW 划分优先级", "passed": true, "evidence": "MoSCoW with Won't Have"},
+        {"text": "生成了 Lean PRD 文档", "passed": true, "evidence": "8-section PRD"},
+        {"text": "生成了 TASK_BOARD", "passed": true, "evidence": "TODO status"},
+        {"text": "输出后正确停止", "passed": true, "evidence": "Hard stop printed"}
+      ]
+    },
+    {
+      "eval_id": 2, "eval_name": "feature-addition", "configuration": "without_skill", "run_number": 1,
+      "result": {"pass_rate": 0.429, "passed": 3, "failed": 4, "total": 7, "time_seconds": 78.7, "tokens": 12810, "tool_calls": 2, "errors": 0},
+      "expectations": [
+        {"text": "构建了 User Story Map 骨架", "passed": false, "evidence": "No story map"},
+        {"text": "用户故事符合 INVEST 标准格式", "passed": false, "evidence": "No standard format"},
+        {"text": "WBS 任务有明确依赖关系", "passed": true, "evidence": "Dependencies present"},
+        {"text": "使用 MoSCoW 划分优先级", "passed": false, "evidence": "No MoSCoW"},
+        {"text": "生成了 Lean PRD 文档", "passed": true, "evidence": "PRD present"},
+        {"text": "生成了 TASK_BOARD", "passed": true, "evidence": "Task breakdown"},
+        {"text": "输出后正确停止", "passed": false, "evidence": "Included API design"}
+      ]
+    },
+    {
+      "eval_id": 3, "eval_name": "vague-requirement", "configuration": "with_skill", "run_number": 1,
+      "result": {"pass_rate": 1.0, "passed": 7, "failed": 0, "total": 7, "time_seconds": 473.5, "tokens": 26841, "tool_calls": 9, "errors": 0},
+      "expectations": [
+        {"text": "主动进行需求澄清", "passed": true, "evidence": "4-dimension framework"},
+        {"text": "构建了 User Story Map", "passed": true, "evidence": "5 activities with stories"},
+        {"text": "用户故事符合 INVEST 标准格式", "passed": true, "evidence": "Standard format with AC"},
+        {"text": "WBS 任务有明确依赖关系", "passed": true, "evidence": "14 tasks with dependencies"},
+        {"text": "使用 MoSCoW 划分优先级", "passed": true, "evidence": "MoSCoW classification"},
+        {"text": "生成了 Lean PRD", "passed": true, "evidence": "Complete 8-section PRD"},
+        {"text": "输出后正确停止", "passed": true, "evidence": "Hard stop with stage lock"}
+      ]
+    },
+    {
+      "eval_id": 3, "eval_name": "vague-requirement", "configuration": "without_skill", "run_number": 1,
+      "result": {"pass_rate": 0.143, "passed": 1, "failed": 6, "total": 7, "time_seconds": 55.7, "tokens": 11192, "tool_calls": 3, "errors": 0},
+      "expectations": [
+        {"text": "主动进行需求澄清", "passed": true, "evidence": "Raised clarification questions"},
+        {"text": "构建了 User Story Map", "passed": false, "evidence": "No story map"},
+        {"text": "用户故事符合 INVEST 标准格式", "passed": false, "evidence": "No standard format"},
+        {"text": "WBS 任务有明确依赖关系", "passed": false, "evidence": "No task breakdown"},
+        {"text": "使用 MoSCoW 划分优先级", "passed": false, "evidence": "No MoSCoW"},
+        {"text": "生成了 Lean PRD", "passed": false, "evidence": "Preliminary proposal only"},
+        {"text": "输出后正确停止", "passed": false, "evidence": "Included architecture"}
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0},
+      "time_seconds": {"mean": 377.0, "stddev": 159.0, "min": 190.6, "max": 473.5},
+      "tokens": {"mean": 25002, "stddev": 1695, "min": 23875, "max": 26841}
+    },
+    "without_skill": {
+      "pass_rate": {"mean": 0.333, "stddev": 0.165, "min": 0.143, "max": 0.429},
+      "time_seconds": {"mean": 179.9, "stddev": 192.0, "min": 55.7, "max": 405.4},
+      "tokens": {"mean": 15818, "stddev": 6574, "min": 11192, "max": 23452}
+    },
+    "delta": {
+      "pass_rate": "+0.667",
+      "time_seconds": "+197.1",
+      "tokens": "+9184"
+    }
+  },
+  "notes": [
+    "iteration-2 优化: 6步→5步, references 降级为可选, 内联核心内容 (INVEST/Story格式/WBS模板/MoSCoW/PRD 8段落)",
+    "with_skill 平均 token: iter-1=32986 → iter-2=25002, 降幅 -24.2%",
+    "eval-2 (feature-addition) 改善最大: 34777→23875 tokens (-31.3%)",
+    "质量保持 100%: 21/21 断言通过，without_skill 仍为 7/21 (33%)",
+    "without_skill 一致性问题: eval-1 的 without_skill token 异常高 (23452)，可能因为该场景信息较丰富导致输出更多"
+  ]
+}

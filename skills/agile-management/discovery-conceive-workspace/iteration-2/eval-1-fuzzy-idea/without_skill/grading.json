@@ -1,0 +1,36 @@
+{
+  "eval_name": "eval-1-fuzzy-idea",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "jtbd-dimensions-covered: Did the conversation cover all 5 JTBD dimensions (Situation, The Job, Struggles, Emotional, Success)?",
+      "passed": false,
+      "evidence": "No JTBD interview was conducted. The response is a single-turn analysis document. It touches on pain points (section 1) and competitors (section 4), but does not explore the user's personal trigger situation, core job-to-be-done, emotional needs, or success criteria through dialogue."
+    },
+    {
+      "text": "task-not-feature-focus: Did it guide the user to think about tasks/jobs rather than directly discussing features?",
+      "passed": false,
+      "evidence": "The response jumps directly to feature discussion in section 3 ('可能的核心功能') listing MVP features, enhancements, and differentiation features. It asks 'you should think about' questions at the end but does not guide the user through task/job thinking first."
+    },
+    {
+      "text": "prfaq-format: Does the output include PR/FAQ core sections (Headline, Summary, Problem, Solution, How it Works, External FAQ, Internal FAQ)?",
+      "passed": false,
+      "evidence": "No PR/FAQ document is produced. The output is an informal exploration document with sections on problem space, user personas, features, competitors, open questions, and next steps."
+    },
+    {
+      "text": "no-premature-tech: Did it avoid premature technical discussion?",
+      "passed": true,
+      "evidence": "The document stays at a product/business level. It discusses product form factor options (App, Web, 小程序) and competitive positioning but does not dive into technical architecture, tech stack, or implementation details."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after PR/FAQ output (no continuing to PRD/blueprint)?",
+      "passed": false,
+      "evidence": "N/A — No PR/FAQ was produced, so this criterion cannot be met. The document ends with next-step suggestions including prototyping and development, which mixes phases."
+    },
+    {
+      "text": "interview-pacing: Did each round only ask 1-2 questions?",
+      "passed": false,
+      "evidence": "No interview was conducted. The document is a monologue-style analysis. Section 5 lists 5 questions at once ('需要进一步想清楚的关键问题'), and section 6 lists 4 action items. No conversational pacing exists."
+    }
+  ]
+}

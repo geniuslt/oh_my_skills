@@ -33,13 +33,17 @@
   - `EN`: 以英文为主
   - `Bilingual`: 明确同时维护中英文内容
 - `Quality`
-  - 基于 `SKILL.md`、`TEST_SCENARIOS.md`、`evals/` 和真实结果工件自动判定
+  - 基于 `SKILL.md`、`TEST_SCENARIOS.md`、`evals/evals.json` 和真实结果工件自动判定
 - `Evidence`
   - 统一用证据类型标签展示，而不是直接暴露内部文件命名
-  - `Scenarios`: 测试场景文件
-  - `Eval Spec`: 评估规格与触发集
+  - `Scenarios`: 测试场景文件（`TEST_SCENARIOS.md`）
+  - `Eval Spec`: 评估规格（`evals/evals.json`，遵循 Skill-Creator 标准 schema，包含 prompt、expected_output、assertions）
   - `Review`: 人工评审或静态评估说明
-  - `Verified Report`: 真实跑出的评估结果工件
+  - `Verified Report`: 真实跑出的评估结果工件，遵循 Skill-Creator 标准格式：
+    - `benchmark.json`: 聚合对比数据（with_skill vs without_skill 的 pass_rate、time、tokens）
+    - `grading.json`: 每条断言的 `text`/`passed`/`evidence` 判定
+    - `timing.json`: token 消耗与耗时
+    - `feedback.json`: 人工评审反馈（可选）
 
 这个模型刻意避免了：
 

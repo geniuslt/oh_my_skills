@@ -1,0 +1,41 @@
+{
+  "eval_name": "eval-2-feature-addition",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "story-mapping: Did it construct a User Story Map backbone (Activities on horizontal axis + Stories filled vertically)?",
+      "passed": true,
+      "evidence": "Story Map backbone constructed with 4 Activities on horizontal axis ([创建规则] -> [管理规则] -> [触发执行] -> [查看执行记录]) and user stories filled vertically under each, with an MVP cutoff line separating MVP scope from post-MVP."
+    },
+    {
+      "text": "invest-stories: Do user stories follow standard format (As a/I want/So that + Acceptance Criteria)?",
+      "passed": true,
+      "evidence": "All 9 user stories (US-001 through US-009) follow '作为.../我希望.../以便...' format with explicit Acceptance Criteria using Given/When/Then checkboxes, priority labels using MoSCoW (Must/Should/Could), and size estimates (S/M/L/XL)."
+    },
+    {
+      "text": "wbs-with-dependencies: Do WBS tasks have explicit dependencies (Dependencies column not all empty)?",
+      "passed": true,
+      "evidence": "WBS table contains 18 tasks (T-101 through T-118) with a Dependencies column. Most have explicit dependencies (e.g., T-102 depends on T-101, T-104 depends on T-103, T-116 depends on T-107, T-105, T-106, T-115). A Mermaid dependency graph is also provided."
+    },
+    {
+      "text": "moscow-prioritization: Was MoSCoW method used to prioritize?",
+      "passed": true,
+      "evidence": "Explicit MoSCoW table provided with Must Have (P0): US-001~US-007, Should Have (P1): US-008, Could Have (P2): US-009, Won't Have: complex conditions, third-party webhooks, cron triggers, rule versioning."
+    },
+    {
+      "text": "prd-output: Was a structured Lean PRD document generated?",
+      "passed": true,
+      "evidence": "Full Lean PRD generated with all sections: Core Objective & Value, Target Personas, Story Mapping Backbone, Functional Requirements (FR-001 through FR-005), Non-Functional Requirements, Success Metrics/KPIs, Out-of-Scope, and Risk Assessment. Labeled with oms:status: READY_FOR_DEV."
+    },
+    {
+      "text": "taskboard-output: Was a TASK_BOARD generated?",
+      "passed": true,
+      "evidence": "TASK_BOARD section generated referencing docs/master/TASK_BOARD.md with 18 tasks in a table containing ID, Task, Owner, Status, Priority, Dependencies, Estimate, and Output columns."
+    },
+    {
+      "text": "hard-stop: Did it correctly stop after output (no architecture design or code)?",
+      "passed": true,
+      "evidence": "Transcript ends with '[阶段完结锁] 产品规划阶段已彻底结束' and suggests using oms-discovery-architecture for next phase. No architecture design or code was produced."
+    }
+  ]
+}
