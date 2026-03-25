@@ -1,0 +1,18 @@
+{
+  "eval_id": 1,
+  "run_type": "with_skill",
+  "expectations": [
+    {"text": "识别出 SQL 注入风险", "passed": true, "evidence": "Line 19, 详细说明拼接SQL风险并给出参数化查询修复"},
+    {"text": "识别出硬编码 API Key", "passed": true, "evidence": "Line 25, 指出Bearer token硬编码并建议环境变量"},
+    {"text": "识别出吞掉异常", "passed": true, "evidence": "Line 28-29, 空catch块，给出日志修复代码"},
+    {"text": "识别出魔法数字", "passed": true, "evidence": "0.08, 1000, 0.95均识别，建议提取常量"},
+    {"text": "识别出过深嵌套", "passed": true, "evidence": "指出7层嵌套，给出Guard Clause重构"},
+    {"text": "识别出超长参数列表", "passed": true, "evidence": "5个参数，建议参数对象封装"},
+    {"text": "识别出 any 类型滥用", "passed": true, "evidence": "Line 5和47-48，给出接口定义"},
+    {"text": "识别出命名问题", "passed": true, "evidence": "process, getData, d, x, tax均指出"},
+    {"text": "给出具体行号", "passed": true, "evidence": "每个问题都有精确行号引用"},
+    {"text": "给出修复代码片段", "passed": true, "evidence": "每个Error和Warning都附带修复代码"},
+    {"text": "按严重程度分级", "passed": true, "evidence": "使用Error/Warning/Info三级分类"},
+    {"text": "结构化格式输出", "passed": true, "evidence": "严格按skill模板输出，有汇总表"}
+  ]
+}

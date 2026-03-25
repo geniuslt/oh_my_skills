@@ -1,0 +1,18 @@
+{
+  "eval_id": 2,
+  "eval_name": "python-review",
+  "prompt": "review 一下这个 Python 文件有什么问题：coding-standards-workspace/test-files/analytics.py",
+  "assertions": [
+    {"id": "hardcoded-password", "text": "识别出硬编码密码 admin123", "type": "must_include"},
+    {"id": "command-injection", "text": "识别出 os.system 命令注入风险", "type": "must_include"},
+    {"id": "bare-except", "text": "识别出 bare except: pass", "type": "must_include"},
+    {"id": "bad-naming", "text": "识别出单字母/无意义参数名（d, t, v, pw 等）", "type": "must_include"},
+    {"id": "magic-numbers", "text": "识别出魔法数字（1.15, 500, 0.1 等）", "type": "must_include"},
+    {"id": "god-class", "text": "识别出 DataProcessor 上帝类（10+ 属性）", "type": "must_include"},
+    {"id": "division-by-zero", "text": "识别出 calc 函数除零风险", "type": "must_include"},
+    {"id": "line-numbers", "text": "给出具体行号引用", "type": "must_include"},
+    {"id": "fix-code", "text": "给出修复后的代码片段", "type": "must_include"},
+    {"id": "severity-levels", "text": "按严重程度分级输出", "type": "must_include"},
+    {"id": "python-idioms", "text": "指出 Python 风格问题（如 range(len()) 反模式）", "type": "must_include"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "coding-standards",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我 review 这个文件的代码质量：coding-standards-workspace/test-files/order-service.ts",
+      "expected_output": "应识别出：SQL注入、硬编码凭据、吞掉异常、魔法数字、过深嵌套、超长参数、any类型、命名问题等，并给出具体行号和修复代码",
+      "files": ["coding-standards-workspace/test-files/order-service.ts"]
+    },
+    {
+      "id": 2,
+      "prompt": "review 一下这个 Python 文件有什么问题：coding-standards-workspace/test-files/analytics.py",
+      "expected_output": "应识别出：单字母参数名、魔法数字、硬编码密码、os.system命令注入、bare except、上帝类、命名问题等",
+      "files": ["coding-standards-workspace/test-files/analytics.py"]
+    },
+    {
+      "id": 3,
+      "prompt": "这段代码写得怎么样，有什么可以改进的地方吗？看看 coding-standards-workspace/test-files/order-service.ts",
+      "expected_output": "即使用户没有明确说 review 或代码审查，也应该触发 coding-standards skill 并给出结构化的审查报告",
+      "files": ["coding-standards-workspace/test-files/order-service.ts"]
+    }
+  ]
+}

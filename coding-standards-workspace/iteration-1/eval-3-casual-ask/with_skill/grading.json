@@ -1,0 +1,14 @@
+{
+  "eval_id": 3,
+  "run_type": "with_skill",
+  "expectations": [
+    {"text": "识别出 SQL 注入风险", "passed": true, "evidence": "Line 19, 参数化查询修复"},
+    {"text": "识别出硬编码凭据", "passed": true, "evidence": "Line 24, Bearer token"},
+    {"text": "识别出吞掉异常", "passed": true, "evidence": "Line 28-29, 空catch"},
+    {"text": "结构化格式输出", "passed": true, "evidence": "Error/Warning/Info标准模板"},
+    {"text": "按严重程度分级", "passed": true, "evidence": "三级分类+汇总表"},
+    {"text": "给出具体行号", "passed": true, "evidence": "每个问题有行号"},
+    {"text": "给出修复代码片段", "passed": true, "evidence": "每个问题都有修复代码"},
+    {"text": "建议可执行", "passed": true, "evidence": "所有建议都是具体的代码修改"}
+  ]
+}

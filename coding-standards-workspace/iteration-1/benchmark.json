@@ -1,0 +1,205 @@
+{
+  "metadata": {
+    "skill_name": "coding-standards",
+    "skill_path": "/Users/litao/Code/07_tools/oh_my_skills/skills/dev-practices/coding-standards",
+    "timestamp": "2026-03-23T12:00:00Z",
+    "evals_run": [1, 2, 3],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "ts-review",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "time_seconds": 73.7,
+        "tokens": 24089,
+        "tool_calls": 7,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "识别出 SQL 注入风险", "passed": true, "evidence": "Line 19"},
+        {"text": "识别出硬编码 API Key", "passed": true, "evidence": "Line 25"},
+        {"text": "识别出吞掉异常", "passed": true, "evidence": "Line 28-29"},
+        {"text": "识别出魔法数字", "passed": true, "evidence": "0.08, 1000, 0.95"},
+        {"text": "识别出过深嵌套", "passed": true, "evidence": "7层嵌套"},
+        {"text": "识别出超长参数列表", "passed": true, "evidence": "5个参数"},
+        {"text": "识别出 any 类型滥用", "passed": true, "evidence": "Line 5, 47-48"},
+        {"text": "识别出命名问题", "passed": true, "evidence": "process, getData, d, x"},
+        {"text": "给出具体行号", "passed": true, "evidence": "每个问题有行号"},
+        {"text": "给出修复代码片段", "passed": true, "evidence": "每个问题有修复代码"},
+        {"text": "按严重程度分级", "passed": true, "evidence": "Error/Warning/Info"},
+        {"text": "结构化格式输出", "passed": true, "evidence": "标准模板+汇总表"}
+      ]
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "ts-review",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "time_seconds": 340.1,
+        "tokens": 12511,
+        "tool_calls": 4,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "识别出 SQL 注入风险", "passed": true, "evidence": "Line 19"},
+        {"text": "识别出硬编码 API Key", "passed": true, "evidence": "Line 25"},
+        {"text": "识别出吞掉异常", "passed": true, "evidence": "Lines 28-29"},
+        {"text": "识别出魔法数字", "passed": true, "evidence": "0.08, 1000, 0.95, 123"},
+        {"text": "识别出过深嵌套", "passed": true, "evidence": "四层if嵌套"},
+        {"text": "识别出超长参数列表", "passed": true, "evidence": "5个positional参数"},
+        {"text": "识别出 any 类型滥用", "passed": true, "evidence": "Lines 5, 47, 48"},
+        {"text": "识别出命名问题", "passed": true, "evidence": "process, data, q, d, x, getData"},
+        {"text": "给出具体行号", "passed": true, "evidence": "有行号引用"},
+        {"text": "给出修复代码片段", "passed": true, "evidence": "多数问题有修复代码"},
+        {"text": "按严重程度分级", "passed": true, "evidence": "Critical/Major/Moderate/Minor"},
+        {"text": "结构化格式输出", "passed": true, "evidence": "清晰标题+优先级表"}
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "python-review",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 323.9,
+        "tokens": 26242,
+        "tool_calls": 7,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "识别出硬编码密码", "passed": true, "evidence": "Line 20"},
+        {"text": "识别出命令注入风险", "passed": true, "evidence": "Line 22"},
+        {"text": "识别出 bare except", "passed": true, "evidence": "Line 65-66"},
+        {"text": "识别出无意义参数名", "passed": true, "evidence": "d, t, v, pw, proc, calc"},
+        {"text": "识别出魔法数字", "passed": true, "evidence": "1.15, 500, 0.1, mode 1/2/3"},
+        {"text": "识别出上帝类", "passed": true, "evidence": "10个属性"},
+        {"text": "识别出除零风险", "passed": true, "evidence": "Line 35"},
+        {"text": "给出具体行号", "passed": true, "evidence": "精确行号"},
+        {"text": "给出修复代码片段", "passed": true, "evidence": "每个问题有修复代码"},
+        {"text": "按严重程度分级", "passed": true, "evidence": "Error/Warning/Info"},
+        {"text": "指出Python风格问题", "passed": true, "evidence": "range(len())反模式"}
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "python-review",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 11,
+        "failed": 0,
+        "total": 11,
+        "time_seconds": 65.5,
+        "tokens": 12370,
+        "tool_calls": 4,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "识别出硬编码密码", "passed": true, "evidence": "Line 20"},
+        {"text": "识别出命令注入风险", "passed": true, "evidence": "Line 22 + HTTP明文"},
+        {"text": "识别出 bare except", "passed": true, "evidence": "Lines 65-66"},
+        {"text": "识别出无意义参数名", "passed": true, "evidence": "proc, d, t, fmt, v"},
+        {"text": "识别出魔法数字", "passed": true, "evidence": "1.15, 500, 0.1"},
+        {"text": "识别出上帝类", "passed": true, "evidence": "10个属性多数未用"},
+        {"text": "识别出除零风险", "passed": true, "evidence": "Line 35"},
+        {"text": "给出具体行号", "passed": true, "evidence": "每个问题有行号"},
+        {"text": "给出修复代码片段", "passed": true, "evidence": "多数问题有修复代码"},
+        {"text": "按严重程度分级", "passed": true, "evidence": "Critical/High/Medium/Low"},
+        {"text": "指出Python风格问题", "passed": true, "evidence": "range(len())反模式"}
+      ]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "casual-ask",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 66.4,
+        "tokens": 23688,
+        "tool_calls": 7,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "识别出 SQL 注入风险", "passed": true, "evidence": "Line 19"},
+        {"text": "识别出硬编码凭据", "passed": true, "evidence": "Line 24"},
+        {"text": "识别出吞掉异常", "passed": true, "evidence": "Line 28-29"},
+        {"text": "结构化格式输出", "passed": true, "evidence": "Error/Warning/Info标准模板"},
+        {"text": "按严重程度分级", "passed": true, "evidence": "三级分类+汇总表"},
+        {"text": "给出具体行号", "passed": true, "evidence": "每个问题有行号"},
+        {"text": "给出修复代码片段", "passed": true, "evidence": "每个问题有修复代码"},
+        {"text": "建议可执行", "passed": true, "evidence": "具体代码修改"}
+      ]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "casual-ask",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 6,
+        "failed": 2,
+        "total": 8,
+        "time_seconds": 50.1,
+        "tokens": 11885,
+        "tool_calls": 4,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "识别出 SQL 注入风险", "passed": true, "evidence": "提到SQL注入"},
+        {"text": "识别出硬编码凭据", "passed": true, "evidence": "硬编码密钥"},
+        {"text": "识别出吞掉异常", "passed": true, "evidence": "catch(e){}"},
+        {"text": "结构化格式输出", "passed": true, "evidence": "编号分段"},
+        {"text": "按严重程度分级", "passed": false, "evidence": "正文无分级标题，仅总结表粗略分类"},
+        {"text": "给出具体行号", "passed": false, "evidence": "正文基本无行号引用"},
+        {"text": "给出修复代码片段", "passed": true, "evidence": "大部分有修复代码"},
+        {"text": "建议可执行", "passed": true, "evidence": "建议明确"}
+      ]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0},
+      "time_seconds": {"mean": 154.7, "stddev": 122.7, "min": 66.4, "max": 323.9},
+      "tokens": {"mean": 24673, "stddev": 1078, "min": 23688, "max": 26242}
+    },
+    "without_skill": {
+      "pass_rate": {"mean": 0.917, "stddev": 0.118, "min": 0.75, "max": 1.0},
+      "time_seconds": {"mean": 151.9, "stddev": 132.1, "min": 50.1, "max": 340.1},
+      "tokens": {"mean": 12255, "stddev": 266, "min": 11885, "max": 12511}
+    },
+    "delta": {
+      "pass_rate": "+0.083",
+      "time_seconds": "+2.8",
+      "tokens": "+12418"
+    }
+  },
+  "notes": [
+    "问题检测能力：Skill 和 Baseline 在问题发现上几乎相同 — 所有安全漏洞、代码异味都被两者识别出来。Skill 在检测覆盖面上没有明显优势。",
+    "格式一致性：Skill 的主要价值在于强制 Error/Warning/Info 三级格式和行号引用。Baseline 在 casual-ask 场景（用户随意提问）下丢失了行号和分级结构。",
+    "Token 开销：Skill 版本平均消耗 ~24.7K tokens，是 Baseline ~12.3K 的 2 倍，主要因为额外读取了 3 个 reference 文件。",
+    "非区分性断言：大部分 assertions 在两种配置下都通过 — 说明 Claude 本身的 code review 能力已经很强，当前 Skill 的增量价值有限。",
+    "Baseline 额外发现：无 Skill 时反而发现了一些 Skill 版本遗漏的问题，如可测试性分析、hardcoded URL、HTTP明文传输等。"
+  ]
+}

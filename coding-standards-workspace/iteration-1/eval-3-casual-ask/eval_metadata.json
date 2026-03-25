@@ -1,0 +1,15 @@
+{
+  "eval_id": 3,
+  "eval_name": "casual-ask",
+  "prompt": "这段代码写得怎么样，有什么可以改进的地方吗？看看 coding-standards-workspace/test-files/order-service.ts",
+  "assertions": [
+    {"id": "sql-injection", "text": "识别出 SQL 注入风险", "type": "must_include"},
+    {"id": "hardcoded-key", "text": "识别出硬编码凭据", "type": "must_include"},
+    {"id": "swallowed-exception", "text": "识别出吞掉异常", "type": "must_include"},
+    {"id": "structured-format", "text": "输出有结构化格式（而非随意散文）", "type": "must_include"},
+    {"id": "severity-levels", "text": "按严重程度分级", "type": "must_include"},
+    {"id": "line-numbers", "text": "给出具体行号", "type": "must_include"},
+    {"id": "fix-code", "text": "给出修复代码片段", "type": "must_include"},
+    {"id": "actionable", "text": "建议是可执行的（非模糊建议如'优化一下'）", "type": "must_include"}
+  ]
+}

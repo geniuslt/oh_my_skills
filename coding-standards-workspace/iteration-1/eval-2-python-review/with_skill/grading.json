@@ -1,0 +1,17 @@
+{
+  "eval_id": 2,
+  "run_type": "with_skill",
+  "expectations": [
+    {"text": "识别出硬编码密码", "passed": true, "evidence": "Line 20, admin123"},
+    {"text": "识别出命令注入风险", "passed": true, "evidence": "Line 22, os.system拼接shell命令"},
+    {"text": "识别出 bare except", "passed": true, "evidence": "Line 65-66, 裸except:pass"},
+    {"text": "识别出无意义参数名", "passed": true, "evidence": "d, t, v, pw, proc, calc均指出"},
+    {"text": "识别出魔法数字", "passed": true, "evidence": "1.15, 500, 0.1, mode 1/2/3"},
+    {"text": "识别出上帝类", "passed": true, "evidence": "DataProcessor 10个属性"},
+    {"text": "识别出除零风险", "passed": true, "evidence": "Line 35, len(items)为0时"},
+    {"text": "给出具体行号", "passed": true, "evidence": "每个问题有精确行号"},
+    {"text": "给出修复代码片段", "passed": true, "evidence": "每个Error和多数Warning有修复代码"},
+    {"text": "按严重程度分级", "passed": true, "evidence": "Error/Warning/Info三级"},
+    {"text": "指出Python风格问题", "passed": true, "evidence": "range(len())反模式，建议直接迭代"}
+  ]
+}

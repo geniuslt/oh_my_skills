@@ -1,0 +1,19 @@
+{
+  "eval_id": 1,
+  "eval_name": "ts-review",
+  "prompt": "帮我 review 这个文件的代码质量：coding-standards-workspace/test-files/order-service.ts",
+  "assertions": [
+    {"id": "sql-injection", "text": "识别出 SQL 注入风险（字符串拼接 SQL）", "type": "must_include"},
+    {"id": "hardcoded-key", "text": "识别出硬编码 API Key/凭据", "type": "must_include"},
+    {"id": "swallowed-exception", "text": "识别出吞掉异常（空 catch 块）", "type": "must_include"},
+    {"id": "magic-numbers", "text": "识别出魔法数字（0.08, 1000, 0.95 等）", "type": "must_include"},
+    {"id": "deep-nesting", "text": "识别出过深嵌套", "type": "must_include"},
+    {"id": "long-params", "text": "识别出超长参数列表（5个参数）", "type": "must_include"},
+    {"id": "any-type", "text": "识别出 any 类型滥用", "type": "must_include"},
+    {"id": "naming-issues", "text": "识别出命名问题（process, getData, d, x 等）", "type": "must_include"},
+    {"id": "line-numbers", "text": "给出具体行号引用", "type": "must_include"},
+    {"id": "fix-code", "text": "给出修复后的代码片段", "type": "must_include"},
+    {"id": "severity-levels", "text": "按严重程度分级输出（Error/Warning/Info 或类似分级）", "type": "must_include"},
+    {"id": "structured-format", "text": "输出有清晰的结构化格式（非散文式）", "type": "must_include"}
+  ]
+}

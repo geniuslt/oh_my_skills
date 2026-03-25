@@ -1,0 +1,14 @@
+{
+  "eval_id": 3,
+  "run_type": "without_skill",
+  "expectations": [
+    {"text": "识别出 SQL 注入风险", "passed": true, "evidence": "提到SQL注入并给出参数化查询"},
+    {"text": "识别出硬编码凭据", "passed": true, "evidence": "硬编码密钥，建议环境变量"},
+    {"text": "识别出吞掉异常", "passed": true, "evidence": "catch(e){}完全吞掉异常"},
+    {"text": "结构化格式输出", "passed": true, "evidence": "编号分段但无严格分级模板"},
+    {"text": "按严重程度分级", "passed": false, "evidence": "仅在总结表中有粗略分类（高/中/低-中），正文按编号排列无分级标题"},
+    {"text": "给出具体行号", "passed": false, "evidence": "正文中基本没有行号引用，仅展示代码片段"},
+    {"text": "给出修复代码片段", "passed": true, "evidence": "大部分问题给出了修复代码"},
+    {"text": "建议可执行", "passed": true, "evidence": "建议具体明确"}
+  ]
+}

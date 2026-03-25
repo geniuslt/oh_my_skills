@@ -1,0 +1,18 @@
+{
+  "eval_id": 1,
+  "run_type": "without_skill",
+  "expectations": [
+    {"text": "识别出 SQL 注入风险", "passed": true, "evidence": "Line 19, 详细说明并给出参数化查询修复"},
+    {"text": "识别出硬编码 API Key", "passed": true, "evidence": "Line 25, 建议环境变量或密钥管理"},
+    {"text": "识别出吞掉异常", "passed": true, "evidence": "Lines 28-29, 建议日志+重试+死信队列"},
+    {"text": "识别出魔法数字", "passed": true, "evidence": "0.08, 1000, 0.95, 123均识别"},
+    {"text": "识别出过深嵌套", "passed": true, "evidence": "四层if嵌套，箭头反模式"},
+    {"text": "识别出超长参数列表", "passed": true, "evidence": "5个positional参数，建议options对象"},
+    {"text": "识别出 any 类型滥用", "passed": true, "evidence": "Lines 5, 47, 48均指出"},
+    {"text": "识别出命名问题", "passed": true, "evidence": "process, data, q, d, x, getData, tax均指出"},
+    {"text": "给出具体行号", "passed": true, "evidence": "每个问题有行号引用"},
+    {"text": "给出修复代码片段", "passed": true, "evidence": "多数问题附带修复代码"},
+    {"text": "按严重程度分级", "passed": true, "evidence": "Critical/Major/Moderate/Minor四级"},
+    {"text": "结构化格式输出", "passed": true, "evidence": "有清晰标题分区和优先级表格"}
+  ]
+}
