@@ -67,7 +67,7 @@ cd oh_my_skills && ./install.sh
 | Roo Code | `~/.roo/skills` | 层级结构 |
 | Codex | `~/.codex/` | 层级结构 |
 
-如果你只是想先浏览内容，建议直接从下方的 [Skill Pipeline](#skill-pipeline) 了解整体工作流，或进入一个具体 Skill 如 [Discovery Conceive](skills/agile-management/discovery-conceive/SKILL.md)。
+如果你只是想先浏览内容，建议直接从下方的 [Skill Pipeline](#skill-pipeline) 了解整体工作流，或进入一个具体 Skill 如 [Discovery Conceive](plugins/agile-management/skills/discovery-conceive/SKILL.md)。
 
 ## Why Trust This Repo
 
@@ -97,13 +97,13 @@ cd oh_my_skills && ./install.sh
 
 | Skill | Evals | Assertions | With Skill | Without Skill | Delta | Tokens (w / wo) |
 |---|---|---|---|---|---|---|
-| [conceive](skills/agile-management/discovery-conceive/SKILL.md) | 3 | 18 | **100%** (18/18) | 5.6% (1/18) | **+94.4%** | 22k / 11k |
-| [blueprint](skills/agile-management/discovery-blueprint/SKILL.md) | 3 | 21 | **100%** (21/21) | 33.3% (7/21) | **+66.7%** | 25k / 16k |
-| [architecture](skills/agile-management/discovery-architecture/SKILL.md) | 3 | 25 | **100%** (25/25) | 84.3% (21/25) | **+15.7%** | 27k / 17k |
-| [orch-dispatch](skills/agile-management/orch-dispatch/SKILL.md) | 3 | 20 | **100%** (20/20) | 62.5% (12/20) | **+37.5%** | 25k / 19k |
-| [orch-verify](skills/agile-management/orch-verify/SKILL.md) | 3 | 22 | **100%** (22/22) | 63.7% (14/22) | **+36.3%** | 14k / 11k |
-| [orch-sprint-start](skills/agile-management/orch-sprint-start/SKILL.md) | 3 | 20 | **100%** (20/20) | 65.0% (13/20) | **+35.0%** | 22k / 11k |
-| [orch-status](skills/agile-management/orch-status/SKILL.md) | 3 | 19 | **100%** (19/19) | 63.3% (12/19) | **+36.7%** | 23k / 14k |
+| [conceive](plugins/agile-management/skills/discovery-conceive/SKILL.md) | 3 | 18 | **100%** (18/18) | 5.6% (1/18) | **+94.4%** | 22k / 11k |
+| [blueprint](plugins/agile-management/skills/discovery-blueprint/SKILL.md) | 3 | 21 | **100%** (21/21) | 33.3% (7/21) | **+66.7%** | 25k / 16k |
+| [architecture](plugins/agile-management/skills/discovery-architecture/SKILL.md) | 3 | 25 | **100%** (25/25) | 84.3% (21/25) | **+15.7%** | 27k / 17k |
+| [orch-dispatch](plugins/agile-management/skills/orch-dispatch/SKILL.md) | 3 | 20 | **100%** (20/20) | 62.5% (12/20) | **+37.5%** | 25k / 19k |
+| [orch-verify](plugins/agile-management/skills/orch-verify/SKILL.md) | 3 | 22 | **100%** (22/22) | 63.7% (14/22) | **+36.3%** | 14k / 11k |
+| [orch-sprint-start](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | 3 | 20 | **100%** (20/20) | 65.0% (13/20) | **+35.0%** | 22k / 11k |
+| [orch-status](plugins/agile-management/skills/orch-status/SKILL.md) | 3 | 19 | **100%** (19/19) | 63.3% (12/19) | **+36.7%** | 23k / 14k |
 | **Total** | **21** | **145** | **100%** (145/145) | — | — | — |
 
 **如何解读这些数据：**
@@ -139,14 +139,14 @@ cd oh_my_skills && ./install.sh
 
 | 阶段 | Skill | 输入 | 输出 | 质量 |
 |---|---|---|---|---|
-| 1. 构思 | [conceive](skills/agile-management/discovery-conceive/SKILL.md) | 模糊想法 | PR/FAQ 愿景文档 | `Eval-Verified` |
-| 2. 蓝图 | [blueprint](skills/agile-management/discovery-blueprint/SKILL.md) | 愿景文档 | Lean PRD + TASK_BOARD | `Eval-Verified` |
-| 3. 架构 | [architecture](skills/agile-management/discovery-architecture/SKILL.md) | PRD | DB Schema + API 契约 + 技术任务 | `Eval-Verified` |
-| 4. 初始化 | [orch-init](skills/agile-management/orch-init/SKILL.md) | 技术方案 | 项目脚手架 + 协作基础设施 | `Structured` |
-| 5. 分发 | [orch-dispatch](skills/agile-management/orch-dispatch/SKILL.md) | TASK_BOARD 任务 | Inbox 简报 + Agent 唤醒 | `Eval-Verified` |
-| 6. 验收 | [orch-verify](skills/agile-management/orch-verify/SKILL.md) | Agent 交付物 | PASS/FAIL 判定 + 状态更新 | `Eval-Verified` |
-| 7. 状态 | [orch-status](skills/agile-management/orch-status/SKILL.md) | TASK_BOARD | 进度报告 + 风险分析 | `Eval-Verified` |
-| 8. 迭代 | [orch-sprint-start](skills/agile-management/orch-sprint-start/SKILL.md) | 当前 Sprint | 归档 + 结转 + 新 Sprint | `Eval-Verified` |
+| 1. 构思 | [conceive](plugins/agile-management/skills/discovery-conceive/SKILL.md) | 模糊想法 | PR/FAQ 愿景文档 | `Eval-Verified` |
+| 2. 蓝图 | [blueprint](plugins/agile-management/skills/discovery-blueprint/SKILL.md) | 愿景文档 | Lean PRD + TASK_BOARD | `Eval-Verified` |
+| 3. 架构 | [architecture](plugins/agile-management/skills/discovery-architecture/SKILL.md) | PRD | DB Schema + API 契约 + 技术任务 | `Eval-Verified` |
+| 4. 初始化 | [orch-init](plugins/agile-management/skills/orch-init/SKILL.md) | 技术方案 | 项目脚手架 + 协作基础设施 | `Structured` |
+| 5. 分发 | [orch-dispatch](plugins/agile-management/skills/orch-dispatch/SKILL.md) | TASK_BOARD 任务 | Inbox 简报 + Agent 唤醒 | `Eval-Verified` |
+| 6. 验收 | [orch-verify](plugins/agile-management/skills/orch-verify/SKILL.md) | Agent 交付物 | PASS/FAIL 判定 + 状态更新 | `Eval-Verified` |
+| 7. 状态 | [orch-status](plugins/agile-management/skills/orch-status/SKILL.md) | TASK_BOARD | 进度报告 + 风险分析 | `Eval-Verified` |
+| 8. 迭代 | [orch-sprint-start](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | 当前 Sprint | 归档 + 结转 + 新 Sprint | `Eval-Verified` |
 
 > 想看完整的端到端示例？查看 [阅读清单 Walkthrough](docs/examples/reading-list-walkthrough.md)，它展示了从点子到交付的完整主链路。
 
@@ -156,11 +156,11 @@ cd oh_my_skills && ./install.sh
 
 | 类别 | Skill | 用途 |
 |---|---|---|
-| Dev Practices | [prompt-engineering](skills/dev-practices/prompt-engineering/SKILL.md) | 提示词工程 |
-| Dev Practices | [coding-standards](skills/dev-practices/coding-standards/SKILL.md) | 编码规范审查 |
-| Dev Practices | [git-workflow](skills/dev-practices/git-workflow/SKILL.md) | Git 版本管理 |
-| Dev Practices | [session-handoff](skills/dev-practices/session-handoff/SKILL.md) | 会话交接 |
-| Tech Stacks | [vue-element-plus](skills/tech-stacks/vue-element-plus/SKILL.md) / [supabase-patterns](skills/tech-stacks/supabase-patterns/SKILL.md) / [unity](skills/tech-stacks/unity-development/SKILL.md) / [flutter](skills/tech-stacks/flutter-development/SKILL.md) / [ios](skills/tech-stacks/ios-development/SKILL.md) / [miniprogram](skills/tech-stacks/miniprogram-development/SKILL.md) | 技术栈最佳实践 |
+| Dev Practices | [prompt-engineering](plugins/dev-practices/skills/prompt-engineering/SKILL.md) | 提示词工程 |
+| Dev Practices | [coding-standards](plugins/dev-practices/skills/coding-standards/SKILL.md) | 编码规范审查 |
+| Dev Practices | [git-workflow](plugins/dev-practices/skills/git-workflow/SKILL.md) | Git 版本管理 |
+| Dev Practices | [session-handoff](plugins/dev-practices/skills/session-handoff/SKILL.md) | 会话交接 |
+| Tech Stacks | [vue-element-plus](plugins/tech-stacks/skills/vue-element-plus/SKILL.md) / [supabase-patterns](plugins/tech-stacks/skills/supabase-patterns/SKILL.md) / [unity](plugins/tech-stacks/skills/unity-development/SKILL.md) / [flutter](plugins/tech-stacks/skills/flutter-development/SKILL.md) / [ios](plugins/tech-stacks/skills/ios-development/SKILL.md) / [miniprogram](plugins/tech-stacks/skills/miniprogram-development/SKILL.md) | 技术栈最佳实践 |
 
 ## Support
 
@@ -193,42 +193,42 @@ cd oh_my_skills && ./install.sh
 
 | 技能名称 | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-discovery-architecture（系统架构设计 — 路由与协调）](skills/agile-management/discovery-architecture/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/discovery-architecture-workspace/evals/) · [Verified Report](skills/agile-management/discovery-architecture-workspace/) |
-| [oms-discovery-architecture-web（Web 后端架构设计）](skills/agile-management/discovery-architecture-web/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-architecture-game（游戏客户端架构设计）](skills/agile-management/discovery-architecture-game/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-architecture-mobile（移动端架构设计）](skills/agile-management/discovery-architecture-mobile/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-blueprint（敲定产品蓝图）](skills/agile-management/discovery-blueprint/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/discovery-blueprint/evals/) · [Verified Report](skills/agile-management/discovery-blueprint-workspace/) |
-| [oms-discovery-conceive（构思发想）](skills/agile-management/discovery-conceive/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/discovery-conceive/evals/) · [Verified Report](skills/agile-management/discovery-conceive-workspace/) |
-| [oms-orch-dispatch（任务分发）](skills/agile-management/orch-dispatch/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/orch-dispatch/evals/) · [Verified Report](skills/agile-management/orch-dispatch-workspace/) |
-| [oms-orch-sprint-start（阶段迭代）](skills/agile-management/orch-sprint-start/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/orch-sprint-start/evals/) · [Verified Report](skills/agile-management/orch-sprint-start-workspace/) |
-| [oms-orch-init（初始化项目与协作基础设施）](skills/agile-management/orch-init/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-orch-status（状态播报与看板梳理）](skills/agile-management/orch-status/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/orch-status/evals/) · [Verified Report](skills/agile-management/orch-status-workspace/) |
-| [oms-orch-verify（任务验收）](skills/agile-management/orch-verify/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/orch-verify/evals/) · [Verified Report](skills/agile-management/orch-verify-workspace/) |
+| [oms-discovery-architecture（系统架构设计 — 路由与协调）](plugins/agile-management/skills/discovery-architecture/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-architecture-workspace/evals/) · [Verified Report](evals/agile-management/discovery-architecture-workspace/) |
+| [oms-discovery-architecture-web（Web 后端架构设计）](plugins/agile-management/skills/discovery-architecture-web/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-discovery-architecture-game（游戏客户端架构设计）](plugins/agile-management/skills/discovery-architecture-game/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-discovery-architecture-mobile（移动端架构设计）](plugins/agile-management/skills/discovery-architecture-mobile/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-discovery-blueprint（敲定产品蓝图）](plugins/agile-management/skills/discovery-blueprint/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-blueprint/evals/) · [Verified Report](evals/agile-management/discovery-blueprint-workspace/) |
+| [oms-discovery-conceive（构思发想）](plugins/agile-management/skills/discovery-conceive/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-conceive/evals/) · [Verified Report](evals/agile-management/discovery-conceive-workspace/) |
+| [oms-orch-dispatch（任务分发）](plugins/agile-management/skills/orch-dispatch/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-dispatch/evals/) · [Verified Report](evals/agile-management/orch-dispatch-workspace/) |
+| [oms-orch-sprint-start（阶段迭代）](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-sprint-start/evals/) · [Verified Report](evals/agile-management/orch-sprint-start-workspace/) |
+| [oms-orch-init（初始化项目与协作基础设施）](plugins/agile-management/skills/orch-init/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-orch-status（状态播报与看板梳理）](plugins/agile-management/skills/orch-status/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-status/evals/) · [Verified Report](evals/agile-management/orch-status-workspace/) |
+| [oms-orch-verify（任务验收）](plugins/agile-management/skills/orch-verify/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-verify/evals/) · [Verified Report](evals/agile-management/orch-verify-workspace/) |
 
 ### Dev Practices
 
 | 技能名称 | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-coding-standards（编码规范）](skills/dev-practices/coding-standards/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-git-workflow（Git 版本管理）](skills/dev-practices/git-workflow/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-prompt-engineering（提示词工程）](skills/dev-practices/prompt-engineering/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](skills/dev-practices/prompt-engineering/TEST_SCENARIOS.md) |
-| [oms-session-handoff（会话交接）](skills/dev-practices/session-handoff/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-coding-standards（编码规范）](plugins/dev-practices/skills/coding-standards/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-git-workflow（Git 版本管理）](plugins/dev-practices/skills/git-workflow/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-prompt-engineering（提示词工程）](plugins/dev-practices/skills/prompt-engineering/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/dev-practices/skills/prompt-engineering/TEST_SCENARIOS.md) |
+| [oms-session-handoff（会话交接）](plugins/dev-practices/skills/session-handoff/SKILL.md) | `ZH` | `Structured` | - |
 
 ### Scaffold
 
 | 技能名称 | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-scaffold-add-role（按需添加角色）](skills/scaffold/add-role/SKILL.md) | `ZH` | `Eval-Ready` | [Eval Spec](skills/scaffold/add-role-workspace/evals/) · [Review](skills/scaffold/add-role-workspace/eval_assessment.md) |
+| [oms-scaffold-add-role（按需添加角色）](plugins/scaffold/skills/add-role/SKILL.md) | `ZH` | `Eval-Ready` | [Eval Spec](evals/scaffold/add-role-workspace/evals/) · [Review](evals/scaffold/add-role-workspace/eval_assessment.md) |
 
 ### Tech Stacks
 
 | 技能名称 | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [flutter-development](skills/tech-stacks/flutter-development/SKILL.md) | `ZH` | `Structured` | - |
-| [ios-development](skills/tech-stacks/ios-development/SKILL.md) | `ZH` | `Structured` | - |
-| [miniprogram-development](skills/tech-stacks/miniprogram-development/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-supabase-patterns（Supabase 全栈最佳实践）](skills/tech-stacks/supabase-patterns/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](skills/tech-stacks/supabase-patterns/TEST_SCENARIOS.md) |
-| [unity-development](skills/tech-stacks/unity-development/SKILL.md) | `ZH` | `Eval-Ready` | [Scenarios](skills/tech-stacks/unity-development/TEST_SCENARIOS.md) · [Eval Spec](skills/tech-stacks/unity-development/evals/) |
-| [oms-vue-element-plus（Vue 3 + Element Plus 最佳实践）](skills/tech-stacks/vue-element-plus/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](skills/tech-stacks/vue-element-plus/TEST_SCENARIOS.md) |
+| [flutter-development](plugins/tech-stacks/skills/flutter-development/SKILL.md) | `ZH` | `Structured` | - |
+| [ios-development](plugins/tech-stacks/skills/ios-development/SKILL.md) | `ZH` | `Structured` | - |
+| [miniprogram-development](plugins/tech-stacks/skills/miniprogram-development/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-supabase-patterns（Supabase 全栈最佳实践）](plugins/tech-stacks/skills/supabase-patterns/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/supabase-patterns/TEST_SCENARIOS.md) |
+| [unity-development](plugins/tech-stacks/skills/unity-development/SKILL.md) | `ZH` | `Eval-Ready` | [Scenarios](plugins/tech-stacks/skills/unity-development/TEST_SCENARIOS.md) · [Eval Spec](evals/tech-stacks/unity-development/evals/) |
+| [oms-vue-element-plus（Vue 3 + Element Plus 最佳实践）](plugins/tech-stacks/skills/vue-element-plus/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/vue-element-plus/TEST_SCENARIOS.md) |
 
 <!-- SKILLS_INDEX_END -->

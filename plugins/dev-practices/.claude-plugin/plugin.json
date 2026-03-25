@@ -1,0 +1,8 @@
+{
+  "name": "dev-practices",
+  "description": "Developer workflow skills: coding standards review and style enforcement, git version management and commit conventions, prompt engineering for LLMs, and session context handoff for long-running tasks.",
+  "version": "1.0.0",
+  "author": {
+    "name": "geniuslt"
+  }
+}

@@ -12,7 +12,7 @@
 set -e
 
 WORKING_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILLS_SOURCE="$WORKING_DIR/skills"
+SKILLS_SOURCE="$WORKING_DIR/plugins"
 
 ERROR_COUNT=0
 WARN_COUNT=0
@@ -134,7 +134,7 @@ echo "  🧪 Oh My Skills — Skill 结构验证"
 echo ""
 
 if [ ! -d "$SKILLS_SOURCE" ]; then
-    echo -e "  ${RED}❌ skills/ 目录不存在${NC}"
+    echo -e "  ${RED}❌ plugins/ 目录不存在${NC}"
     exit 1
 fi
 
@@ -144,7 +144,7 @@ while IFS= read -r dir; do
 done < <(find "$SKILLS_SOURCE" -name "SKILL.md" -exec dirname {} \; | grep -v "/\.system" | sort -u)
 
 if [ ${#skill_dirs[@]} -eq 0 ]; then
-    echo -e "  ${YELLOW}⚠️ skills/ 下没有找到任何 Skill 目录${NC}"
+    echo -e "  ${YELLOW}⚠️ plugins/ 下没有找到任何 Skill 目录${NC}"
     exit 0
 fi
 

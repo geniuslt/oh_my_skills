@@ -10,7 +10,8 @@
 $ErrorActionPreference = "Stop"
 $WorkingDir = $PSScriptRoot
 $RulesSource = Join-Path $WorkingDir "rules"
-$SkillsSource = Join-Path $WorkingDir "skills"
+$PluginsSource = Join-Path $WorkingDir "plugins"
+$SkillsSource = $PluginsSource  # backward compat alias
 $BinDir = Join-Path $WorkingDir "bin"
 $HomeDir = $env:USERPROFILE
 
@@ -51,12 +52,18 @@ function Merge-Skills($TargetDir) {
     if (-not (Test-Path $TargetDir)) {
         New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
     }
-    Get-ChildItem -Path $SkillsSource -Exclude ".system" | ForEach-Object {
-        $dest = Join-Path $TargetDir $_.Name
-        if (Test-Path $dest) {
-            Remove-Item -Path $dest -Recurse -Force | Out-Null
+    # Scan plugins/*/skills/*/ and copy each skill directory
+    Get-ChildItem -Path $PluginsSource -Directory | ForEach-Object {
+        $skillsDir = Join-Path $_.FullName "skills"
+        if (Test-Path $skillsDir) {
+            Get-ChildItem -Path $skillsDir -Directory | ForEach-Object {
+                $dest = Join-Path $TargetDir $_.Name
+                if (Test-Path $dest) {
+                    Remove-Item -Path $dest -Recurse -Force | Out-Null
+                }
+                Copy-Item -Path $_.FullName -Destination $dest -Recurse -Force
+            }
         }
-        Copy-Item -Path $_.FullName -Destination $dest -Recurse -Force
     }
 }
 
@@ -65,7 +72,9 @@ function Merge-Skills-Flat($TargetDir) {
         New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
     }
 
-    Get-ChildItem -Path $SkillsSource -Filter "SKILL.md" -Recurse | ForEach-Object {
+    Get-ChildItem -Path $PluginsSource -Filter "SKILL.md" -Recurse | Where-Object {
+        $_.Directory.Name -ne ".claude-plugin"
+    } | ForEach-Object {
         $skillDir = $_.Directory
         $skillName = $skillDir.Name
         if ($skillName -ne "skills") {
@@ -120,10 +129,10 @@ Write-Host "`n  📦 开始生成特定工具适配文件并执行全局安装 (
 $CursorAdapter = Join-Path $BinDir "cursor"
 New-Item -ItemType Directory -Path $CursorAdapter -Force | Out-Null
 if ($hasRules) { Set-Content -Path (Join-Path $CursorAdapter ".cursorrules") -Value $GlobalRulesContent -Encoding UTF8 }
-if (Test-Path $SkillsSource) { Merge-Skills (Join-Path $CursorAdapter ".cursor\rules") }
+if (Test-Path $PluginsSource) { Merge-Skills (Join-Path $CursorAdapter ".cursor\rules") }
 # Global Install:
 $CursorGlobal = Join-Path $HomeDir ".cursor"
-if (Test-Path $SkillsSource) { Merge-Skills (Join-Path $CursorGlobal "skills") }
+if (Test-Path $PluginsSource) { Merge-Skills (Join-Path $CursorGlobal "skills") }
 Write-Step "✅" "Cursor 适配文件已生成，全局 Skills 已合并"
 
 # 3.2 Windsurf / Codeium
@@ -139,7 +148,7 @@ New-Item -ItemType Directory -Path $CopilotGithub -Force | Out-Null
 if ($hasRules) { Set-Content -Path (Join-Path $CopilotGithub "copilot-instructions.md") -Value $GlobalRulesContent -Encoding UTF8 }
 # Global Install:
 $CopilotGlobal = Join-Path $HomeDir ".copilot"
-if (Test-Path $SkillsSource) { Merge-Skills (Join-Path $CopilotGlobal "skills") }
+if (Test-Path $PluginsSource) { Merge-Skills (Join-Path $CopilotGlobal "skills") }
 Write-Step "✅" "GitHub Copilot 适配文件已生成，全局 Skills 已合并"
 
 # 3.4 Claude Code
@@ -149,17 +158,17 @@ if ($hasRules) { Set-Content -Path (Join-Path $ClaudeAdapter "CLAUDE.md") -Value
 # Global Install:
 $ClaudeGlobal = Join-Path $HomeDir ".claude"
 if ($hasRules) { Merge-GlobalRules (Join-Path $ClaudeGlobal "CLAUDE.md") $GlobalRulesContent }
-if (Test-Path $SkillsSource) { Merge-Skills-Flat (Join-Path $ClaudeGlobal "skills") }
+if (Test-Path $PluginsSource) { Merge-Skills-Flat (Join-Path $ClaudeGlobal "skills") }
 Write-Step "✅" "Claude Code 适配文件已生成，全局配置及 Skills 已合并 (Flattened 扁平化处理)"
 
 # 3.5 Antigravity
 $AntigravityAdapter = Join-Path $BinDir "antigravity\.agents"
 if ($hasRules) { Merge-Rules (Join-Path $AntigravityAdapter "rules") }
-if (Test-Path $SkillsSource) { Merge-Skills (Join-Path $AntigravityAdapter "skills") }
+if (Test-Path $PluginsSource) { Merge-Skills (Join-Path $AntigravityAdapter "skills") }
 # Global Install:
 $AntigravityGlobal = Join-Path $HomeDir ".agents"
 if ($hasRules) { Merge-Rules (Join-Path $AntigravityGlobal "rules") }
-if (Test-Path $SkillsSource) { Merge-Skills (Join-Path $AntigravityGlobal "skills") }
+if (Test-Path $PluginsSource) { Merge-Skills (Join-Path $AntigravityGlobal "skills") }
 Write-Step "✅" "Antigravity 适配文件已生成，全局配置及 Skills 已合并"
 
 # 3.6 Gemini CLI
@@ -169,7 +178,7 @@ if ($hasRules) { Set-Content -Path (Join-Path $GeminiAdapter "system_prompt.txt"
 # Global Install:
 $GeminiGlobal = Join-Path $HomeDir ".gemini"
 if ($hasRules) { Merge-GlobalRules (Join-Path $GeminiGlobal "system_prompt.txt") $GlobalRulesContent }
-if (Test-Path $SkillsSource) { Merge-Skills (Join-Path $GeminiGlobal "skills") }
+if (Test-Path $PluginsSource) { Merge-Skills (Join-Path $GeminiGlobal "skills") }
 Write-Step "✅" "Gemini CLI 适配文件已生成，全局配置及 Skills 已合并"
 
 # 3.7 Roo Code / Codex
@@ -188,7 +197,7 @@ $RooGlobal = Join-Path $HomeDir ".roo"
 $RooRulesGlobal = Join-Path $RooGlobal "rules"
 if (-not (Test-Path $RooRulesGlobal)) { New-Item -ItemType Directory -Path $RooRulesGlobal -Force | Out-Null }
 if ($hasRules) { Set-Content -Path (Join-Path $RooRulesGlobal "oh_my_skills_global.md") -Value $GlobalRulesContent -Encoding UTF8 }
-if (Test-Path $SkillsSource) { Merge-Skills (Join-Path $RooGlobal "skills") }
+if (Test-Path $PluginsSource) { Merge-Skills (Join-Path $RooGlobal "skills") }
 
 # Global Install (Codex plugin):
 $CodexGlobal = Join-Path $HomeDir ".codex"

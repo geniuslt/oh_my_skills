@@ -1,0 +1,8 @@
+{
+  "name": "agile-management",
+  "description": "Complete agile product development pipeline: idea conception (conceive), product blueprint, system architecture, project initialization, task dispatch, task verification, status reporting, and sprint management. Use when working on product planning, agile workflows, task board management, or orchestrating AI agent teams.",
+  "version": "1.0.0",
+  "author": {
+    "name": "geniuslt"
+  }
+}

@@ -59,7 +59,7 @@ cd oh_my_skills && ./install.sh
 | Roo Code | `~/.roo/skills` | Hierarchical |
 | Codex | `~/.codex/` | Hierarchical |
 
-To browse first, jump to the [Skill Pipeline](#skill-pipeline) for an overview, or open a specific Skill like [Discovery Conceive](skills/agile-management/discovery-conceive/SKILL.md).
+To browse first, jump to the [Skill Pipeline](#skill-pipeline) for an overview, or open a specific Skill like [Discovery Conceive](plugins/agile-management/skills/discovery-conceive/SKILL.md).
 
 ## Why Trust This Repo
 
@@ -89,13 +89,13 @@ Every `Eval-Verified` skill has been tested in a **with_skill vs without_skill**
 
 | Skill | Evals | Assertions | With Skill | Without Skill | Delta | Tokens (w / wo) |
 |---|---|---|---|---|---|---|
-| [conceive](skills/agile-management/discovery-conceive/SKILL.md) | 3 | 18 | **100%** (18/18) | 5.6% (1/18) | **+94.4%** | 22k / 11k |
-| [blueprint](skills/agile-management/discovery-blueprint/SKILL.md) | 3 | 21 | **100%** (21/21) | 33.3% (7/21) | **+66.7%** | 25k / 16k |
-| [architecture](skills/agile-management/discovery-architecture/SKILL.md) | 3 | 25 | **100%** (25/25) | 84.3% (21/25) | **+15.7%** | 27k / 17k |
-| [orch-dispatch](skills/agile-management/orch-dispatch/SKILL.md) | 3 | 20 | **100%** (20/20) | 62.5% (12/20) | **+37.5%** | 25k / 19k |
-| [orch-verify](skills/agile-management/orch-verify/SKILL.md) | 3 | 22 | **100%** (22/22) | 63.7% (14/22) | **+36.3%** | 14k / 11k |
-| [orch-sprint-start](skills/agile-management/orch-sprint-start/SKILL.md) | 3 | 20 | **100%** (20/20) | 65.0% (13/20) | **+35.0%** | 22k / 11k |
-| [orch-status](skills/agile-management/orch-status/SKILL.md) | 3 | 19 | **100%** (19/19) | 63.3% (12/19) | **+36.7%** | 23k / 14k |
+| [conceive](plugins/agile-management/skills/discovery-conceive/SKILL.md) | 3 | 18 | **100%** (18/18) | 5.6% (1/18) | **+94.4%** | 22k / 11k |
+| [blueprint](plugins/agile-management/skills/discovery-blueprint/SKILL.md) | 3 | 21 | **100%** (21/21) | 33.3% (7/21) | **+66.7%** | 25k / 16k |
+| [architecture](plugins/agile-management/skills/discovery-architecture/SKILL.md) | 3 | 25 | **100%** (25/25) | 84.3% (21/25) | **+15.7%** | 27k / 17k |
+| [orch-dispatch](plugins/agile-management/skills/orch-dispatch/SKILL.md) | 3 | 20 | **100%** (20/20) | 62.5% (12/20) | **+37.5%** | 25k / 19k |
+| [orch-verify](plugins/agile-management/skills/orch-verify/SKILL.md) | 3 | 22 | **100%** (22/22) | 63.7% (14/22) | **+36.3%** | 14k / 11k |
+| [orch-sprint-start](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | 3 | 20 | **100%** (20/20) | 65.0% (13/20) | **+35.0%** | 22k / 11k |
+| [orch-status](plugins/agile-management/skills/orch-status/SKILL.md) | 3 | 19 | **100%** (19/19) | 63.3% (12/19) | **+36.7%** | 23k / 14k |
 | **Total** | **21** | **145** | **100%** (145/145) | — | — | — |
 
 **How to read this data:**
@@ -131,14 +131,14 @@ The Agile Management skills form a complete product development pipeline — fro
 
 | Phase | Skill | Input | Output | Quality |
 |---|---|---|---|---|
-| 1. Conceive | [conceive](skills/agile-management/discovery-conceive/SKILL.md) | Vague idea | PR/FAQ vision doc | `Eval-Verified` |
-| 2. Blueprint | [blueprint](skills/agile-management/discovery-blueprint/SKILL.md) | Vision doc | Lean PRD + TASK_BOARD | `Eval-Verified` |
-| 3. Architecture | [architecture](skills/agile-management/discovery-architecture/SKILL.md) | PRD | DB Schema + API contracts + tech tasks | `Eval-Verified` |
-| 4. Init | [orch-init](skills/agile-management/orch-init/SKILL.md) | Tech plan | Project scaffold + collaboration infra | `Structured` |
-| 5. Dispatch | [orch-dispatch](skills/agile-management/orch-dispatch/SKILL.md) | TASK_BOARD items | Inbox briefing + Agent activation | `Eval-Verified` |
-| 6. Verify | [orch-verify](skills/agile-management/orch-verify/SKILL.md) | Agent deliverables | PASS/FAIL verdict + status update | `Eval-Verified` |
-| 7. Status | [orch-status](skills/agile-management/orch-status/SKILL.md) | TASK_BOARD | Progress report + risk analysis | `Eval-Verified` |
-| 8. Sprint-Start | [orch-sprint-start](skills/agile-management/orch-sprint-start/SKILL.md) | Current Sprint | Archive + carryover + new Sprint | `Eval-Verified` |
+| 1. Conceive | [conceive](plugins/agile-management/skills/discovery-conceive/SKILL.md) | Vague idea | PR/FAQ vision doc | `Eval-Verified` |
+| 2. Blueprint | [blueprint](plugins/agile-management/skills/discovery-blueprint/SKILL.md) | Vision doc | Lean PRD + TASK_BOARD | `Eval-Verified` |
+| 3. Architecture | [architecture](plugins/agile-management/skills/discovery-architecture/SKILL.md) | PRD | DB Schema + API contracts + tech tasks | `Eval-Verified` |
+| 4. Init | [orch-init](plugins/agile-management/skills/orch-init/SKILL.md) | Tech plan | Project scaffold + collaboration infra | `Structured` |
+| 5. Dispatch | [orch-dispatch](plugins/agile-management/skills/orch-dispatch/SKILL.md) | TASK_BOARD items | Inbox briefing + Agent activation | `Eval-Verified` |
+| 6. Verify | [orch-verify](plugins/agile-management/skills/orch-verify/SKILL.md) | Agent deliverables | PASS/FAIL verdict + status update | `Eval-Verified` |
+| 7. Status | [orch-status](plugins/agile-management/skills/orch-status/SKILL.md) | TASK_BOARD | Progress report + risk analysis | `Eval-Verified` |
+| 8. Sprint-Start | [orch-sprint-start](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | Current Sprint | Archive + carryover + new Sprint | `Eval-Verified` |
 
 > Want an end-to-end example? See the [Reading List Walkthrough](docs/examples/reading-list-walkthrough.md) — it demonstrates the full pipeline from idea to delivery.
 
@@ -148,11 +148,11 @@ Cross-cutting capabilities reused across all phases:
 
 | Category | Skill | Purpose |
 |---|---|---|
-| Dev Practices | [prompt-engineering](skills/dev-practices/prompt-engineering/SKILL.md) | Prompt writing and optimization |
-| Dev Practices | [coding-standards](skills/dev-practices/coding-standards/SKILL.md) | Code review and style enforcement |
-| Dev Practices | [git-workflow](skills/dev-practices/git-workflow/SKILL.md) | Git version management |
-| Dev Practices | [session-handoff](skills/dev-practices/session-handoff/SKILL.md) | Session context handoff |
-| Tech Stacks | [vue-element-plus](skills/tech-stacks/vue-element-plus/SKILL.md) / [supabase-patterns](skills/tech-stacks/supabase-patterns/SKILL.md) / [unity](skills/tech-stacks/unity-development/SKILL.md) / [flutter](skills/tech-stacks/flutter-development/SKILL.md) / [ios](skills/tech-stacks/ios-development/SKILL.md) / [miniprogram](skills/tech-stacks/miniprogram-development/SKILL.md) | Tech stack best practices |
+| Dev Practices | [prompt-engineering](plugins/dev-practices/skills/prompt-engineering/SKILL.md) | Prompt writing and optimization |
+| Dev Practices | [coding-standards](plugins/dev-practices/skills/coding-standards/SKILL.md) | Code review and style enforcement |
+| Dev Practices | [git-workflow](plugins/dev-practices/skills/git-workflow/SKILL.md) | Git version management |
+| Dev Practices | [session-handoff](plugins/dev-practices/skills/session-handoff/SKILL.md) | Session context handoff |
+| Tech Stacks | [vue-element-plus](plugins/tech-stacks/skills/vue-element-plus/SKILL.md) / [supabase-patterns](plugins/tech-stacks/skills/supabase-patterns/SKILL.md) / [unity](plugins/tech-stacks/skills/unity-development/SKILL.md) / [flutter](plugins/tech-stacks/skills/flutter-development/SKILL.md) / [ios](plugins/tech-stacks/skills/ios-development/SKILL.md) / [miniprogram](plugins/tech-stacks/skills/miniprogram-development/SKILL.md) | Tech stack best practices |
 
 ## Support
 
@@ -177,42 +177,42 @@ Want to contribute? Start with [CONTRIBUTING.md](CONTRIBUTING.md). More docs at 
 
 | Skill | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-discovery-architecture (System Architecture — Router & Coordination)](skills/agile-management/discovery-architecture/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/discovery-architecture-workspace/evals/) · [Verified Report](skills/agile-management/discovery-architecture-workspace/) |
-| [oms-discovery-architecture-web (Web Backend Architecture)](skills/agile-management/discovery-architecture-web/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-architecture-game (Game Client Architecture)](skills/agile-management/discovery-architecture-game/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-architecture-mobile (Mobile Architecture)](skills/agile-management/discovery-architecture-mobile/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-blueprint (Product Blueprint)](skills/agile-management/discovery-blueprint/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/discovery-blueprint/evals/) · [Verified Report](skills/agile-management/discovery-blueprint-workspace/) |
-| [oms-discovery-conceive (Idea Conception)](skills/agile-management/discovery-conceive/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/discovery-conceive/evals/) · [Verified Report](skills/agile-management/discovery-conceive-workspace/) |
-| [oms-orch-dispatch (Task Dispatch)](skills/agile-management/orch-dispatch/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/orch-dispatch/evals/) · [Verified Report](skills/agile-management/orch-dispatch-workspace/) |
-| [oms-orch-sprint-start (Sprint Switch)](skills/agile-management/orch-sprint-start/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/orch-sprint-start/evals/) · [Verified Report](skills/agile-management/orch-sprint-start-workspace/) |
-| [oms-orch-init (Project Initialization)](skills/agile-management/orch-init/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-orch-status (Status Report & Board Grooming)](skills/agile-management/orch-status/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/orch-status/evals/) · [Verified Report](skills/agile-management/orch-status-workspace/) |
-| [oms-orch-verify (Task Verification)](skills/agile-management/orch-verify/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](skills/agile-management/orch-verify/evals/) · [Verified Report](skills/agile-management/orch-verify-workspace/) |
+| [oms-discovery-architecture (System Architecture — Router & Coordination)](plugins/agile-management/skills/discovery-architecture/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-architecture-workspace/evals/) · [Verified Report](evals/agile-management/discovery-architecture-workspace/) |
+| [oms-discovery-architecture-web (Web Backend Architecture)](plugins/agile-management/skills/discovery-architecture-web/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-discovery-architecture-game (Game Client Architecture)](plugins/agile-management/skills/discovery-architecture-game/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-discovery-architecture-mobile (Mobile Architecture)](plugins/agile-management/skills/discovery-architecture-mobile/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-discovery-blueprint (Product Blueprint)](plugins/agile-management/skills/discovery-blueprint/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-blueprint/evals/) · [Verified Report](evals/agile-management/discovery-blueprint-workspace/) |
+| [oms-discovery-conceive (Idea Conception)](plugins/agile-management/skills/discovery-conceive/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-conceive/evals/) · [Verified Report](evals/agile-management/discovery-conceive-workspace/) |
+| [oms-orch-dispatch (Task Dispatch)](plugins/agile-management/skills/orch-dispatch/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-dispatch/evals/) · [Verified Report](evals/agile-management/orch-dispatch-workspace/) |
+| [oms-orch-sprint-start (Sprint Switch)](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-sprint-start/evals/) · [Verified Report](evals/agile-management/orch-sprint-start-workspace/) |
+| [oms-orch-init (Project Initialization)](plugins/agile-management/skills/orch-init/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-orch-status (Status Report & Board Grooming)](plugins/agile-management/skills/orch-status/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-status/evals/) · [Verified Report](evals/agile-management/orch-status-workspace/) |
+| [oms-orch-verify (Task Verification)](plugins/agile-management/skills/orch-verify/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-verify/evals/) · [Verified Report](evals/agile-management/orch-verify-workspace/) |
 
 ### Dev Practices
 
 | Skill | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-coding-standards (Coding Standards)](skills/dev-practices/coding-standards/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-git-workflow (Git Workflow)](skills/dev-practices/git-workflow/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-prompt-engineering (Prompt Engineering)](skills/dev-practices/prompt-engineering/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](skills/dev-practices/prompt-engineering/TEST_SCENARIOS.md) |
-| [oms-session-handoff (Session Handoff)](skills/dev-practices/session-handoff/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-coding-standards (Coding Standards)](plugins/dev-practices/skills/coding-standards/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-git-workflow (Git Workflow)](plugins/dev-practices/skills/git-workflow/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-prompt-engineering (Prompt Engineering)](plugins/dev-practices/skills/prompt-engineering/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/dev-practices/skills/prompt-engineering/TEST_SCENARIOS.md) |
+| [oms-session-handoff (Session Handoff)](plugins/dev-practices/skills/session-handoff/SKILL.md) | `ZH` | `Structured` | - |
 
 ### Scaffold
 
 | Skill | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-scaffold-add-role (Add Agent Role)](skills/scaffold/add-role/SKILL.md) | `ZH` | `Eval-Ready` | [Eval Spec](skills/scaffold/add-role-workspace/evals/) · [Review](skills/scaffold/add-role-workspace/eval_assessment.md) |
+| [oms-scaffold-add-role (Add Agent Role)](plugins/scaffold/skills/add-role/SKILL.md) | `ZH` | `Eval-Ready` | [Eval Spec](evals/scaffold/add-role-workspace/evals/) · [Review](evals/scaffold/add-role-workspace/eval_assessment.md) |
 
 ### Tech Stacks
 
 | Skill | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [flutter-development](skills/tech-stacks/flutter-development/SKILL.md) | `ZH` | `Structured` | - |
-| [ios-development](skills/tech-stacks/ios-development/SKILL.md) | `ZH` | `Structured` | - |
-| [miniprogram-development](skills/tech-stacks/miniprogram-development/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-supabase-patterns (Supabase Full-Stack Patterns)](skills/tech-stacks/supabase-patterns/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](skills/tech-stacks/supabase-patterns/TEST_SCENARIOS.md) |
-| [unity-development](skills/tech-stacks/unity-development/SKILL.md) | `ZH` | `Eval-Ready` | [Scenarios](skills/tech-stacks/unity-development/TEST_SCENARIOS.md) · [Eval Spec](skills/tech-stacks/unity-development/evals/) |
-| [oms-vue-element-plus (Vue 3 + Element Plus)](skills/tech-stacks/vue-element-plus/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](skills/tech-stacks/vue-element-plus/TEST_SCENARIOS.md) |
+| [flutter-development](plugins/tech-stacks/skills/flutter-development/SKILL.md) | `ZH` | `Structured` | - |
+| [ios-development](plugins/tech-stacks/skills/ios-development/SKILL.md) | `ZH` | `Structured` | - |
+| [miniprogram-development](plugins/tech-stacks/skills/miniprogram-development/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-supabase-patterns (Supabase Full-Stack Patterns)](plugins/tech-stacks/skills/supabase-patterns/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/supabase-patterns/TEST_SCENARIOS.md) |
+| [unity-development](plugins/tech-stacks/skills/unity-development/SKILL.md) | `ZH` | `Eval-Ready` | [Scenarios](plugins/tech-stacks/skills/unity-development/TEST_SCENARIOS.md) · [Eval Spec](evals/tech-stacks/unity-development/evals/) |
+| [oms-vue-element-plus (Vue 3 + Element Plus)](plugins/tech-stacks/skills/vue-element-plus/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/vue-element-plus/TEST_SCENARIOS.md) |
 
 <!-- SKILLS_INDEX_END -->

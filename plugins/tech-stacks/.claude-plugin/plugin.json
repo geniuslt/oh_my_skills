@@ -1,0 +1,8 @@
+{
+  "name": "tech-stacks",
+  "description": "Technology stack best practices: Vue 3 + Element Plus frontend, Supabase full-stack patterns, Unity/C# game development, Flutter cross-platform mobile, iOS/SwiftUI native, and WeChat Mini Program development.",
+  "version": "1.0.0",
+  "author": {
+    "name": "geniuslt"
+  }
+}

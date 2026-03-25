@@ -9,7 +9,7 @@
 
 $ErrorActionPreference = "Stop"
 $WorkingDir = $PSScriptRoot
-$SkillsSource = Join-Path $WorkingDir "skills"
+$SkillsSource = Join-Path $WorkingDir "plugins"
 
 $ErrorCount = 0
 $WarnCount = 0

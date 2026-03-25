@@ -1,0 +1,8 @@
+{
+  "name": "scaffold",
+  "description": "Project scaffolding skills: dynamically add AI agent role profiles (backend engineer, product manager, architect, designer, QA engineer, etc.) to projects.",
+  "version": "1.0.0",
+  "author": {
+    "name": "geniuslt"
+  }
+}

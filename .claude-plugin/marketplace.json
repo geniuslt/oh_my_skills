@@ -1,0 +1,26 @@
+{
+  "name": "oh-my-skills",
+  "description": "Personal AI Agent Skills — write once, reuse everywhere. Eval-verified skills for agile product development, developer workflows, and tech stack best practices.",
+  "plugins": [
+    {
+      "name": "agile-management",
+      "description": "Complete agile product development pipeline: idea conception, product blueprint, system architecture, task dispatch, verification, status reporting, and sprint management. 7 out of 11 skills are eval-verified with 100% pass rate across 145 assertions.",
+      "source": "./plugins/agile-management"
+    },
+    {
+      "name": "dev-practices",
+      "description": "Developer workflow skills: coding standards review, git version management, prompt engineering, and session context handoff.",
+      "source": "./plugins/dev-practices"
+    },
+    {
+      "name": "tech-stacks",
+      "description": "Technology stack best practices for Vue 3 + Element Plus, Supabase full-stack, Unity game development, Flutter cross-platform, iOS/SwiftUI, and WeChat Mini Program.",
+      "source": "./plugins/tech-stacks"
+    },
+    {
+      "name": "scaffold",
+      "description": "Project scaffolding skills: dynamically add AI agent role profiles to projects.",
+      "source": "./plugins/scaffold"
+    }
+  ]
+}
