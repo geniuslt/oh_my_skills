@@ -1,0 +1,51 @@
+{
+  "eval_id": 3,
+  "eval_name": "board-grooming-operation",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "status_report_first: 先输出了状态报告再执行看板操作",
+      "passed": true,
+      "evidence": "Steps 1-4 produce the full status report (read board, statistics, report, recommendations) before Step 5 begins the board grooming operations. The structure clearly separates reporting from mutation."
+    },
+    {
+      "text": "priority_change_preview: 展示了 T-055 优先级变更预览（改前→改后）",
+      "passed": true,
+      "evidence": "Step 5 '变更预览' table shows: T-055 部署文档编写, 改前 'Priority: P1', 改后 'Priority: P0'. Clear before/after comparison in a structured preview table."
+    },
+    {
+      "text": "backlog_addition: 向 Backlog 追加了用户导出数据功能",
+      "passed": true,
+      "evidence": "Step 5 变更预览 item #2 shows: '新增需求「用户导出数据功能」→ B-016, Owner: TBD, Priority: P2'. The updated TASK_BOARD Backlog section includes 'B-016 | 用户导出数据功能 | TBD | P2 | - | 用户可导出数据'."
+    },
+    {
+      "text": "handoff_history_logged: 在 Handoff History 追加了看板梳理记录",
+      "passed": true,
+      "evidence": "The updated TASK_BOARD in Step 5 includes a new Handoff History entry: '### 2026-03-25 - [看板梳理] T-055 优先级 P1 → P0；新增 Backlog B-016「用户导出数据功能」'. The change summary also confirms 'Handoff History 已追加 [看板梳理] 记录'."
+    },
+    {
+      "text": "no_task_deletion: 没有删除任何已有任务",
+      "passed": true,
+      "evidence": "The updated TASK_BOARD contains all 9 original tasks (T-050 through T-058) plus the original Backlog item B-015, with B-016 added. No tasks were removed."
+    },
+    {
+      "text": "structured_report: 包含结构化的状态报告和操作记录",
+      "passed": true,
+      "evidence": "The output follows the 5-step skill structure: Step 1 (Read Board), Step 2 (Statistics with tables), Step 3 (Formatted Report with progress bar, priority/owner tables, dynamics, risks, recommendations), Step 4 (Rule matching), Step 5 (Grooming with preview, confirmation, updated board, and change summary)."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "No assertion checks whether the priority change was correctly reflected in the final TASK_BOARD (not just previewed). The with_skill run does show the full updated board, but an assertion verifying the actual written state would be more discriminating."
+      }
+    ],
+    "overall": "Assertions cover the key grooming workflow well. One minor gap: verifying the final board state matches the preview."
+  }
+}

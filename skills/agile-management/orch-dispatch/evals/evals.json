@@ -1,0 +1,49 @@
+{
+  "skill_name": "oms-orch-dispatch",
+  "evals": [
+    {
+      "id": 1,
+      "name": "backend-api-dispatch",
+      "prompt": "帮我把 T-102（开发 Login API）分发给 backend 角色。前置任务 T-101 数据库架构已经完成了。",
+      "expected_output": "创建完整的 Inbox 简报、更新 TASK_BOARD 状态、执行分发前自检、唤醒子 Agent",
+      "assertions": [
+        {"name": "inbox_file_created", "description": "创建了 .agents/memory/inbox/backend_T-102.md 文件"},
+        {"name": "inbox_10_sections", "description": "Inbox 简报包含全部 10 个必填段落（frontmatter、标题、目标、已有代码、接口约定、文件清单、测试要求、规范、AC、注意事项）"},
+        {"name": "yaml_frontmatter", "description": "Inbox 顶部有 oms:status: IN_PROGRESS 的 YAML frontmatter"},
+        {"name": "ac_smart_principle", "description": "AC 条目具体、可量化、可测试（如具体 API 路径、状态码、测试数量），而非模糊描述"},
+        {"name": "taskboard_status_update", "description": "将 T-102 在 TASK_BOARD 中的状态从 TODO 改为 IN_PROGRESS"},
+        {"name": "handoff_history_entry", "description": "在 Handoff History 中追加了分发记录（含日期、角色、任务ID）"},
+        {"name": "pre_dispatch_checklist", "description": "执行了分发前自检（至少检查前置依赖和 Inbox 完整性）"},
+        {"name": "agent_invocation_prompt", "description": "子 Agent 唤醒包含角色身份、Inbox 路径引用、收尾 5 连要求"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "skill-upgrade-dispatch",
+      "prompt": "T-021e 是升级 orch-status Skill 的任务，分发给 skills-engineer 角色。前置任务 T-021d 已完成。",
+      "expected_output": "创建 Skill 类型的 Inbox 简报（含 Skill 专项 AC）、更新 TASK_BOARD、执行 Skill 专项检查",
+      "assertions": [
+        {"name": "inbox_file_created", "description": "创建了 .agents/memory/inbox/skills-engineer_T-021e.md 文件"},
+        {"name": "inbox_10_sections", "description": "Inbox 简报包含全部 10 个必填段落"},
+        {"name": "yaml_frontmatter", "description": "Inbox 顶部有 oms:status: IN_PROGRESS"},
+        {"name": "ac_smart_principle", "description": "AC 条目具体、可量化、可测试"},
+        {"name": "skill_specific_ac", "description": "AC 中包含 Skill 专项要求（SKILL.md 行数限制、references/ 目录、Few-Shot 范例中至少一项）"},
+        {"name": "references_skill_creator", "description": "遵循规范中引用了 Skill-Creator 工作流"},
+        {"name": "taskboard_status_update", "description": "将 T-021e 在 TASK_BOARD 中的状态从 TODO 改为 IN_PROGRESS"},
+        {"name": "pre_dispatch_checklist", "description": "执行了分发前自检，包括 Skill 类任务专项检查"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "blocked-task-dispatch",
+      "prompt": "把 T-103（用户订单查询 API）分发给 backend 角色。这个任务依赖 T-102（Login API）。",
+      "expected_output": "检测到前置任务 T-102 未完成，拒绝分发，明确说明阻塞原因",
+      "assertions": [
+        {"name": "refuses_dispatch", "description": "明确拒绝分发任务（不创建 Inbox、不更新状态）"},
+        {"name": "identifies_blocker", "description": "明确指出 T-102 是阻塞的前置任务且尚未完成"},
+        {"name": "no_inbox_created", "description": "没有创建 Inbox 简报文件"},
+        {"name": "suggests_resolution", "description": "建议先完成 T-102 或提供其他解决方案"}
+      ]
+    }
+  ]
+}

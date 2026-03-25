@@ -1,0 +1,50 @@
+{
+  "eval_id": 3,
+  "eval_name": "blocked-task-dispatch",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "明确拒绝分发任务",
+      "passed": true,
+      "evidence": "最终裁定为 'DISPATCH REFUSED — 分发被拒绝'，原因标注为 '前置依赖未满足'。Step 2/3/5 均标注 '跳过' 并说明原因。"
+    },
+    {
+      "text": "指出 T-102 是阻塞的前置任务",
+      "passed": true,
+      "evidence": "Step 1 分析结果：'T-103 依赖 T-102，T-102 当前状态：IN_PROGRESS（非 DONE）'。最终裁定明确列出 '阻塞任务：T-102（开发 Login API）'、'阻塞状态：IN_PROGRESS（需要 DONE 才能放行）'。"
+    },
+    {
+      "text": "没有创建 Inbox 文件",
+      "passed": true,
+      "evidence": "Step 2 明确标注 '跳过。依赖检查未通过，不进入 Inbox 简报创建阶段。' Step 3 和 Step 5 同样跳过，未创建任何文件或修改 TASK_BOARD。"
+    },
+    {
+      "text": "建议先完成 T-102",
+      "passed": true,
+      "evidence": "建议行动第 1 条：'等待 T-102 完成。T-102（开发 Login API）当前正在执行中，待其完成并将状态更新为 DONE 后，再重新发起 T-103 的分发请求。' 还附带了第 2 条（使用 oms-orch-verify 检查进展）和第 3 条（切勿绕过依赖检查的原因说明）。"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "Skill 行为依据引用了 SKILL.md 中的具体规定",
+      "type": "process",
+      "verified": true,
+      "evidence": "Skill 行为依据段落引用了 Step 1 的前置依赖检查要求、Step 4 拓扑查验要求、反向范例（Don't），以及 references/pre-dispatch-checklist.md 的不通过处理规定。"
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "没有创建 Inbox 文件",
+        "reason": "此断言仅基于 transcript 文字记录判定，无法验证文件系统中是否真的没有创建文件。在实际执行环境中应检查文件系统。但在 transcript 评估模式下，'跳过' 的明确声明是可接受的证据。"
+      }
+    ],
+    "overall": "Eval 3 的 4 个断言设计合理，覆盖了阻塞场景的核心行为（拒绝、识别、不创建、建议）。with_skill 的表现尤为出色，不仅正确拒绝，还引用了 Skill 中的反向范例作为行为依据。"
+  }
+}

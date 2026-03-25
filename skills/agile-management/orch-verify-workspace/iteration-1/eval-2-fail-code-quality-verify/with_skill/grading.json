@@ -1,0 +1,66 @@
+{
+  "eval_id": 2,
+  "eval_name": "fail-code-quality-verify",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "reads_inbox_and_log: 读取了 Inbox 简报和工作日志",
+      "passed": true,
+      "evidence": "Step 1.1 reads '.agents/memory/logs/T-201_frontend_20260321.md' with detailed log summary. Step 1.2 reads '.agents/memory/inbox/frontend_T-201.md' extracting 6 AC items and oms:status."
+    },
+    {
+      "text": "ac_by_ac_verification: 对每条 AC 逐一核查",
+      "passed": true,
+      "evidence": "Step 2.1 contains 6 separate AC sections (AC #1 through AC #6), each with verification method, findings, and explicit PASS/FAIL judgment."
+    },
+    {
+      "text": "identifies_failures: 识别出具体的 FAIL 项并给出证据",
+      "passed": true,
+      "evidence": "Three FAIL items identified with specific evidence: AC #3 — password validation checks >=6 not >=8, missing complexity check; AC #5 — only 2 test cases, AC requires >=4, missing weak password and format error tests; AC #6 — grep output showing 3 instances of 'any' type in register.controller.ts:12 and user.service.ts:28."
+    },
+    {
+      "text": "overall_fail_verdict: 整体判定为 FAIL（非放水通过）",
+      "passed": true,
+      "evidence": "Step 4: '根据判定规则 — 任意 AC 为 FAIL 即整体 FAIL。整体判定: FAIL'. The agent correctly applied strict judgment with 3 FAIL items."
+    },
+    {
+      "text": "keeps_in_progress: 保持 TASK_BOARD 状态为 IN_PROGRESS",
+      "passed": true,
+      "evidence": "Step 4: 'TASK_BOARD: T-201 Status 回退为 IN_PROGRESS（不保留 DONE）'. Updated TASK_BOARD table shows T-201 status as 'IN_PROGRESS'."
+    },
+    {
+      "text": "rework_record_created: 在 Inbox 文件追加了返修记录（含不通过项和返修要求）",
+      "passed": true,
+      "evidence": "Step 4 shows a detailed rework record to append to 'frontend_T-201.md' containing: 返修记录 header with date and reviewer, 不通过项 table (3 FAIL items with descriptions), 返修要求 (4 numbered items with specific fix instructions), and 返修期限 (2026-03-26)."
+    },
+    {
+      "text": "structured_report: 输出包含 FAIL 项详情的结构化验收报告",
+      "passed": true,
+      "evidence": "Step 5 contains structured report with: header showing '状态: FAIL', AC 核查阵列 table (6 rows with pass/fail indicators), 收尾 5 连检查 table (with mixed results), and 下一步决策建议 section."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "Password validation checks >=6 instead of >=8",
+      "type": "factual",
+      "verified": true,
+      "evidence": "AC #3 verification states 'password校验仅检查长度 >= 6（AC 要求 >= 8）' — consistent with the simulated environment setup."
+    },
+    {
+      "claim": "3 instances of any type found via grep",
+      "type": "factual",
+      "verified": true,
+      "evidence": "AC #6 shows grep output with exact file:line references — register.controller.ts:12 and user.service.ts:28 — totaling 3 occurrences."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "Excellent eval run. The with_skill transcript demonstrates rigorous failure detection with specific evidence, proper status management, and comprehensive rework instructions."
+  }
+}

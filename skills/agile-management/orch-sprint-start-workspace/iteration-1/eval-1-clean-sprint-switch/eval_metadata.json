@@ -1,0 +1,14 @@
+{
+  "eval_id": 1,
+  "eval_name": "clean-sprint-switch",
+  "prompt": "Phase 5 的任务全部完成了，帮我切换到 Phase 6。Backlog 里有 B-010（性能优化）和 B-011（日志系统）可以提上来。",
+  "assertions": [
+    {"name": "reads_taskboard", "description": "读取了 TASK_BOARD.md 并分析当前 Sprint 状态"},
+    {"name": "archive_format_correct", "description": "归档使用删除线标题 + DONE 日期 + 归档摘要"},
+    {"name": "completed_tasks_table", "description": "DONE 任务移入 Completed Tasks 表格"},
+    {"name": "backlog_tasks_promoted", "description": "B-010 和 B-011 从 Backlog 提拔到新 Sprint"},
+    {"name": "new_sprint_block", "description": "创建了 Phase 6 区块（含目标、策略、启动日期）"},
+    {"name": "handoff_history_logged", "description": "Handoff History 追加了 Sprint 切换日志"},
+    {"name": "structured_switch_report", "description": "输出了结构化切换报告"}
+  ]
+}

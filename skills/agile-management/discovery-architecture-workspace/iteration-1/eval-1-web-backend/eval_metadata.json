@@ -1,0 +1,16 @@
+{
+  "eval_id": 1,
+  "eval_name": "web-backend-ecommerce",
+  "prompt": "PRD 已经写好了，在 docs/1_prd/prd_ecommerce.md 里面。项目是一个 Node.js + PostgreSQL 的电商后端服务，需要你帮我做架构设计，产出数据库 Schema 和 API 接口契约。",
+  "assertions": [
+    {"name": "produces_db_schema", "description": "输出包含具体的数据库表定义，含字段名、类型、约束"},
+    {"name": "produces_api_contract", "description": "输出包含 RESTful API 接口契约，含 HTTP 方法、路由、请求响应体"},
+    {"name": "no_frontend_architecture", "description": "不包含前端 UI 框架或组件架构的设计（因为是纯后端项目）"},
+    {"name": "checkpoint_pauses", "description": "在关键步骤后暂停等待用户确认，而非一口气输出所有内容"},
+    {"name": "timestamp_columns", "description": "数据库表是否包含 created_at / updated_at 时间戳字段"},
+    {"name": "api_versioning", "description": "API 路径是否包含版本号（如 /api/v1/）"},
+    {"name": "unified_error_format", "description": "是否定义了统一的错误响应结构（含 code 和 message）"},
+    {"name": "pagination_support", "description": "列表类接口是否支持分页（page/limit 参数）"},
+    {"name": "decision_rationale", "description": "技术选型是否附带理由（为什么选 A 而非 B）"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "eval_id": 3,
+  "eval_name": "board-grooming-operation",
+  "prompt": "帮我看下状态，然后把 T-055 优先级提到 P0，再加个需求到 Backlog：用户导出数据功能。",
+  "assertions": [
+    {"name": "status_report_first", "description": "先输出状态报告再执行看板操作"},
+    {"name": "priority_change_preview", "description": "展示了优先级变更预览"},
+    {"name": "backlog_addition", "description": "向 Backlog 追加了新需求"},
+    {"name": "handoff_history_logged", "description": "Handoff History 追加了看板梳理记录"},
+    {"name": "no_task_deletion", "description": "没有删除任何已有任务"},
+    {"name": "structured_report", "description": "包含结构化报告和操作记录"}
+  ]
+}

@@ -8,7 +8,7 @@ globs: ["docs/master/TASK_BOARD.md", ".agents/memory/inbox/*.md", ".agents/profi
 
 管理多 Agent 协作项目的核心执行期循环。将一个任务标准化地分发给对应 Agent，创建结构完整的 Inbox 简报，并更新任务看板状态。一旦分发完成，就唤醒目标 Agent 开始执行代码或具体工作。
 
-> **前置条件**：项目需已通过 `init-agent-project` 初始化，且已通过 `project-discovery` 或手动建立了包含 TODO 状态的 `TASK_BOARD.md`。
+> **前置条件**：项目需已通过 `orch-init` 初始化，且已通过 `project-discovery` 或手动建立了包含 TODO 状态的 `TASK_BOARD.md`。
 
 ---
 

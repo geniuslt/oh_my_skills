@@ -14,7 +14,7 @@
 |--------|------|-------------|
 | 前置任务状态 | 读取 TASK_BOARD，确认所有 Dependencies 的 Status = `DONE` | 终止分发，列出阻塞的前置任务 |
 | 循环依赖检测 | 检查新任务的依赖链是否存在循环 | 终止分发，通知人类主理人重新规划依赖 |
-| 角色 Profile 存在性 | 检查 `.agents/profiles/{role}.md` 是否存在 | 终止分发，提示使用 `oms-scaffold-add-role` 创建 |
+| 角色 Profile 存在性 | 检查 `.agents/profiles/{role}.md` 是否存在 | 终止分发，提示使用 `oms-add-role` 创建 |
 | 并行冲突检测 | 检查同一角色是否已有 `IN_PROGRESS` 状态的任务 | 警告可能存在上下文竞争，建议等前一任务完成 |
 
 ### 2. Inbox 简报完整性检查

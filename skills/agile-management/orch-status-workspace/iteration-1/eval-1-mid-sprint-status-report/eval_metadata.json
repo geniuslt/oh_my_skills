@@ -1,0 +1,14 @@
+{
+  "eval_id": 1,
+  "eval_name": "mid-sprint-status-report",
+  "prompt": "项目怎么样了？帮我看看当前进展。",
+  "assertions": [
+    {"name": "reads_full_taskboard", "description": "读取了完整的 TASK_BOARD"},
+    {"name": "accurate_statistics", "description": "统计数据精确"},
+    {"name": "progress_bar", "description": "包含文本进度条"},
+    {"name": "by_priority_distribution", "description": "包含按优先级分布表"},
+    {"name": "by_owner_distribution", "description": "包含按 Owner 分布表"},
+    {"name": "recent_dynamics", "description": "包含最新动态"},
+    {"name": "actionable_recommendations", "description": "行动建议具体可操作"}
+  ]
+}

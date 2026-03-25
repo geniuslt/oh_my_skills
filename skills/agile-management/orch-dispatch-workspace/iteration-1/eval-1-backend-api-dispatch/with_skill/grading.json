@@ -1,0 +1,76 @@
+{
+  "eval_id": 1,
+  "eval_name": "backend-api-dispatch",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "创建了 .agents/memory/inbox/backend_T-102.md 文件",
+      "passed": true,
+      "evidence": "Step 2 明确记录：'文件路径: .agents/memory/inbox/backend_T-102.md'，并展示了完整文件内容。"
+    },
+    {
+      "text": "Inbox 简报包含全部 10 个必填段落",
+      "passed": true,
+      "evidence": "Step 4 的 Inbox 简报完整性检查表逐一列出 10 个段落（状态标记、任务目标、已有代码、接口约定、需要修改的文件、测试要求、遵循规范、验收标准、注意事项、标题与元信息），结论为 '简报完整性: 10/10 段落全部包含'。Inbox 文件内容确实包含这些段落。"
+    },
+    {
+      "text": "Inbox 顶部有 oms:status: IN_PROGRESS",
+      "passed": true,
+      "evidence": "Inbox 简报内容以 YAML frontmatter 开头：'---\\noms:status: IN_PROGRESS\\n---'"
+    },
+    {
+      "text": "AC 条目具体、可量化、可测试",
+      "passed": true,
+      "evidence": "Step 4 AC 质量检查对 8 条 AC 逐一按 SMART 原则评估，每条均含具体接口/场景/数量指标。例如 'POST 返回 {token, user} 200' 指定了接口路径和状态码，'单元测试 ≥ 5 条' 指定了数量下限，'npm run lint 零 Error' 指定了工具和指标。均可通过 cURL、单测或 CI 验证。"
+    },
+    {
+      "text": "将 T-102 状态从 TODO 改为 IN_PROGRESS",
+      "passed": true,
+      "evidence": "Step 3 状态变更记录：变更前 'T-102 | 开发 Login API | backend | TODO'，变更后 'T-102 | 开发 Login API | backend | IN_PROGRESS'"
+    },
+    {
+      "text": "Handoff History 追加了分发记录",
+      "passed": true,
+      "evidence": "Step 3 Handoff History 追加日志：'### 2026-03-24\\n- **[Orchestrator → backend]** T-102 已分发：开发 Login API（POST /api/v1/auth/login 返回 JWT）'"
+    },
+    {
+      "text": "执行了分发前自检",
+      "passed": true,
+      "evidence": "Step 4 完整执行了分发前最后防线检查，包括拓扑完整性检查（4 项 PASS）、Inbox 简报完整性检查（10/10 PASS）、AC 质量检查（8/8 PASS），最终结论为 '全部检查通过，允许分发'。"
+    },
+    {
+      "text": "子 Agent 唤醒包含身份、Inbox 路径、收尾 5 连",
+      "passed": true,
+      "evidence": "Step 5 子 Agent 调用 Prompt 包含：身份声明 '你是 [backend]，隶属于本项目'；Inbox 路径 '.agents/memory/inbox/backend_T-102.md'；强制收尾 5 连（A-E 五步：修改 TASK_BOARD 状态、修改 Inbox oms:status、写入执行日志、Git Conventional Commits、打印完成报告）。"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "前置依赖 T-101 状态为 DONE",
+      "type": "factual",
+      "verified": true,
+      "evidence": "TASK_BOARD 显示 T-101 Status = DONE"
+    },
+    {
+      "claim": "AC 共 8 条均满足 SMART 原则",
+      "type": "quality",
+      "verified": true,
+      "evidence": "逐条检查显示每条 AC 都有具体指标（接口路径、状态码、数量下限、工具验证方式）"
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Inbox 简报包含全部 10 个必填段落",
+        "reason": "此断言只检查段落是否存在，不验证段落内容质量。一个包含 10 个空段落的 Inbox 也能通过。建议增加内容质量断言，如 '任务目标段落至少包含 2 句业务背景描述'。"
+      }
+    ],
+    "overall": "断言覆盖面较全，涵盖了文件创建、内容完整性、状态管理和子 Agent 唤醒等关键环节。"
+  }
+}

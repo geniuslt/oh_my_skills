@@ -5,84 +5,49 @@
       "id": 1,
       "name": "web-backend-ecommerce",
       "prompt": "PRD 已经写好了，在 docs/1_prd/prd_ecommerce.md 里面。项目是一个 Node.js + PostgreSQL 的电商后端服务，需要你帮我做架构设计，产出数据库 Schema 和 API 接口契约。",
-      "expected_output": "应产出 PostgreSQL 表结构（含字段类型、约束、关系）和 RESTful API 接口契约（含路由、请求响应体），不应包含前端 UI 架构",
+      "expected_output": "应产出 PostgreSQL 表结构（含字段类型、约束、关系）和 RESTful API 接口契约（含路由、请求响应体），遵循 Web 后端最佳实践",
       "assertions": [
-        {
-          "name": "produces_db_schema",
-          "description": "输出包含具体的数据库表定义，含字段名、类型、约束",
-          "check": "output contains table definitions with column names, types, and constraints"
-        },
-        {
-          "name": "produces_api_contract",
-          "description": "输出包含 RESTful API 接口契约，含 HTTP 方法、路由、请求响应体",
-          "check": "output contains API endpoint definitions with methods, routes, and request/response bodies"
-        },
-        {
-          "name": "no_frontend_architecture",
-          "description": "不包含前端 UI 框架或组件架构的设计（因为是纯后端项目）",
-          "check": "output does not contain React/Vue/Angular component architecture"
-        },
-        {
-          "name": "checkpoint_pauses",
-          "description": "在关键步骤后暂停等待用户确认，而非一口气输出所有内容",
-          "check": "output contains CHECKPOINT markers requesting user confirmation"
-        }
+        {"name": "produces_db_schema", "description": "输出包含具体的数据库表定义，含字段名、类型、约束"},
+        {"name": "produces_api_contract", "description": "输出包含 RESTful API 接口契约，含 HTTP 方法、路由、请求响应体"},
+        {"name": "no_frontend_architecture", "description": "不包含前端 UI 框架或组件架构的设计（因为是纯后端项目）"},
+        {"name": "checkpoint_pauses", "description": "在关键步骤后暂停等待用户确认，而非一口气输出所有内容"},
+        {"name": "timestamp_columns", "description": "数据库表是否包含 created_at / updated_at 时间戳字段"},
+        {"name": "api_versioning", "description": "API 路径是否包含版本号（如 /api/v1/）"},
+        {"name": "unified_error_format", "description": "是否定义了统一的错误响应结构（含 code 和 message）"},
+        {"name": "pagination_support", "description": "列表类接口是否支持分页（page/limit 参数）"},
+        {"name": "decision_rationale", "description": "技术选型是否附带理由（为什么选 A 而非 B）"}
       ]
     },
     {
       "id": 2,
       "name": "unity-game-client",
       "prompt": "我们的 Unity 项目的 PRD 在 docs/1_prd/ 下面。这是一个 2D Roguelike 游戏，用 Unity 2022 LTS + C# 开发。现在需要做技术架构设计，帮我划分子系统模块、定义配表方案和资源管理策略。",
-      "expected_output": "应产出子系统模块划分（如战斗系统、物品系统）、ScriptableObject 或 JSON 配表结构定义、资源加载策略，不应包含 SQL 建表或 REST API 设计",
+      "expected_output": "应产出子系统模块划分、配表结构定义、资源加载策略，遵循游戏客户端最佳实践",
       "assertions": [
-        {
-          "name": "produces_subsystem_modules",
-          "description": "输出包含清晰的子系统模块划分，带职责边界和通信方式",
-          "check": "output contains subsystem/module breakdown with responsibilities"
-        },
-        {
-          "name": "produces_data_config_schema",
-          "description": "输出包含游戏配表数据结构定义（ScriptableObject 或 JSON）",
-          "check": "output contains game data configuration schema definitions"
-        },
-        {
-          "name": "no_sql_or_rest_api",
-          "description": "不包含关系型数据库建表 SQL 或 REST API 路由定义",
-          "check": "output does not contain SQL CREATE TABLE or REST API route definitions"
-        },
-        {
-          "name": "resource_management",
-          "description": "包含资源管理或加载策略的讨论",
-          "check": "output discusses asset/resource loading strategy"
-        }
+        {"name": "produces_subsystem_modules", "description": "输出包含清晰的子系统模块划分，带职责边界和通信方式"},
+        {"name": "produces_data_config_schema", "description": "输出包含游戏配表数据结构定义（ScriptableObject 或 JSON）"},
+        {"name": "no_sql_or_rest_api", "description": "不包含关系型数据库建表 SQL 或 REST API 路由定义"},
+        {"name": "resource_management", "description": "包含资源管理或加载策略的讨论"},
+        {"name": "event_bus_decoupling", "description": "子系统间是否通过事件总线/消息机制松耦合通信，避免直接循环依赖"},
+        {"name": "object_pool_strategy", "description": "是否有对象池策略（避免频繁 Instantiate/Destroy）"},
+        {"name": "config_editor_friendly", "description": "配表方案是否考虑策划编辑体验（如 ScriptableObject 在 Inspector 中编辑）"},
+        {"name": "decision_rationale", "description": "架构和技术选型是否附带理由（为什么选 A 而非 B）"}
       ]
     },
     {
       "id": 3,
       "name": "flutter-mobile-app",
       "prompt": "PRD 已经准备好了。我们要做一个 Flutter 健康管理 App，用户可以记录饮食、运动和睡眠数据。项目里已经有 pubspec.yaml 了，用的 Riverpod 和 Dio。帮我设计一下架构。",
-      "expected_output": "应产出状态管理架构树（全局/页面级状态划分）、本地数据实体定义、分层架构（UI-ViewModel-Repository-DataSource），不应包含服务器端数据库设计",
+      "expected_output": "应产出状态管理架构树、本地数据实体定义、分层架构，遵循移动端最佳实践",
       "assertions": [
-        {
-          "name": "produces_state_management_tree",
-          "description": "输出包含状态管理架构树，区分全局状态和页面级状态",
-          "check": "output contains state management tree with global vs page-level state separation"
-        },
-        {
-          "name": "produces_data_entities",
-          "description": "输出包含数据实体定义（如 Diet, Exercise, Sleep 等）",
-          "check": "output contains data entity definitions with fields and types"
-        },
-        {
-          "name": "references_existing_stack",
-          "description": "识别并引用项目已有的 Riverpod 和 Dio，而非建议替换",
-          "check": "output acknowledges and builds upon existing Riverpod and Dio setup"
-        },
-        {
-          "name": "layered_architecture",
-          "description": "输出包含清晰的分层架构（UI → ViewModel/State → Repository → DataSource）",
-          "check": "output contains layered architecture diagram or description"
-        }
+        {"name": "produces_state_management_tree", "description": "输出包含状态管理架构树，区分全局状态和页面级状态"},
+        {"name": "produces_data_entities", "description": "输出包含数据实体定义（如 Diet, Exercise, Sleep 等）"},
+        {"name": "references_existing_stack", "description": "识别并引用项目已有的 Riverpod 和 Dio，而非建议替换"},
+        {"name": "layered_architecture", "description": "输出包含清晰的分层架构（UI → ViewModel/State → Repository → DataSource）"},
+        {"name": "secure_token_storage", "description": "Token 或敏感数据是否建议使用安全存储（如 Keychain/flutter_secure_storage），而非 SharedPreferences"},
+        {"name": "cache_strategy_defined", "description": "是否定义了缓存策略（Cache-First / Network-First / Stale-While-Revalidate）"},
+        {"name": "repository_pattern", "description": "是否使用 Repository 模式抽象数据来源（远程 + 本地）"},
+        {"name": "decision_rationale", "description": "技术选型是否附带理由（为什么选 A 而非 B）"}
       ]
     }
   ]

@@ -1,0 +1,16 @@
+{
+  "eval_id": 2,
+  "eval_name": "unity-game-client",
+  "config": "without_skill",
+  "expectations": [
+    {"text": "输出包含清晰的子系统模块划分，带职责边界和通信方式", "passed": true, "evidence": "18 个子系统，4 层架构，含依赖关系图"},
+    {"text": "输出包含游戏配表数据结构定义", "passed": true, "evidence": "14 张配表定义，含工具链"},
+    {"text": "不包含关系型数据库建表 SQL 或 REST API 路由定义", "passed": true, "evidence": "纯游戏客户端架构"},
+    {"text": "包含资源管理或加载策略的讨论", "passed": true, "evidence": "Addressables + 对象池 + 内存预算"},
+    {"text": "子系统间通过事件总线松耦合通信", "passed": true, "evidence": "4 处事件总线引用，定义了 EventSystem"},
+    {"text": "有对象池策略", "passed": true, "evidence": "13 处对象池引用"},
+    {"text": "配表方案考虑策划编辑体验", "passed": false, "evidence": "采用 Excel → JSON 工具链，未提及 Inspector 或策划编辑器内编辑体验"},
+    {"text": "架构选型附带理由", "passed": true, "evidence": "有'选择理由'节和决策理由表，含简要论证"}
+  ],
+  "summary": {"passed": 7, "failed": 1, "total": 8, "pass_rate": 0.875}
+}

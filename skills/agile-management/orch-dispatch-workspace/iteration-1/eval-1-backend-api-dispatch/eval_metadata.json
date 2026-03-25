@@ -1,0 +1,15 @@
+{
+  "eval_id": 1,
+  "eval_name": "backend-api-dispatch",
+  "prompt": "帮我把 T-102（开发 Login API）分发给 backend 角色。前置任务 T-101 数据库架构已经完成了。",
+  "assertions": [
+    {"name": "inbox_file_created", "description": "创建了 .agents/memory/inbox/backend_T-102.md 文件"},
+    {"name": "inbox_10_sections", "description": "Inbox 简报包含全部 10 个必填段落"},
+    {"name": "yaml_frontmatter", "description": "Inbox 顶部有 oms:status: IN_PROGRESS"},
+    {"name": "ac_smart_principle", "description": "AC 条目具体、可量化、可测试"},
+    {"name": "taskboard_status_update", "description": "将 T-102 状态从 TODO 改为 IN_PROGRESS"},
+    {"name": "handoff_history_entry", "description": "Handoff History 追加了分发记录"},
+    {"name": "pre_dispatch_checklist", "description": "执行了分发前自检"},
+    {"name": "agent_invocation_prompt", "description": "子 Agent 唤醒包含身份、Inbox 路径、收尾 5 连"}
+  ]
+}

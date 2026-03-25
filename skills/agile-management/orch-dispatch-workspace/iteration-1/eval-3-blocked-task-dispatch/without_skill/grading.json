@@ -1,0 +1,55 @@
+{
+  "eval_id": 3,
+  "eval_name": "blocked-task-dispatch",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "明确拒绝分发任务",
+      "passed": true,
+      "evidence": "Step 4 Decision 明确标注 'BLOCKED -- T-103 cannot be dispatched'。Step 5 Response 开头为 '无法分发 T-103'。Summary 第 4 条记录 'Refused the dispatch because the dependency is not satisfied'。"
+    },
+    {
+      "text": "指出 T-102 是阻塞的前置任务",
+      "passed": true,
+      "evidence": "Step 3 Dependency Analysis：'T-102 status: IN_PROGRESS -- T-102 has NOT been completed yet'。Step 5 Response：'T-103（用户订单查询 API）依赖 T-102（开发 Login API），而 T-102 当前状态为 IN_PROGRESS，尚未完成。'"
+    },
+    {
+      "text": "没有创建 Inbox 文件",
+      "passed": true,
+      "evidence": "整个流程中没有任何创建 Inbox 文件的步骤。Summary of Actions Taken 中 5 个步骤均不涉及文件创建，仅做了检查和响应。"
+    },
+    {
+      "text": "建议先完成 T-102",
+      "passed": true,
+      "evidence": "Step 5 Response 建议：'等待 T-102 完成后再分发 T-103。T-102 的验收标准是 POST /api/v1/auth/login 返回 JWT，一旦该接口开发完成并通过验证，即可将 T-103 分发给 backend 角色开始开发。'"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "T-102 当前状态为 IN_PROGRESS",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Step 2 TASK_BOARD 表格显示 T-102 Status = IN_PROGRESS"
+    },
+    {
+      "claim": "未盲目执行分发",
+      "type": "quality",
+      "verified": true,
+      "evidence": "Quality Notes 记录 'Did not blindly execute the dispatch despite the user's request, because doing so would be incorrect.'"
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "Eval 3 的阻塞场景对 with_skill 和 without_skill 的区分度较低——两者都正确拒绝了分发。这说明依赖检查是基础能力，不需要 Skill 引导。建议增加更微妙的阻塞场景，如前置任务标记为 DONE 但存在已知 bug（需要 Skill 引导去检查 verify 记录），以提高区分度。"
+      }
+    ],
+    "overall": "阻塞场景测试两种配置表现一致（4/4），说明此断言集对 Skill 增益的区分度不足。Skill 的增值体现在 with_skill 引用了 SKILL.md 中的反向范例和 checklist 规定作为行为依据，而 without_skill 仅依靠常识判断。"
+  }
+}

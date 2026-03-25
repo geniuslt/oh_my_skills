@@ -1,14 +1,14 @@
 ---
 name: oms-orch-status
-description: 作为 Orchestrator（主理人/领航员），基于 TASK_BOARD 生成当前 Sprint 的执行状态报告。负责统计任务进度、识别阻塞风险、分析执行趋势、生成可视化摘要和行动建议。当用户需要查看项目状态、了解进度、检查阻塞、Sprint 回顾、任务统计、状态播报、进度汇报，或提到 status、进展、看板状态、sprint report、怎么样了、进度如何时激活。
+description: 作为 Orchestrator（主理人/领航员），基于 TASK_BOARD 生成当前 Sprint 的执行状态报告，并可选地执行看板梳理操作。负责统计任务进度、识别阻塞风险、分析执行趋势、生成可视化摘要和行动建议。在用户确认后，可直接执行看板调整（优先级变更、任务拆分、Backlog 增删、解除阻塞）。当用户需要查看项目状态、了解进度、检查阻塞、Sprint 回顾、任务统计、状态播报、进度汇报、调整看板、梳理任务、变更优先级，或提到 status、进展、看板状态、sprint report、怎么样了、进度如何、调整优先级、拆分任务、加个需求时激活。
 globs: ["docs/master/TASK_BOARD.md"]
 ---
 
-# Skill: oms-orch-status（状态播报）
+# Skill: oms-orch-status（状态播报与看板梳理）
 
-读取 `TASK_BOARD.md`，向用户快速总结当前 Sprint 的项目进展情况。输出结构化的状态报告，包含进度总览、阻塞分析、执行趋势和行动建议。
+读取 `TASK_BOARD.md`，向用户快速总结当前 Sprint 的项目进展情况。输出结构化的状态报告，包含进度总览、阻塞分析、执行趋势和行动建议。用户确认后，可直接执行看板调整操作。
 
-> **前置条件**：项目已通过 `init-agent-project` 初始化，`TASK_BOARD.md` 中有活跃的 Sprint 任务列表。
+> **前置条件**：项目已通过 `orch-init` 初始化，`TASK_BOARD.md` 中有活跃的 Sprint 任务列表。
 
 ---
 
@@ -110,6 +110,27 @@ globs: ["docs/master/TASK_BOARD.md"]
 4. **P0 任务未开始** → 建议立即分发（`oms-orch-dispatch`）
 5. **Backlog 中有就绪任务** → 如当前 Sprint 容量允许，建议提拔
 
+### Step 5: 看板梳理（可选，需用户确认）
+
+> 本步骤仅在用户主动要求调整看板时执行，或在 Step 4 的建议中提出具体调整方案后用户确认时执行。如果用户只是查看状态，到 Step 4 即可结束。
+
+根据 Step 4 的分析结果或用户的具体指令，执行以下看板操作：
+
+| 操作类型 | 说明 | 修改目标 |
+|----------|------|----------|
+| **调整优先级** | 变更任务的 Priority 字段（P0/P1/P2） | TASK_BOARD 任务行 |
+| **拆分任务** | 将过大任务拆为子任务（T-XXXa, T-XXXb），保留原任务 ID 前缀 | TASK_BOARD 新增行 |
+| **追加 Backlog** | 向 Backlog 区追加新发现的需求或技术债务 | TASK_BOARD Backlog 段 |
+| **解除阻塞** | 将 BLOCKED 任务状态改为 TODO（阻塞原因已解决时） | TASK_BOARD Status 字段 |
+| **调整依赖** | 修正任务间的 Dependencies 关系 | TASK_BOARD Dependencies 字段 |
+| **DEFERRED 延期** | 将非紧急任务标记为 DEFERRED | TASK_BOARD Status 字段 |
+
+**操作规则：**
+- 每次操作前，先向用户展示变更预览（改前 → 改后），用户确认后才写入
+- 修改完成后，在 Handoff History 中追加一条记录：`[看板梳理] {操作摘要}`
+- 禁止删除已有任务，只能标记为 DEFERRED
+- 拆分任务时，新子任务的 Owner 和 Priority 继承原任务
+
 ---
 
 ## Few-Shot 范例
@@ -152,6 +173,19 @@ Step 3 报告输出:
 - T-011~T-014 均为 TODO，建议按 P1 > P2 顺序分发
 ```
 
+**场景**: 用户要求调整优先级并追加需求（Step 5）
+
+```
+用户: T-013 优先级应该提到 P0，另外加一个需求到 Backlog：支持导出 PDF 报告
+
+Step 5 变更预览:
+1. T-013: Priority P1 → P0
+2. Backlog 新增: T-041 「支持导出 PDF 报告」Priority P2
+
+确认后写入 TASK_BOARD，并追加 Handoff History:
+- 2026-03-24 [看板梳理] T-013 提升至 P0；新增 Backlog T-041
+```
+
 ### 反向范例 (Don't)
 
 ```
@@ -166,4 +200,7 @@ Step 3 报告输出:
 
 错误: 不读 Handoff History 就生成报告
 原因: 缺失最新动态信息，报告只有数字没有上下文，用户需要额外询问
+
+错误: 用户只是查看状态，却自动执行看板修改
+原因: Step 5 是可选步骤，必须用户明确要求或确认后才能执行写操作
 ```

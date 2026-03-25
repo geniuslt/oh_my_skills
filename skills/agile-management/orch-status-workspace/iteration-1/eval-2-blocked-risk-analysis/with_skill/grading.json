@@ -1,0 +1,47 @@
+{
+  "eval_id": 2,
+  "eval_name": "blocked-risk-analysis",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "identifies_blocked_tasks: 识别出所有 BLOCKED 任务及其卡点原因",
+      "passed": true,
+      "evidence": "Step 2 '阻塞任务' section identifies both BLOCKED tasks: T-052 (P0, '等待测试环境部署, 已分发3天') and T-054 (P1, '依赖T-052完成后才能进行, 属于级联阻塞'). Reasons are clearly stated."
+    },
+    {
+      "text": "risk_level_markers: 使用风险等级标记（CRITICAL/HIGH/MEDIUM）",
+      "passed": true,
+      "evidence": "Step 3 '风险与阻塞' uses three distinct markers: [CRITICAL] for T-052, [HIGH] for T-053 long WIP and Sprint completion rate risk, matching severity levels appropriately."
+    },
+    {
+      "text": "long_wip_detection: 检测到长期 IN_PROGRESS 任务并标记",
+      "passed": true,
+      "evidence": "Step 2 '长期 IN_PROGRESS' explicitly flags T-053 as having been in progress for 4 days, exceeding the 2-day threshold. Step 3 marks it as [HIGH] risk."
+    },
+    {
+      "text": "unblock_recommendations: 建议优先解除阻塞，指向具体任务和操作",
+      "passed": true,
+      "evidence": "Step 4 provides 4 prioritized recommendations. Recommendation 1 (P0, R-001) targets T-052 with specific action: 'coordinate devops to deploy test environment.' Recommendation 2 (P1, R-003) targets T-053 with action: 'use oms-orch-verify, consider splitting into T-053a/T-053b.' Each references task IDs and concrete operations."
+    },
+    {
+      "text": "completion_rate_correct: 完成率计算排除了 DEFERRED 任务",
+      "passed": true,
+      "evidence": "Step 2 shows: '完成率 = DONE / (总数 - DEFERRED) = 2 / (9 - 2) = 2/7 = 29%'. The formula explicitly excludes DEFERRED tasks (T-057, T-058), and the calculation is correct."
+    },
+    {
+      "text": "structured_report: 输出结构化报告格式",
+      "passed": true,
+      "evidence": "The transcript follows a clear 4-step structure (Step 1: Read Board, Step 2: Statistics, Step 3: Report, Step 4: Recommendations) with consistent sections including progress overview table, progress bar, priority distribution, owner distribution, risk analysis, and action items."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid. The with_skill run demonstrates thorough blocked-task analysis with cascading dependency detection and rule-based recommendations."
+  }
+}

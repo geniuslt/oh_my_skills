@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "skill_name": "oms-orch-verify",
+    "skill_path": "skills/agile-management/orch-verify",
+    "executor_model": "claude-opus-4-6",
+    "analyzer_model": "claude-opus-4-6",
+    "timestamp": "2026-03-25T10:00:00Z",
+    "evals_run": [1, 2, 3],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "pass-backend-api-verify",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 103.0,
+        "tokens": 20492,
+        "tool_calls": 5,
+        "errors": 0
+      }
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "pass-backend-api-verify",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.625,
+        "passed": 5,
+        "failed": 3,
+        "total": 8,
+        "time_seconds": 40.7,
+        "tokens": 11264,
+        "tool_calls": 2,
+        "errors": 0
+      }
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "fail-code-quality-verify",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 405.4,
+        "tokens": 20891,
+        "tool_calls": 6,
+        "errors": 0
+      }
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "fail-code-quality-verify",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.857,
+        "passed": 6,
+        "failed": 1,
+        "total": 7,
+        "time_seconds": 43.9,
+        "tokens": 11566,
+        "tool_calls": 3,
+        "errors": 0
+      }
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "pass-with-feedback-verify",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 115.5,
+        "tokens": 139,
+        "tool_calls": 6,
+        "errors": 0
+      }
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "pass-with-feedback-verify",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.429,
+        "passed": 3,
+        "failed": 4,
+        "total": 7,
+        "time_seconds": 53.2,
+        "tokens": 11622,
+        "tool_calls": 3,
+        "errors": 0
+      }
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0},
+      "time_seconds": {"mean": 208.0, "stddev": 137.0, "min": 103.0, "max": 405.4},
+      "tokens": {"mean": 13841, "stddev": 9580, "min": 139, "max": 20891}
+    },
+    "without_skill": {
+      "pass_rate": {"mean": 0.637, "stddev": 0.175, "min": 0.429, "max": 0.857},
+      "time_seconds": {"mean": 45.9, "stddev": 5.4, "min": 40.7, "max": 53.2},
+      "tokens": {"mean": 11484, "stddev": 147, "min": 11264, "max": 11622}
+    },
+    "delta": {
+      "pass_rate": "+0.363",
+      "time_seconds": "+162.1",
+      "tokens": "+2357"
+    }
+  },
+  "notes": [
+    "with_skill achieves 100% (22/22) across all 3 evals vs without_skill 64% (14/22)",
+    "Eval 3 (feedback handling) shows largest gap: 100% vs 43% — the skill's structured workflow for downstream task creation and handoff history is the key differentiator",
+    "Eval 1 gap driven by: without_skill trusts logs without reading source files, skips closing 5-check, produces incomplete report structure",
+    "Eval 2 gap smallest (14%) — both configs correctly identify code failures, but without_skill fails to write rework record back to Inbox",
+    "Eval 3 without_skill invented non-standard statuses (VERIFIED, READY) and absorbed feedback into existing tasks instead of creating dedicated ones",
+    "Note: eval-3 with_skill timing data is unreliable (agent hit rate limit mid-execution, token count shows 139 which is just the error response)"
+  ]
+}

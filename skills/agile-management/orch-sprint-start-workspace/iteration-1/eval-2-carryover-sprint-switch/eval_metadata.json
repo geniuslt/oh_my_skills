@@ -1,0 +1,14 @@
+{
+  "eval_id": 2,
+  "eval_name": "carryover-sprint-switch",
+  "prompt": "切换到新 Sprint。当前 Phase 3 还有一个 IN_PROGRESS（T-045 前端重构）、一个 BLOCKED（T-046 等待设计稿）、两个 DEFERRED（T-047、T-048）。其他都 DONE 了。",
+  "assertions": [
+    {"name": "warns_active_tasks", "description": "警告用户有 IN_PROGRESS 和 BLOCKED 任务未完成"},
+    {"name": "archive_done_tasks", "description": "正确归档 DONE 状态的任务"},
+    {"name": "carryover_in_progress", "description": "T-045 结转到新 Sprint 保持 IN_PROGRESS"},
+    {"name": "carryover_blocked_with_note", "description": "T-046 结转保持 BLOCKED 并标注卡点"},
+    {"name": "deferred_user_confirmation", "description": "DEFERRED 任务询问用户确认处理方式"},
+    {"name": "carryover_in_archive_summary", "description": "归档摘要中注明了遗留/结转任务"},
+    {"name": "new_sprint_with_carryover", "description": "新 Sprint 任务列表包含结转的任务"}
+  ]
+}

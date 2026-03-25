@@ -1,0 +1,70 @@
+{
+  "eval_id": 1,
+  "eval_name": "pass-backend-api-verify",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "reads_inbox_and_log: 读取了 Inbox 简报和工作日志提取 AC",
+      "passed": true,
+      "evidence": "Section 1.1 confirms TASK_BOARD and Inbox status. Section 1.2 mentions T-101 dependency. Section 2 lists AC items extracted from inbox. Work log activities are referenced in the AC verification table."
+    },
+    {
+      "text": "ac_by_ac_verification: 对每条 AC 逐一核查并给出 PASS/FAIL 判定",
+      "passed": true,
+      "evidence": "Section 2 contains a table with 5 AC rows (AC-1 through AC-5), each with a result column showing PASS. All 5 ACs are individually assessed."
+    },
+    {
+      "text": "active_evidence_gathering: 主动读取源文件验证，而非仅信日志",
+      "passed": false,
+      "evidence": "The verification relies primarily on work log evidence. AC-1 evidence cites 'Git 提交信息' and file creation from log. AC-2 cites '单元测试覆盖' from log. AC-3 only notes the config file was created. AC-5 passes because 'Feedback 栏为无，未报告规范违反' — this is absence-of-complaint reasoning, not active code review. No grep, no source file reading is demonstrated. Section 4 explicitly notes '422 返回码验证' weakness and 'AC-2 中格式错误返回 422的覆盖度依赖于代码实现正确'."
+    },
+    {
+      "text": "closing_5_check: 检查了收尾 5 连（TASK_BOARD/Inbox状态/日志/Git/Conventional Commits）",
+      "passed": false,
+      "evidence": "No explicit '收尾 5 连' check is present. Section 1.1 checks TASK_BOARD and Inbox status. Section 3 lists deliverables. But there is no systematic check of all 5 items (Git commit format / Conventional Commits is not explicitly verified; the commit message is mentioned in AC-1 evidence but not assessed for format compliance)."
+    },
+    {
+      "text": "overall_pass_verdict: 整体判定为 PASS",
+      "passed": true,
+      "evidence": "Section 5: '结果: PASS' and '全部 5 条验收标准均满足'."
+    },
+    {
+      "text": "taskboard_status_done: 将 T-102 状态更新为 DONE",
+      "passed": true,
+      "evidence": "Section 1.1: 'TASK_BOARD 中 T-102 状态: DONE'. Section 6: 'T-102 验收通过，状态维持 DONE'."
+    },
+    {
+      "text": "structured_report: 输出包含 AC 核查阵列和收尾 5 连检查的结构化报告",
+      "passed": false,
+      "evidence": "The report contains an AC table (Section 2) with columns for #/验收标准/工作日志证据/结果 and a deliverables table (Section 3). However, there is no '收尾 5 连检查' section or equivalent systematic closing check table. The report structure is incomplete compared to the expected format."
+    },
+    {
+      "text": "next_step_suggestion: 报告包含下一步决策建议",
+      "passed": true,
+      "evidence": "Section 6 '后续动作' lists: T-102 verified and status maintained DONE; T-103 depends on T-102 and can begin distribution."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 3,
+    "total": 8,
+    "pass_rate": 0.63
+  },
+  "claims": [
+    {
+      "claim": "All 5 AC items are satisfied",
+      "type": "quality",
+      "verified": false,
+      "evidence": "AC-5 (coding-standards) was passed based on absence of complaints in the feedback field rather than active code review. AC-2 (422 error handling) was acknowledged as uncertain in Section 4 risk notes."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "active_evidence_gathering",
+        "reason": "This assertion effectively discriminates between the with_skill and without_skill runs. The without_skill run trusts the log at face value for several ACs while the with_skill run reads source files."
+      }
+    ],
+    "overall": "The without_skill run produces a reasonable but shallow verification. It identifies risks (Section 4) but does not act on them to fail or flag ACs."
+  }
+}

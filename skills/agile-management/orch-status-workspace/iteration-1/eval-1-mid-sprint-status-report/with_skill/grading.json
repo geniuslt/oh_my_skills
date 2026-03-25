@@ -1,0 +1,52 @@
+{
+  "eval_id": 1,
+  "eval_name": "mid-sprint-status-report",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "reads_full_taskboard: 读取了完整的 TASK_BOARD（含任务列表、Backlog、Handoff History）",
+      "passed": true,
+      "evidence": "Step 1 clearly reads and displays all 9 tasks in the task table, Backlog (B-007, B-008), and Handoff History (3 entries dated 2026-03-24, 2026-03-20, 2026-03-13). All three sections are explicitly listed."
+    },
+    {
+      "text": "accurate_statistics: 统计数据精确（各状态数量、完成率计算正确）",
+      "passed": true,
+      "evidence": "Step 2 shows DONE=4, IN_PROGRESS=1, TODO=3, DEFERRED=1, BLOCKED=0. Completion rate = 4/(9-1) = 50%. All counts match the task table. Priority and owner breakdowns are also consistent."
+    },
+    {
+      "text": "progress_bar: 包含文本进度条可视化",
+      "passed": true,
+      "evidence": "Step 3 contains: `[██████████░░░░░░░░░░] 50%` — a clear text-based progress bar."
+    },
+    {
+      "text": "by_priority_distribution: 包含按优先级分布表",
+      "passed": true,
+      "evidence": "Both Step 2 and Step 3 contain a '按优先级分布' table with P0 (2 tasks), P1 (4 tasks), P2 (3 tasks), listing completed and remaining tasks for each."
+    },
+    {
+      "text": "by_owner_distribution: 包含按 Owner 分布表",
+      "passed": true,
+      "evidence": "Both Step 2 and Step 3 contain a '按 Owner 分布' table showing skills-engineer (8 tasks: 4 DONE, 1 IP, 2 TODO, 1 DEFERRED) and devops (1 task: TODO)."
+    },
+    {
+      "text": "recent_dynamics: 包含从 Handoff History 提取的最新动态",
+      "passed": true,
+      "evidence": "Step 3 '最新动态' section lists all 3 Handoff History entries with dates and details: 2026-03-24 (T-021d pass, T-021e start), 2026-03-20 (T-021c reorg), 2026-03-13 (Phase 4 launch)."
+    },
+    {
+      "text": "actionable_recommendations: 行动建议具体可操作，指向明确任务ID和关联Skill",
+      "passed": true,
+      "evidence": "Step 3 '建议下一步' has 4 items, each referencing specific task IDs (T-021e, T-011, T-012, T-013, B-007) and associated skills (oms-orch-verify, oms-orch-dispatch). Step 4 also shows rule matching details."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid. The with_skill run demonstrates structured step-by-step execution with rule-based recommendation matching."
+  }
+}

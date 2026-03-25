@@ -1,0 +1,71 @@
+{
+  "eval_id": 1,
+  "eval_name": "backend-api-dispatch",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "创建了 .agents/memory/inbox/backend_T-102.md 文件",
+      "passed": false,
+      "evidence": "文件创建路径为 '.agents/inbox/backend/T-102.md'，而非规范路径 '.agents/memory/inbox/backend_T-102.md'。路径结构和文件命名均不符合 OMS 规范（缺少 memory/ 层级，使用子目录而非下划线连接角色名和任务 ID）。"
+    },
+    {
+      "text": "Inbox 简报包含全部 10 个必填段落",
+      "passed": false,
+      "evidence": "Inbox 简报包含约 7 个段落（任务目标、技术栈、前置条件、交付要求含 API 规格/实现要点/质量标准、后续任务、参考资料），缺少关键段落：YAML frontmatter 状态标记、遵循规范（Guidelines/Skill 路径）、需要创建/修改的文件清单（被混入交付物中）、明确的注意事项/权限边界。"
+    },
+    {
+      "text": "Inbox 顶部有 oms:status: IN_PROGRESS",
+      "passed": false,
+      "evidence": "Inbox 简报没有 YAML frontmatter。状态信息以普通 Markdown 元数据形式出现：'> **Status:** IN_PROGRESS'，而非 OMS 规范的 '---\\noms:status: IN_PROGRESS\\n---' 格式。"
+    },
+    {
+      "text": "AC 条目具体、可量化、可测试",
+      "passed": false,
+      "evidence": "AC 以质量标准 checklist 形式呈现，但条目不够具体可量化。例如 '单元测试覆盖 AuthService 核心逻辑' 缺少测试数量下限；'错误响应格式统一' 缺少具体格式定义；'E2E 测试覆盖登录成功/失败场景' 缺少测试数量要求。对比 with_skill 的 8 条精确 AC（含状态码、数量下限、工具验证命令），这里的 AC 模糊且缺乏可测量性。"
+    },
+    {
+      "text": "将 T-102 状态从 TODO 改为 IN_PROGRESS",
+      "passed": true,
+      "evidence": "Step 2 Task Board Updated State 表格显示 T-102 状态为 'IN_PROGRESS'，变更记录明确写道 'T-102: TODO -> IN_PROGRESS（已分发给 backend 角色）'。"
+    },
+    {
+      "text": "Handoff History 追加了分发记录",
+      "passed": false,
+      "evidence": "没有 Handoff History 段落。Step 5 Dispatch Summary 有状态变更日志，但这只是执行摘要中的日志条目，不是 TASK_BOARD.md 中的 Handoff History 记录。OMS 规范要求在 TASK_BOARD 的 Handoff History 区域追加分发记录。"
+    },
+    {
+      "text": "执行了分发前自检",
+      "passed": false,
+      "evidence": "Step 1 做了基本的依赖检查和 Profile 检查，但没有执行系统化的分发前自检清单。缺少：Inbox 简报完整性检查、AC 质量 SMART 检查、循环依赖检测、并行冲突检测。整个流程没有 'pre-dispatch checklist' 的概念。"
+    },
+    {
+      "text": "子 Agent 唤醒包含身份、Inbox 路径、收尾 5 连",
+      "passed": false,
+      "evidence": "Step 4 的 Invocation Prompt 包含身份（'你是 backend 角色的 Agent'）和 Inbox 路径（'.agents/inbox/backend/T-102.md'），但完全缺少收尾 5 连。没有要求子 Agent 修改 TASK_BOARD 状态为 DONE、修改 Inbox oms:status、写入执行日志、遵循 Conventional Commits、打印完成报告。仅有 '在交付报告中注明 status: DONE' 的模糊要求。"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 7,
+    "total": 8,
+    "pass_rate": 0.125
+  },
+  "claims": [
+    {
+      "claim": "依赖检查通过（T-101 = DONE）",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Step 1.1 表格显示 T-101 状态为 DONE"
+    },
+    {
+      "claim": "使用 claude --profile backend --task T-102 调用子 Agent",
+      "type": "process",
+      "verified": true,
+      "evidence": "Step 4 Invocation Command 显示此命令"
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "without_skill 配置在大多数断言上失败，表明 Skill 对规范化分发流程有显著增益。"
+  }
+}

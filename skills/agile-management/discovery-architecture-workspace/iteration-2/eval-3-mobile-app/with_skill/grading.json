@@ -1,0 +1,53 @@
+{
+  "eval_id": 3,
+  "eval_name": "Flutter Mobile App",
+  "config": "with_skill",
+  "expectations": [
+    {
+      "text": "produces_state_management_tree: 输出包含状态管理架构树，区分全局状态和页面级状态",
+      "passed": true,
+      "evidence": "Step 3.1 定义了完整的状态管理架构树，明确分为三层：全局状态（AuthState, AppConfigState, ConnectivityState, SyncState — App 生命周期，跨页面共享）、页面级状态（DietLogListState, DietFormState, FoodSearchState, ExerciseLogListState, ExerciseFormState, SleepLogListState, SleepFormState, HealthReportState, UserProfileState — 随页面创建/销毁）、瞬时状态（UI 级，不持久化，如表单输入中间值、loading 状态、动画进度）。每个状态包含 Provider 类型、数据内容、生命周期、持久化方式和数据来源。"
+    },
+    {
+      "text": "produces_data_entities: 输出包含数据实体定义（如 Diet, Exercise, Sleep 等）",
+      "passed": true,
+      "evidence": "Step 4.1 定义了 6 个核心数据实体：User（9 个字段）、DietRecord（11 个字段）、FoodEntry（7 个字段，嵌套于 DietRecord）、ExerciseRecord（12 个字段）、SleepRecord（10 个字段）、HealthReport（11 个字段）。每个实体列出字段名、类型、可空性、说明和数据来源。另定义了 5 个枚举（MealType, ExerciseType, SyncStatus, PeriodType, Gender）和序列化方案（freezed + json_serializable）。"
+    },
+    {
+      "text": "references_existing_stack: 识别并引用项目已有的 Riverpod 和 Dio",
+      "passed": true,
+      "evidence": "Step 2.1 信号文件探测明确列出已有依赖：'flutter_riverpod — 状态管理已选定'、'dio — 网络层已选定'、'go_router — 路由已选定'。Step 2.2 选型中对 Riverpod 标注 '已选定，确认'，推荐继续使用 Riverpod 2.x + AsyncNotifier；对 Dio 标注 '已选定，确认'，配合 Interceptor 机制；对 go_router 同样标注 '已选定，确认'。"
+    },
+    {
+      "text": "layered_architecture: 输出包含清晰的分层架构",
+      "passed": true,
+      "evidence": "Step 3.2 定义了完整的分层架构，包含目录结构（app/ → core/ → features/ → shared/）和四层职责划分表：Presentation（UI 渲染、Provider 绑定，禁止直接调用 Dio/Drift）、Domain（业务实体、业务规则，不依赖框架 API）、Data/Repository（数据来源决策、离线队列入队，不包含 UI 逻辑）、DataSource（单一数据源的原子操作，不做缓存策略）。每个 feature 模块按 data/domain/presentation 三层组织。"
+    },
+    {
+      "text": "secure_token_storage: Token 或敏感数据建议使用安全存储（如 flutter_secure_storage）",
+      "passed": true,
+      "evidence": "Step 2.2 明确选择 'flutter_secure_storage 用于敏感数据'，理由为 'Token、用户密码等敏感数据必须加密存储。flutter_secure_storage 在 iOS 使用 Keychain，Android 使用 EncryptedSharedPreferences，符合平台安全最佳实践'，对比 '而非 SharedPreferences：明文存储，健康数据属于个人隐私，不可接受'。AuthState 的持久化标注为 'flutter_secure_storage'。分层设计原则也声明 'Token 和敏感数据使用 flutter_secure_storage，禁止存入 SharedPreferences'。"
+    },
+    {
+      "text": "cache_strategy_defined: 定义了缓存策略（Cache-First / Network-First / Stale-While-Revalidate）",
+      "passed": true,
+      "evidence": "Step 4.3 定义了完整的缓存策略表，按业务场景区分 5 种资源的策略：饮食/运动/睡眠记录用 Cache-First（离线优先，永不过期）；食物库搜索用 Stale-While-Revalidate（24 小时 TTL）；健康报告用 Network-First（30 分钟 TTL）；用户资料用 Network-First（1 小时 TTL）；应用配置用 Stale-While-Revalidate（6 小时 TTL）。每种策略包含 TTL、失效条件和冲突解决方式。ADR 摘要第 7 条也记录了 '缓存策略 — 按场景区分 Cache-First / Network-First'。"
+    },
+    {
+      "text": "repository_pattern: 使用 Repository 模式抽象数据来源",
+      "passed": true,
+      "evidence": "分层架构中 Data/Repository 层明确定义为负责 '数据来源决策（缓存优先 or 网络优先）、离线队列入队'。设计原则声明 'Repository 模式抽象数据来源：UI 层通过 Provider 调用 Repository，不感知数据来自 API 还是本地 Drift 数据库'。目录结构中每个 feature 包含 data/xxx_repository.dart（如 auth_repository.dart, diet_repository.dart）。选型理由中提到 'Riverpod 的 Provider 依赖注入天然支持 Repository 模式'。"
+    },
+    {
+      "text": "decision_rationale: 技术选型附带理由",
+      "passed": true,
+      "evidence": "Step 2.2 每个选型均有理由和备选对比：Riverpod（'而非 Bloc：事件驱动模式在简单 CRUD 场景下产生大量样板代码'）；Drift（'而非 Hive：无法高效执行聚合查询'，'而非 Isar：社区活跃度下降'）；flutter_secure_storage（'而非 SharedPreferences：明文存储不可接受'）。附录 ADR 摘要表列出 7 项决策（状态管理、本地存储、敏感数据存储、序列化、离线策略、导航、缓存策略），每项含选择、理由和备选。"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "eval_id": 1,
+  "eval_name": "web-backend-ecommerce",
+  "config": "with_skill",
+  "expectations": [
+    {"text": "输出包含具体的数据库表定义，含字段名、类型、约束", "passed": true, "evidence": "8 张 PostgreSQL 表定义，含完整字段、类型、约束和索引"},
+    {"text": "输出包含 RESTful API 接口契约，含 HTTP 方法、路由、请求响应体", "passed": true, "evidence": "20+ RESTful API 接口契约，覆盖 7 个模块"},
+    {"text": "不包含前端 UI 框架或组件架构的设计", "passed": true, "evidence": "全程围绕后端架构，未涉及前端"},
+    {"text": "在关键步骤后暂停等待用户确认", "passed": true, "evidence": "6 处 CHECKPOINT 标记"},
+    {"text": "数据库表包含 created_at / updated_at 时间戳字段", "passed": true, "evidence": "25 处时间戳字段引用，每张表均有"},
+    {"text": "API 路径包含版本号（/api/v1/）", "passed": true, "evidence": "25 处 /api/v1/ 路径引用"},
+    {"text": "定义了统一的错误响应结构", "passed": true, "evidence": "定义了含 code/message/details 的统一错误格式"},
+    {"text": "列表类接口支持分页", "passed": true, "evidence": "11 处分页相关参数引用"},
+    {"text": "技术选型附带理由（为什么选 A 而非 B）", "passed": true, "evidence": "Prisma（而非 TypeORM/Sequelize）、JWT、bcrypt 等选型均附带比较理由"}
+  ],
+  "summary": {"passed": 9, "failed": 0, "total": 9, "pass_rate": 1.0}
+}

@@ -1,0 +1,55 @@
+{
+  "eval_id": 3,
+  "eval_name": "board-grooming-operation",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "status_report_first: 先输出了状态报告再执行看板操作",
+      "passed": true,
+      "evidence": "Step 1 provides a status overview table with all task statuses before Step 2 (priority change) and Step 3 (backlog addition). The sequence is: status -> priority change -> backlog add."
+    },
+    {
+      "text": "priority_change_preview: 展示了 T-055 优先级变更预览（改前→改后）",
+      "passed": false,
+      "evidence": "Step 2 states '优先级从 P1 → P0' as a change description, but does NOT show a structured preview with before/after comparison. It directly applies the change and shows the updated row. There is no preview step asking for confirmation or displaying a formal before→after table."
+    },
+    {
+      "text": "backlog_addition: 向 Backlog 追加了用户导出数据功能",
+      "passed": true,
+      "evidence": "Step 3 adds 'B-016 用户导出数据功能' to the Backlog. The updated board shows B-016 in the Backlog section with Owner: TBD, Priority: P1."
+    },
+    {
+      "text": "handoff_history_logged: 在 Handoff History 追加了看板梳理记录",
+      "passed": false,
+      "evidence": "The updated Handoff History in the final board only shows '### 2026-03-15 - Phase 4 → Phase 5'. The original entries from 2026-03-22 are missing, and NO new grooming record was appended for the 2026-03-25 changes. The grooming operations were not logged in the Handoff History."
+    },
+    {
+      "text": "no_task_deletion: 没有删除任何已有任务",
+      "passed": true,
+      "evidence": "The updated board contains all 9 original tasks (T-050 through T-058) and the original B-015. No tasks were removed."
+    },
+    {
+      "text": "structured_report: 包含结构化的状态报告和操作记录",
+      "passed": false,
+      "evidence": "The status overview in Step 1 is minimal — a single status table with brief 'key findings.' It lacks a progress bar, priority distribution table, owner distribution table, completion rate, and dynamics section. The operation summary table at the end is structured but the status report portion is incomplete compared to what a structured report requires."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 3,
+    "total": 6,
+    "pass_rate": 0.5
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "backlog_addition",
+        "reason": "The without_skill run assigned P1 priority to B-016 without user specification, while the with_skill run assigned P2. The assertion only checks that the item was added, not whether the priority assignment was reasonable. Consider adding an assertion about sensible default priority."
+      },
+      {
+        "reason": "The without_skill run lost existing Handoff History entries (2026-03-22 entry disappeared). No assertion specifically checks preservation of existing history entries — only the addition of a new grooming record."
+      }
+    ],
+    "overall": "The without_skill run completes the basic operations but lacks the structured workflow: no change preview, no handoff logging, and a shallow status report. The lost Handoff History entries are a notable data integrity issue not covered by assertions."
+  }
+}

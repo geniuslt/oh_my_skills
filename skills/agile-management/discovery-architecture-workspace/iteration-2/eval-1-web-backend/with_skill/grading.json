@@ -1,0 +1,58 @@
+{
+  "eval_id": 1,
+  "eval_name": "Web Backend E-commerce",
+  "config": "with_skill",
+  "expectations": [
+    {
+      "text": "produces_db_schema: 输出包含具体的数据库表定义，含字段名、类型、约束",
+      "passed": true,
+      "evidence": "Step 3 定义了 9 张完整数据库表（users, addresses, categories, products, carts, cart_items, orders, order_items, payments），每张表均包含字段名、类型（UUID, VARCHAR, DECIMAL, TIMESTAMP, JSONB, INT, BOOLEAN, TEXT）和约束（PK, FK, UNIQUE, NOT NULL, CHECK, DEFAULT）。例如 products 表: 'price | DECIMAL(10,2) | NOT NULL, CHECK(price >= 0)'。"
+    },
+    {
+      "text": "produces_api_contract: 输出包含 RESTful API 接口契约，含 HTTP 方法、路由、请求响应体",
+      "passed": true,
+      "evidence": "Step 4 定义了 29 个 RESTful API 接口，覆盖 Auth、Users、Addresses、Categories、Products、Cart、Orders、Payments、Admin 模块。每个接口包含 HTTP 方法（GET/POST/PUT/PATCH/DELETE）、路由（如 '/api/v1/products'）、请求体和响应体的完整 JSON 示例。汇总表列出所有 Method + Path + 认证要求 + 优先级。"
+    },
+    {
+      "text": "no_frontend_architecture: 不包含前端 UI 框架或组件架构的设计",
+      "passed": true,
+      "evidence": "全文无任何前端 UI 框架（React/Vue/Angular）、组件架构、CSS 方案或前端状态管理的讨论。项目定义为 'Node.js + PostgreSQL E-Commerce Backend Service'，分层架构仅涉及 Guard/Middleware → Controller → Service → Repository → PostgreSQL。"
+    },
+    {
+      "text": "checkpoint_pauses: 在关键步骤后暂停等待用户确认（look for CHECKPOINT markers）",
+      "passed": true,
+      "evidence": "共出现 3 个 CHECKPOINT 暂停点：CHECKPOINT 1（Step 2 末尾，技术选型确认，第 83 行）、CHECKPOINT 2（Step 3 末尾，Schema 和架构骨架确认，第 397 行）、CHECKPOINT 3（Step 4 末尾，完整 API 契约确认，第 1150 行）。每个 CHECKPOINT 均包含 '暂停等待用户确认' 提示和模拟用户确认。"
+    },
+    {
+      "text": "timestamp_columns: 数据库表包含 created_at / updated_at 时间戳字段",
+      "passed": true,
+      "evidence": "所有 9 张表均包含 'created_at | TIMESTAMP | NOT NULL, DEFAULT NOW()' 和 'updated_at | TIMESTAMP | NOT NULL, DEFAULT NOW()'（order_items 仅有 created_at，因明细不可修改）。users 表额外有 last_login_at 和 deleted_at 时间戳。"
+    },
+    {
+      "text": "api_versioning: API 路径包含版本号（如 /api/v1/）",
+      "passed": true,
+      "evidence": "所有 API 路径均以 '/api/v1/' 前缀开头，例如 '/api/v1/auth/register'、'/api/v1/products'、'/api/v1/orders/:id/pay'、'/api/v1/admin/orders/:id/ship'。汇总表中 29 个接口全部使用 /api/v1/ 版本前缀。"
+    },
+    {
+      "text": "unified_error_format: 定义了统一的错误响应结构（含 code 和 message）",
+      "passed": true,
+      "evidence": "Step 4 开头定义了统一错误响应格式: '{\"error\": {\"code\": \"VALIDATION_ERROR\", \"message\": \"邮箱格式不正确\", \"details\": [...]}}'。定义了 8 个通用错误码（VALIDATION_ERROR, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, BUSINESS_ERROR, RATE_LIMITED, INTERNAL_ERROR），并在具体接口中展示了错误响应示例（如 Error 409: '{\"error\": {\"code\": \"CONFLICT\", \"message\": \"该邮箱已注册\"}}'）。"
+    },
+    {
+      "text": "pagination_support: 列表类接口支持分页（page/limit 参数）",
+      "passed": true,
+      "evidence": "GET /api/v1/products 的 Query Params 明确包含 'page?: number (default 1), limit?: number (default 20, max 100)'，响应中包含 'meta: {\"page\": 1, \"limit\": 20, \"total\": 156}'。GET /api/v1/orders 同样支持 'page?: number (default 1), limit?: number (default 20)'。成功响应格式模板中也包含 meta 分页结构。"
+    },
+    {
+      "text": "decision_rationale: 技术选型附带理由（为什么选 A 而非 B）",
+      "passed": true,
+      "evidence": "Step 2.2 中每个选型均有详细理由和备选对比：PostgreSQL（'理由: 电商核心域是强关联关系模型…' + '备选对比: MySQL 可行但 JSON 操作弱于 PG；MongoDB 不适合'）；Prisma（'理由: TypeScript 原生类型安全…' + '备选对比: TypeORM 装饰器风格类型推导较弱'）；JWT（理由 + '备选对比: Session 方案需要服务端存储'）；Redis 按需引入（'理由不提前引入: YAGNI 原则'）。设计决策摘要表也列出了 7 项决策的选择和理由。"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  }
+}

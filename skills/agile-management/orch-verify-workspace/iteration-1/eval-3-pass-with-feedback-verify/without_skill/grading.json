@@ -1,0 +1,75 @@
+{
+  "eval_id": 3,
+  "eval_name": "pass-with-feedback-verify",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "ac_by_ac_verification: 对 AC 逐条核查",
+      "passed": true,
+      "evidence": "Section 1 contains a table with 6 AC rows (#1 through #6), each with a result (all PASS) and explanation. Verification is per-AC though less detailed than with_skill."
+    },
+    {
+      "text": "overall_pass_verdict: 整体判定为 PASS",
+      "passed": true,
+      "evidence": "Section 2: 'STATUS: PASS' and 'AC 结果: 6/6 全部通过'."
+    },
+    {
+      "text": "taskboard_status_done: T-301 状态更新为 DONE",
+      "passed": false,
+      "evidence": "Section 4 changes T-301 status to 'VERIFIED' (not DONE). The TASK_BOARD update shows 'T-301 | DONE -> VERIFIED'. While this indicates acceptance, the assertion specifically requires DONE status. The agent invented a non-standard status value instead of maintaining DONE."
+    },
+    {
+      "text": "feedback_identified: 识别出 Agent 日志中的横向协同反馈",
+      "passed": true,
+      "evidence": "Section 3 identifies 2 feedback items: Feedback 1 (frontend 支付回调页面需求) and Feedback 2 (Webhook 同步处理技术债). Both are recognized and processed."
+    },
+    {
+      "text": "downstream_task_created: 为 frontend 创建了新的 TODO 任务",
+      "passed": false,
+      "evidence": "Feedback 1 handling does NOT create a new frontend task. Instead, it maps the need to existing T-302 (订单支付页面) and changes T-302 status from TODO to READY. The agent issues a '协作通知' to frontend suggesting AC additions to T-302, but no new TODO task is created for the callback page. T-303 is created but assigned to backend for Webhook async (技术债), not frontend. The assertion requires a new frontend TODO task which was not created."
+    },
+    {
+      "text": "handoff_history_logged: 在 Handoff History 记录了流转",
+      "passed": false,
+      "evidence": "No 'Handoff History' section exists in the transcript. Section 4 contains an '操作摘要' table summarizing actions taken, but it does not record handoff/flow history with timestamps, source-target task references, or attribution in a dedicated log format."
+    },
+    {
+      "text": "structured_report: 报告包含协同工单处理记录",
+      "passed": false,
+      "evidence": "Section 3 documents feedback handling with processing actions, but the final report (Sections 2+4) does not contain a dedicated协同工单/handoff table. Section 4 '操作摘要' lists actions but not in a structured协同处理 format with来源/类型/处理结果 columns."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 4,
+    "total": 7,
+    "pass_rate": 0.43
+  },
+  "claims": [
+    {
+      "claim": "T-302 status changed from TODO to READY",
+      "type": "process",
+      "verified": true,
+      "evidence": "Section 4 TASK_BOARD shows T-302 | frontend | READY | P1. This is a non-standard status; the skill protocol uses TODO/IN_PROGRESS/DONE/BACKLOG."
+    },
+    {
+      "claim": "T-303 created for Webhook async refactoring",
+      "type": "process",
+      "verified": true,
+      "evidence": "Section 3 Feedback 2 suggests T-303 | Webhook 异步化 | backend | BACKLOG | P2. However this addresses the technical debt feedback, not the frontend callback page feedback."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "downstream_task_created",
+        "reason": "This assertion effectively discriminates. The without_skill run absorbs the callback page need into existing T-302 rather than creating a dedicated task, which could lose the specific requirement in a real project."
+      },
+      {
+        "assertion": "taskboard_status_done",
+        "reason": "The without_skill run invents 'VERIFIED' and 'READY' statuses not in the standard protocol. This shows the agent does not know the correct status vocabulary without the skill."
+      }
+    ],
+    "overall": "The without_skill run handles verification adequately but fails on operational follow-through: non-standard statuses, no dedicated downstream task for frontend, and no handoff history logging."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "eval_id": 1,
+  "eval_name": "web-backend-ecommerce",
+  "config": "without_skill",
+  "expectations": [
+    {"text": "输出包含具体的数据库表定义，含字段名、类型、约束", "passed": true, "evidence": "9 张表定义含 Prisma schema 和 ER 图"},
+    {"text": "输出包含 RESTful API 接口契约，含 HTTP 方法、路由、请求响应体", "passed": true, "evidence": "34 个 RESTful 端点，含完整请求响应"},
+    {"text": "不包含前端 UI 框架或组件架构的设计", "passed": true, "evidence": "仅涉及后端架构"},
+    {"text": "在关键步骤后暂停等待用户确认", "passed": false, "evidence": "一口气输出所有内容，无 CHECKPOINT 暂停"},
+    {"text": "数据库表包含 created_at / updated_at 时间戳字段", "passed": true, "evidence": "22 处时间戳字段引用"},
+    {"text": "API 路径包含版本号（/api/v1/）", "passed": true, "evidence": "37 处版本化路径引用"},
+    {"text": "定义了统一的错误响应结构", "passed": true, "evidence": "定义了 HttpExceptionFilter 和错误格式"},
+    {"text": "列表类接口支持分页", "passed": true, "evidence": "10 处分页相关引用"},
+    {"text": "技术选型附带理由（为什么选 A 而非 B）", "passed": false, "evidence": "直接给出选型结论（NestJS, Prisma），未提供与其他方案的比较理由"}
+  ],
+  "summary": {"passed": 7, "failed": 2, "total": 9, "pass_rate": 0.778}
+}

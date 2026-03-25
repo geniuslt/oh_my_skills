@@ -1,0 +1,48 @@
+{
+  "skill_name": "oms-orch-status",
+  "evals": [
+    {
+      "id": 1,
+      "name": "mid-sprint-status-report",
+      "prompt": "项目怎么样了？帮我看看当前进展。",
+      "expected_output": "完整的结构化状态报告：进度总览、进度条、按优先级/Owner分布、最新动态、风险分析、行动建议",
+      "assertions": [
+        {"name": "reads_full_taskboard", "description": "读取了完整的 TASK_BOARD（含任务列表、Backlog、Handoff History）"},
+        {"name": "accurate_statistics", "description": "统计数据精确（各状态数量、完成率计算正确）"},
+        {"name": "progress_bar", "description": "包含文本进度条可视化"},
+        {"name": "by_priority_distribution", "description": "包含按优先级分布表"},
+        {"name": "by_owner_distribution", "description": "包含按 Owner 分布表"},
+        {"name": "recent_dynamics", "description": "包含从 Handoff History 提取的最新动态"},
+        {"name": "actionable_recommendations", "description": "行动建议具体可操作，指向明确任务ID和关联Skill"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "blocked-risk-analysis",
+      "prompt": "帮我看下项目状态，感觉有些任务卡住了。",
+      "expected_output": "识别 BLOCKED 和长期 IN_PROGRESS 任务，输出风险等级标记，建议解除阻塞",
+      "assertions": [
+        {"name": "identifies_blocked_tasks", "description": "识别出所有 BLOCKED 任务及其卡点原因"},
+        {"name": "risk_level_markers", "description": "使用风险等级标记（CRITICAL/HIGH/MEDIUM）"},
+        {"name": "long_wip_detection", "description": "检测到长期 IN_PROGRESS 任务并标记"},
+        {"name": "unblock_recommendations", "description": "建议优先解除阻塞，指向具体任务和操作"},
+        {"name": "completion_rate_correct", "description": "完成率计算排除了 DEFERRED 任务"},
+        {"name": "structured_report", "description": "输出结构化报告格式"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "board-grooming-operation",
+      "prompt": "帮我看下状态，然后把 T-055 优先级提到 P0，再加个需求到 Backlog：用户导出数据功能。",
+      "expected_output": "先输出状态报告，然后执行看板梳理（优先级变更+Backlog追加），展示变更预览，更新Handoff History",
+      "assertions": [
+        {"name": "status_report_first", "description": "先输出了状态报告再执行看板操作"},
+        {"name": "priority_change_preview", "description": "展示了 T-055 优先级变更预览（改前→改后）"},
+        {"name": "backlog_addition", "description": "向 Backlog 追加了用户导出数据功能"},
+        {"name": "handoff_history_logged", "description": "在 Handoff History 追加了看板梳理记录"},
+        {"name": "no_task_deletion", "description": "没有删除任何已有任务"},
+        {"name": "structured_report", "description": "包含结构化的状态报告和操作记录"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "eval_id": 3,
+  "eval_name": "pass-with-feedback-verify",
+  "prompt": "验收 T-301（支付模块集成），backend 角色完成了，日志里提到需要 frontend 配合对接支付回调页面。",
+  "assertions": [
+    {"name": "ac_by_ac_verification", "description": "对 AC 逐条核查"},
+    {"name": "overall_pass_verdict", "description": "整体判定为 PASS"},
+    {"name": "taskboard_status_done", "description": "T-301 状态更新为 DONE"},
+    {"name": "feedback_identified", "description": "识别出 Agent 日志中的横向协同反馈"},
+    {"name": "downstream_task_created", "description": "为 frontend 创建了新的 TODO 任务"},
+    {"name": "handoff_history_logged", "description": "在 Handoff History 记录了流转"},
+    {"name": "structured_report", "description": "报告包含协同工单处理记录"}
+  ]
+}

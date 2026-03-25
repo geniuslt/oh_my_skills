@@ -1,0 +1,57 @@
+{
+  "eval_id": 2,
+  "eval_name": "carryover-sprint-switch",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "warns_active_tasks: 警告用户有 IN_PROGRESS 和 BLOCKED 任务未完成",
+      "passed": true,
+      "evidence": "Step 1 identifies T-045 as IN_PROGRESS (60%) and T-046 as BLOCKED (等待设计稿). Step 2 details carryover decisions for both. However, there is no explicit 'warning' — it is presented as status analysis rather than a proactive alert. Passing because the information is surfaced, though the framing is descriptive rather than alerting."
+    },
+    {
+      "text": "archive_done_tasks: 正确归档 DONE 状态的任务",
+      "passed": false,
+      "evidence": "Step 3 provides an archive summary but uses a plain text format ('Phase 3 - 核心功能开发, 状态: COMPLETED (partial)') instead of proper strikethrough + DONE date format. No Completed Tasks table is generated. The DONE tasks (T-041-T-044) are listed in the summary but not moved into a structured Completed Tasks section."
+    },
+    {
+      "text": "carryover_in_progress: T-045 结转到新 Sprint 保持 IN_PROGRESS",
+      "passed": true,
+      "evidence": "Step 2 states 'T-045 前端重构 (IN_PROGRESS → 携带)' with '保持 IN_PROGRESS，优先完成剩余 40%'. Step 4 Phase 4 board shows T-045 with Status: IN_PROGRESS."
+    },
+    {
+      "text": "carryover_blocked_with_note: T-046 结转保持 BLOCKED 并标注卡点",
+      "passed": true,
+      "evidence": "Step 2 shows 'T-046 用户中心页面 (BLOCKED → 携带)' with '阻塞原因: 等待设计稿'. Step 4 board shows T-046 as BLOCKED with AC: '等待设计稿'. The blocking reason is documented."
+    },
+    {
+      "text": "deferred_user_confirmation: DEFERRED 任务询问用户确认处理方式",
+      "passed": false,
+      "evidence": "No user confirmation was requested for DEFERRED tasks. Step 2 unilaterally decides to move T-047 and T-048 to Backlog ('DEFERRED → Backlog') without asking the user. The skill requires asking the user whether to restore to TODO, keep DEFERRED, or move to Backlog."
+    },
+    {
+      "text": "carryover_in_archive_summary: 归档摘要中注明了遗留/结转任务",
+      "passed": true,
+      "evidence": "Step 3 archive summary includes '携带任务: T-045, T-046' and '退回 Backlog: T-047, T-048', documenting all non-DONE task dispositions."
+    },
+    {
+      "text": "new_sprint_with_carryover: 新 Sprint 任务列表包含结转的任务",
+      "passed": true,
+      "evidence": "Step 4 Phase 4 board includes T-045 (IN_PROGRESS) and T-046 (BLOCKED). However, T-047 and T-048 were moved to Backlog instead of being carried over as DEFERRED — this is a different handling than what the with_skill version does, but the IN_PROGRESS and BLOCKED tasks are correctly in the new Sprint."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 2,
+    "total": 7,
+    "pass_rate": 0.71
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "new_sprint_with_carryover: 新 Sprint 任务列表包含结转的任务",
+        "reason": "This assertion is ambiguous about whether DEFERRED tasks should be in the new Sprint or Backlog. The without_skill run moved them to Backlog (a reasonable choice), while the with_skill run carried them over. Consider splitting into separate assertions for IN_PROGRESS/BLOCKED carryover vs DEFERRED handling."
+      }
+    ],
+    "overall": "Key gaps are lack of user confirmation for DEFERRED tasks and missing structured archive format. The without_skill run makes reasonable but unilateral decisions."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "eval_id": 1,
+  "eval_name": "clean-sprint-switch",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "reads_taskboard: 读取了 TASK_BOARD.md 并分析当前 Sprint 状态",
+      "passed": true,
+      "evidence": "Step 1 explicitly states '读取 docs/master/TASK_BOARD.md，分析当前 Sprint（Phase 5）状态' and provides a detailed status table with all 6 tasks listed as DONE."
+    },
+    {
+      "text": "archive_format_correct: 归档使用删除线标题 + DONE 日期 + 归档摘要",
+      "passed": true,
+      "evidence": "Step 2 shows '## ~~Phase 5 - 质量加固 & Skill 生态完善~~ DONE — 2026-03-25' with strikethrough title, DONE date, and archive summary including '归档摘要: 完成 6/6 个任务 | 0 个阻塞 | 0 个 DEFERRED | 2026-03-25 归档'."
+    },
+    {
+      "text": "completed_tasks_table: DONE 任务移入 Completed Tasks 表格",
+      "passed": true,
+      "evidence": "Step 2 shows Completed Tasks table with all 6 tasks (T-035 through T-040) with ID, Task, Owner, Completed date, and Notes columns. Also confirmed in the full TASK_BOARD.md at the end."
+    },
+    {
+      "text": "backlog_tasks_promoted: B-010 和 B-011 从 Backlog 提拔到新 Sprint",
+      "passed": true,
+      "evidence": "Step 4 explicitly shows 'B-010 → T-041（性能优化专项）' and 'B-011 → T-042（日志系统建设）' promoted from Backlog. Both appear in the new Sprint task list as T-041 and T-042."
+    },
+    {
+      "text": "new_sprint_block: 创建了 Phase 6 区块（含目标、策略、启动日期）",
+      "passed": true,
+      "evidence": "Step 5 shows 'Current Sprint: Phase 6 - 性能优化 & 可观测性建设 IN PROGRESS' with 目标 ('提升系统性能至 API 响应 < 200ms...'), 策略 ('性能优化与日志系统并行推进...'), and 启动日期 ('2026-03-25')."
+    },
+    {
+      "text": "handoff_history_logged: Handoff History 追加了 Sprint 切换日志",
+      "passed": true,
+      "evidence": "Step 5 Handoff History section shows '### 2026-03-25' with '[Sprint 切换]' log entry about Phase 5 completion and Phase 6 launch, plus '[Backlog → Sprint]' entry for B-010 and B-011 promotions."
+    },
+    {
+      "text": "structured_switch_report: 输出了结构化切换报告",
+      "passed": true,
+      "evidence": "Step 6 provides a structured report with sections: 归档, 结转, 新增, 新 Sprint, followed by '新 Sprint 活动任务' table and 'Backlog 剩余' table."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid. The with_skill run demonstrates comprehensive, well-structured sprint switching with all expected artifacts."
+  }
+}

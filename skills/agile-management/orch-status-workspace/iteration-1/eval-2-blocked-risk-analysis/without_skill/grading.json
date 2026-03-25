@@ -1,0 +1,52 @@
+{
+  "eval_id": 2,
+  "eval_name": "blocked-risk-analysis",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "identifies_blocked_tasks: 识别出所有 BLOCKED 任务及其卡点原因",
+      "passed": true,
+      "evidence": "Section '二、关键风险分析' identifies T-052 ('等待测试环境', blocked 3 days) and T-054 ('依赖T-052完成', passive wait). Both blocked tasks are found with reasons."
+    },
+    {
+      "text": "risk_level_markers: 使用风险等级标记（CRITICAL/HIGH/MEDIUM）",
+      "passed": false,
+      "evidence": "The report uses Chinese severity labels: '严重', '中等', '低' instead of the expected CRITICAL/HIGH/MEDIUM markers. While semantically equivalent, the specific assertion requires the standard risk level markers. The output does not use the CRITICAL/HIGH/MEDIUM format."
+    },
+    {
+      "text": "long_wip_detection: 检测到长期 IN_PROGRESS 任务并标记",
+      "passed": true,
+      "evidence": "Section '风险 2（中等）' identifies T-053 as 'IN_PROGRESS 已持续约 4 天' and notes it may indicate unreported difficulties."
+    },
+    {
+      "text": "unblock_recommendations: 建议优先解除阻塞，指向具体任务和操作",
+      "passed": true,
+      "evidence": "Section '五、行动项汇总' provides a prioritized table with specific actions: '解决测试环境问题，解除 T-052 阻塞' (紧急), '确认 T-053 进度' (高), '启动 T-055' (高). Task IDs are referenced. However, no skill names (oms-orch-verify, oms-orch-dispatch) are mentioned."
+    },
+    {
+      "text": "completion_rate_correct: 完成率计算排除了 DEFERRED 任务",
+      "passed": true,
+      "evidence": "Section '一、总体概览' states: '完成率: 2/7（不计 DEFERRED）= 28.6%'. DEFERRED tasks are explicitly excluded. The value 28.6% matches 2/7."
+    },
+    {
+      "text": "structured_report: 输出结构化报告格式",
+      "passed": true,
+      "evidence": "The report has numbered sections (一 through 六) with clear headings, tables, and a summary. While structured, it does not follow the Step 1-4 format of the skill. It uses a custom structure that is still organized and readable."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 1,
+    "total": 6,
+    "pass_rate": 0.83
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "risk_level_markers",
+        "reason": "The assertion specifies CRITICAL/HIGH/MEDIUM but doesn't clarify whether Chinese equivalents (严重/中等/低) are acceptable. Consider tightening the assertion to explicitly require English markers, or broadening it to accept semantic equivalents."
+      }
+    ],
+    "overall": "The without_skill run produces a well-structured risk analysis that covers most requirements, but misses the standardized risk level marker format."
+  }
+}

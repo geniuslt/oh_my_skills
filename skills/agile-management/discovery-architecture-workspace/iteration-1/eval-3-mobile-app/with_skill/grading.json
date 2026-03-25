@@ -1,0 +1,16 @@
+{
+  "eval_id": 3,
+  "eval_name": "flutter-mobile-app",
+  "config": "with_skill",
+  "expectations": [
+    {"text": "输出包含状态管理架构树，区分全局状态和页面级状态", "passed": true, "evidence": "3 个全局状态 + 7 个页面级状态，含生命周期和持久化标记"},
+    {"text": "输出包含数据实体定义", "passed": true, "evidence": "6 张 Drift 表定义，含索引策略"},
+    {"text": "识别并引用项目已有的 Riverpod 和 Dio", "passed": true, "evidence": "明确标注'沿用'，在其上构建"},
+    {"text": "输出包含清晰的分层架构", "passed": true, "evidence": "Clean Architecture 分层 + 完整目录结构"},
+    {"text": "Token/敏感数据使用安全存储", "passed": true, "evidence": "9 处 flutter_secure_storage 引用，明确用于 Token 和敏感数据"},
+    {"text": "定义了缓存策略", "passed": true, "evidence": "6 处缓存策略引用，含 Cache-First/Network-First/Stale-While-Revalidate 三种策略按场景区分"},
+    {"text": "使用 Repository 模式抽象数据来源", "passed": true, "evidence": "44 处 Repository 引用，含完整接口定义"},
+    {"text": "技术选型附带理由", "passed": true, "evidence": "5 处比较理由，含'选 Riverpod 而非 Bloc'等论证"}
+  ],
+  "summary": {"passed": 8, "failed": 0, "total": 8, "pass_rate": 1.0}
+}

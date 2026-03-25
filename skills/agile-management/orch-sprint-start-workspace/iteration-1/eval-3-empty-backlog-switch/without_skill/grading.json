@@ -1,0 +1,52 @@
+{
+  "eval_id": 3,
+  "eval_name": "empty-backlog-switch",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "archive_completed: 正确归档 DONE 任务",
+      "passed": false,
+      "evidence": "Step 3 shows 'Phase 2 - 基础功能搭建 DONE' but without strikethrough format (no ~~...~~), no DONE date in the title, and no archive summary with completion stats. The final board in Step 6 shows the tasks still listed in the Phase 2 section with their statuses rather than moved to a Completed Tasks table. Archive format does not match the expected strikethrough + DONE date + summary pattern."
+    },
+    {
+      "text": "carryover_t015: T-015 结转到新 Sprint 保持 IN_PROGRESS",
+      "passed": true,
+      "evidence": "Step 2 explicitly states T-015 will carry over: '将 T-015 携带（carry over）至 Phase 3，保持 IN_PROGRESS 状态'. Step 6 final board confirms T-015 appears in Phase 3 section with Status: IN_PROGRESS."
+    },
+    {
+      "text": "empty_backlog_handled: 空 Backlog 不报错，正常处理",
+      "passed": true,
+      "evidence": "Step 4 identifies 'Backlog 为空' as a blocking issue but does not error out. The sprint switch proceeds, and Phase 3 is created. However, the framing is somewhat negative — calling it an '阻塞' rather than a normal scenario to handle gracefully. Still, the process completes without failure."
+    },
+    {
+      "text": "suggests_planning: 建议用户进行需求规划或使用 discovery-conceive",
+      "passed": false,
+      "evidence": "Step 5c suggests '请产品负责人或相关 stakeholder 补充 Phase 3 的任务规划' with discussion points, but does NOT mention oms-discovery-conceive or any specific skill/tool for planning. The suggestion is generic ('补充 Backlog') rather than pointing to the discovery-conceive workflow. Partially met but missing the specific tool recommendation."
+    },
+    {
+      "text": "new_sprint_created: 创建了新 Sprint 区块",
+      "passed": true,
+      "evidence": "Step 5a creates 'Phase 3 - [待定义] IN PROGRESS' with T-015 in the task table. While the Sprint title is marked as '待定义' (lacking a defined theme/goal), the structural block exists with the task list."
+    },
+    {
+      "text": "structured_report: 输出了结构化切换报告",
+      "passed": true,
+      "evidence": "Step 7 provides a summary table with: Phase 2 关闭, T-015 处理, Phase 3 创建, Backlog 状态, and 需要的后续动作. This is structured, though less detailed than the with_skill version."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 2,
+    "total": 6,
+    "pass_rate": 0.67
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "new_sprint_created: 创建了新 Sprint 区块",
+        "reason": "The without_skill run creates a Phase 3 block titled '[待定义]' with no goal or strategy. The assertion only checks existence, not quality. Consider adding an assertion that checks for Sprint goal/strategy definition, which would better discriminate between a well-formed and incomplete Sprint block."
+      }
+    ],
+    "overall": "The without_skill run handles the mechanics but lacks the structured archive format, specific tool recommendations (discovery-conceive), and Sprint goal/strategy definition. The generic planning advice is less actionable than the skill-guided version."
+  }
+}

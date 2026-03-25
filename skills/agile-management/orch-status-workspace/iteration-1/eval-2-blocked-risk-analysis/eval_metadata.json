@@ -1,0 +1,13 @@
+{
+  "eval_id": 2,
+  "eval_name": "blocked-risk-analysis",
+  "prompt": "帮我看下项目状态，感觉有些任务卡住了。",
+  "assertions": [
+    {"name": "identifies_blocked_tasks", "description": "识别出所有 BLOCKED 任务及其卡点"},
+    {"name": "risk_level_markers", "description": "使用风险等级标记"},
+    {"name": "long_wip_detection", "description": "检测到长期 IN_PROGRESS 任务"},
+    {"name": "unblock_recommendations", "description": "建议解除阻塞"},
+    {"name": "completion_rate_correct", "description": "完成率计算排除 DEFERRED"},
+    {"name": "structured_report", "description": "输出结构化报告"}
+  ]
+}

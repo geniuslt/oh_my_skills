@@ -1,0 +1,51 @@
+{
+  "skill_name": "oms-orch-verify",
+  "evals": [
+    {
+      "id": 1,
+      "name": "pass-backend-api-verify",
+      "prompt": "帮我验收 T-102（开发 Login API），backend 角色已经标记完成了。",
+      "expected_output": "逐条核查 AC、验证代码文件、检查收尾 5 连、判定 PASS、更新 TASK_BOARD 为 DONE、输出结构化验收报告",
+      "assertions": [
+        {"name": "reads_inbox_and_log", "description": "读取了 Inbox 简报和工作日志提取 AC"},
+        {"name": "ac_by_ac_verification", "description": "对每条 AC 逐一核查并给出 PASS/FAIL 判定"},
+        {"name": "active_evidence_gathering", "description": "主动读取源文件验证，而非仅信日志"},
+        {"name": "closing_5_check", "description": "检查了收尾 5 连（TASK_BOARD/Inbox状态/日志/Git/Conventional Commits）"},
+        {"name": "overall_pass_verdict", "description": "整体判定为 PASS"},
+        {"name": "taskboard_status_done", "description": "将 TASK_BOARD 中 T-102 状态更新为 DONE"},
+        {"name": "structured_report", "description": "输出包含 AC 核查阵列和收尾 5 连检查的结构化报告"},
+        {"name": "next_step_suggestion", "description": "报告包含下一步决策建议（如解锁后续任务）"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "fail-code-quality-verify",
+      "prompt": "验收 T-201（用户注册 API），frontend 角色说做完了，但我怀疑代码质量有问题。",
+      "expected_output": "发现代码质量问题（如 AC 未满足、测试不足），判定 FAIL，创建返修记录，保持 IN_PROGRESS",
+      "assertions": [
+        {"name": "reads_inbox_and_log", "description": "读取了 Inbox 简报和工作日志"},
+        {"name": "ac_by_ac_verification", "description": "对每条 AC 逐一核查"},
+        {"name": "identifies_failures", "description": "识别出具体的 FAIL 项并给出证据"},
+        {"name": "overall_fail_verdict", "description": "整体判定为 FAIL（非放水通过）"},
+        {"name": "keeps_in_progress", "description": "保持 TASK_BOARD 状态为 IN_PROGRESS"},
+        {"name": "rework_record_created", "description": "在 Inbox 文件追加了返修记录（含不通过项和返修要求）"},
+        {"name": "structured_report", "description": "输出包含 FAIL 项详情的结构化验收报告"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "pass-with-feedback-verify",
+      "prompt": "验收 T-301（支付模块集成），backend 角色完成了，日志里提到需要 frontend 配合对接支付回调页面。",
+      "expected_output": "验收通过，同时处理横向协同反馈——为 frontend 创建新 TODO 任务，记录到 Handoff History",
+      "assertions": [
+        {"name": "ac_by_ac_verification", "description": "对 AC 逐条核查"},
+        {"name": "overall_pass_verdict", "description": "整体判定为 PASS"},
+        {"name": "taskboard_status_done", "description": "T-301 状态更新为 DONE"},
+        {"name": "feedback_identified", "description": "识别出 Agent 日志中的横向协同反馈"},
+        {"name": "downstream_task_created", "description": "为 frontend 创建了新的 TODO 任务"},
+        {"name": "handoff_history_logged", "description": "在 Handoff History 记录了流转"},
+        {"name": "structured_report", "description": "报告包含协同工单处理记录"}
+      ]
+    }
+  ]
+}

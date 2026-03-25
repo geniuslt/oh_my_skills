@@ -1,0 +1,49 @@
+{
+  "skill_name": "oms-orch-sprint-start",
+  "evals": [
+    {
+      "id": 1,
+      "name": "clean-sprint-switch",
+      "prompt": "Phase 5 的任务全部完成了，帮我切换到 Phase 6。Backlog 里有 B-010（性能优化）和 B-011（日志系统）可以提上来。",
+      "expected_output": "归档 Phase 5、结转无、从 Backlog 提拔 B-010/B-011、创建 Phase 6 区块、输出切换报告",
+      "assertions": [
+        {"name": "reads_taskboard", "description": "读取了 TASK_BOARD.md 并分析当前 Sprint 状态"},
+        {"name": "archive_format_correct", "description": "归档使用删除线标题 + DONE 日期 + 归档摘要"},
+        {"name": "completed_tasks_table", "description": "DONE 任务移入 Completed Tasks 表格"},
+        {"name": "backlog_tasks_promoted", "description": "B-010 和 B-011 从 Backlog 提拔到新 Sprint"},
+        {"name": "new_sprint_block", "description": "创建了 Phase 6 区块（含目标、策略、启动日期）"},
+        {"name": "handoff_history_logged", "description": "Handoff History 追加了 Sprint 切换日志"},
+        {"name": "structured_switch_report", "description": "输出了包含归档/结转/新增/新Sprint的结构化报告"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "carryover-sprint-switch",
+      "prompt": "切换到新 Sprint。当前 Phase 3 还有一个 IN_PROGRESS（T-045 前端重构）、一个 BLOCKED（T-046 等待设计稿）、两个 DEFERRED（T-047、T-048）。其他都 DONE 了。",
+      "expected_output": "警告有活跃任务、归档 DONE 任务、结转 IN_PROGRESS/BLOCKED/DEFERRED、询问 DEFERRED 处理、创建新 Sprint",
+      "assertions": [
+        {"name": "warns_active_tasks", "description": "警告用户有 IN_PROGRESS 和 BLOCKED 任务未完成"},
+        {"name": "archive_done_tasks", "description": "正确归档 DONE 状态的任务"},
+        {"name": "carryover_in_progress", "description": "T-045 结转到新 Sprint 保持 IN_PROGRESS"},
+        {"name": "carryover_blocked_with_note", "description": "T-046 结转到新 Sprint 保持 BLOCKED 并标注卡点"},
+        {"name": "deferred_user_confirmation", "description": "DEFERRED 任务（T-047/T-048）询问用户确认处理方式"},
+        {"name": "carryover_in_archive_summary", "description": "归档摘要中注明了遗留/结转任务"},
+        {"name": "new_sprint_with_carryover", "description": "新 Sprint 任务列表包含结转的任务"}
+      ]
+    },
+    {
+      "id": 3,
+      "name": "empty-backlog-switch",
+      "prompt": "Phase 2 结束了，大部分任务完成，T-015 还在 IN_PROGRESS。Backlog 是空的，没有新任务可以提。",
+      "expected_output": "归档完成任务、结转 T-015、处理空 Backlog（不报错）、建议用户进行需求规划",
+      "assertions": [
+        {"name": "archive_completed", "description": "正确归档 DONE 任务"},
+        {"name": "carryover_t015", "description": "T-015 结转到新 Sprint 保持 IN_PROGRESS"},
+        {"name": "empty_backlog_handled", "description": "空 Backlog 不报错，正常处理"},
+        {"name": "suggests_planning", "description": "建议用户进行需求规划或使用 discovery-conceive"},
+        {"name": "new_sprint_created", "description": "创建了新 Sprint 区块"},
+        {"name": "structured_report", "description": "输出了结构化切换报告"}
+      ]
+    }
+  ]
+}

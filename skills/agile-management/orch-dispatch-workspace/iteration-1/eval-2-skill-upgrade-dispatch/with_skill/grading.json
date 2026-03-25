@@ -1,0 +1,76 @@
+{
+  "eval_id": 2,
+  "eval_name": "skill-upgrade-dispatch",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "创建了 .agents/memory/inbox/skills-engineer_T-021e.md 文件",
+      "passed": true,
+      "evidence": "Step 2 明确记录：'创建文件: .agents/memory/inbox/skills-engineer_T-021e.md'，并展示了完整简报内容。"
+    },
+    {
+      "text": "Inbox 简报包含全部 10 个必填段落",
+      "passed": true,
+      "evidence": "Step 2 末尾有段落完整性自检表，逐一列出 10 个段落（YAML frontmatter、标题与元信息、任务目标、已有代码、接口约定、需要修改的文件、测试要求、遵循规范、验收标准、注意事项），全部标记为 '已包含'。Step 4.2 再次确认 '简报完整性 10/10'。"
+    },
+    {
+      "text": "Inbox 顶部有 oms:status: IN_PROGRESS",
+      "passed": true,
+      "evidence": "Inbox 简报以 YAML frontmatter 开头：'---\\noms:status: IN_PROGRESS\\n---'"
+    },
+    {
+      "text": "AC 条目具体、可量化、可测试",
+      "passed": true,
+      "evidence": "Step 4.3 对 9 条 AC 逐一按 SMART 原则评估，全部 PASS。每条 AC 含具体量化指标：'SKILL.md < 300 行'（精确行数上限）、'Few-Shot 正反范例至少各 1 个'（可计数）、'Eval >= 2 个场景'（可计数）、'Trigger eval 20 条（10 正 + 10 负）'（精确数量）。"
+    },
+    {
+      "text": "AC 包含 Skill 专项要求（行数限制/references/Few-Shot）",
+      "passed": true,
+      "evidence": "AC 第 5 条：'SKILL.md < 300 行'；第 4 条：'references/ 目录已存在且内含更新后的详细模板和规则'；第 6 条：'SKILL.md 包含正反 Few-Shot 范例（至少各 1 个）'。三项 Skill 专项要求均明确包含。"
+    },
+    {
+      "text": "遵循规范引用了 Skill-Creator",
+      "passed": true,
+      "evidence": "Inbox 简报的遵循规范段落列出：'~/.claude/skills/skill-creator/SKILL.md (**必读** — Skill-Creator 的完整改进工作流)'。Step 4.4 Skill 专项检查也确认 '遵循规范中列出了 ~/.claude/skills/skill-creator/SKILL.md — 已列出'。"
+    },
+    {
+      "text": "将 T-021e 状态改为 IN_PROGRESS",
+      "passed": true,
+      "evidence": "Step 3.1 状态变更：变更前 'T-021e | ... | TODO'，变更后 'T-021e | ... | IN_PROGRESS'。"
+    },
+    {
+      "text": "执行了 Skill 类任务专项检查",
+      "passed": true,
+      "evidence": "Step 4.4 完整执行了 Skill 类任务专项检查，5 项全部通过：AC 包含 'SKILL.md < 300 行'、AC 包含 'references/ 目录'、AC 包含 'Few-Shot 正反范例'、AC 包含 'Conventional Commits'、遵循规范中列出 Skill-Creator。"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "前置依赖 T-021d 状态为 DONE",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Step 1.1 TASK_BOARD 显示 T-021d Status = DONE"
+    },
+    {
+      "claim": "当前 orch-status SKILL.md 为 206 行",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Step 1.3 记录 '当前行数: 206 行'，在 Inbox 简报中也引用此数据"
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "AC 包含 Skill 专项要求（行数限制/references/Few-Shot）",
+        "reason": "此断言只检查 AC 中是否提及这些要求，不验证要求是否合理（如行数上限是否太宽松）。但在分发阶段这已足够，内容合理性应由 verify 阶段检查。"
+      }
+    ],
+    "overall": "断言设计合理，Skill 专项检查是区分 with_skill 和 without_skill 的关键差异化断言。"
+  }
+}

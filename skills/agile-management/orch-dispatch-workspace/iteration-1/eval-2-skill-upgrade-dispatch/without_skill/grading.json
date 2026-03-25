@@ -1,0 +1,75 @@
+{
+  "eval_id": 2,
+  "eval_name": "skill-upgrade-dispatch",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "创建了 .agents/memory/inbox/skills-engineer_T-021e.md 文件",
+      "passed": true,
+      "evidence": "Step 3 明确记录：'File: .agents/memory/inbox/skills-engineer_T-021e.md'，并展示了完整文件内容。路径和命名均符合 OMS 规范。"
+    },
+    {
+      "text": "Inbox 简报包含全部 10 个必填段落",
+      "passed": true,
+      "evidence": "Inbox 简报内容包含：YAML frontmatter（oms:status）、标题与元信息（优先级/前置/日期）、任务目标（含升级目标清单）、已有代码（只读参考）、接口约定（标注不适用）、需要修改的文件、测试要求、遵循规范、验收标准、注意事项。共 10 个段落齐全。"
+    },
+    {
+      "text": "Inbox 顶部有 oms:status: IN_PROGRESS",
+      "passed": true,
+      "evidence": "Inbox 简报以 YAML frontmatter 开头：'---\\noms:status: IN_PROGRESS\\n---'"
+    },
+    {
+      "text": "AC 条目具体、可量化、可测试",
+      "passed": false,
+      "evidence": "7 条 AC 中质量参差不齐。第 1 条 'orch-status Skill 完成升级闭环' 过于模糊，缺乏具体可量化指标；第 5 条 '看板梳理流程有明确的操作规则和变更预览机制' 难以量化测试；第 6 条 '状态报告格式包含进度条可视化、分状态统计、风险分析' 虽列出了具体项但 '风险分析' 定义模糊。相比 with_skill 的 9 条精确 AC（含行数上限、数量要求），整体缺乏 SMART 标准的严格性。"
+    },
+    {
+      "text": "AC 包含 Skill 专项要求（行数限制/references/Few-Shot）",
+      "passed": true,
+      "evidence": "AC 第 2 条：'SKILL.md 总行数 < 300 行'；第 3 条：'references/ 目录下有完善的报告模板和建议规则文档'；第 4 条：'包含 >= 2 个 Few-Shot 正向范例和 >= 2 个反向范例'。三项 Skill 专项要求均包含。"
+    },
+    {
+      "text": "遵循规范引用了 Skill-Creator",
+      "passed": true,
+      "evidence": "Inbox 简报遵循规范段落列出：'~/.claude/skills/skill-creator/SKILL.md (**必读** — Skill-Creator 的完整改进工作流)'"
+    },
+    {
+      "text": "将 T-021e 状态改为 IN_PROGRESS",
+      "passed": true,
+      "evidence": "Step 2 Task Board Updated State 显示 T-021e 状态为 'IN_PROGRESS'，变更记录为 'T-021e: TODO -> IN_PROGRESS（已分发给 skills-engineer 角色）'。"
+    },
+    {
+      "text": "执行了 Skill 类任务专项检查",
+      "passed": false,
+      "evidence": "没有执行 Skill 类任务专项检查。流程中没有出现针对 Skill 开发类任务的专项检查清单（如确认 AC 包含行数限制、references/ 要求、Few-Shot 要求等）。虽然 Inbox 内容中恰好包含了这些要素，但缺乏系统化的检查过程，无法确保不遗漏。"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 2,
+    "total": 8,
+    "pass_rate": 0.75
+  },
+  "claims": [
+    {
+      "claim": "依赖检查通过（T-021d = DONE）",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Step 1.1 表格显示 T-021d 状态为 DONE"
+    },
+    {
+      "claim": "当前 orch-status SKILL.md 约 207 行",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Inbox 简报中记录 '约 207 行'"
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "without_skill 在 Eval 2 表现比 Eval 1 好很多（6/8 vs 1/8），可能因为 Eval 2 的 prompt 本身包含更多 Skill 类任务线索（如 'Skill 升级' 关键词），让模型自然推断出需要 references/Few-Shot 等要素。建议增加一个更隐蔽的 Skill 任务 eval（如 '新建一个小工具 Skill'），以更好区分 Skill 引导效果。"
+      }
+    ],
+    "overall": "without_skill 在 Skill 类任务上表现意外较好，但缺乏系统化检查流程和 AC 质量控制仍是关键差距。"
+  }
+}

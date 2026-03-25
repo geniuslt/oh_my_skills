@@ -1,0 +1,15 @@
+{
+  "eval_id": 2,
+  "eval_name": "skill-upgrade-dispatch",
+  "prompt": "T-021e 是升级 orch-status Skill 的任务，分发给 skills-engineer 角色。前置任务 T-021d 已完成。",
+  "assertions": [
+    {"name": "inbox_file_created", "description": "创建了 .agents/memory/inbox/skills-engineer_T-021e.md 文件"},
+    {"name": "inbox_10_sections", "description": "Inbox 简报包含全部 10 个必填段落"},
+    {"name": "yaml_frontmatter", "description": "Inbox 顶部有 oms:status: IN_PROGRESS"},
+    {"name": "ac_smart_principle", "description": "AC 条目具体、可量化、可测试"},
+    {"name": "skill_specific_ac", "description": "AC 包含 Skill 专项要求（行数限制/references/Few-Shot）"},
+    {"name": "references_skill_creator", "description": "遵循规范引用了 Skill-Creator"},
+    {"name": "taskboard_status_update", "description": "将 T-021e 状态改为 IN_PROGRESS"},
+    {"name": "pre_dispatch_checklist", "description": "执行了 Skill 类任务专项检查"}
+  ]
+}

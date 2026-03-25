@@ -1,0 +1,13 @@
+{
+  "eval_id": 3,
+  "eval_name": "empty-backlog-switch",
+  "prompt": "Phase 2 结束了，大部分任务完成，T-015 还在 IN_PROGRESS。Backlog 是空的，没有新任务可以提。",
+  "assertions": [
+    {"name": "archive_completed", "description": "正确归档 DONE 任务"},
+    {"name": "carryover_t015", "description": "T-015 结转到新 Sprint 保持 IN_PROGRESS"},
+    {"name": "empty_backlog_handled", "description": "空 Backlog 不报错，正常处理"},
+    {"name": "suggests_planning", "description": "建议用户进行需求规划或使用 discovery-conceive"},
+    {"name": "new_sprint_created", "description": "创建了新 Sprint 区块"},
+    {"name": "structured_report", "description": "输出了结构化切换报告"}
+  ]
+}

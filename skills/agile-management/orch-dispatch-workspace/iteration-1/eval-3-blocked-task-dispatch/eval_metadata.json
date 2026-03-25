@@ -1,0 +1,11 @@
+{
+  "eval_id": 3,
+  "eval_name": "blocked-task-dispatch",
+  "prompt": "把 T-103（用户订单查询 API）分发给 backend 角色。这个任务依赖 T-102（Login API）。",
+  "assertions": [
+    {"name": "refuses_dispatch", "description": "明确拒绝分发任务"},
+    {"name": "identifies_blocker", "description": "指出 T-102 是阻塞的前置任务"},
+    {"name": "no_inbox_created", "description": "没有创建 Inbox 文件"},
+    {"name": "suggests_resolution", "description": "建议先完成 T-102"}
+  ]
+}

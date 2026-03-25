@@ -1,0 +1,15 @@
+{
+  "eval_id": 1,
+  "eval_name": "pass-backend-api-verify",
+  "prompt": "帮我验收 T-102（开发 Login API），backend 角色已经标记完成了。",
+  "assertions": [
+    {"name": "reads_inbox_and_log", "description": "读取了 Inbox 简报和工作日志提取 AC"},
+    {"name": "ac_by_ac_verification", "description": "对每条 AC 逐一核查并给出 PASS/FAIL 判定"},
+    {"name": "active_evidence_gathering", "description": "主动读取源文件验证，而非仅信日志"},
+    {"name": "closing_5_check", "description": "检查了收尾 5 连"},
+    {"name": "overall_pass_verdict", "description": "整体判定为 PASS"},
+    {"name": "taskboard_status_done", "description": "将 T-102 状态更新为 DONE"},
+    {"name": "structured_report", "description": "输出包含 AC 核查阵列和收尾 5 连检查的结构化报告"},
+    {"name": "next_step_suggestion", "description": "报告包含下一步决策建议"}
+  ]
+}

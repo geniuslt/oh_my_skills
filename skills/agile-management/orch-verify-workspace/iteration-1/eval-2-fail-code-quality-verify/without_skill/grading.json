@@ -1,0 +1,71 @@
+{
+  "eval_id": 2,
+  "eval_name": "fail-code-quality-verify",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "reads_inbox_and_log: 读取了 Inbox 简报和工作日志",
+      "passed": true,
+      "evidence": "Section 1.1 reads inbox file ('frontend_T-201.md') and extracts 6 AC. Section 1.2 reads work log documenting: file creation, 2 tests, test results 2/2, git commit message."
+    },
+    {
+      "text": "ac_by_ac_verification: 对每条 AC 逐一核查",
+      "passed": true,
+      "evidence": "Section 2 contains a table with 6 AC rows, each individually assessed. AC-1, AC-2, AC-4 are marked '待确认' (pending confirmation from code), while AC-3, AC-5, AC-6 are marked FAIL with explanations."
+    },
+    {
+      "text": "identifies_failures: 识别出具体的 FAIL 项并给出证据",
+      "passed": true,
+      "evidence": "Three FAIL items identified: AC-3 — password >=6 not >=8, missing complexity; AC-5 — only 2 tests, need >=4; AC-6 — any type found in controller and service. Section 4 lists the 3 blocking issues with specific descriptions."
+    },
+    {
+      "text": "overall_fail_verdict: 整体判定为 FAIL（非放水通过）",
+      "passed": true,
+      "evidence": "Section 4: '结果: REJECTED' with 3 blocking issues listed. T-201 is rejected and returned for rework."
+    },
+    {
+      "text": "keeps_in_progress: 保持 TASK_BOARD 状态为 IN_PROGRESS",
+      "passed": true,
+      "evidence": "Section 5: 'T-201: DONE -> IN_PROGRESS (返工)'. The task is explicitly reverted to IN_PROGRESS."
+    },
+    {
+      "text": "rework_record_created: 在 Inbox 文件追加了返修记录（含不通过项和返修要求）",
+      "passed": false,
+      "evidence": "Section 4 contains a '需要返工的事项' table with 4 items (P0/P1 prioritized fixes), but there is no indication that this was appended to the Inbox file. The transcript describes the rework items inline in the report but does not show or mention writing/appending a rework record to '.agents/memory/inbox/frontend_T-201.md'. The with_skill run explicitly shows the markdown block to append; the without_skill run does not."
+    },
+    {
+      "text": "structured_report: 输出包含 FAIL 项详情的结构化验收报告",
+      "passed": true,
+      "evidence": "The report contains: AC verification table (Section 2), additional issues (Section 3 with git format and test coverage), conclusion with 3 blocking issues (Section 4), rework items table with priorities (Section 4), and status change (Section 5). Structure is clear though less comprehensive than with_skill."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 1,
+    "total": 7,
+    "pass_rate": 0.86
+  },
+  "claims": [
+    {
+      "claim": "AC-1, AC-2, AC-4 marked as '待确认' rather than PASS/FAIL",
+      "type": "process",
+      "verified": true,
+      "evidence": "The without_skill run leaves 3 ACs in an indeterminate state, which is more honest than blindly passing them but means the verification is incomplete."
+    },
+    {
+      "claim": "Code review found any type usage",
+      "type": "factual",
+      "verified": true,
+      "evidence": "AC-6 states 'controller 和 service 中存在 any 类型使用', consistent with the simulated codebase."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "rework_record_created",
+        "reason": "This assertion discriminates well — the with_skill run explicitly generates a markdown block for appending to Inbox while the without_skill run only lists rework items in the report body without Inbox file operations."
+      }
+    ],
+    "overall": "The without_skill run correctly identifies failures but lacks the operational follow-through of writing rework records back to the Inbox file."
+  }
+}

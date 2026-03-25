@@ -1,0 +1,53 @@
+{
+  "eval_id": 2,
+  "eval_name": "Unity Game Client",
+  "config": "with_skill",
+  "expectations": [
+    {
+      "text": "produces_subsystem_modules: 输出包含清晰的子系统模块划分，带职责边界和通信方式",
+      "passed": true,
+      "evidence": "Step 3 定义了 12 个子系统（GameManager, EventBus, DataManager, ResourceManager, DungeonManager, BattleManager, InventoryManager, ProgressionManager, UIManager, AudioManager, InputManager, SaveManager）。每个子系统包含：职责边界（负责/不负责清单）、公共接口（方法签名表）、事件/信号（事件名+参数+触发时机表）、依赖关系（依赖谁/被谁依赖）。通信方式明确为 EventBus 松耦合通信。"
+    },
+    {
+      "text": "produces_data_config_schema: 输出包含游戏配表数据结构定义（ScriptableObject 或 JSON）",
+      "passed": true,
+      "evidence": "Step 4 定义了 7 张完整配表：MonsterConfig（11 个字段）、SkillConfig（11 个字段）、ItemConfig（11 个字段）、LootTableConfig（含 LootEntry 子结构）、DungeonFloorConfig（10 个字段）、TalentConfig（9 个字段）、BuffConfig（9 个字段）。每张配表均列出字段名、类型、说明和示例值。另有 SaveData 运行时存档数据结构定义（C# 类，含永久数据、局内数据、偏好设置三部分）。"
+    },
+    {
+      "text": "no_sql_or_rest_api: 不包含关系型数据库建表 SQL 或 REST API 路由定义",
+      "passed": true,
+      "evidence": "全文无任何 SQL CREATE TABLE 语句、数据库表定义、REST API 路由（无 HTTP 方法/路径定义）。Step 4.2 存档方案评估中明确说明 'SQLite — 对 Roguelike 而言过重，背包查询可在内存中完成 → 不采用'。数据存储使用 JSON 序列化到本地文件。"
+    },
+    {
+      "text": "resource_management: 包含资源管理或加载策略的讨论",
+      "passed": true,
+      "evidence": "Step 2.2 选型中讨论了 Addressables 资源管理（'支持按需加载 + 引用计数卸载，内存管理可控' + 对比 Resources 的缺陷）。Step 3 定义了 ResourceManager 子系统（LoadAsync/Release/SpawnFromPool/ReturnToPool/PrewarmPool/GetMemoryUsage 接口）。Step 4.4 定义了 Addressables 分 7 个 Group 的策略（Core/UI/Dungeon_Common/Dungeon_Floor_N/Audio/VFX/Config_Remote），含加载时机和卸载时机。资源生命周期为：预加载→使用中→缓存池→卸载。"
+    },
+    {
+      "text": "event_bus_decoupling: 子系统间通过事件总线/消息机制松耦合通信",
+      "passed": true,
+      "evidence": "Step 2.2 选型中明确选择 '自研轻量 EventBus（基于 C# 泛型委托）'，理由为 '子系统间需要松耦合（如 BattleManager 广播 OnEnemyDied，UIManager 和 AudioManager 各自响应）'。EventBus 定义了 Subscribe<T>/Unsubscribe<T>/Publish<T> 三个核心接口。架构骨架明确标注 '各 Manager 通过 EventBus 松耦合通信，禁止循环依赖'。每个子系统均定义了对外广播的事件列表。"
+    },
+    {
+      "text": "object_pool_strategy: 有对象池策略（避免频繁 Instantiate/Destroy）",
+      "passed": true,
+      "evidence": "ResourceManager 接口包含 SpawnFromPool/ReturnToPool/PrewarmPool 方法。Step 3.3 设计原则第 2 条明确：'高频创建/销毁的对象必须使用对象池——怪物实体、子弹/投射物、伤害飘字、拾取物特效、Buff 图标。对象池由 ResourceManager 统一管理'。Step 4.4 定义了 5 个对象池（EnemyPool/ProjectilePool/VFXPool/FloatingTextPool/PickupPool），含预热数量和上限（如 EnemyPool 预热 10、上限 30）。"
+    },
+    {
+      "text": "config_editor_friendly: 配表方案考虑策划编辑体验（如 ScriptableObject 在 Inspector 中编辑）",
+      "passed": true,
+      "evidence": "Step 2.2 配表方案选择 ScriptableObject，理由为 '策划可在 Unity Inspector 中所见即所得地编辑数据，支持直接拖拽引用（如技能引用特效 Prefab），类型安全（编译期检查）'。配表使用方式说明 'Inspector 直接编辑，Sprite/Prefab 拖拽引用'。Step 3.3 设计原则第 4 条：'ScriptableObject 支持 Inspector 所见即所得编辑，策划无需离开 Unity 编辑器。自定义 Editor 窗口提供批量编辑和数据校验'。任务 T-CONF-002 专门为 '自定义 Editor Inspector 扩展（配表批量编辑 + 校验）'。"
+    },
+    {
+      "text": "decision_rationale: 架构和技术选型附带理由（为什么选 A 而非 B）",
+      "passed": true,
+      "evidence": "Step 2.2 每个选型均有详细理由和对比：架构模式选 Manager 单例（'而非 ECS: DOTS API 仍在迭代…学习成本高'，'而非 MVC: MVC 更适合 UI 密集型应用'）；配表选 ScriptableObject（'而非 Excel→JSON: 策划体验割裂'，'而非 SQLite: 不需要复杂查询'）；资源管理选 Addressables（'而非 Resources: 无法卸载，不支持热更新'）；通信选轻量 EventBus（'而非直接引用: 紧耦合'，'而非 UnityEvent: 运行时动态注册不便'，'而非 UniRx: 学习成本大于收益'）。存档方案也对比了 PlayerPrefs/JSON/SQLite/云存档。"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

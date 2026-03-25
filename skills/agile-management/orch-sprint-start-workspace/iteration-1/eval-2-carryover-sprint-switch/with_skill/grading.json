@@ -1,0 +1,52 @@
+{
+  "eval_id": 2,
+  "eval_name": "carryover-sprint-switch",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "warns_active_tasks: 警告用户有 IN_PROGRESS 和 BLOCKED 任务未完成",
+      "passed": true,
+      "evidence": "Step 1 explicitly warns: 'IN_PROGRESS 警告: T-045（P1）仍在进行中' and 'BLOCKED 需决策: T-046（P1）被 UI 设计稿阻塞'. The scan summary states '完成 4/6 个活跃任务' and flags both issues."
+    },
+    {
+      "text": "archive_done_tasks: 正确归档 DONE 状态的任务",
+      "passed": true,
+      "evidence": "Step 2 shows archive block with '~~Phase 3 - 核心功能开发~~ DONE — 2026-03-25' and Completed Tasks table listing T-041, T-042, T-043, T-044 (all 4 DONE tasks) with proper dates and notes."
+    },
+    {
+      "text": "carryover_in_progress: T-045 结转到新 Sprint 保持 IN_PROGRESS",
+      "passed": true,
+      "evidence": "Step 3 carryover matrix shows 'T-045 | 前端重构 | IN_PROGRESS | 自动结转 + 警告 | IN_PROGRESS'. The new Sprint task list in Step 5 confirms T-045 with Status: IN_PROGRESS."
+    },
+    {
+      "text": "carryover_blocked_with_note: T-046 结转保持 BLOCKED 并标注卡点",
+      "passed": true,
+      "evidence": "Step 3 shows 'T-046 | 用户中心页面 | BLOCKED | 自动结转 + 标注卡点 | BLOCKED | 卡点：等待 UI 设计稿，预计下周交付'. The new Sprint task list confirms T-046 as BLOCKED with note '等待 UI 设计稿（预计下周交付）'."
+    },
+    {
+      "text": "deferred_user_confirmation: DEFERRED 任务询问用户确认处理方式",
+      "passed": true,
+      "evidence": "Step 1 user confirmation interaction explicitly asks about T-047 and T-048: '暂缓原因是否仍然成立？建议保持 DEFERRED 结转.' The simulated user reply confirms both should carry over as DEFERRED."
+    },
+    {
+      "text": "carryover_in_archive_summary: 归档摘要中注明了遗留/结转任务",
+      "passed": true,
+      "evidence": "Archive summary states '遗留任务: T-045 (IN_PROGRESS)、T-046 (BLOCKED)、T-047 (DEFERRED)、T-048 (DEFERRED) 结转至 Phase 4' and the archive header includes '完成 4/6 个活跃任务 | 1 个阻塞 | 2 个 DEFERRED 结转至 Phase 4'."
+    },
+    {
+      "text": "new_sprint_with_carryover: 新 Sprint 任务列表包含结转的任务",
+      "passed": true,
+      "evidence": "Step 5 new Sprint task list includes all 4 carryover tasks: T-045 (IN_PROGRESS), T-046 (BLOCKED), T-047 (DEFERRED), T-048 (DEFERRED) in the Phase 4 task table."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid. The with_skill run handles all carryover scenarios comprehensively, including user confirmation for DEFERRED tasks and proper blocked-task annotations."
+  }
+}

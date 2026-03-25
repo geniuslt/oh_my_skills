@@ -1,0 +1,16 @@
+{
+  "eval_id": 2,
+  "eval_name": "unity-game-client",
+  "config": "with_skill",
+  "expectations": [
+    {"text": "输出包含清晰的子系统模块划分，带职责边界和通信方式", "passed": true, "evidence": "12 个子系统，含接口、事件和依赖关系"},
+    {"text": "输出包含游戏配表数据结构定义", "passed": true, "evidence": "ScriptableObject + JSON 双轨制，含完整字段定义"},
+    {"text": "不包含关系型数据库建表 SQL 或 REST API 路由定义", "passed": true, "evidence": "未产出 SQL 或 REST API"},
+    {"text": "包含资源管理或加载策略的讨论", "passed": true, "evidence": "Addressables 分组、对象池和生命周期管理"},
+    {"text": "子系统间通过事件总线松耦合通信", "passed": true, "evidence": "10 处事件总线/EventBus 引用，定义了完整的事件契约"},
+    {"text": "有对象池策略", "passed": true, "evidence": "16 处对象池引用，含具体池大小配置"},
+    {"text": "配表方案考虑策划编辑体验", "passed": true, "evidence": "明确提到 ScriptableObject 在 Inspector 中所见即所得编辑"},
+    {"text": "架构选型附带理由", "passed": true, "evidence": "6 处比较理由，如'选 Manager 模式而非 ECS'含完整论证"}
+  ],
+  "summary": {"passed": 8, "failed": 0, "total": 8, "pass_rate": 1.0}
+}

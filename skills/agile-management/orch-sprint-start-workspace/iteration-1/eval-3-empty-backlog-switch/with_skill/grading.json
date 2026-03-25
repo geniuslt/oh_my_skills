@@ -1,0 +1,47 @@
+{
+  "eval_id": 3,
+  "eval_name": "empty-backlog-switch",
+  "configuration": "with_skill",
+  "expectations": [
+    {
+      "text": "archive_completed: 正确归档 DONE 任务",
+      "passed": true,
+      "evidence": "Step 2 shows '~~Phase 2 - 基础功能搭建~~ DONE — 2026-03-25' with proper strikethrough + DONE date format, archive summary ('完成 5/6 个任务 | 0 个阻塞 | 0 个 DEFERRED'), and Completed Tasks table listing T-010 through T-014 with dates and notes."
+    },
+    {
+      "text": "carryover_t015: T-015 结转到新 Sprint 保持 IN_PROGRESS",
+      "passed": true,
+      "evidence": "Step 3 carryover matrix shows 'T-015 | E2E 测试框架 | IN_PROGRESS | 自动结转 + 警告 | IN_PROGRESS'. Step 5 new Sprint block confirms T-015 with Status: IN_PROGRESS in the Phase 3 task table."
+    },
+    {
+      "text": "empty_backlog_handled: 空 Backlog 不报错，正常处理",
+      "passed": true,
+      "evidence": "Step 4 states 'Backlog 为空，无可提拔任务' and proceeds normally without errors. References the sprint-switch-checklist Q&A guidance for empty Backlog scenarios. The Sprint is created successfully with only the carryover task."
+    },
+    {
+      "text": "suggests_planning: 建议用户进行需求规划或使用 discovery-conceive",
+      "passed": true,
+      "evidence": "Step 4 explicitly recommends '建议用户在 Sprint 启动后运行 oms-discovery-conceive 进行需求规划'. Step 6 report reiterates '强烈建议立即运行 oms-discovery-conceive 进行需求规划' and mentions oms-orch-dispatch as follow-up."
+    },
+    {
+      "text": "new_sprint_created: 创建了新 Sprint 区块",
+      "passed": true,
+      "evidence": "Step 5 shows 'Current Sprint: Phase 3 - 质量保障 & 需求规划 IN PROGRESS' with 目标, 策略, 启动日期, and task table containing T-015."
+    },
+    {
+      "text": "structured_report: 输出了结构化切换报告",
+      "passed": true,
+      "evidence": "Step 6 provides a structured report with sections: 归档, 结转, 新增, 新 Sprint, 新 Sprint 活动任务 table, and 注意事项 (including cross-sprint carryover reminder and empty backlog warning)."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid. The with_skill run handles the empty backlog edge case gracefully, providing actionable recommendations for the user."
+  }
+}

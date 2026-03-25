@@ -1,0 +1,15 @@
+{
+  "eval_id": 3,
+  "eval_name": "flutter-mobile-app",
+  "prompt": "PRD 已经准备好了。我们要做一个 Flutter 健康管理 App，用户可以记录饮食、运动和睡眠数据。项目里已经有 pubspec.yaml 了，用的 Riverpod 和 Dio。帮我设计一下架构。",
+  "assertions": [
+    {"name": "produces_state_management_tree", "description": "输出包含状态管理架构树，区分全局状态和页面级状态"},
+    {"name": "produces_data_entities", "description": "输出包含数据实体定义（如 Diet, Exercise, Sleep 等）"},
+    {"name": "references_existing_stack", "description": "识别并引用项目已有的 Riverpod 和 Dio，而非建议替换"},
+    {"name": "layered_architecture", "description": "输出包含清晰的分层架构（UI → ViewModel/State → Repository → DataSource）"},
+    {"name": "secure_token_storage", "description": "Token 或敏感数据是否建议使用安全存储（如 Keychain/flutter_secure_storage），而非 SharedPreferences"},
+    {"name": "cache_strategy_defined", "description": "是否定义了缓存策略（Cache-First / Network-First / Stale-While-Revalidate）"},
+    {"name": "repository_pattern", "description": "是否使用 Repository 模式抽象数据来源（远程 + 本地）"},
+    {"name": "decision_rationale", "description": "技术选型是否附带理由（为什么选 A 而非 B）"}
+  ]
+}

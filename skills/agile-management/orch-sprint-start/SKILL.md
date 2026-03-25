@@ -8,7 +8,7 @@ globs: ["docs/master/TASK_BOARD.md"]
 
 收尾当前 Sprint 并启动新迭代。对 `TASK_BOARD.md` 中已完成的任务进行归档封存，将未完成任务平滑结转到新 Sprint，并从 Backlog 中提拔新任务，确保项目持续推进。
 
-> **前置条件**：项目已通过 `init-agent-project` 初始化，`TASK_BOARD.md` 中有可操作的 Sprint 任务列表。
+> **前置条件**：项目已通过 `orch-init` 初始化，`TASK_BOARD.md` 中有可操作的 Sprint 任务列表。
 
 ---
 

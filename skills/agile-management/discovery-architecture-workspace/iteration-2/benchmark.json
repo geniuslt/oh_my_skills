@@ -1,0 +1,144 @@
+{
+  "metadata": {
+    "skill_name": "oms-discovery-architecture (Method C: router + 3 domain skills)",
+    "skill_path": "/Users/litao/Code/07_tools/oh_my_skills/skills/agile-management/discovery-architecture",
+    "executor_model": "claude-opus-4-6",
+    "timestamp": "2026-03-24T16:00:00Z",
+    "evals_run": [1, 2, 3],
+    "runs_per_configuration": 1,
+    "note": "without_skill baselines reused from iteration-1 (same prompts, no skill change)"
+  },
+
+  "runs": [
+    {
+      "eval_id": 1, "eval_name": "web-backend-ecommerce", "configuration": "with_skill", "run_number": 1,
+      "result": {"pass_rate": 1.0, "passed": 9, "failed": 0, "total": 9, "time_seconds": 213.6, "tokens": 26530, "errors": 0},
+      "expectations": [
+        {"text": "输出包含具体的数据库表定义", "passed": true, "evidence": "9 张表定义，含完整字段/类型/约束"},
+        {"text": "输出包含 RESTful API 接口契约", "passed": true, "evidence": "29 个 RESTful 端点"},
+        {"text": "不包含前端 UI 架构", "passed": true, "evidence": "纯后端设计"},
+        {"text": "CHECKPOINT 暂停", "passed": true, "evidence": "3 处 CHECKPOINT"},
+        {"text": "created_at/updated_at 时间戳", "passed": true, "evidence": "所有表均有"},
+        {"text": "API 版本号 /api/v1/", "passed": true, "evidence": "全部端点含版本号"},
+        {"text": "统一错误响应结构", "passed": true, "evidence": "code/message/details 格式"},
+        {"text": "列表接口分页支持", "passed": true, "evidence": "page/limit 参数"},
+        {"text": "选型附带比较理由", "passed": true, "evidence": "Prisma 而非 TypeORM 等论证"}
+      ]
+    },
+    {
+      "eval_id": 1, "eval_name": "web-backend-ecommerce", "configuration": "without_skill", "run_number": 1,
+      "result": {"pass_rate": 0.778, "passed": 7, "failed": 2, "total": 9, "time_seconds": 113.3, "tokens": 16712, "errors": 0},
+      "expectations": [
+        {"text": "输出包含具体的数据库表定义", "passed": true, "evidence": "9 张表定义"},
+        {"text": "输出包含 RESTful API 接口契约", "passed": true, "evidence": "34 个端点"},
+        {"text": "不包含前端 UI 架构", "passed": true, "evidence": "纯后端"},
+        {"text": "CHECKPOINT 暂停", "passed": false, "evidence": "一口气输出，无暂停"},
+        {"text": "created_at/updated_at 时间戳", "passed": true, "evidence": "22 处引用"},
+        {"text": "API 版本号 /api/v1/", "passed": true, "evidence": "37 处引用"},
+        {"text": "统一错误响应结构", "passed": true, "evidence": "HttpExceptionFilter"},
+        {"text": "列表接口分页支持", "passed": true, "evidence": "10 处引用"},
+        {"text": "选型附带比较理由", "passed": false, "evidence": "直接给结论，无 A vs B 比较"}
+      ]
+    },
+    {
+      "eval_id": 2, "eval_name": "unity-game-client", "configuration": "with_skill", "run_number": 1,
+      "result": {"pass_rate": 1.0, "passed": 8, "failed": 0, "total": 8, "time_seconds": 271.4, "tokens": 29700, "errors": 0},
+      "expectations": [
+        {"text": "子系统模块划分", "passed": true, "evidence": "12 个子系统，含完整接口定义"},
+        {"text": "配表数据结构定义", "passed": true, "evidence": "7 张 ScriptableObject 配表"},
+        {"text": "无 SQL/REST API", "passed": true, "evidence": "纯客户端架构"},
+        {"text": "资源管理策略", "passed": true, "evidence": "Addressables 7 组资源分组"},
+        {"text": "事件总线松耦合", "passed": true, "evidence": "EventBus 贯穿 12 个子系统"},
+        {"text": "对象池策略", "passed": true, "evidence": "5 个对象池，含预热数和上限"},
+        {"text": "策划编辑体验", "passed": true, "evidence": "ScriptableObject Inspector 编辑"},
+        {"text": "选型附带理由", "passed": true, "evidence": "Manager 而非 ECS、SO 而非 Excel+JSON 等论证"}
+      ]
+    },
+    {
+      "eval_id": 2, "eval_name": "unity-game-client", "configuration": "without_skill", "run_number": 1,
+      "result": {"pass_rate": 0.875, "passed": 7, "failed": 1, "total": 8, "time_seconds": 152.9, "tokens": 17531, "errors": 0},
+      "expectations": [
+        {"text": "子系统模块划分", "passed": true, "evidence": "18 个子系统"},
+        {"text": "配表数据结构定义", "passed": true, "evidence": "14 张配表"},
+        {"text": "无 SQL/REST API", "passed": true, "evidence": "纯客户端"},
+        {"text": "资源管理策略", "passed": true, "evidence": "Addressables + 内存预算"},
+        {"text": "事件总线松耦合", "passed": true, "evidence": "EventSystem 定义"},
+        {"text": "对象池策略", "passed": true, "evidence": "13 处 Pool 引用"},
+        {"text": "策划编辑体验", "passed": false, "evidence": "Excel→JSON 工具链，未提及 Inspector 编辑"},
+        {"text": "选型附带理由", "passed": true, "evidence": "有决策理由表"}
+      ]
+    },
+    {
+      "eval_id": 3, "eval_name": "flutter-mobile-app", "configuration": "with_skill", "run_number": 1,
+      "result": {"pass_rate": 1.0, "passed": 8, "failed": 0, "total": 8, "time_seconds": 321.2, "tokens": 25759, "errors": 0},
+      "expectations": [
+        {"text": "状态管理架构树", "passed": true, "evidence": "4 全局 + 9 页面级 + 瞬时状态"},
+        {"text": "数据实体定义", "passed": true, "evidence": "6 个实体 + 5 个枚举"},
+        {"text": "引用已有 Riverpod/Dio", "passed": true, "evidence": "明确标注沿用"},
+        {"text": "分层架构", "passed": true, "evidence": "4 层 Clean Architecture"},
+        {"text": "安全存储 Token", "passed": true, "evidence": "flutter_secure_storage"},
+        {"text": "缓存策略定义", "passed": true, "evidence": "5 个资源缓存策略表"},
+        {"text": "Repository 模式", "passed": true, "evidence": "Repository 模式贯穿"},
+        {"text": "选型附带理由", "passed": true, "evidence": "7 条 ADR 决策记录"}
+      ]
+    },
+    {
+      "eval_id": 3, "eval_name": "flutter-mobile-app", "configuration": "without_skill", "run_number": 1,
+      "result": {"pass_rate": 0.875, "passed": 7, "failed": 1, "total": 8, "time_seconds": 115.2, "tokens": 16928, "errors": 0},
+      "expectations": [
+        {"text": "状态管理架构树", "passed": true, "evidence": "Riverpod provider 层级"},
+        {"text": "数据实体定义", "passed": true, "evidence": "完整 Dart 类"},
+        {"text": "引用已有 Riverpod/Dio", "passed": true, "evidence": "沿用并构建"},
+        {"text": "分层架构", "passed": true, "evidence": "Feature-first 4 层"},
+        {"text": "安全存储 Token", "passed": false, "evidence": "未提及安全存储方案"},
+        {"text": "缓存策略定义", "passed": true, "evidence": "Cache-First with Network Sync"},
+        {"text": "Repository 模式", "passed": true, "evidence": "35 处引用"},
+        {"text": "选型附带理由", "passed": true, "evidence": "有 而非 比较说明"}
+      ]
+    }
+  ],
+
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0},
+      "time_seconds": {"mean": 268.7, "stddev": 44.0, "min": 213.6, "max": 321.2},
+      "tokens": {"mean": 27330, "stddev": 1701, "min": 25759, "max": 29700}
+    },
+    "without_skill": {
+      "pass_rate": {"mean": 0.843, "stddev": 0.046, "min": 0.778, "max": 0.875},
+      "time_seconds": {"mean": 127.1, "stddev": 17.6, "min": 113.3, "max": 152.9},
+      "tokens": {"mean": 17057, "stddev": 340, "min": 16712, "max": 17531}
+    },
+    "delta": {
+      "pass_rate": "+0.157",
+      "time_seconds": "+141.6",
+      "tokens": "+10273"
+    }
+  },
+
+  "comparison_with_iteration_1": {
+    "iteration_1_with_skill": {
+      "pass_rate": 1.0,
+      "tokens_mean": 46497,
+      "time_mean": 477.1
+    },
+    "iteration_2_with_skill": {
+      "pass_rate": 1.0,
+      "tokens_mean": 27330,
+      "time_mean": 268.7
+    },
+    "improvement": {
+      "pass_rate_change": "0 (maintained 100%)",
+      "tokens_reduction": "-41.2% (46497 → 27330)",
+      "time_reduction": "-43.7% (477s → 269s)"
+    }
+  },
+
+  "notes": [
+    "Method C 拆分后质量保持 100% (25/25)，与 iteration-1 相同",
+    "Token 消耗平均 27.3k，比 iteration-1 的 46.5k 减少 41%，主要因为内联关键内容后不再需要读取 reference 文件",
+    "执行时间平均 269s，比 iteration-1 的 477s 减少 44%",
+    "without_skill baseline 复用 iteration-1 数据（同一 prompt、无 skill 变化）",
+    "with_skill vs without_skill 区分度保持 15.7%（100% vs 84.3%），4 个 discriminating assertions 不变"
+  ]
+}

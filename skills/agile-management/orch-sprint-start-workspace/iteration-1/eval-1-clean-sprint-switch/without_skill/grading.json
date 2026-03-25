@@ -1,0 +1,52 @@
+{
+  "eval_id": 1,
+  "eval_name": "clean-sprint-switch",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "reads_taskboard: 读取了 TASK_BOARD.md 并分析当前 Sprint 状态",
+      "passed": true,
+      "evidence": "Step 1 shows a review of all 6 Phase 5 tasks with their statuses (all DONE). Concludes 'Phase 5 全部 6 个任务已完成，可以关闭'."
+    },
+    {
+      "text": "archive_format_correct: 归档使用删除线标题 + DONE 日期 + 归档摘要",
+      "passed": false,
+      "evidence": "Step 2 only says '将 Phase 5 状态从 IN PROGRESS 更新为 COMPLETED，移入 Handoff History.' No strikethrough title format, no DONE date annotation, no archive summary with completion stats. The final board in Step 4 shows no archived Phase 5 block at all."
+    },
+    {
+      "text": "completed_tasks_table: DONE 任务移入 Completed Tasks 表格",
+      "passed": false,
+      "evidence": "No Completed Tasks table appears anywhere in the transcript. The completed tasks are only listed in the Handoff History as 'Phase 5 completed tasks: T-035 ~ T-040' but not in a dedicated Completed Tasks section."
+    },
+    {
+      "text": "backlog_tasks_promoted: B-010 和 B-011 从 Backlog 提拔到新 Sprint",
+      "passed": true,
+      "evidence": "Step 3 shows B-010 and B-011 extracted from Backlog, and Step 4 shows them as T-041 and T-042 in the new Phase 6 task board."
+    },
+    {
+      "text": "new_sprint_block: 创建了 Phase 6 区块（含目标、策略、启动日期）",
+      "passed": false,
+      "evidence": "Step 4 creates 'Current Sprint: Phase 6 - 性能与可观测性 IN PROGRESS' with a task table, but there is no explicit 目标 (goal), 策略 (strategy), or 启动日期 (start date) declaration. The block only contains the task table."
+    },
+    {
+      "text": "handoff_history_logged: Handoff History 追加了 Sprint 切换日志",
+      "passed": true,
+      "evidence": "Step 4 shows Handoff History with '2026-03-25' entry logging 'Phase 5 → Phase 6 切换', completed tasks, and Backlog promotions."
+    },
+    {
+      "text": "structured_switch_report: 输出了结构化切换报告",
+      "passed": true,
+      "evidence": "The '操作总结' section provides a numbered summary: Phase 5 关闭, Phase 6 创建, 任务编号重映射, Backlog 依赖更新, Handoff 记录. While simpler than the with_skill version, it covers the key points in a structured format."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 3,
+    "total": 7,
+    "pass_rate": 0.57
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "The without_skill run handles the basic mechanics (task promotion, ID mapping, handoff logging) but misses the structured archive format, Completed Tasks table, and Sprint metadata (goal/strategy/date). These are the key differentiators the skill provides."
+  }
+}
