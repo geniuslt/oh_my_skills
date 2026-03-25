@@ -6,7 +6,7 @@
 
 采用 `MIT License` 公开发布，并已补齐 `Security`、`Contributing` 等社区健康文件入口。
 
-[License](LICENSE) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Support](#support) · [Example](#example) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+[License](LICENSE) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Support](#support) · [Skill Pipeline](#skill-pipeline) · [Benchmarks](#evaluation-benchmarks) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## 这里适合谁
 
@@ -22,7 +22,24 @@
 
 ## Quick Start
 
-仓库已经提供了跨平台的安装与验证脚本。你可以先按自己的系统运行最短路径：
+### 方式一：Claude Code 用户（推荐）
+
+如果你使用 Claude Code，可以直接安装单个 Skill：
+
+```bash
+# 安装单个 skill（以 discovery-conceive 为例）
+claude install skills/agile-management/discovery-conceive
+
+# 或克隆仓库后批量安装
+git clone https://github.com/litao-2071/oh_my_skills.git
+cd oh_my_skills && ./install.sh
+```
+
+> **兼容性说明：** 仓库中所有 Skill 的 `SKILL.md` 均使用标准 frontmatter 格式（`name` / `description` / `globs`），与 Claude Code Skill 规范完全兼容。其他工具（Cursor、Windsurf、Copilot、Gemini CLI 等）通过 `install.sh` / `install.ps1` 脚本分发。
+
+### 方式二：跨平台脚本安装
+
+支持 7 种 AI 编码工具的一键分发：
 
 ```powershell
 # Windows
@@ -36,9 +53,19 @@
 ./test.sh
 ```
 
-安装脚本会把 `rules/` 与 `skills/` 中的源资产分发到对应工具目录，`templates/` 则作为作者维护和扩展 Skill 的骨架。`test` 脚本用于做仓库内的结构验证，帮助你在进入更深的使用前先确认基础资产是完整的。
+安装脚本会把 `rules/` 与 `skills/` 中的源资产分发到对应工具目录。`test` 脚本用于做仓库内的结构验证。
 
-如果你只是想先浏览内容，建议直接从下方的 `Skill` 索引进入一个具体主题，例如 [Git Workflow](skills/dev-practices/git-workflow/SKILL.md) 或 [Discovery Blueprint](skills/agile-management/discovery-blueprint/SKILL.md)。
+| 工具 | 安装目录 | 说明 |
+|---|---|---|
+| Claude Code | `~/.claude/skills` | 扁平化复制 |
+| Cursor | `~/.cursor/skills` | 层级结构 |
+| Windsurf | `.windsurfrules` | 合并写入 |
+| GitHub Copilot | `~/.copilot/skills` | 层级结构 |
+| Gemini CLI | `~/.gemini/skills` | 层级结构 |
+| Roo Code | `~/.roo/skills` | 层级结构 |
+| Codex | `~/.codex/` | 层级结构 |
+
+如果你只是想先浏览内容，建议直接从下方的 [Skill Pipeline](#skill-pipeline) 了解整体工作流，或进入一个具体 Skill 如 [Discovery Conceive](skills/agile-management/discovery-conceive/SKILL.md)。
 
 ## Why Trust This Repo
 
@@ -60,24 +87,81 @@
 
 <!-- QUALITY_SNAPSHOT_END -->
 
-## Representative Skills
+## Evaluation Benchmarks
 
-如果你想先感受仓库里“有证据支撑”的 skill 长什么样，可以先看这几个样板：
+<!-- BENCHMARKS_START -->
 
-- [Prompt Engineering](skills/dev-practices/prompt-engineering/SKILL.md): 带 `TEST_SCENARIOS.md` 的通用方法型 skill。
-- [Unity Development](skills/tech-stacks/unity-development/SKILL.md): 同时具备 `TEST_SCENARIOS.md` 与 `Eval Spec` 的技术栈 skill。
-- [Vue Element Plus](skills/tech-stacks/vue-element-plus/SKILL.md): 场景化 UI 技术栈 skill，附带测试场景。
-- [Supabase Patterns](skills/tech-stacks/supabase-patterns/SKILL.md): 面向后端 / 数据层的技术栈 skill，附带测试场景。
-- [Discovery Architecture](skills/agile-management/discovery-architecture/SKILL.md): 已完成 `Eval-Verified` 的架构设计流程型 skill，含 [Verified Report](skills/agile-management/discovery-architecture-workspace/)。
-- [Orch-Dispatch](skills/agile-management/orch-dispatch/SKILL.md): 已完成 `Eval-Verified` 的任务分发 skill，含 [Verified Report](skills/agile-management/orch-dispatch-workspace/)。
+每个 `Eval-Verified` 技能都经过 **with_skill vs without_skill** 对照评估。以下是真实跑出的数据，所有原始工件（`benchmark.json`、`grading.json`、`timing.json`）均可在对应 workspace 目录中查阅。
 
-## Example
+| Skill | Evals | Assertions | With Skill | Without Skill | Delta | Tokens (w / wo) |
+|---|---|---|---|---|---|---|
+| [conceive](skills/agile-management/discovery-conceive/SKILL.md) | 3 | 18 | **100%** (18/18) | 5.6% (1/18) | **+94.4%** | 22k / 11k |
+| [blueprint](skills/agile-management/discovery-blueprint/SKILL.md) | 3 | 21 | **100%** (21/21) | 33.3% (7/21) | **+66.7%** | 25k / 16k |
+| [architecture](skills/agile-management/discovery-architecture/SKILL.md) | 3 | 25 | **100%** (25/25) | 84.3% (21/25) | **+15.7%** | 27k / 17k |
+| [orch-dispatch](skills/agile-management/orch-dispatch/SKILL.md) | 3 | 20 | **100%** (20/20) | 62.5% (12/20) | **+37.5%** | 25k / 19k |
+| [orch-verify](skills/agile-management/orch-verify/SKILL.md) | 3 | 22 | **100%** (22/22) | 63.7% (14/22) | **+36.3%** | 14k / 11k |
+| [orch-sprint-start](skills/agile-management/orch-sprint-start/SKILL.md) | 3 | 20 | **100%** (20/20) | 65.0% (13/20) | **+35.0%** | 22k / 11k |
+| [orch-status](skills/agile-management/orch-status/SKILL.md) | 3 | 19 | **100%** (19/19) | 63.3% (12/19) | **+36.7%** | 23k / 14k |
+| **Total** | **21** | **145** | **100%** (145/145) | — | — | — |
 
-如果你想看一条真正串起来的示例主线，可以直接从这里进入「个人阅读清单」walkthrough：
+**如何解读这些数据：**
 
-- 先用 [示例主文档](docs/examples/reading-list-walkthrough.md) 看完整故事线，再回头对照各阶段对应的 Skill。
-- 阅读顺序建议是：`Quick Start` -> `Example` -> 单个 `SKILL.md`，这样最容易先建立全局感，再深入细节。
-- 这个示例只展示方法论和交接形状，不写完整业务代码，适合首次访问者快速理解「点子 -> 需求 -> 项目管理 -> 开发 -> 测试 -> 上线」的主链路。
+- **With Skill**: 给 Claude 加载 SKILL.md 后执行任务，对照断言的通过率
+- **Without Skill**: 同一个 prompt，不加载任何 Skill，裸模型执行的通过率
+- **Delta**: 有 Skill 相对于无 Skill 的提升幅度，越大说明 Skill 的指导价值越高
+- **Tokens**: 平均 token 消耗，Skill 通常会增加 token 用量（因为产出更完整的结构化内容）
+- **Assertions**: 每个 eval 包含多条客观可验证的断言（如"输出包含数据库表定义"、"使用 CRITICAL/HIGH/MEDIUM 风险标签"），非主观评分
+
+> 评估方法参考 Anthropic 公开文档 [Create strong empirical evaluations](https://docs.anthropic.com/en/docs/build-with-claude/develop-tests)。所有评估原始数据见各 Skill 的 `Verified Report` 链接。
+
+<!-- BENCHMARKS_END -->
+
+## Skill Pipeline
+
+仓库中的 Agile Management 技能组成了一条完整的产品开发流水线，从模糊想法到持续迭代交付：
+
+```
+ Conceive        Blueprint       Architecture       Init
+ 构思发想    →    产品蓝图    →    技术架构     →   项目初始化
+ ✅ Verified      ✅ Verified      ✅ Verified        Structured
+
+     ┌──────────────────────────────────────────────┐
+     │              Sprint 执行循环                  │
+     │                                              │
+     │   Dispatch  →  (Agent 执行)  →   Verify      │
+     │    任务分发                      任务验收      │
+     │   ✅ Verified                  ✅ Verified     │
+     │                                              │
+     │   Status          Sprint-Start               │
+     │   状态播报    ←    迭代切换                    │
+     │   ✅ Verified      ✅ Verified                 │
+     └──────────────────────────────────────────────┘
+```
+
+| 阶段 | Skill | 输入 | 输出 | 质量 |
+|---|---|---|---|---|
+| 1. 构思 | [conceive](skills/agile-management/discovery-conceive/SKILL.md) | 模糊想法 | PR/FAQ 愿景文档 | `Eval-Verified` |
+| 2. 蓝图 | [blueprint](skills/agile-management/discovery-blueprint/SKILL.md) | 愿景文档 | Lean PRD + TASK_BOARD | `Eval-Verified` |
+| 3. 架构 | [architecture](skills/agile-management/discovery-architecture/SKILL.md) | PRD | DB Schema + API 契约 + 技术任务 | `Eval-Verified` |
+| 4. 初始化 | [orch-init](skills/agile-management/orch-init/SKILL.md) | 技术方案 | 项目脚手架 + 协作基础设施 | `Structured` |
+| 5. 分发 | [orch-dispatch](skills/agile-management/orch-dispatch/SKILL.md) | TASK_BOARD 任务 | Inbox 简报 + Agent 唤醒 | `Eval-Verified` |
+| 6. 验收 | [orch-verify](skills/agile-management/orch-verify/SKILL.md) | Agent 交付物 | PASS/FAIL 判定 + 状态更新 | `Eval-Verified` |
+| 7. 状态 | [orch-status](skills/agile-management/orch-status/SKILL.md) | TASK_BOARD | 进度报告 + 风险分析 | `Eval-Verified` |
+| 8. 迭代 | [orch-sprint-start](skills/agile-management/orch-sprint-start/SKILL.md) | 当前 Sprint | 归档 + 结转 + 新 Sprint | `Eval-Verified` |
+
+> 想看完整的端到端示例？查看 [阅读清单 Walkthrough](docs/examples/reading-list-walkthrough.md)，它展示了从点子到交付的完整主链路。
+
+### 辅助技能
+
+除了主流水线，仓库还提供跨阶段复用的辅助能力：
+
+| 类别 | Skill | 用途 |
+|---|---|---|
+| Dev Practices | [prompt-engineering](skills/dev-practices/prompt-engineering/SKILL.md) | 提示词工程 |
+| Dev Practices | [coding-standards](skills/dev-practices/coding-standards/SKILL.md) | 编码规范审查 |
+| Dev Practices | [git-workflow](skills/dev-practices/git-workflow/SKILL.md) | Git 版本管理 |
+| Dev Practices | [session-handoff](skills/dev-practices/session-handoff/SKILL.md) | 会话交接 |
+| Tech Stacks | [vue-element-plus](skills/tech-stacks/vue-element-plus/SKILL.md) / [supabase-patterns](skills/tech-stacks/supabase-patterns/SKILL.md) / [unity](skills/tech-stacks/unity-development/SKILL.md) / [flutter](skills/tech-stacks/flutter-development/SKILL.md) / [ios](skills/tech-stacks/ios-development/SKILL.md) / [miniprogram](skills/tech-stacks/miniprogram-development/SKILL.md) | 技术栈最佳实践 |
 
 ## Support
 
