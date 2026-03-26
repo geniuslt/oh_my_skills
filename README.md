@@ -77,7 +77,7 @@ See [Skill Quality Signals](docs/best-practices/skill-quality-signals.md) for th
 - Scenario-Tested: `4 / 22` (`18%`)
 - Eval-Ready: `2 / 22` (`9%`)
 - Eval-Verified: `7 / 22` (`32%`)
-- Smoke Signals: [CI Workflow](.github/workflows/ci.yml)
+
 
 <!-- QUALITY_SNAPSHOT_END -->
 

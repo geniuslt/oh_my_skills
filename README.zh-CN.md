@@ -77,7 +77,7 @@ cd oh_my_skills && ./install.sh
 - Scenario-Tested: `4 / 22` (`18%`)
 - Eval-Ready: `2 / 22` (`9%`)
 - Eval-Verified: `7 / 22` (`32%`)
-- 冒烟测试: [CI Workflow](.github/workflows/ci.yml)
+
 
 <!-- QUALITY_SNAPSHOT_END -->
 
