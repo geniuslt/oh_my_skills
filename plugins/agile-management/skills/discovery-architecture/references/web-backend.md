@@ -1,61 +1,61 @@
-# Web 后端架构设计参考指南
+# Web Backend Architecture Design Reference Guide
 
-本文件为 `oms-discovery-architecture` Skill 的参考资料，当识别到项目为 Web 后端 / 全栈技术栈时加载。
-
----
-
-## 数据库 Schema 设计模板
-
-每张表使用以下格式描述，确保足够的精度让开发者可以直接编写 Migration：
-
-```
-## 表: {table_name} — {一句话用途}
-
-| 字段 | 类型 | 约束 | 说明 |
-|------|------|------|------|
-| id | UUID / BIGINT | PK, AUTO_INCREMENT | 主键 |
-| {field} | {type} | {NOT NULL / UNIQUE / DEFAULT / FK} | {业务含义} |
-| created_at | TIMESTAMP | NOT NULL, DEFAULT NOW() | 创建时间 |
-| updated_at | TIMESTAMP | NOT NULL, DEFAULT NOW() | 更新时间 |
-
-### 关系
-- {table_a}.{fk_field} → {table_b}.id (多对一)
-- {table_a} ←→ {table_b} 通过 {join_table} (多对多)
-
-### 索引策略
-- idx_{table}_{field}: 基于 {查询场景} 的高频查询优化
-```
-
-### Schema 设计原则
-
-1. **主键策略**: 优先使用 UUID（分布式友好）或自增整数（性能优先），团队统一即可
-2. **时间戳**: 每张表必须有 `created_at` 和 `updated_at`
-3. **软删除**: 如需软删除，添加 `deleted_at` 字段（nullable），配合查询过滤
-4. **枚举字段**: 使用数据库原生 ENUM 或 VARCHAR + 应用层校验，需在文档中列出所有有效值
-5. **JSON 字段**: 仅用于真正非结构化的数据，结构化数据应拆成独立表
+This file is a reference for the `oms-discovery-architecture` Skill, loaded when the project is identified as a Web backend / full-stack tech stack.
 
 ---
 
-## API 接口契约模板
+## DB Schema Design Template
 
-使用 RESTful 风格，每个接口按以下格式输出：
+Each table is described using the following format, with enough precision for developers to write migrations directly:
+
+```
+## Table: {table_name} — {one-line purpose}
+
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID / BIGINT | PK, AUTO_INCREMENT | Primary key |
+| {field} | {type} | {NOT NULL / UNIQUE / DEFAULT / FK} | {business meaning} |
+| created_at | TIMESTAMP | NOT NULL, DEFAULT NOW() | Creation time |
+| updated_at | TIMESTAMP | NOT NULL, DEFAULT NOW() | Last update time |
+
+### Relationships
+- {table_a}.{fk_field} → {table_b}.id (many-to-one)
+- {table_a} <-> {table_b} via {join_table} (many-to-many)
+
+### Index Strategy
+- idx_{table}_{field}: High-frequency query optimization based on {query scenario}
+```
+
+### Schema Design Principles
+
+1. **Primary key strategy**: Prefer UUID (distributed-friendly) or auto-increment integer (performance-first); team consistency is key
+2. **Timestamps**: Every table must have `created_at` and `updated_at`
+3. **Soft delete**: If needed, add a `deleted_at` field (nullable) with query filtering
+4. **Enum fields**: Use database-native ENUM or VARCHAR + application-level validation; list all valid values in documentation
+5. **JSON fields**: Use only for truly unstructured data; structured data should be split into separate tables
+
+---
+
+## API Contract Template
+
+Use RESTful style, with each endpoint described in the following format:
 
 ```
 ### [METHOD] /api/v{version}/{resource}
 
-**用途**: {接口功能的一句话描述}
-**认证**: 需要 / 不需要 / 可选
+**Purpose**: {one-line description of the endpoint}
+**Authentication**: Required / Not required / Optional
 
 **Request**:
 - Headers: { Authorization: Bearer {token} }
-- Path Params: { id: string — 资源 ID }
+- Path Params: { id: string — Resource ID }
 - Query Params: { page?: number, limit?: number, sort?: string }
 - Body:
   ```json
   {
-    "field_name": "string — 字段说明",
+    "field_name": "string — field description",
     "nested": {
-      "sub_field": "number — 子字段说明"
+      "sub_field": "number — sub-field description"
     }
   }
   ```
@@ -77,54 +77,54 @@
   {
     "error": {
       "code": "VALIDATION_ERROR",
-      "message": "人类可读的错误信息",
+      "message": "Human-readable error message",
       "details": [
-        { "field": "email", "message": "格式不合法" }
+        { "field": "email", "message": "Invalid format" }
       ]
     }
   }
   ```
 ```
 
-### API 设计原则
+### API Design Principles
 
-1. **资源命名**: 使用复数名词（`/users`、`/orders`），避免动词
-2. **版本控制**: URL 路径中包含版本号 `/api/v1/`
-3. **分页**: 列表接口必须支持分页，默认 `limit=20`
-4. **过滤与排序**: 使用 query params（`?status=active&sort=-created_at`）
-5. **错误格式**: 全局统一错误响应结构，含 `code`（机器可读）和 `message`（人类可读）
-6. **幂等性**: PUT 和 DELETE 操作必须幂等
+1. **Resource naming**: Use plural nouns (`/users`, `/orders`); avoid verbs
+2. **Versioning**: Include version number in URL path `/api/v1/`
+3. **Pagination**: List endpoints must support pagination, default `limit=20`
+4. **Filtering and sorting**: Use query params (`?status=active&sort=-created_at`)
+5. **Error format**: Globally unified error response structure with `code` (machine-readable) and `message` (human-readable)
+6. **Idempotency**: PUT and DELETE operations must be idempotent
 
 ---
 
-## 分层架构参考
+## Layered Architecture Reference
 
-### 典型三层架构
+### Typical Three-Layer Architecture
 
 ```
-Controller (路由/入参校验)
-    ↓ DTO (数据传输对象)
-Service (业务逻辑/事务)
-    ↓ Entity (领域模型)
-Repository (数据访问/ORM)
+Controller (Routing / Input Validation)
+    ↓ DTO (Data Transfer Object)
+Service (Business Logic / Transactions)
+    ↓ Entity (Domain Model)
+Repository (Data Access / ORM)
     ↓ SQL / NoSQL Query
 Database
 ```
 
-### 各层职责边界
+### Responsibility Boundaries per Layer
 
-| 层 | 职责 | 禁忌 |
-|---|------|------|
-| Controller | 入参校验、响应格式化、HTTP 状态码 | 不包含业务逻辑 |
-| Service | 业务规则、事务管理、跨 Repository 编排 | 不直接操作 HTTP 请求/响应 |
-| Repository | 数据 CRUD、查询构建 | 不包含业务规则 |
+| Layer | Responsibilities | Anti-Patterns |
+|-------|-----------------|---------------|
+| Controller | Input validation, response formatting, HTTP status codes | Must not contain business logic |
+| Service | Business rules, transaction management, cross-Repository orchestration | Must not directly handle HTTP request/response |
+| Repository | Data CRUD, query construction | Must not contain business rules |
 
-### 通用中间件清单
+### Common Middleware Checklist
 
-设计时考虑是否需要以下通用中间件，按需在架构文档中标注：
+Consider whether the following common middleware is needed during design, and note them in the architecture document as appropriate:
 
-- 认证中间件（JWT / Session / OAuth）
-- 请求日志
-- 错误处理（全局异常捕获）
-- 请求限流（Rate Limiting）
-- CORS 配置
+- Authentication middleware (JWT / Session / OAuth)
+- Request logging
+- Error handling (global exception catching)
+- Rate limiting
+- CORS configuration

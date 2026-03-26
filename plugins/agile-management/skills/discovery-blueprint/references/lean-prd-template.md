@@ -1,150 +1,150 @@
-# Lean PRD 模板与编写指南
+# Lean PRD Template and Writing Guide
 
-本文件为 `oms-discovery-blueprint` Skill 的参考资料，在 Step 5（输出标准化产物）时加载使用。
+This file is a reference for the `oms-discovery-blueprint` Skill, loaded during Step 5 (Output Standardized Artifacts).
 
 ---
 
-## Lean PRD 完整模板
+## Lean PRD Full Template
 
-将以下模板存放于 `docs/1_prd/prd_[feature_]{名称}.md`：
+Store the following template at `docs/1_prd/prd_[feature_]{name}.md`:
 
 ```markdown
-# [产品/功能名称] Lean PRD
+# [Product/Feature Name] Lean PRD
 
-> **状态:** Draft / In Review / Approved
-> **负责人:** {Product Manager}
-> **日期:** {今天日期}
-> **关联愿景:** docs/0_discovery/vision_{名称}.md
+> **Status:** Draft / In Review / Approved
+> **Owner:** {Product Manager}
+> **Date:** {today's date}
+> **Related Vision:** docs/0_discovery/vision_{name}.md
 
 ---
 
-## 1. 核心目标 (Objective & Value)
-*回顾 Conceive 阶段：用户雇佣我们完成什么 Job？这能为公司带来什么价值？*
+## 1. Objective & Value
+*Revisit the Conceive phase: What Job is the user hiring us to do? What value does this bring to the company?*
 
-- **问题 (Problem)**: {要解决的核心痛点，用一段话描述用户的困境}
-- **价值主张 (Value Proposition)**: {一句话描述核心价值}
-- **关键假设 (Key Assumptions)**:
-  1. {假设 1 — 我们相信 XX 是成立的}
-  2. {假设 2 — 我们相信 XX 是成立的}
+- **Problem**: {Core pain point to solve — describe the user's struggle in one paragraph}
+- **Value Proposition**: {One sentence describing the core value}
+- **Key Assumptions**:
+  1. {Assumption 1 — We believe XX holds true}
+  2. {Assumption 2 — We believe XX holds true}
 
-## 2. 核心受众 (Target Personas)
-*谁会用这个功能？什么情境下？*
+## 2. Target Personas
+*Who will use this feature? In what context?*
 
-### Persona 1: {角色名}
-- **背景**: {职业/身份描述}
-- **核心需求**: {他们最迫切需要完成的任务}
-- **痛点**: {当前方案让他们最不爽的地方}
-- **成功标志**: {使用产品后，什么指标说明他们成功了}
+### Persona 1: {Role Name}
+- **Background**: {Professional/identity description}
+- **Core Need**: {The most urgent task they need to accomplish}
+- **Pain Point**: {What frustrates them most about the current solution}
+- **Success Indicator**: {After using the product, what metric indicates they succeeded}
 
-### Persona 2: {角色名}
-- （同上结构）
+### Persona 2: {Role Name}
+- (Same structure as above)
 
-## 3. 用户故事地图核心骨架 (Story Mapping Backbone)
-*用户完整走过产品的核心路径 (Activities)。*
+## 3. Story Mapping Backbone
+*The core path (Activities) a user follows through the product.*
 
 ```
-[Activity 1: {动作}] → [Activity 2: {动作}] → [Activity 3: {动作}] → [Activity 4: {动作}]
+[Activity 1: {action}] → [Activity 2: {action}] → [Activity 3: {action}] → [Activity 4: {action}]
        |                       |                       |                       |
    [Task 1.1]             [Task 2.1]             [Task 3.1]             [Task 4.1]
    [Task 1.2]             [Task 2.2]             [Task 3.2]             [Task 4.2]
                            [Task 2.3]
 ```
 
-*Activity 下方的 Task 按优先级从上到下排列，上方为 Must-Have，下方为 Nice-to-Have。*
+*Tasks under each Activity are ranked by priority from top to bottom — top is Must-Have, bottom is Nice-to-Have.*
 
-## 4. 功能需求 (Functional Requirements)
+## 4. Functional Requirements
 
-### FR-001: {功能名称}
-- **描述**: {该功能做什么}
-- **触发条件**: {什么情况下触发}
-- **输入/输出**: {入参 → 出参}
-- **优先级**: Must / Should / Could
-- **关联 User Story**: US-{编号}
+### FR-001: {Feature Name}
+- **Description**: {What this feature does}
+- **Trigger Condition**: {When it is triggered}
+- **Input/Output**: {Input → Output}
+- **Priority**: Must / Should / Could
+- **Related User Story**: US-{ID}
 
-### FR-002: {功能名称}
-- （同上结构）
+### FR-002: {Feature Name}
+- (Same structure as above)
 
-## 5. 非功能需求 (Non-Functional Requirements)
+## 5. Non-Functional Requirements
 
-| 类别 | 要求 | 指标 |
-|------|------|------|
-| 性能 | {例：页面加载} | {例：< 2 秒} |
-| 可用性 | {例：系统可用率} | {例：99.9%} |
-| 安全 | {例：数据加密} | {例：AES-256} |
-| 兼容 | {例：浏览器支持} | {例：Chrome/Safari/Firefox 最近 2 版} |
+| Category | Requirement | Metric |
+|----------|-------------|--------|
+| Performance | {e.g., page load time} | {e.g., < 2 seconds} |
+| Availability | {e.g., system uptime} | {e.g., 99.9%} |
+| Security | {e.g., data encryption} | {e.g., AES-256} |
+| Compatibility | {e.g., browser support} | {e.g., Chrome/Safari/Firefox last 2 versions} |
 
-## 6. 成功指标 (Success Metrics / KPIs)
-*我们怎么知道这个功能做成功了？必须是可量化的真实依据。*
+## 6. Success Metrics (KPIs)
+*How do we know this feature is successful? Must be quantifiable with real evidence.*
 
-| 指标 | 当前基线 | 目标值 | 衡量方式 |
-|------|---------|--------|---------|
-| {核心指标 1} | {当前值} | {目标值} | {如何采集} |
-| {核心指标 2} | {当前值} | {目标值} | {如何采集} |
+| Metric | Current Baseline | Target | Measurement Method |
+|--------|-----------------|--------|-------------------|
+| {Core Metric 1} | {Current Value} | {Target Value} | {How to collect} |
+| {Core Metric 2} | {Current Value} | {Target Value} | {How to collect} |
 
-## 7. 绝对不做 (Out-of-Scope / Non-Goals)
-*明确为了保障本次 MVP，有哪些看似相关但这次绝对不碰的事情。*
+## 7. Out-of-Scope / Non-Goals
+*Clearly define what appears related but is absolutely off-limits for this MVP.*
 
-- ❌ **绝对不做**: {功能A} — 原因: {为什么排除}
-- ❌ **绝对不做**: {范围B} — 原因: {为什么排除}
-- ⏳ **后续考虑**: {功能C} — 计划: {何时可能纳入}
+- ❌ **Out of Scope**: {Feature A} — Reason: {Why excluded}
+- ❌ **Out of Scope**: {Scope B} — Reason: {Why excluded}
+- ⏳ **Future Consideration**: {Feature C} — Plan: {When it might be included}
 
-## 8. 风险评估 (Risk Assessment)
+## 8. Risk Assessment
 
-| 风险 | 影响 | 可能性 | 缓解措施 |
-|------|------|--------|---------|
-| {风险 1} | 高/中/低 | 高/中/低 | {应对方案} |
-| {风险 2} | 高/中/低 | 高/中/低 | {应对方案} |
+| Risk | Impact | Likelihood | Mitigation |
+|------|--------|------------|------------|
+| {Risk 1} | High/Medium/Low | High/Medium/Low | {Mitigation plan} |
+| {Risk 2} | High/Medium/Low | High/Medium/Low | {Mitigation plan} |
 ```
 
 ---
 
-## Lean PRD 编写原则
+## Lean PRD Writing Principles
 
-### 1. 精简聚焦
-PRD 只关注「为什么做」和「做的价值」。具体的技术实现（怎么做）属于架构设计阶段，不在 PRD 中展开。
+### 1. Lean and Focused
+The PRD focuses only on "why we're building this" and "what value it delivers." Specific technical implementation (how to build it) belongs to the architecture design phase and should not be elaborated in the PRD.
 
-### 2. 假设驱动
-明确列出关键假设，后续可通过 MVP 验证这些假设是否成立。如果假设被推翻，需要及时调整产品方向。
+### 2. Assumption-Driven
+Explicitly list key assumptions that can later be validated through the MVP. If an assumption is disproven, the product direction needs to be adjusted promptly.
 
-### 3. 可验证的指标
-每个成功指标必须有：
-- **基线值**（当前是什么状态）
-- **目标值**（期望达到什么水平）
-- **衡量方式**（如何采集数据）
+### 3. Verifiable Metrics
+Each success metric must have:
+- **Baseline** (current state)
+- **Target** (desired level)
+- **Measurement Method** (how to collect data)
 
-### 4. 明确边界
-「绝对不做」比「要做什么」更重要。MVP 的核心是砍需求，而非堆功能。
+### 4. Clear Boundaries
+"What we won't do" is more important than "what we will do." The core of an MVP is cutting requirements, not piling on features.
 
 ---
 
-## Lean PRD 示例：电商订单管理系统
+## Lean PRD Example: E-Commerce Order Management System
 
 ```markdown
-# 电商订单管理系统 Lean PRD
+# E-Commerce Order Management System Lean PRD
 
-> **状态:** Approved
-> **负责人:** PM
-> **日期:** 2026-03-13
+> **Status:** Approved
+> **Owner:** PM
+> **Date:** 2026-03-13
 
-## 1. 核心目标
-- **问题**: 商家目前依赖 Excel 管理订单，超过 100 单/天时频繁出错（漏单、发错货），每月因此导致约 5% 的退款率。
-- **价值主张**: 提供一站式订单管理系统，将订单错误率从 5% 降至 0.5% 以下。
+## 1. Objective & Value
+- **Problem**: Merchants currently rely on Excel to manage orders. When volume exceeds 100 orders/day, frequent errors occur (missed orders, wrong shipments), resulting in approximately 5% monthly refund rate.
+- **Value Proposition**: Provide a one-stop order management system to reduce order error rate from 5% to below 0.5%.
 
-## 2. 核心受众
-### Persona 1: 中小电商店主
-- 日均订单量 50-500 单
-- 痛点: 手动录单效率低，容易出错
+## 2. Target Personas
+### Persona 1: Small-to-Medium E-Commerce Store Owner
+- Average 50-500 orders/day
+- Pain point: Manual order entry is inefficient and error-prone
 
-## 3. 用户故事地图
-[登录] → [查看订单] → [处理订单] → [发货] → [售后]
+## 3. Story Mapping Backbone
+[Login] → [View Orders] → [Process Orders] → [Ship] → [After-Sales]
 
-## 6. 成功指标
-| 指标 | 基线 | 目标 | 衡量 |
-|------|------|------|------|
-| 订单错误率 | 5% | < 0.5% | 退款原因统计 |
-| 日均处理效率 | 80 单/人 | 200 单/人 | 系统日志 |
+## 6. Success Metrics
+| Metric | Baseline | Target | Measurement |
+|--------|----------|--------|-------------|
+| Order Error Rate | 5% | < 0.5% | Refund reason statistics |
+| Daily Processing Efficiency | 80 orders/person | 200 orders/person | System logs |
 
-## 7. 绝对不做
-- ❌ 财务对账模块 — 原因: 需要对接第三方支付，复杂度高
-- ❌ 智能推荐 — 原因: MVP 阶段优先核心流程
+## 7. Out-of-Scope
+- ❌ Financial reconciliation module — Reason: Requires third-party payment integration, high complexity
+- ❌ Smart recommendations — Reason: MVP phase prioritizes core workflows
 ```

@@ -1,229 +1,229 @@
-# PR 规范模板
+# PR Standard Templates
 
-本文件为 `oms-git-workflow` Skill 的参考资料，提供不同场景下的 Pull Request 模板。发起 PR 时根据变更类型选择对应模板。
+This file is a reference for the `oms-git-workflow` Skill, providing Pull Request templates for different scenarios. Select the appropriate template based on the change type when creating a PR.
 
 ---
 
-## 1. 功能开发 PR 模板
+## 1. Feature Development PR Template
 
-适用于 `feat` 类型的 PR。
+Applicable to `feat` type PRs.
 
 ```markdown
-## 变更说明
+## Change Description
 
-{简要描述做了什么，以及为什么要做}
+{Briefly describe what was done and why}
 
-## 变更类型
+## Change Type
 
-- [x] 新功能 (feat)
-- [ ] Bug 修复 (fix)
-- [ ] 重构 (refactor)
-- [ ] 性能优化 (perf)
-- [ ] 其他: {说明}
+- [x] New feature (feat)
+- [ ] Bug fix (fix)
+- [ ] Refactoring (refactor)
+- [ ] Performance optimization (perf)
+- [ ] Other: {specify}
 
-## 关联任务
+## Related Task
 
-- {任务ID}: {任务名称}
+- {Task ID}: {Task name}
 
-## 改动范围
+## Scope of Changes
 
-### 新增文件
-- `src/services/payment_service.dart` — 支付服务核心逻辑
-- `src/screens/payment_screen.dart` — 支付页面 UI
+### New Files
+- `src/services/payment_service.dart` -- Payment service core logic
+- `src/screens/payment_screen.dart` -- Payment page UI
 
-### 修改文件
-- `src/models/order.dart` — 新增 paymentMethod 字段
-- `src/routes.dart` — 注册支付页面路由
+### Modified Files
+- `src/models/order.dart` -- Added paymentMethod field
+- `src/routes.dart` -- Registered payment page route
 
-## 测试说明
+## Test Notes
 
-- [x] 单元测试通过（新增 5 个用例）
-- [x] 手动测试通过
-- [x] 构建通过
-- [ ] E2E 测试通过（如适用）
+- [x] Unit tests pass (5 new cases added)
+- [x] Manual testing passed
+- [x] Build passed
+- [ ] E2E tests passed (if applicable)
 
-## 截图 / 录屏（如涉及 UI 变更）
+## Screenshots / Screen Recording (if UI changes involved)
 
-{粘贴截图或录屏 GIF}
+{Paste screenshots or screen recording GIFs}
 
-## 自检清单
+## Self-Review Checklist
 
-- [x] 代码遵循项目编码规范
-- [x] 无硬编码的凭据或敏感信息
-- [x] 无遗留的 console.log / print 调试语句
-- [x] commit message 符合 Conventional Commits 格式
+- [x] Code follows project coding standards
+- [x] No hardcoded credentials or sensitive information
+- [x] No leftover console.log / print debug statements
+- [x] Commit messages follow Conventional Commits format
 ```
 
 ---
 
-## 2. Bug 修复 PR 模板
+## 2. Bug Fix PR Template
 
-适用于 `fix` 类型的 PR。
+Applicable to `fix` type PRs.
 
 ```markdown
-## Bug 描述
+## Bug Description
 
-**问题现象**: {用户看到了什么}
-**复现步骤**:
-1. {步骤 1}
-2. {步骤 2}
-3. {观察到的错误行为}
+**Symptom**: {What the user observed}
+**Steps to Reproduce**:
+1. {Step 1}
+2. {Step 2}
+3. {Observed error behavior}
 
-**预期行为**: {应该发生什么}
+**Expected Behavior**: {What should have happened}
 
-## 根因分析
+## Root Cause Analysis
 
-{导致 bug 的根本原因，精确到代码行/逻辑}
+{Root cause of the bug, precise to code line/logic}
 
-## 修复方案
+## Fix Approach
 
-{简述修复思路}
+{Brief description of the fix strategy}
 
-## 变更类型
+## Change Type
 
-- [ ] 新功能 (feat)
-- [x] Bug 修复 (fix)
-- [ ] 重构 (refactor)
-- [ ] 其他
+- [ ] New feature (feat)
+- [x] Bug fix (fix)
+- [ ] Refactoring (refactor)
+- [ ] Other
 
-## 关联 Issue
+## Related Issue
 
 - Fixes #{issue-number}
 
-## 改动范围
+## Scope of Changes
 
-- `{文件路径}` — {修改说明}
+- `{file path}` -- {modification description}
 
-## 测试说明
+## Test Notes
 
-- [x] 添加了复现此 bug 的回归测试
-- [x] 手动复现已修复
-- [x] 相关功能无退化
+- [x] Added regression test to reproduce this bug
+- [x] Manual reproduction confirmed fixed
+- [x] No regression in related functionality
 
-## 影响评估
+## Impact Assessment
 
-- 影响范围: {全局 / 局部模块}
-- 是否需要数据迁移: {是 / 否}
-- 是否需要通知用户: {是 / 否}
+- Impact scope: {global / local module}
+- Data migration needed: {yes / no}
+- User notification needed: {yes / no}
 ```
 
 ---
 
-## 3. 重构 PR 模板
+## 3. Refactoring PR Template
 
-适用于 `refactor` 类型的 PR，强调无功能变更。
+Applicable to `refactor` type PRs, emphasizing no functional changes.
 
 ```markdown
-## 重构目标
+## Refactoring Goal
 
-{为什么要重构，解决什么技术债务}
+{Why refactoring is needed, what technical debt it addresses}
 
-## 变更类型
+## Change Type
 
-- [ ] 新功能 (feat)
-- [ ] Bug 修复 (fix)
-- [x] 重构 (refactor)
-- [ ] 其他
+- [ ] New feature (feat)
+- [ ] Bug fix (fix)
+- [x] Refactoring (refactor)
+- [ ] Other
 
-## 重构策略
+## Refactoring Strategy
 
-{使用了什么重构手法：提取方法 / 拆分类 / 策略模式 等}
+{What refactoring techniques were used: Extract Method / Split Class / Strategy Pattern, etc.}
 
-## 改动范围
+## Scope of Changes
 
-### 重构前
-- `{旧文件路径}` — {原始结构说明}
+### Before Refactoring
+- `{old file path}` -- {original structure description}
 
-### 重构后
-- `{新文件路径}` — {新结构说明}
+### After Refactoring
+- `{new file path}` -- {new structure description}
 
-## 功能影响声明
+## Functional Impact Statement
 
-**本次重构不改变任何外部可观测行为。**
+**This refactoring does not change any externally observable behavior.**
 
-验证方式:
-- [x] 全部现有测试通过，无修改
-- [x] 手动 smoke test 通过
-- [x] API 契约未变更
+Verification:
+- [x] All existing tests pass, unmodified
+- [x] Manual smoke test passed
+- [x] API contracts unchanged
 
-## 自检清单
+## Self-Review Checklist
 
-- [x] 无功能变更
-- [x] 所有已有测试通过
-- [x] 代码行数变化合理（注明: +{N} / -{N}）
+- [x] No functional changes
+- [x] All existing tests pass
+- [x] Line count change is reasonable (note: +{N} / -{N})
 ```
 
 ---
 
-## 4. 紧急热修复 PR 模板
+## 4. Emergency Hotfix PR Template
 
-适用于 `hotfix` 分支直接合并到 `main` 的紧急场景。
+Applicable to emergency scenarios where a `hotfix` branch is merged directly to `main`.
 
 ```markdown
-## [HOTFIX] {问题简述}
+## [HOTFIX] {Issue Summary}
 
-**严重等级**: P0 / P1
-**影响范围**: {受影响的用户/功能}
-**发现时间**: {时间}
+**Severity Level**: P0 / P1
+**Impact Scope**: {affected users/functionality}
+**Discovery Time**: {time}
 
-## 问题描述
+## Issue Description
 
-{简述生产环境出现的问题}
+{Briefly describe the production issue}
 
-## 根因
+## Root Cause
 
-{导致问题的根本原因}
+{Root cause of the issue}
 
-## 修复方案
+## Fix Approach
 
-{修复思路，尽量最小化改动}
+{Fix strategy, minimize changes}
 
-## 改动范围
+## Scope of Changes
 
-- `{文件路径}` — {修改说明}
+- `{file path}` -- {modification description}
 
-## 测试说明
+## Test Notes
 
-- [x] 修复后手动验证通过
-- [x] 回归测试无退化
-- [ ] 已同步到 develop 分支
+- [x] Manual verification passed after fix
+- [x] Regression tests show no degradation
+- [ ] Synced to develop branch
 
-## 部署注意事项
+## Deployment Notes
 
-- {是否需要清缓存 / 重启服务 / 数据修复}
-- {回滚方案}
+- {Whether cache clearing / service restart / data repair is needed}
+- {Rollback plan}
 ```
 
 ---
 
-## PR 标题规范
+## PR Title Standards
 
-PR 标题格式与 Commit Message 保持一致：
+PR title format is consistent with Commit Message:
 
 ```
 type(scope): subject
 ```
 
-**示例**：
-- `feat(payment): 集成支付宝移动端支付`
-- `fix(auth): 修复 JWT Token 刷新时的竞态条件`
-- `refactor(user): 拆分 UserService 为 UserQuery + UserCommand`
-- `docs(api): 补充订单模块接口文档`
+**Examples**:
+- `feat(payment): integrate Alipay mobile payment`
+- `fix(auth): fix race condition during JWT Token refresh`
+- `refactor(user): split UserService into UserQuery + UserCommand`
+- `docs(api): add order module API documentation`
 
-**禁止**：
-- `Update payment.dart` — 缺少 type 和 scope
-- `fix bugs` — 过于笼统
-- `WIP: working on stuff` — WIP 不应提交 PR（使用 Draft PR）
+**Prohibited**:
+- `Update payment.dart` -- Missing type and scope
+- `fix bugs` -- Too vague
+- `WIP: working on stuff` -- WIP should not be submitted as a PR (use Draft PR)
 
 ---
 
-## Code Review 检查要点
+## Code Review Key Points
 
-Reviewer 在审查 PR 时应重点关注：
+Reviewers should focus on the following when reviewing PRs:
 
-1. **逻辑正确性** — 业务逻辑是否正确，边界条件是否处理
-2. **安全性** — 是否存在注入、硬编码凭据、敏感信息泄露
-3. **性能** — 是否有 N+1 查询、内存泄漏、不必要的重渲染
-4. **可读性** — 命名是否清晰，逻辑是否过度嵌套
-5. **测试** — 关键路径是否有测试覆盖
-6. **向后兼容** — 是否有 Breaking Change 且已标注
+1. **Logical Correctness** -- Is the business logic correct, are boundary conditions handled
+2. **Security** -- Are there injection risks, hardcoded credentials, sensitive information leaks
+3. **Performance** -- Are there N+1 queries, memory leaks, unnecessary re-renders
+4. **Readability** -- Are names clear, is logic overly nested
+5. **Testing** -- Do critical paths have test coverage
+6. **Backward Compatibility** -- Are there Breaking Changes and are they annotated

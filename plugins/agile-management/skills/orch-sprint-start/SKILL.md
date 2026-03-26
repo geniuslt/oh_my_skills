@@ -1,175 +1,175 @@
 ---
 name: oms-orch-sprint-start
-description: 作为 Orchestrator（主理人/领航员），收尾当前 Sprint 并启动新迭代。负责扫描结案、归档已完成任务、结转未完成任务、从 Backlog 汲取新任务、更新 Sprint 元数据和流转日志。当用户需要切换 Sprint、结束当前阶段、开启新迭代、归档任务、Sprint 轮转、阶段收尾、里程碑切换，或提到 sprint start、新阶段、迭代切换、phase rollover 时激活。
+description: As the Orchestrator (lead coordinator/navigator), close out the current Sprint and launch a new iteration. Responsible for scanning for closure, archiving completed tasks, carrying over incomplete tasks, pulling new tasks from the Backlog, and updating Sprint metadata and handoff logs. Activated when the user needs to switch Sprints, end the current phase, start a new iteration, archive tasks, perform Sprint rotation, close out a phase, switch milestones, or mentions sprint start, new phase, iteration switch, or phase rollover.
 globs: ["docs/master/TASK_BOARD.md"]
 ---
 
-# Skill: oms-orch-sprint-start（阶段迭代）
+# Skill: oms-orch-sprint-start (Phase Iteration)
 
-收尾当前 Sprint 并启动新迭代。对 `TASK_BOARD.md` 中已完成的任务进行归档封存，将未完成任务平滑结转到新 Sprint，并从 Backlog 中提拔新任务，确保项目持续推进。
+Closes out the current Sprint and launches a new iteration. Archives and seals completed tasks in `TASK_BOARD.md`, smoothly carries over incomplete tasks to the new Sprint, and promotes new tasks from the Backlog to ensure continuous project progress.
 
-> **前置条件**：项目已通过 `orch-init` 初始化，`TASK_BOARD.md` 中有可操作的 Sprint 任务列表。
-
----
-
-## Technical Stack & Constraints (技术栈与约束)
-
-- **框架/库版本**: Oh My Skills 标准工作流 v1.0
-- **强制要求**:
-  1. 切换 Sprint 时，未完成任务（TODO / IN_PROGRESS / BLOCKED）**必须平滑结转**，不得遗漏。
-  2. 已完成任务的归档**必须保留完整历史信息**（ID、Owner、完成日期、备注）。
-  3. 更新 Sprint 标题与时间戳时，**必须遵循既定命名格式**。
-  4. 操作前**必须先读取 TASK_BOARD.md 完整内容**，确认当前状态。
+> **Prerequisites**: The project has been initialized via `orch-init`, and `TASK_BOARD.md` contains an actionable Sprint task list.
 
 ---
 
-## 进阶参考速查
+## Technical Stack & Constraints
 
-以下详细模板和检查清单请参阅 `references/` 目录。在执行对应步骤时，读取对应文件获取完整规范。
-
-| 主题 | 参考文件 | 何时读取 |
-|------|----------|----------|
-| 归档模板与结转规则 | `references/archive-and-carryover.md` | Step 2-3 归档和结转任务时 |
-| Sprint 切换检查清单 | `references/sprint-switch-checklist.md` | Step 5 最终检查时 |
+- **Framework/Library Version**: Oh My Skills Standard Workflow v1.0
+- **Mandatory Requirements**:
+  1. When switching Sprints, incomplete tasks (TODO / IN_PROGRESS / BLOCKED) **must be smoothly carried over**; none may be omitted.
+  2. Archived completed tasks **must retain complete historical information** (ID, Owner, completion date, notes).
+  3. When updating Sprint titles and timestamps, **the established naming format must be followed**.
+  4. **Must read the complete content of TASK_BOARD.md** before any operations to confirm current state.
 
 ---
 
-## 执行步骤
+## Advanced Reference Quick Lookup
 
-### Step 1: 扫描结案
+For detailed templates and checklists, refer to the `references/` directory. When executing the corresponding step, read the relevant file for complete specifications.
 
-读取 `docs/master/TASK_BOARD.md`，分析当前 Sprint 状态：
+| Topic | Reference File | When to Read |
+|-------|----------------|--------------|
+| Archive Template & Carryover Rules | `references/archive-and-carryover.md` | Steps 2-3: When archiving and carrying over tasks |
+| Sprint Switch Checklist | `references/sprint-switch-checklist.md` | Step 5: During final checks |
 
-1. **统计各状态任务数量**：DONE / IN_PROGRESS / BLOCKED / TODO / DEFERRED
-2. **确认结案条件**：
-   - 是否有 P0 任务仍为 IN_PROGRESS 或 BLOCKED？（如有，警告用户）
-   - 是否有需要用户决策才能结转的 BLOCKED 任务？
-3. **输出扫描摘要**给用户确认后再继续
+---
 
-### Step 2: 归档已完成任务
+## Execution Steps
 
-参考 `references/archive-and-carryover.md` 获取完整归档模板。
+### Step 1: Scan for Closure
 
-1. 将当前 Sprint 区域**转为归档格式**：
-   - 标题前添加删除线 `~~Phase N - 标题~~`
-   - 追加归档状态标记 `DONE — {归档日期}`
-   - 添加归档摘要区块（完成数/总数、阻塞数、归档日期）
-   - 添加遗留任务说明
-2. 编写「完成内容」小节，概述本 Sprint 的关键产出（3-6 条）
-3. 如有关键决策，保留「关键决策」小节
-4. 将 DONE 状态的任务行移入底部的 `## Completed Tasks` 表格
+Read `docs/master/TASK_BOARD.md` and analyze the current Sprint's state:
 
-### Step 3: 结转未完成任务
+1. **Tally task counts by status**: DONE / IN_PROGRESS / BLOCKED / TODO / DEFERRED
+2. **Confirm closure conditions**:
+   - Are there any P0 tasks still IN_PROGRESS or BLOCKED? (If so, warn the user)
+   - Are there any BLOCKED tasks that require user decision before carryover?
+3. **Output scan summary** for user confirmation before proceeding
 
-参考 `references/archive-and-carryover.md` 获取结转规则。
+### Step 2: Archive Completed Tasks
 
-1. **必须结转的状态**：TODO、IN_PROGRESS、BLOCKED
-2. **可选结转的状态**：DEFERRED（需用户确认是否继续激活）
-3. 结转时在归档摘要中注明：`遗留任务: {列出结转任务 ID}`
-4. 结转的任务在新 Sprint 中**保持原有 Status 不变**
+Refer to `references/archive-and-carryover.md` for the complete archive template.
 
-### Step 4: 从 Backlog 汲取新任务
+1. **Convert the current Sprint section to archive format**:
+   - Add strikethrough to the title: `~~Phase N - Title~~`
+   - Append archive status marker: `DONE — {archive date}`
+   - Add archive summary block (completed count/total, blocked count, archive date)
+   - Add carry-over task notes
+2. Write a "Completed Content" subsection summarizing the Sprint's key outputs (3-6 items)
+3. If there were key decisions, retain the "Key Decisions" subsection
+4. Move DONE-status task rows to the `## Completed Tasks` table at the bottom
 
-1. 检查 `## Backlog` 表格中是否有可提拔的任务
-2. **优先级排序**：按 Priority 排序，P0 > P1 > P2 > P3
-3. **依赖检查**：确认前置依赖是否已满足
-4. 将用户指定或高优先级的任务移入新 Sprint，Status 设为 `TODO`
-5. 如用户未指定，列出候选任务请用户选择
+### Step 3: Carry Over Incomplete Tasks
 
-### Step 5: 创建新 Sprint 区块并更新元数据
+Refer to `references/archive-and-carryover.md` for carryover rules.
 
-1. 创建新 Sprint 区块，格式严格遵循既定模板：
+1. **Must carry over these statuses**: TODO, IN_PROGRESS, BLOCKED
+2. **Optional carryover**: DEFERRED (requires user confirmation on whether to re-activate)
+3. When carrying over, note in the archive summary: `Carry-over tasks: {list carried-over task IDs}`
+4. Carried-over tasks **retain their original Status** in the new Sprint
+
+### Step 4: Pull New Tasks from Backlog
+
+1. Check the `## Backlog` table for promotable tasks
+2. **Priority ordering**: Sort by Priority, P0 > P1 > P2 > P3
+3. **Dependency check**: Confirm prerequisite dependencies are satisfied
+4. Move user-specified or high-priority tasks into the new Sprint with Status set to `TODO`
+5. If the user has not specified, list candidate tasks for the user to choose from
+
+### Step 5: Create New Sprint Block & Update Metadata
+
+1. Create a new Sprint block, strictly following the established template format:
 
 ```markdown
-## Current Sprint: Phase {N+1} - {Sprint 主题} IN PROGRESS
+## Current Sprint: Phase {N+1} - {Sprint Theme} IN PROGRESS
 
-> **目标:** {1-2 句描述本期目标}
-> **策略:** {执行策略概述}
-> **启动日期:** {今天日期}
+> **Goal:** {1-2 sentences describing this phase's objective}
+> **Strategy:** {Execution strategy overview}
+> **Start Date:** {today's date}
 ```
 
-2. 创建新 Sprint 任务列表表格（含结转 + 新增任务）
-3. 在 `## Handoff History` 追加 Sprint 切换日志：
+2. Create the new Sprint task list table (containing carried-over + new tasks)
+3. Append Sprint transition log to `## Handoff History`:
 
 ```markdown
-### {今天日期}
-- **[Sprint 切换]** Phase {N} 全部竣工（{完成数}/{总活跃数} 活跃任务完成），归档封存。Phase {N+1}「{Sprint 主题}」启动！
-- **[Backlog → Sprint]** {列出从 Backlog 提拔的任务}
-- {其他结转说明}
+### {today's date}
+- **[Sprint Switch]** Phase {N} fully completed ({completed count}/{total active count} active tasks completed), archived and sealed. Phase {N+1} "{Sprint Theme}" launched!
+- **[Backlog -> Sprint]** {List tasks promoted from Backlog}
+- {Other carryover notes}
 ```
 
-4. 参考 `references/sprint-switch-checklist.md` 进行最终检查
+4. Refer to `references/sprint-switch-checklist.md` for the final check
 
-### Step 6: 向用户通报结果
+### Step 6: Report Results to User
 
-输出一份结构化的切换报告：
+Output a structured transition report:
 
 ```markdown
-## Sprint 切换报告
+## Sprint Transition Report
 
-**归档:** Phase {N} — 完成 {X}/{Y} 项任务
-**结转:** {M} 项未完成任务已结转
-**新增:** 从 Backlog 提拔 {K} 项
-**新 Sprint:** Phase {N+1}「{主题}」已启动
+**Archived:** Phase {N} — Completed {X}/{Y} tasks
+**Carried Over:** {M} incomplete tasks carried over
+**Added:** {K} tasks promoted from Backlog
+**New Sprint:** Phase {N+1} "{Theme}" launched
 
-### 新 Sprint 活动任务
+### New Sprint Active Tasks
 | ID | Task | Status | Priority |
 |----|------|--------|----------|
 | ... | ... | ... | ... |
 
-> 请授权 `oms:dispatch` 开始分发任务。
+> Please authorize `oms:dispatch` to begin dispatching tasks.
 ```
 
 ---
 
-## Few-Shot 范例
+## Few-Shot Examples
 
-### 正向范例 (Do)
+### Positive Example (Do)
 
-**场景**: Phase 3 完成，切换到 Phase 4
+**Scenario**: Phase 3 completed, switching to Phase 4
 
 ```
-Step 1 扫描结果:
-- DONE: 9 项（T-008 ~ T-020 中的 9 个活跃任务）
-- DEFERRED: 4 项（T-011 ~ T-014）
-- IN_PROGRESS: 0 项
-- BLOCKED: 0 项
-→ 结案条件满足，无 P0 阻塞
+Step 1 Scan Results:
+- DONE: 9 items (9 active tasks among T-008 ~ T-020)
+- DEFERRED: 4 items (T-011 ~ T-014)
+- IN_PROGRESS: 0 items
+- BLOCKED: 0 items
+-> Closure conditions met, no P0 blockers
 
-Step 2 归档输出:
-## ~~Phase 3 - 标准化提效 & 最佳实践沉淀~~ DONE — 2026-03-13
+Step 2 Archive Output:
+## ~~Phase 3 - Standardization & Best Practice Consolidation~~ DONE — 2026-03-13
 
-> **归档摘要:** 完成 9/9 个活跃任务 | 0 个阻塞 | 4 个 DEFERRED 结转至 Phase 4 | 2026-03-13 归档
-> **遗留任务:** T-011 ~ T-014（DEFERRED，结转至 Phase 4）
+> **Archive Summary:** Completed 9/9 active tasks | 0 blocked | 4 DEFERRED carried over to Phase 4 | Archived 2026-03-13
+> **Carry-over Tasks:** T-011 ~ T-014 (DEFERRED, carried over to Phase 4)
 
-### 完成内容
-- 业界最佳实践调研（Cursor Rules、GitHub Copilot、Claude Code、Gemini）
-- 全量 Skill 重构（YAML globs、技术栈门槛、Few-Shot 范例）
+### Completed Content
+- Industry best practice research (Cursor Rules, GitHub Copilot, Claude Code, Gemini)
+- Full Skill refactoring (YAML globs, tech stack thresholds, Few-Shot examples)
 ...
 
-Step 5 新 Sprint 区块:
-## Current Sprint: Phase 4 - 技能生态扩展 & 全量升级推广 IN PROGRESS
-> **目标:** 激活 Phase 3 暂缓的新增 Skill，同时推广 Skill-Creator 升级流程
-> **启动日期:** 2026-03-13
+Step 5 New Sprint Block:
+## Current Sprint: Phase 4 - Skill Ecosystem Expansion & Full-Scale Upgrade Rollout IN PROGRESS
+> **Goal:** Activate Skills deferred in Phase 3 while promoting the Skill-Creator upgrade workflow
+> **Start Date:** 2026-03-13
 
-Step 5 流转日志:
+Step 5 Handoff Log:
 ### 2026-03-13
-- **[Sprint 切换]** Phase 3 全部竣工（9/9 活跃任务完成），归档封存。Phase 4 启动！
-- **[Backlog → Sprint]** B-007 提拔为 T-021，T-011~T-014 从 DEFERRED 恢复为 TODO
+- **[Sprint Switch]** Phase 3 fully completed (9/9 active tasks completed), archived and sealed. Phase 4 launched!
+- **[Backlog -> Sprint]** B-007 promoted to T-021, T-011~T-014 restored from DEFERRED to TODO
 ```
 
-### 反向范例 (Don't)
+### Negative Example (Don't)
 
 ```
-错误: 有 P0 任务仍为 IN_PROGRESS 时直接切换 Sprint
-原因: 可能丢失正在执行中的重要工作上下文，应先确认完成或显式结转
+Error: Directly switched Sprint while P0 tasks were still IN_PROGRESS
+Reason: May lose context of important work in progress; should first confirm completion or explicitly carry over
 
-错误: 归档时只写「Phase 3 完成」，不列具体完成内容
-原因: 失去历史追溯能力，无法快速回顾每个阶段的关键产出
+Error: Archive only says "Phase 3 completed" without listing specific completed content
+Reason: Loses historical traceability; cannot quickly review each phase's key outputs
 
-错误: 结转时将 DEFERRED 任务自动激活为 TODO 而不询问用户
-原因: DEFERRED 可能有暂缓原因尚未消除，需用户确认是否恢复
+Error: Automatically activated DEFERRED tasks to TODO without asking the user during carryover
+Reason: The deferral reason may not yet be resolved; user confirmation is needed on whether to restore
 
-错误: 新 Sprint 区块不写目标和策略，直接放任务表格
-原因: 缺乏方向性指引，后续 dispatch 时无法对齐优先级和执行策略
+Error: New Sprint block has no goal or strategy, just a task table
+Reason: Lacks directional guidance; subsequent dispatches cannot align priorities and execution strategy
 ```

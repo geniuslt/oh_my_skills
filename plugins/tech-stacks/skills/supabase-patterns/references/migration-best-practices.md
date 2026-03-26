@@ -1,40 +1,40 @@
-# Migration 最佳实践
+# Migration Best Practices
 
-> 本文件整理 Supabase 数据库 Migration 的规范和常用模板，确保数据库变更安全、可追溯、可回滚。
-
----
-
-## 核心原则
-
-1. **所有结构变更必须通过 Migration 文件**：禁止在 Supabase Dashboard SQL Editor 中直接修改生产库结构
-2. **幂等性优先**：尽可能使用 `IF NOT EXISTS` / `IF EXISTS`，让 Migration 可重复执行
-3. **原子性**：一个 Migration 文件只做一件事（建表、加列、改索引），不要混合多个不相关的变更
-4. **前向兼容**：新增列使用 `DEFAULT` 值或允许 `NULL`，避免破坏已有数据
+> This file documents Supabase database Migration standards and common templates, ensuring database changes are safe, traceable, and reversible.
 
 ---
 
-## 常用命令
+## Core Principles
+
+1. **All schema changes must go through Migration files**: Directly modifying production database schema in the Supabase Dashboard SQL Editor is prohibited
+2. **Idempotency first**: Use `IF NOT EXISTS` / `IF EXISTS` wherever possible so Migrations can be re-executed
+3. **Atomicity**: One Migration file does one thing (create table, add column, change index) — don't mix unrelated changes
+4. **Forward compatibility**: New columns should use `DEFAULT` values or allow `NULL` to avoid breaking existing data
+
+---
+
+## Common Commands
 
 ```bash
-# 创建新的 Migration 文件
+# Create a new Migration file
 supabase migration new create_users_table
 
-# 本地应用 Migration
-supabase db reset          # 重置本地数据库并重跑所有 Migration
+# Apply Migrations locally
+supabase db reset          # Reset local database and re-run all Migrations
 
-# 推送到远程
-supabase db push           # 将本地 Migration 推送到远程 Supabase 项目
+# Push to remote
+supabase db push           # Push local Migrations to remote Supabase project
 
-# 查看 Migration 状态
-supabase migration list    # 列出所有 Migration 及其应用状态
+# Check Migration status
+supabase migration list    # List all Migrations and their application status
 ```
 
 ---
 
-## 模板一：建表 + RLS + 索引
+## Template 1: Create Table + RLS + Index
 
 ```sql
--- 建表
+-- Create table
 CREATE TABLE IF NOT EXISTS public.documents (
   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
   title text NOT NULL,
@@ -46,10 +46,10 @@ CREATE TABLE IF NOT EXISTS public.documents (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
--- 启用 RLS（建表后的第一条语句）
+-- Enable RLS (first statement after table creation)
 ALTER TABLE public.documents ENABLE ROW LEVEL SECURITY;
 
--- RLS 策略
+-- RLS policies
 CREATE POLICY "documents_select_own" ON public.documents
   FOR SELECT USING (auth.uid() = author_id);
 
@@ -60,12 +60,12 @@ CREATE POLICY "documents_update_own" ON public.documents
   FOR UPDATE USING (auth.uid() = author_id)
   WITH CHECK (auth.uid() = author_id);
 
--- 索引
+-- Indexes
 CREATE INDEX IF NOT EXISTS idx_documents_author_id ON public.documents(author_id);
 CREATE INDEX IF NOT EXISTS idx_documents_team_id ON public.documents(team_id);
 CREATE INDEX IF NOT EXISTS idx_documents_status ON public.documents(status);
 
--- 自动更新 updated_at 触发器
+-- Auto-update updated_at trigger
 CREATE OR REPLACE FUNCTION public.handle_updated_at()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -84,38 +84,38 @@ CREATE TRIGGER set_documents_updated_at
 
 ---
 
-## 模板二：安全加列
+## Template 2: Safe Column Addition
 
 ```sql
--- 新增列（带默认值，不破坏已有数据）
+-- Add column (with default value, does not break existing data)
 ALTER TABLE public.documents
   ADD COLUMN IF NOT EXISTS category text DEFAULT 'general';
 
--- 如果需要索引
+-- Add index if needed
 CREATE INDEX IF NOT EXISTS idx_documents_category
   ON public.documents(category);
 ```
 
 ---
 
-## 模板三：枚举类型变更
+## Template 3: Enum Type Changes
 
 ```sql
--- PostgreSQL 不支持直接从 enum 中删除值，推荐使用 CHECK 约束替代 enum
--- 如果已经使用了 enum，可以这样添加新值：
+-- PostgreSQL does not support directly removing values from enums; using CHECK constraints instead of enums is recommended
+-- If enums are already in use, you can add new values like this:
 ALTER TYPE public.document_status ADD VALUE IF NOT EXISTS 'review';
 ```
 
 ---
 
-## 模板四：创建数据库函数
+## Template 4: Create Database Function
 
 ```sql
 CREATE OR REPLACE FUNCTION public.get_user_documents(p_user_id uuid)
 RETURNS SETOF public.documents
 LANGUAGE sql
 STABLE
-SECURITY INVOKER  -- 使用调用者的 RLS 权限（默认且推荐）
+SECURITY INVOKER  -- Uses the caller's RLS permissions (default and recommended)
 SET search_path = public
 AS $$
   SELECT * FROM public.documents
@@ -126,13 +126,13 @@ $$;
 
 ---
 
-## 模板五：种子数据（开发环境）
+## Template 5: Seed Data (Development Environment)
 
-种子数据放在 `supabase/seed.sql` 中，仅在 `supabase db reset` 时执行：
+Seed data goes in `supabase/seed.sql` and is only executed during `supabase db reset`:
 
 ```sql
 -- supabase/seed.sql
--- 仅用于本地开发环境，生产环境不执行
+-- For local development environment only, not executed in production
 
 INSERT INTO public.teams (id, name) VALUES
   ('00000000-0000-0000-0000-000000000001', 'Demo Team')
@@ -141,14 +141,14 @@ ON CONFLICT (id) DO NOTHING;
 
 ---
 
-## 命名规范
+## Naming Conventions
 
-| 对象 | 命名格式 | 示例 |
-|------|---------|------|
-| Migration 文件 | `{动作}_{表名}_{细节}` | `create_documents_table` |
-| 表名 | 复数、snake_case | `user_profiles` |
-| 列名 | snake_case | `created_at` |
-| 索引 | `idx_{表名}_{列名}` | `idx_documents_author_id` |
-| RLS 策略 | `{表名}_{操作}_{范围}` | `documents_select_own` |
-| 函数 | `{动词}_{描述}` | `get_user_documents` |
-| 触发器 | `set_{表名}_{动作}` | `set_documents_updated_at` |
+| Object | Naming Format | Example |
+|--------|---------------|---------|
+| Migration file | `{action}_{table_name}_{detail}` | `create_documents_table` |
+| Table name | Plural, snake_case | `user_profiles` |
+| Column name | snake_case | `created_at` |
+| Index | `idx_{table_name}_{column_name}` | `idx_documents_author_id` |
+| RLS policy | `{table_name}_{operation}_{scope}` | `documents_select_own` |
+| Function | `{verb}_{description}` | `get_user_documents` |
+| Trigger | `set_{table_name}_{action}` | `set_documents_updated_at` |

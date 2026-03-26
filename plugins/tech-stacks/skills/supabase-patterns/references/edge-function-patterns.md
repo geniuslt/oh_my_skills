@@ -1,12 +1,12 @@
-# Edge Function 模式库
+# Edge Function Pattern Library
 
-> 本文件收录 Supabase Edge Function 的常见开发模式，涵盖鉴权、CORS、Webhook、定时任务等场景。
+> This file contains common development patterns for Supabase Edge Functions, covering authentication, CORS, Webhooks, scheduled tasks, and more.
 
 ---
 
-## 1. 共享模块：CORS Headers
+## 1. Shared Module: CORS Headers
 
-所有 Edge Function 应共享同一套 CORS 配置，存放在 `supabase/functions/_shared/cors.ts`：
+All Edge Functions should share the same CORS configuration, stored in `supabase/functions/_shared/cors.ts`:
 
 ```typescript
 export const corsHeaders = {
@@ -18,7 +18,7 @@ export const corsHeaders = {
 
 ---
 
-## 2. 标准 Edge Function 骨架
+## 2. Standard Edge Function Skeleton
 
 ```typescript
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
@@ -32,7 +32,7 @@ serve(async (req) => {
   }
 
   try {
-    // 2. 鉴权：从 JWT 获取真实用户
+    // 2. Auth: get real user from JWT
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_ANON_KEY') ?? '',
@@ -46,11 +46,11 @@ serve(async (req) => {
       })
     }
 
-    // 3. 业务逻辑
+    // 3. Business logic
     const body = await req.json()
     const result = await processBusinessLogic(user, body)
 
-    // 4. 返回结果
+    // 4. Return result
     return new Response(JSON.stringify(result), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 200,
@@ -66,7 +66,7 @@ serve(async (req) => {
 
 ---
 
-## 3. Webhook 接收模式（Stripe / 第三方回调）
+## 3. Webhook Receiver Pattern (Stripe / Third-Party Callbacks)
 
 ```typescript
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
@@ -74,18 +74,18 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 serve(async (req) => {
   try {
-    // 1. 验证 Webhook 签名（以 Stripe 为例）
+    // 1. Verify Webhook signature (Stripe example)
     const signature = req.headers.get('stripe-signature')
     const body = await req.text()
     const event = verifyWebhookSignature(body, signature!, Deno.env.get('STRIPE_WEBHOOK_SECRET')!)
 
-    // 2. 使用 Service Role Client（Webhook 不携带用户 JWT）
+    // 2. Use Service Role Client (Webhooks don't carry user JWT)
     const supabaseAdmin = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     )
 
-    // 3. 根据事件类型处理
+    // 3. Handle by event type
     switch (event.type) {
       case 'checkout.session.completed':
         await handleCheckoutCompleted(supabaseAdmin, event.data.object)
@@ -104,19 +104,19 @@ serve(async (req) => {
 })
 ```
 
-**注意**：Webhook 场景中使用 `SUPABASE_SERVICE_ROLE_KEY`，因为请求来自第三方服务器而非已认证的用户浏览器。这个 Client 拥有绕过 RLS 的权限，绝对不要暴露给前端。
+**Note**: In Webhook scenarios, `SUPABASE_SERVICE_ROLE_KEY` is used because requests come from third-party servers, not authenticated user browsers. This Client has privileges to bypass RLS and must never be exposed to the frontend.
 
 ---
 
-## 4. 定时任务模式（Cron via pg_cron）
+## 4. Scheduled Task Pattern (Cron via pg_cron)
 
-Edge Function 本身不支持定时触发，需要配合 `pg_cron` 或外部 Cron 服务：
+Edge Functions do not natively support scheduled triggers; they need to be paired with `pg_cron` or an external Cron service:
 
 ```sql
--- 在 Supabase SQL Editor 中设置定时调用 Edge Function
+-- Set up scheduled Edge Function invocation in Supabase SQL Editor
 SELECT cron.schedule(
   'daily-cleanup',
-  '0 3 * * *',  -- 每天凌晨 3 点
+  '0 3 * * *',  -- Every day at 3 AM
   $$
   SELECT net.http_post(
     url := 'https://{PROJECT_REF}.supabase.co/functions/v1/daily-cleanup',
@@ -132,17 +132,17 @@ SELECT cron.schedule(
 
 ---
 
-## 5. 多函数共享业务逻辑
+## 5. Sharing Business Logic Across Functions
 
-将可复用逻辑抽到 `_shared/` 目录中：
+Extract reusable logic into the `_shared/` directory:
 
 ```
 supabase/functions/
 ├── _shared/
-│   ├── cors.ts           # CORS 配置
-│   ├── auth.ts           # 鉴权工具函数
-│   ├── response.ts       # 统一响应格式
-│   └── types.ts          # 共享类型定义
+│   ├── cors.ts           # CORS configuration
+│   ├── auth.ts           # Auth utility functions
+│   ├── response.ts       # Unified response format
+│   └── types.ts          # Shared type definitions
 ├── create-order/
 │   └── index.ts
 ├── process-payment/
@@ -151,7 +151,7 @@ supabase/functions/
     └── index.ts
 ```
 
-### 统一响应工具
+### Unified Response Utility
 
 ```typescript
 // supabase/functions/_shared/response.ts

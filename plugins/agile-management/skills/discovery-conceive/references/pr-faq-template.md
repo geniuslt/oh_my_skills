@@ -1,224 +1,224 @@
-# PR/FAQ 愿景文档模板与示例
+# PR/FAQ Vision Document Template & Example
 
-本文件为 `oms-discovery-conceive` Skill 的参考资料，在 Step 3（撰写 Amazon PR/FAQ 愿景文档）时加载使用。
-
----
-
-## PR/FAQ 方法论背景
-
-**Working Backwards（逆向工作法）** 是 Amazon 的核心产品方法论：**先写未来的发布新闻稿，再倒推现在要做什么。**
-
-核心价值：
-1. 强迫你从用户视角思考，而非从技术视角
-2. 通过「预演未来」发现当前思路的模糊地带
-3. FAQ 部分提前暴露风险和质疑
+This file is a reference resource for the `oms-discovery-conceive` Skill, loaded during Step 3 (Draft the Amazon PR/FAQ Vision Document).
 
 ---
 
-## PR/FAQ 完整模板
+## PR/FAQ Methodology Background
 
-### 新项目模板
+**Working Backwards** is Amazon's core product methodology: **Write the future press release first, then work backwards to determine what needs to be done now.**
 
-存放路径：`docs/0_discovery/vision_{项目名}.md`
+Core value:
+1. Forces you to think from the user's perspective, not the technical perspective
+2. "Rehearsing the future" reveals fuzzy areas in current thinking
+3. The FAQ section surfaces risks and challenges early
+
+---
+
+## Complete PR/FAQ Template
+
+### New Project Template
+
+File path: `docs/0_discovery/vision_{project_name}.md`
 
 ```markdown
-# [项目名称] 愿景：PR/FAQ
+# [Project Name] Vision: PR/FAQ
 
-> **状态:** Draft / Confirmed
-> **日期:** {日期}
-> **作者:** {Researcher / PM}
-
----
-
-## Press Release (未来产品发布新闻稿)
-
-**【标题 Headline】**
-{用一句话概括产品及其核心利益。格式：[产品名] + [动词] + [核心价值]}
-示例：「OhMySkills 推出智能规划流，让 AI 开发从此不再越界」
-
-**【副标题 Sub-Headline】**
-{补充说明目标人群和解决的核心痛点，不超过一句话}
-示例：「面向使用 AI 辅助开发的全栈工程师，终结需求遗漏和任务混乱」
-
-**【日期与地点】**
-{未来预计发布日期} | {发布渠道/平台}
-
-**【摘要 Summary】**
-{2-3 句话总结产品是什么，以及带来的最主要好处。假设读者只看这一段。}
-
-要点：
-- 第一句: 产品是什么
-- 第二句: 解决什么问题
-- 第三句: 带来什么核心好处
-
-**【问题 Problem】**
-{描述用户现在面临的问题和现存方案的痛点}
-
-写作技巧：
-- 用具体数字量化痛点（如「每月浪费 X 小时」）
-- 描述用户的挫败感（连接情感维度）
-- 提到现有替代方案及其缺陷
-
-**【解决方案 Solution】**
-{描述产品如何优雅地解决该问题}
-
-写作技巧：
-- 回扣 JTBD — 说明产品如何完成用户「雇佣」它的任务
-- 突出差异化 — 为什么比现有方案好
-- 保持简洁 — 不涉及技术实现细节
-
-**【主理人寄语 Quote from Leader】**
-{一句来自项目负责人的发言，表达愿景和期待}
-
-格式：「{引言内容}」—— {姓名}，{职位}
-
-**【用户体验示例 How it Works】**
-{用非常简单的语言，描述一个用户通过几步交互获得成功的典型场景}
-
-格式：
-1. 用户做了 {动作 1}
-2. 系统响应了 {结果 1}
-3. 用户获得了 {价值}
-
-**【用户证言 Quote from Customer】**
-{虚构一句来自典型用户的评价，体现其获得的情感/社会价值}
-
-格式：「{引言内容}」—— {虚构用户名}，{身份描述}
-
-**【行动呼吁 Call to Action】**
-{引导读者去哪里体验或了解更多}
+> **Status:** Draft / Confirmed
+> **Date:** {date}
+> **Author:** {Researcher / PM}
 
 ---
 
-## FAQ (常见问答)
+## Press Release (Future Product Launch Press Release)
 
-### 外部用户问答 (External FAQ)
+**[Headline]**
+{Summarize the product and its core benefit in one sentence. Format: [Product Name] + [Verb] + [Core Value]}
+Example: "OhMySkills Launches Intelligent Planning Flow, Ensuring AI Development Never Oversteps Again"
 
-1. **Q: 这个产品适合我吗？**
-   A: {回答受众定位，明确适合和不适合的人群}
+**[Sub-Headline]**
+{Supplement with target audience and the core pain point being solved, no more than one sentence}
+Example: "For full-stack engineers using AI-assisted development, ending requirements gaps and task chaos"
 
-2. **Q: 它与市面上的 [竞品/替代方案] 有什么不同？**
-   A: {回答核心差异壁垒，用对比表格更佳}
+**[Date & Location]**
+{Expected future release date} | {Release channel/platform}
 
-3. **Q: 使用门槛高吗？需要什么前置条件？**
-   A: {回答上手难度和前置要求}
+**[Summary]**
+{2-3 sentence summary of what the product is and its primary benefit. Assume the reader only reads this section.}
 
-4. **Q: [用户可能问的刁钻问题]？**
-   A: {给出令人安心的解答}
+Key points:
+- First sentence: What the product is
+- Second sentence: What problem it solves
+- Third sentence: What core benefit it delivers
 
-### 内部团队问答 (Internal FAQ)
+**[Problem]**
+{Describe the problem users currently face and the pain points of existing solutions}
 
-1. **Q: 技术上最大的挑战和风险是什么？**
-   A: {坦诚回答技术难点或资源限制}
+Writing tips:
+- Quantify pain points with specific numbers (e.g., "wastes X hours per month")
+- Describe user frustration (connect to the emotional dimension)
+- Mention existing alternatives and their shortcomings
 
-2. **Q: 我们怎么知道做成功了？（核心指标）**
-   A: {列出 2-3 个可量化的成功标准}
+**[Solution]**
+{Describe how the product elegantly solves the problem}
 
-3. **Q: 我们明确「不做」什么？（边界定调）**
-   A: {列出被排除的需求范围}
+Writing tips:
+- Tie back to JTBD — explain how the product completes the job the user "hired" it for
+- Highlight differentiation — why it's better than existing solutions
+- Keep it concise — avoid technical implementation details
 
-4. **Q: 预计的时间线和资源投入？**
-   A: {粗略的里程碑和人力预估}
+**[Leader Quote]**
+{A statement from the project leader expressing the vision and expectations}
+
+Format: "{Quote content}" — {Name}, {Title}
+
+**[How it Works]**
+{In very simple language, describe a typical scenario where a user achieves success through a few interactions}
+
+Format:
+1. User performs {action 1}
+2. System responds with {result 1}
+3. User gains {value}
+
+**[Customer Quote]**
+{A fictional quote from a typical user reflecting the emotional/social value they gained}
+
+Format: "{Quote content}" — {Fictional user name}, {Identity description}
+
+**[Call to Action]**
+{Guide the reader on where to experience or learn more}
+
+---
+
+## FAQ (Frequently Asked Questions)
+
+### External FAQ
+
+1. **Q: Is this product right for me?**
+   A: {Answer audience positioning, clearly define who it's for and who it's not for}
+
+2. **Q: How is it different from [competitor/alternative] on the market?**
+   A: {Answer with core differentiators; a comparison table works best}
+
+3. **Q: Is there a steep learning curve? What prerequisites are needed?**
+   A: {Answer onboarding difficulty and prerequisites}
+
+4. **Q: [Challenging question users might ask]?**
+   A: {Provide a reassuring answer}
+
+### Internal FAQ
+
+1. **Q: What are the biggest technical challenges and risks?**
+   A: {Candidly address technical difficulties or resource constraints}
+
+2. **Q: How do we know we've succeeded? (Core metrics)**
+   A: {List 2-3 quantifiable success criteria}
+
+3. **Q: What are we explicitly "not doing"? (Scope boundaries)**
+   A: {List excluded requirements}
+
+4. **Q: What's the expected timeline and resource investment?**
+   A: {Rough milestones and staffing estimates}
 ```
 
-### 现有项目新增特性模板
+### New Feature for Existing Project Template
 
-存放路径：`docs/0_discovery/vision_feature_{特性名}.md`
+File path: `docs/0_discovery/vision_feature_{feature_name}.md`
 
 ```markdown
-# [特性名称] 特性愿景：PR/FAQ
+# [Feature Name] Feature Vision: PR/FAQ
 
-> **状态:** Draft / Confirmed
-> **日期:** {日期}
-> **关联项目:** {项目名}
-> **全局愿景:** docs/0_discovery/vision_{项目名}.md
+> **Status:** Draft / Confirmed
+> **Date:** {date}
+> **Related Project:** {project name}
+> **Global Vision:** docs/0_discovery/vision_{project_name}.md
 
 ---
 
-## Press Release (特性发布新闻稿)
+## Press Release (Feature Launch Press Release)
 
-**【标题】**: {项目名} 新增 {特性名}，{一句话核心价值}
-**【摘要】**: {2 句话说明特性是什么和为什么做}
-**【问题】**: {用户在使用现有产品时遇到的新痛点}
-**【解决方案】**: {新特性如何解决这个痛点}
-**【用户体验示例】**: {简短的使用流程描述}
+**[Headline]**: {Project Name} Adds {Feature Name}, {One-Sentence Core Value}
+**[Summary]**: {2 sentences explaining what the feature is and why it's being built}
+**[Problem]**: {New pain points users encounter when using the existing product}
+**[Solution]**: {How the new feature solves this pain point}
+**[How it Works]**: {Brief usage flow description}
 
 ---
 
 ## FAQ
 
-### 外部 FAQ
-1. **Q: 这个特性和现有的 {某功能} 有什么关系？**
-   A: {说明特性定位和与现有功能的关系}
+### External FAQ
+1. **Q: How does this feature relate to the existing {certain functionality}?**
+   A: {Explain feature positioning and its relationship to existing functionality}
 
-### 内部 FAQ
-1. **Q: 这个特性会影响现有功能吗？**
-   A: {评估兼容性和影响范围}
+### Internal FAQ
+1. **Q: Will this feature affect existing functionality?**
+   A: {Assess compatibility and scope of impact}
 
-2. **Q: 为什么现在做这个而不是 {其他特性}？**
-   A: {解释优先级决策的理由}
+2. **Q: Why build this now instead of {other feature}?**
+   A: {Explain the rationale behind the prioritization decision}
 ```
 
 ---
 
-## PR/FAQ 完整示例
+## Complete PR/FAQ Example
 
-### 示例：团队知识管理工具
+### Example: Team Knowledge Management Tool
 
 ```markdown
-# TeamBrain 愿景：PR/FAQ
+# TeamBrain Vision: PR/FAQ
 
-> **状态:** Confirmed
-> **日期:** 2026-03-13
+> **Status:** Confirmed
+> **Date:** 2026-03-13
 
 ## Press Release
 
-**【标题】** TeamBrain 发布智能知识检索引擎，让团队知识不再「只活在某个人的脑子里」
+**[Headline]** TeamBrain Launches Intelligent Knowledge Retrieval Engine, Ensuring Team Knowledge No Longer "Lives Only in Someone's Head"
 
-**【副标题】** 面向 10-100 人规模的技术团队，将分散在 Slack、Notion、代码注释中的隐性知识，转化为可搜索、可追溯的团队资产
+**[Sub-Headline]** For technical teams of 10-100 people, transforming tacit knowledge scattered across Slack, Notion, and code comments into searchable, traceable team assets
 
-**【日期】** 2026 年 Q3 | Product Hunt 首发
+**[Date]** 2026 Q3 | Product Hunt Launch
 
-**【摘要】** TeamBrain 是一款团队知识管理工具，它自动聚合团队散落在聊天记录、文档和代码中的决策和知识片段，构建可语义搜索的知识图谱。新成员入职后，平均 onboarding 时间从 3 周缩短至 3 天。
+**[Summary]** TeamBrain is a team knowledge management tool that automatically aggregates decisions and knowledge fragments scattered across chat logs, documents, and code, building a semantically searchable knowledge graph. After adoption, average onboarding time for new members drops from 3 weeks to 3 days.
 
-**【问题】** 在快速迭代的技术团队中，关键的技术决策和业务上下文往往散落在 Slack 消息、Notion 文档和代码注释中。当最初做决策的人离职或遗忘，这些知识就永久消失了。新成员入职需要花费 2-4 周反复问人，老成员每天花 30 分钟以上回答重复的「这个为什么这样设计」的问题。
+**[Problem]** In fast-iterating technical teams, critical technical decisions and business context are often scattered across Slack messages, Notion documents, and code comments. When the person who originally made the decision leaves or forgets, that knowledge is permanently lost. New members spend 2-4 weeks repeatedly asking questions during onboarding, and senior members spend 30+ minutes daily answering repetitive "why was it designed this way" questions.
 
-**【解决方案】** TeamBrain 通过连接团队已有的工具（Slack、Notion、GitHub），自动提取和关联知识片段，构建语义化的知识图谱。团队成员可以用自然语言提问，TeamBrain 会找到最相关的历史决策和上下文，并注明出处和时间线。
+**[Solution]** TeamBrain connects a team's existing tools (Slack, Notion, GitHub), automatically extracting and linking knowledge fragments to build a semantic knowledge graph. Team members can ask questions in natural language, and TeamBrain finds the most relevant historical decisions and context, citing sources and timelines.
 
-**【主理人寄语】** 「每个技术团队都有一个'活字典'——那个什么都知道的人。TeamBrain 要做的，是把这个人的知识变成整个团队的资产。」—— 创始人
+**[Leader Quote]** "Every technical team has a 'walking encyclopedia' — that one person who knows everything. What TeamBrain aims to do is turn that person's knowledge into the entire team's asset." — Founder
 
-**【用户体验示例】**
-1. 新成员搜索「为什么用 PostgreSQL 而不是 MongoDB」
-2. TeamBrain 返回 2025 年 8 月的 Slack 讨论摘要 + 架构评审文档链接
-3. 新成员在 5 分钟内理解了技术选型的完整背景
+**[How it Works]**
+1. New member searches "Why PostgreSQL instead of MongoDB"
+2. TeamBrain returns a summary of the August 2025 Slack discussion + architecture review document link
+3. New member understands the complete background of the technology choice in 5 minutes
 
-**【用户证言】** 「以前每周要花半天给新人讲历史，现在他们自己搜就行了。我终于可以专注写代码了。」—— 小李，后端 Tech Lead
+**[Customer Quote]** "I used to spend half a day each week explaining history to new hires. Now they can just search for it themselves. I can finally focus on writing code." — Xiao Li, Backend Tech Lead
 
 ## FAQ
 
-### 外部 FAQ
-1. **Q: 支持哪些工具集成？**
-   A: MVP 支持 Slack + Notion + GitHub。后续计划支持 Confluence、Linear 等。
+### External FAQ
+1. **Q: Which tool integrations are supported?**
+   A: MVP supports Slack + Notion + GitHub. Future plans include support for Confluence, Linear, etc.
 
-### 内部 FAQ
-1. **Q: 最大技术风险是什么？**
-   A: 语义搜索的准确率。MVP 目标是 Top-3 命中率 > 80%。
+### Internal FAQ
+1. **Q: What's the biggest technical risk?**
+   A: Semantic search accuracy. The MVP target is a Top-3 hit rate > 80%.
 
-2. **Q: 成功指标是什么？**
-   A: 新成员 onboarding 时间从 3 周降至 1 周；老成员每日被打断次数减少 50%。
+2. **Q: What are the success metrics?**
+   A: Reduce new member onboarding time from 3 weeks to 1 week; reduce daily interruptions for senior members by 50%.
 
-3. **Q: 不做什么？**
-   A: 不做实时协作编辑（Notion 已做）；不做项目管理（Linear/Jira 已做）。
+3. **Q: What are we not doing?**
+   A: Not building real-time collaborative editing (Notion already does this); not building project management (Linear/Jira already does this).
 ```
 
 ---
 
-## PR/FAQ 写作常见错误
+## Common PR/FAQ Writing Mistakes
 
-| 错误 | 问题 | 正确做法 |
-|------|------|---------|
-| 标题太技术化 | 「基于 RAG 的知识图谱系统」 | 用用户能理解的语言，强调价值而非技术 |
-| 摘要太长 | 超过 5 句话 | 控制在 2-3 句，假设读者只看这段 |
-| 问题描述太抽象 | 「效率低下」 | 用具体数字和场景，如「每月浪费 40 小时」 |
-| FAQ 自问自答太软 | 「做不做没关系」 | FAQ 要直面尖锐质疑，给出有说服力的回答 |
-| 跳过内部 FAQ | 只写外部 FAQ | 内部 FAQ 是暴露风险和对齐团队的关键 |
+| Mistake | Problem | Correct Approach |
+|---------|---------|-----------------|
+| Title too technical | "RAG-Based Knowledge Graph System" | Use language users can understand; emphasize value, not technology |
+| Summary too long | More than 5 sentences | Keep it to 2-3 sentences; assume the reader only reads this section |
+| Problem description too abstract | "Low efficiency" | Use specific numbers and scenarios, e.g., "wastes 40 hours per month" |
+| FAQ self-Q&A too soft | "It doesn't really matter" | FAQ should confront tough challenges head-on with convincing answers |
+| Skipping Internal FAQ | Only writing External FAQ | Internal FAQ is critical for surfacing risks and aligning the team |

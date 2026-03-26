@@ -1,184 +1,184 @@
-# JTBD 访谈引导模板与创意评估矩阵
+# JTBD Interview Guide Template & Idea Evaluation Matrix
 
-本文件为 `oms-discovery-conceive` Skill 的参考资料，在 Step 2（JTBD 探索对话）时加载使用。
-
----
-
-## JTBD 理论速览
-
-### 核心理念
-
-Jobs-to-be-Done (JTBD) 理论的核心：**用户不是在「买产品」，而是在「雇佣产品」来完成一个特定任务。**
-
-经典案例：
-- 用户买电钻，不是因为想要电钻，而是想要墙上的洞
-- 用户买奶昔，不是因为饿，而是需要在通勤路上有东西打发时间
-
-### JTBD 公式
-
-```
-当我 [处于某种情境] 时，
-我想要 [完成某个任务]，
-这样我就能 [获得某种结果/感受]。
-```
+This file is a reference resource for the `oms-discovery-conceive` Skill, loaded during Step 2 (JTBD Exploration Conversation).
 
 ---
 
-## JTBD 深度访谈引导模板
+## JTBD Theory Overview
 
-### 访谈原则
+### Core Concept
 
-1. **每次只问 1-2 个问题**，给用户思考空间
-2. **追问「为什么」**，至少追问 3 层（5 Whys 精简版）
-3. **关注行为而非态度** — 「你上次是怎么做的？」优于「你觉得应该怎么做？」
-4. **倾听故事** — 引导用户讲述具体经历，而非抽象总结
+The core of Jobs-to-be-Done (JTBD) theory: **Users are not "buying a product"; they are "hiring a product" to complete a specific job.**
 
-### 完整访谈流程
+Classic examples:
+- Users buy a drill not because they want a drill, but because they want a hole in the wall
+- Users buy a milkshake not because they're hungry, but because they need something to pass the time during their commute
 
-#### 阶段 1: 触发情境探索 (Situation)
-
-**目标**: 找到用户意识到需求的那个「触发时刻」
+### JTBD Formula
 
 ```
-开场引导:
-「让我们回到最初的那个时刻 — 你是在什么情况下，第一次意识到你需要解决这个问题的？」
-
-追问方向:
-- 「那个时刻具体发生了什么？」
-- 「当时你在做什么？和谁在一起？」
-- 「是什么让你觉得现有的方式不够好了？」
-- 「在那之前，你是怎么忍受这个问题的？」
-```
-
-#### 阶段 2: 核心任务挖掘 (The Job)
-
-**目标**: 找到用户真正想「雇佣」产品完成的任务
-
-```
-核心问题:
-「如果用一句话描述，你最终想达成什么结果？」
-
-追问方向:
-- 「完成这个任务之后，你的生活/工作会有什么变化？」
-- 「如果这个问题完美解决了，你用省下来的时间/精力会去做什么？」
-- 「这个任务对你来说，是偶尔做一次还是经常需要做？」
-
-警惕信号 — 用户可能在描述「解决方案」而非「任务」:
-- 「我需要一个 XX 按钮」→ 追问: 「有了这个按钮你能完成什么？」
-- 「我想要 XX 功能」→ 追问: 「这个功能帮你解决什么问题？」
-```
-
-#### 阶段 3: 痛点与替代品 (Struggles & Alternatives)
-
-**目标**: 了解现有解决方案和它们的不足
-
-```
-核心问题:
-「你现在是怎么处理这个问题的？能描述一下你目前的工作流程吗？」
-
-追问方向:
-- 「这个过程中，最让你头疼/浪费时间的是哪个环节？」
-- 「你试过其他工具/方法吗？为什么后来放弃了？」
-- 「如果给这个痛苦打个分（1-10），你会打几分？」
-- 「你觉得这个问题值得花多少钱/时间去解决？」
-
-替代品分析表:
-| 替代方案 | 用户正在做什么 | 哪里不爽 | 迁移成本 |
-|---------|---------------|---------|---------|
-| {方案 1} | {具体做法} | {痛点} | {高/中/低} |
-| {方案 2} | {具体做法} | {痛点} | {高/中/低} |
-```
-
-#### 阶段 4: 社会情感维度 (Emotional/Social)
-
-**目标**: 挖掘功能需求之外的情感和社会动机
-
-```
-核心问题:
-「除了完成任务本身，你在这个过程中希望获得什么样的感受？」
-
-追问方向:
-- 「使用这个产品时，你希望别人怎么看你？（专业/高效/前沿）」
-- 「解决这个问题后，你最期待的心理变化是什么？（安心/自信/掌控感）」
-- 「你会向同事/朋友推荐吗？如果会，你会怎么介绍？」
-
-情感维度分类:
-- 功能情感: 效率感、掌控感、确定性
-- 社会情感: 专业形象、团队认可、行业领先
-- 个人情感: 成就感、安心感、自信心
-```
-
-#### 阶段 5: 成功标准定义 (Success Criteria)
-
-**目标**: 让用户定义「任务完美完成」的标志
-
-```
-核心问题:
-「如果这个问题被完美解决了，你怎么知道？有什么具体的标志？」
-
-追问方向:
-- 「你能用数字描述吗？（比如从 X 分钟减少到 Y 分钟）」
-- 「有没有一个你梦想中的理想场景？」
-- 「底线是什么？至少达到什么程度你才会觉得值得用？」
+When I [am in a certain situation],
+I want to [complete a certain job],
+So that I can [achieve a certain outcome/feeling].
 ```
 
 ---
 
-## 创意评估矩阵
+## JTBD Deep Interview Guide Template
 
-当收集到多个产品创意或功能方向时，使用以下矩阵进行冷静评估：
+### Interview Principles
 
-### 四维评估模型
+1. **Ask only 1-2 questions at a time**, giving the user space to think
+2. **Probe "why"**, at least 3 levels deep (a condensed version of 5 Whys)
+3. **Focus on behavior, not attitude** — "How did you handle it last time?" is better than "How do you think it should be done?"
+4. **Listen for stories** — Guide the user to share specific experiences rather than abstract summaries
 
-| 评估维度 | 权重 | 评分标准 (1-5) |
-|---------|------|---------------|
-| **用户价值** | 40% | 5=解决核心痛点, 3=有帮助但非必需, 1=可有可无 |
-| **市场规模** | 20% | 5=百万级用户, 3=垂直领域千级, 1=极小众 |
-| **技术可行性** | 25% | 5=团队有经验可快速交付, 3=需要学习但可控, 1=技术风险极高 |
-| **竞争壁垒** | 15% | 5=强差异化护城河, 3=有差异但可被模仿, 1=无差异化 |
+### Complete Interview Flow
 
-### 评估表模板
+#### Phase 1: Trigger Situation Exploration (Situation)
+
+**Goal**: Find the "trigger moment" when the user became aware of the need
+
+```
+Opening Prompt:
+"Let's go back to that initial moment — in what situation did you first realize you needed to solve this problem?"
+
+Probing Directions:
+- "What exactly happened at that moment?"
+- "What were you doing at the time? Who were you with?"
+- "What made you feel the existing approach was no longer good enough?"
+- "Before that, how did you put up with this problem?"
+```
+
+#### Phase 2: Core Job Discovery (The Job)
+
+**Goal**: Find the job the user truly wants to "hire" a product to complete
+
+```
+Core Question:
+"If you could describe it in one sentence, what outcome do you ultimately want to achieve?"
+
+Probing Directions:
+- "After completing this job, how would your life/work change?"
+- "If this problem were perfectly solved, what would you do with the time/energy you save?"
+- "Is this something you do occasionally or frequently?"
+
+Warning Signals — The user may be describing a "solution" rather than a "job":
+- "I need an XX button" → Probe: "What could you accomplish with that button?"
+- "I want XX feature" → Probe: "What problem does this feature solve for you?"
+```
+
+#### Phase 3: Pain Points & Alternatives (Struggles & Alternatives)
+
+**Goal**: Understand existing solutions and their shortcomings
+
+```
+Core Question:
+"How are you currently dealing with this problem? Can you walk me through your current workflow?"
+
+Probing Directions:
+- "Which part of this process frustrates you the most or wastes the most time?"
+- "Have you tried other tools/methods? Why did you eventually give up on them?"
+- "If you rated this pain on a scale of 1-10, what score would you give it?"
+- "How much money/time do you think this problem is worth spending to solve?"
+
+Alternatives Analysis Table:
+| Alternative | What the User Is Doing | What's Frustrating | Switching Cost |
+|-------------|----------------------|-------------------|---------------|
+| {Option 1} | {Specific approach} | {Pain point} | {High/Medium/Low} |
+| {Option 2} | {Specific approach} | {Pain point} | {High/Medium/Low} |
+```
+
+#### Phase 4: Social & Emotional Dimensions (Emotional/Social)
+
+**Goal**: Uncover emotional and social motivations beyond functional needs
+
+```
+Core Question:
+"Beyond completing the task itself, what kind of feeling do you hope to get from this process?"
+
+Probing Directions:
+- "When using this product, how would you want others to perceive you? (professional/efficient/cutting-edge)"
+- "After solving this problem, what psychological change are you most looking forward to? (peace of mind/confidence/sense of control)"
+- "Would you recommend it to colleagues/friends? If so, how would you describe it?"
+
+Emotional Dimension Categories:
+- Functional emotions: sense of efficiency, sense of control, certainty
+- Social emotions: professional image, team recognition, industry leadership
+- Personal emotions: sense of achievement, peace of mind, confidence
+```
+
+#### Phase 5: Success Criteria Definition (Success Criteria)
+
+**Goal**: Have the user define what "perfectly completed job" looks like
+
+```
+Core Question:
+"If this problem were perfectly solved, how would you know? What specific indicators would there be?"
+
+Probing Directions:
+- "Can you describe it with numbers? (e.g., reduced from X minutes to Y minutes)"
+- "Is there an ideal scenario you dream of?"
+- "What's the bottom line? What's the minimum level that would make you feel it's worth using?"
+```
+
+---
+
+## Idea Evaluation Matrix
+
+When multiple product ideas or feature directions have been collected, use the following matrix for objective evaluation:
+
+### Four-Dimension Evaluation Model
+
+| Evaluation Dimension | Weight | Scoring Criteria (1-5) |
+|---------------------|--------|----------------------|
+| **User Value** | 40% | 5=Solves a core pain point, 3=Helpful but not essential, 1=Nice-to-have |
+| **Market Size** | 20% | 5=Millions of users, 3=Thousands in a vertical, 1=Extremely niche |
+| **Technical Feasibility** | 25% | 5=Team has experience and can deliver quickly, 3=Requires learning but manageable, 1=Extremely high technical risk |
+| **Competitive Moat** | 15% | 5=Strong differentiated moat, 3=Some differentiation but can be replicated, 1=No differentiation |
+
+### Evaluation Table Template
 
 ```markdown
-## 创意评估矩阵
+## Idea Evaluation Matrix
 
-| 创意 | 用户价值(40%) | 市场规模(20%) | 技术可行(25%) | 竞争壁垒(15%) | 总分 | 排名 |
+| Idea | User Value (40%) | Market Size (20%) | Technical Feasibility (25%) | Competitive Moat (15%) | Total | Rank |
 |------|:---:|:---:|:---:|:---:|:---:|:---:|
-| {创意 A} | 4 (1.6) | 3 (0.6) | 5 (1.25) | 3 (0.45) | 3.90 | 1 |
-| {创意 B} | 5 (2.0) | 2 (0.4) | 2 (0.50) | 4 (0.60) | 3.50 | 2 |
-| {创意 C} | 3 (1.2) | 4 (0.8) | 4 (1.00) | 2 (0.30) | 3.30 | 3 |
+| {Idea A} | 4 (1.6) | 3 (0.6) | 5 (1.25) | 3 (0.45) | 3.90 | 1 |
+| {Idea B} | 5 (2.0) | 2 (0.4) | 2 (0.50) | 4 (0.60) | 3.50 | 2 |
+| {Idea C} | 3 (1.2) | 4 (0.8) | 4 (1.00) | 2 (0.30) | 3.30 | 3 |
 ```
 
-### 快速淘汰规则
+### Quick Elimination Rules
 
-- 用户价值 < 3 → 直接淘汰（没有解决真实问题）
-- 技术可行性 = 1 → 暂时搁置（等技术成熟或团队能力提升）
-- 总分 < 2.5 → 淘汰
-- 总分 > 3.5 → 值得深入探索
+- User Value < 3 → Eliminate immediately (not solving a real problem)
+- Technical Feasibility = 1 → Shelve for now (wait for technology maturity or team capability improvement)
+- Total Score < 2.5 → Eliminate
+- Total Score > 3.5 → Worth exploring further
 
 ---
 
-## JTBD 产出总结模板
+## JTBD Output Summary Template
 
-在完成全部 5 个阶段的访谈后，使用以下模板总结发现：
+After completing all 5 interview phases, use the following template to summarize findings:
 
 ```markdown
-## JTBD 探索总结
+## JTBD Exploration Summary
 
-### 核心任务声明 (Job Statement)
-当我 [{情境}] 时，我想要 [{任务}]，这样我就能 [{期望结果}]。
+### Core Job Statement
+When I [{situation}], I want to [{job}], so that I can [{desired outcome}].
 
-### 力量图谱 (Forces Diagram)
-推动用户改变的力量:
-- 「推力」(Push): {对现状的不满} — 强度: ★★★★☆
-- 「拉力」(Pull): {对新方案的期待} — 强度: ★★★★★
+### Forces Diagram
+Forces driving the user to change:
+- "Push" (Push): {Dissatisfaction with the status quo} — Intensity: ★★★★☆
+- "Pull" (Pull): {Expectation for a new solution} — Intensity: ★★★★★
 
-阻碍用户改变的力量:
-- 「惯性」(Habit): {现有习惯的依赖} — 强度: ★★★☆☆
-- 「焦虑」(Anxiety): {对新方案的担忧} — 强度: ★★☆☆☆
+Forces hindering the user from changing:
+- "Inertia" (Habit): {Dependence on existing habits} — Intensity: ★★★☆☆
+- "Anxiety" (Anxiety): {Concerns about a new solution} — Intensity: ★★☆☆☆
 
-### 关键发现
-1. {最重要的用户洞察}
-2. {第二重要的发现}
-3. {意外发现}
+### Key Findings
+1. {Most important user insight}
+2. {Second most important finding}
+3. {Unexpected finding}
 ```

@@ -177,42 +177,42 @@ Want to contribute? Start with [CONTRIBUTING.md](CONTRIBUTING.md). More docs at 
 
 | Skill | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-discovery-architecture (System Architecture — Router & Coordination)](plugins/agile-management/skills/discovery-architecture/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-architecture-workspace/evals/) · [Verified Report](evals/agile-management/discovery-architecture-workspace/) |
-| [oms-discovery-architecture-web (Web Backend Architecture)](plugins/agile-management/skills/discovery-architecture-web/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-architecture-game (Game Client Architecture)](plugins/agile-management/skills/discovery-architecture-game/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-architecture-mobile (Mobile Architecture)](plugins/agile-management/skills/discovery-architecture-mobile/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-blueprint (Product Blueprint)](plugins/agile-management/skills/discovery-blueprint/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-blueprint/evals/) · [Verified Report](evals/agile-management/discovery-blueprint-workspace/) |
-| [oms-discovery-conceive (Idea Conception)](plugins/agile-management/skills/discovery-conceive/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-conceive/evals/) · [Verified Report](evals/agile-management/discovery-conceive-workspace/) |
-| [oms-orch-dispatch (Task Dispatch)](plugins/agile-management/skills/orch-dispatch/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-dispatch/evals/) · [Verified Report](evals/agile-management/orch-dispatch-workspace/) |
-| [oms-orch-sprint-start (Sprint Switch)](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-sprint-start/evals/) · [Verified Report](evals/agile-management/orch-sprint-start-workspace/) |
-| [oms-orch-init (Project Initialization)](plugins/agile-management/skills/orch-init/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-orch-status (Status Report & Board Grooming)](plugins/agile-management/skills/orch-status/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-status/evals/) · [Verified Report](evals/agile-management/orch-status-workspace/) |
-| [oms-orch-verify (Task Verification)](plugins/agile-management/skills/orch-verify/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-verify/evals/) · [Verified Report](evals/agile-management/orch-verify-workspace/) |
+| [oms-discovery-architecture (System Architecture — Router & Coordination)](plugins/agile-management/skills/discovery-architecture/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-architecture-workspace/evals/) · [Verified Report](evals/agile-management/discovery-architecture-workspace/) |
+| [oms-discovery-architecture-web (Web Backend Architecture)](plugins/agile-management/skills/discovery-architecture-web/SKILL.md) | `EN` | `Structured` | - |
+| [oms-discovery-architecture-game (Game Client Architecture)](plugins/agile-management/skills/discovery-architecture-game/SKILL.md) | `EN` | `Structured` | - |
+| [oms-discovery-architecture-mobile (Mobile Architecture)](plugins/agile-management/skills/discovery-architecture-mobile/SKILL.md) | `EN` | `Structured` | - |
+| [oms-discovery-blueprint (Product Blueprint)](plugins/agile-management/skills/discovery-blueprint/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-blueprint/evals/) · [Verified Report](evals/agile-management/discovery-blueprint-workspace/) |
+| [oms-discovery-conceive (Idea Conception)](plugins/agile-management/skills/discovery-conceive/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-conceive/evals/) · [Verified Report](evals/agile-management/discovery-conceive-workspace/) |
+| [oms-orch-dispatch (Task Dispatch)](plugins/agile-management/skills/orch-dispatch/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-dispatch/evals/) · [Verified Report](evals/agile-management/orch-dispatch-workspace/) |
+| [oms-orch-sprint-start (Sprint Switch)](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-sprint-start/evals/) · [Verified Report](evals/agile-management/orch-sprint-start-workspace/) |
+| [oms-orch-init (Project Initialization)](plugins/agile-management/skills/orch-init/SKILL.md) | `EN` | `Structured` | - |
+| [oms-orch-status (Status Report & Board Grooming)](plugins/agile-management/skills/orch-status/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-status/evals/) · [Verified Report](evals/agile-management/orch-status-workspace/) |
+| [oms-orch-verify (Task Verification)](plugins/agile-management/skills/orch-verify/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-verify/evals/) · [Verified Report](evals/agile-management/orch-verify-workspace/) |
 
 ### Dev Practices
 
 | Skill | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-coding-standards (Coding Standards)](plugins/dev-practices/skills/coding-standards/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-git-workflow (Git Workflow)](plugins/dev-practices/skills/git-workflow/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-prompt-engineering (Prompt Engineering)](plugins/dev-practices/skills/prompt-engineering/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/dev-practices/skills/prompt-engineering/TEST_SCENARIOS.md) |
-| [oms-session-handoff (Session Handoff)](plugins/dev-practices/skills/session-handoff/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-coding-standards (Coding Standards)](plugins/dev-practices/skills/coding-standards/SKILL.md) | `EN` | `Structured` | - |
+| [oms-git-workflow (Git Workflow)](plugins/dev-practices/skills/git-workflow/SKILL.md) | `EN` | `Structured` | - |
+| [oms-prompt-engineering (Prompt Engineering)](plugins/dev-practices/skills/prompt-engineering/SKILL.md) | `EN` | `Scenario-Tested` | [Scenarios](plugins/dev-practices/skills/prompt-engineering/TEST_SCENARIOS.md) |
+| [oms-session-handoff (Session Handoff)](plugins/dev-practices/skills/session-handoff/SKILL.md) | `EN` | `Structured` | - |
 
 ### Scaffold
 
 | Skill | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [oms-scaffold-add-role (Add Agent Role)](plugins/scaffold/skills/add-role/SKILL.md) | `ZH` | `Eval-Ready` | [Eval Spec](evals/scaffold/add-role-workspace/evals/) · [Review](evals/scaffold/add-role-workspace/eval_assessment.md) |
+| [oms-scaffold-add-role (Add Agent Role)](plugins/scaffold/skills/add-role/SKILL.md) | `EN` | `Eval-Ready` | [Eval Spec](evals/scaffold/add-role-workspace/evals/) · [Review](evals/scaffold/add-role-workspace/eval_assessment.md) |
 
 ### Tech Stacks
 
 | Skill | Language | Quality | Evidence |
 | :--- | :--- | :--- | :--- |
-| [flutter-development](plugins/tech-stacks/skills/flutter-development/SKILL.md) | `ZH` | `Structured` | - |
-| [ios-development](plugins/tech-stacks/skills/ios-development/SKILL.md) | `ZH` | `Structured` | - |
-| [miniprogram-development](plugins/tech-stacks/skills/miniprogram-development/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-supabase-patterns (Supabase Full-Stack Patterns)](plugins/tech-stacks/skills/supabase-patterns/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/supabase-patterns/TEST_SCENARIOS.md) |
-| [unity-development](plugins/tech-stacks/skills/unity-development/SKILL.md) | `ZH` | `Eval-Ready` | [Scenarios](plugins/tech-stacks/skills/unity-development/TEST_SCENARIOS.md) · [Eval Spec](evals/tech-stacks/unity-development/evals/) |
-| [oms-vue-element-plus (Vue 3 + Element Plus)](plugins/tech-stacks/skills/vue-element-plus/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/vue-element-plus/TEST_SCENARIOS.md) |
+| [flutter-development](plugins/tech-stacks/skills/flutter-development/SKILL.md) | `EN` | `Structured` | - |
+| [ios-development](plugins/tech-stacks/skills/ios-development/SKILL.md) | `EN` | `Structured` | - |
+| [miniprogram-development](plugins/tech-stacks/skills/miniprogram-development/SKILL.md) | `EN` | `Structured` | - |
+| [oms-supabase-patterns (Supabase Full-Stack Patterns)](plugins/tech-stacks/skills/supabase-patterns/SKILL.md) | `EN` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/supabase-patterns/TEST_SCENARIOS.md) |
+| [unity-development](plugins/tech-stacks/skills/unity-development/SKILL.md) | `EN` | `Eval-Ready` | [Scenarios](plugins/tech-stacks/skills/unity-development/TEST_SCENARIOS.md) · [Eval Spec](evals/tech-stacks/unity-development/evals/) |
+| [oms-vue-element-plus (Vue 3 + Element Plus)](plugins/tech-stacks/skills/vue-element-plus/SKILL.md) | `EN` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/vue-element-plus/TEST_SCENARIOS.md) |
 
 <!-- SKILLS_INDEX_END -->

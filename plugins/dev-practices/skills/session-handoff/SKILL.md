@@ -1,227 +1,227 @@
 ---
 name: oms-session-handoff
-description: 在长周期开发任务暂缓、或当前对话遇到上下文长度瓶颈需要切换新窗口时激活，生成状态日志以便下一次启动时完美恢复记忆。负责上下文压缩、状态快照、交接文档生成、恢复流程引导。当用户需要交接会话、保存上下文、暂停开发、切换新对话、恢复记忆、续接上次进度，或提到 handoff、handover、交接、上下文、状态保存、继续上次、恢复进度、换个窗口时激活。
+description: Activated when a long-cycle development task is paused, or when the current conversation hits a context length bottleneck and needs to switch to a new window. Generates a status log for perfect memory restoration on next startup. Handles context compression, state snapshots, handoff document generation, and recovery flow guidance. Activated when the user needs to hand off a session, save context, pause development, switch to a new conversation, restore memory, resume previous progress, or mentions handoff, handover, context, state saving, continue from last time, restore progress, or switch window.
 globs: [".agents/memory/logs/*.md", ".agents/memory/handoff/*.md", "handoff.md"]
 ---
 
-# Skill: oms-session-handoff（会话交接）
+# Skill: oms-session-handoff (Session Handoff)
 
-采集当前项目的完整状态快照，生成结构化交接文档，并输出可直接粘贴到新会话的启动提示词。确保跨会话的上下文不丢失，新 Agent 能在 30 秒内恢复到断点状态。
+Captures a complete state snapshot of the current project, generates a structured handoff document, and outputs a startup prompt that can be directly pasted into a new session. Ensures no context is lost across sessions, allowing a new Agent to resume from the breakpoint within 30 seconds.
 
-> **核心原则**：交接文档的价值在于传递知识和状态，而不是客套寒暄 —— 必须写清楚断点在哪里、卡在了什么问题。
-
----
-
-## Technical Stack & Constraints (技术栈与约束)
-
-- **框架/库版本**: Markdown
-- **强制要求**:
-  1. 必须清晰记录当前所处的分支、未完结的报错信息或思路推导。
-  2. 必须留下恢复后立即要执行的第一条命令或动作。
-  3. 交接文档必须包含所有必填段落（参照 Step 4 的完整模板）。
+> **Core Principle**: The value of a handoff document lies in conveying knowledge and state, not in pleasantries — it must clearly specify where the breakpoint is and what problem is blocking progress.
 
 ---
 
-## 进阶参考速查
+## Technical Stack & Constraints
 
-以下详细模板和策略请参阅 `references/` 目录。在执行对应步骤时，读取对应文件获取完整规范。
-
-| 主题 | 参考文件 | 何时读取 |
-|------|----------|----------|
-| 状态日志模板库 | `references/handoff-templates.md` | Step 4 生成交接文档时，按场景选择模板 |
-| 上下文压缩策略 | `references/context-compression.md` | 上下文过长需要压缩时，选择合适的压缩策略 |
+- **Framework/Library Version**: Markdown
+- **Mandatory Requirements**:
+  1. Must clearly record the current branch, unresolved error messages, or reasoning traces.
+  2. Must leave behind the first command or action to execute immediately upon resumption.
+  3. The handoff document must include all required sections (refer to the complete template in Step 4).
 
 ---
 
-## 执行步骤
+## Advanced Reference Quick Lookup
 
-### Step 1: 采集环境状态
+For detailed templates and strategies, refer to the `references/` directory. When executing the corresponding step, read the relevant file for the full specification.
 
-并行执行以下采集：
+| Topic | Reference File | When to Read |
+|-------|----------------|--------------|
+| Status Log Template Library | `references/handoff-templates.md` | When generating the handoff document in Step 4, select a template based on the scenario |
+| Context Compression Strategies | `references/context-compression.md` | When the context is too long and needs compression, select an appropriate compression strategy |
 
-1. **Git 状态**
+---
+
+## Execution Steps
+
+### Step 1: Collect Environment State
+
+Execute the following collection tasks in parallel:
+
+1. **Git Status**
    ```bash
-   git branch --show-current          # 当前分支
-   git status --short                 # 未提交变更
-   git log --oneline -5               # 最近 5 条提交
-   git diff --stat HEAD               # 变更统计
+   git branch --show-current          # Current branch
+   git status --short                 # Uncommitted changes
+   git log --oneline -5               # Last 5 commits
+   git diff --stat HEAD               # Change statistics
    ```
 
-2. **目录结构**（仅顶层）
+2. **Directory Structure** (top-level only)
    ```bash
    ls -1
    ```
 
-### Step 2: 读取项目文档状态
+### Step 2: Read Project Documentation State
 
-尝试读取以下文件（不存在则跳过）：
+Attempt to read the following files (skip if they don't exist):
 
-1. `docs/master/TASK_BOARD.md` — 任务看板
-2. `.agents/memory/logs/` — 列出日志文件，读取最近 2 个
-3. 项目级 AI 指令文件（`CLAUDE.md`、`.cursor/rules/` 等）
+1. `docs/master/TASK_BOARD.md` — Task board
+2. `.agents/memory/logs/` — List log files, read the most recent 2
+3. Project-level AI instruction files (`CLAUDE.md`, `.cursor/rules/`, etc.)
 
-### Step 3: 分析当前会话核心内容
+### Step 3: Analyze Current Session Core Content
 
-基于本次对话历史，识别并总结：
+Based on the conversation history of this session, identify and summarize:
 
-- **本次会话完成了什么** — 具体文件/功能/决策，逐条列出
-- **正在进行中的工作** — 未完成的任务，标注关键文件路径
-- **待决策 / 阻塞项** — 当前卡点和原因
-- **重要技术决策记录** — 本次会话做出的关键决策
-- **下一步推荐行动** — 按优先级排列，最多 3 条
+- **What was completed in this session** — Specific files/features/decisions, listed item by item
+- **Work in progress** — Unfinished tasks, annotated with key file paths
+- **Pending decisions / Blockers** — Current blocking points and reasons
+- **Important technical decision records** — Key decisions made in this session
+- **Recommended next actions** — Prioritized, up to 3 items
 
-上下文过长时，参阅 `references/context-compression.md` 选择压缩策略。
+When the context is too long, refer to `references/context-compression.md` to select a compression strategy.
 
-### Step 4: 生成交接文档
+### Step 4: Generate Handoff Document
 
-创建文件：`.agents/memory/handoff/{YYYY-MM-DD-HHmm}.md`（目录不存在则创建）
+Create file: `.agents/memory/handoff/{YYYY-MM-DD-HHmm}.md` (create directory if it doesn't exist)
 
-交接文档**必须包含以下所有段落**：
+The handoff document **must include all of the following sections**:
 
 ```markdown
-# 上下文交接文档 -- {YYYY-MM-DD HH:mm}
+# Context Handoff Document -- {YYYY-MM-DD HH:mm}
 
-## 项目基本信息
-- **仓库:** {远程 URL 或本地路径}
-- **当前分支:** {branch}
+## Project Basic Information
+- **Repository:** {remote URL or local path}
+- **Current Branch:** {branch}
 
-## Git 状态
-**最近提交:**
+## Git Status
+**Recent Commits:**
 {git log --oneline -5}
 
-**未提交变更:**
-{git status --short，如无则写「工作区干净」}
+**Uncommitted Changes:**
+{git status --short, or "Working tree clean" if none}
 
-## 任务看板快照
-{TASK_BOARD Current Sprint 内容，如无则写「项目未使用 TASK_BOARD」}
+## Task Board Snapshot
+{TASK_BOARD Current Sprint content, or "Project does not use TASK_BOARD" if none}
 
-## 本次会话完成的工作
-{逐条列出}
+## Work Completed in This Session
+{List item by item}
 
-## 进行中 / 未完成
-{逐条列出，含关键文件路径}
+## In Progress / Incomplete
+{List item by item, including key file paths}
 
-## 待决策 / 阻塞项
-{逐条列出，如无则写「无」}
+## Pending Decisions / Blockers
+{List item by item, or "None" if none}
 
-## 重要技术决策记录
-{逐条列出，如无则写「无」}
+## Important Technical Decision Records
+{List item by item, or "None" if none}
 
-## 下一步推荐行动
-1. {最高优先级}
-2. {次优先级}
-3. {第三优先级}
+## Recommended Next Actions
+1. {Highest priority}
+2. {Second priority}
+3. {Third priority}
 ```
 
-更多场景化模板请参阅 `references/handoff-templates.md`。
+For more scenario-specific templates, refer to `references/handoff-templates.md`.
 
-### Step 5: 生成新会话启动提示词
+### Step 5: Generate New Session Startup Prompt
 
-直接输出以下内容（醒目分隔线包围，便于复制）：
+Output the following content directly (surrounded by prominent separator lines for easy copying):
 
 ```
 ====================================================
- 新会话启动提示词（复制以下全部内容到新对话开头）
+ New Session Startup Prompt (Copy all content below to the beginning of a new conversation)
 ====================================================
 
-## 项目上下文恢复
+## Project Context Restoration
 
-你是 {项目名} 的 AI 工程助手，从上一个会话继续工作。
+You are the AI engineering assistant for {project name}, continuing work from the previous session.
 
-**分支:** {branch}
-**交接时间:** {YYYY-MM-DD HH:mm}
+**Branch:** {branch}
+**Handoff Time:** {YYYY-MM-DD HH:mm}
 
-### 上次完成
-{简洁列出}
+### Previously Completed
+{Concise list}
 
-### 当前进行中
-{含关键文件路径}
+### Currently In Progress
+{Including key file paths}
 
-### 重要约定
-{技术决策记录}
+### Important Conventions
+{Technical decision records}
 
-### 立即执行
-{下一步推荐第 1 条}
+### Execute Immediately
+{First item from recommended next actions}
 
 ---
-完整交接文档见：.agents/memory/handoff/{文件名}
-请始终用中文回复。
+Full handoff document available at: .agents/memory/handoff/{filename}
+Please always respond in English.
 
 ====================================================
 ```
 
-### Step 6: 输出完成提示
+### Step 6: Output Completion Notice
 
 ```
-交接文档已保存：.agents/memory/handoff/{文件名}
-新会话提示词已输出（见上方），直接复制粘贴到新对话即可。
+Handoff document saved: .agents/memory/handoff/{filename}
+New session startup prompt has been output (see above), copy and paste directly into a new conversation.
 ```
 
 ---
 
-## Few-Shot 范例
+## Few-Shot Examples
 
-### 正向范例 (Do)
+### Positive Example (Do)
 
-**场景**: 开发中途需要切换新窗口
+**Scenario**: Needs to switch to a new window mid-development
 
 ```markdown
-# 上下文交接文档 -- 2026-03-13 15:30
+# Context Handoff Document -- 2026-03-13 15:30
 
-## 项目基本信息
-- **仓库:** https://github.com/team/my-app
-- **当前分支:** feature/T-042-payment
+## Project Basic Information
+- **Repository:** https://github.com/team/my-app
+- **Current Branch:** feature/T-042-payment
 
-## Git 状态
-**最近提交:**
-a1b2c3d feat(payment): 添加支付宝 SDK 初始化
-d4e5f6g feat(payment): 创建 PaymentService 骨架
+## Git Status
+**Recent Commits:**
+a1b2c3d feat(payment): Add Alipay SDK initialization
+d4e5f6g feat(payment): Create PaymentService skeleton
 
-**未提交变更:**
+**Uncommitted Changes:**
 M src/services/payment_service.dart
 A src/models/payment_result.dart
 
-## 本次会话完成的工作
-1. 完成 PaymentService 骨架搭建（`src/services/payment_service.dart`）
-2. 定义 PaymentResult 数据模型（`src/models/payment_result.dart`）
-3. 集成支付宝 SDK 并完成初始化配置
+## Work Completed in This Session
+1. Completed PaymentService skeleton (`src/services/payment_service.dart`)
+2. Defined PaymentResult data model (`src/models/payment_result.dart`)
+3. Integrated Alipay SDK and completed initialization configuration
 
-## 进行中 / 未完成
-1. `src/services/payment_service.dart:78` — createPayment() 方法的签名逻辑未完成
-2. 支付回调处理尚未开始
+## In Progress / Incomplete
+1. `src/services/payment_service.dart:78` — Signature logic for createPayment() method is incomplete
+2. Payment callback handling has not been started yet
 
-## 待决策 / 阻塞项
-1. 支付宝回调 URL 需要后端同学确认具体路径
+## Pending Decisions / Blockers
+1. Alipay callback URL requires confirmation of the exact path from the backend team
 
-## 下一步推荐行动
-1. 完成 createPayment() 中的签名逻辑（参考支付宝文档第 3.2 节）
-2. 实现支付回调处理 handlePaymentCallback()
-3. 编写单元测试覆盖正常支付和异常路径
+## Recommended Next Actions
+1. Complete the signature logic in createPayment() (refer to Alipay documentation section 3.2)
+2. Implement payment callback handling handlePaymentCallback()
+3. Write unit tests covering normal payment and exception paths
 ```
 
-**评析**: 信息密度高，精确到文件路径和行号，卡点和下一步行动清晰明确。
+**Analysis**: High information density, precise down to file paths and line numbers, blocking points and next actions are clear and specific.
 
-### 反向范例 (Don't)
+### Negative Example (Don't)
 
 ```markdown
-今天完成了几个接口，遇到一些问题明天继续。
+Finished a few APIs today, ran into some issues, will continue tomorrow.
 ```
 
-**评析**: 毫无信息密度的日志 —— 不知道完成了哪些接口、遇到了什么问题、明天从哪里继续。新 Agent 无法从中恢复任何有价值的上下文。
+**Analysis**: A log with zero information density — no indication of which APIs were completed, what issues were encountered, or where to continue tomorrow. A new Agent cannot recover any valuable context from this.
 
 ---
 
-## 特殊情况处理
+## Special Case Handling
 
-- **工作区有未提交变更** — 在提示词末尾加警告：`当前有未提交变更，建议先 git stash 或 commit`
-- **用户附加了备注** — 备注作为「立即执行」第一条，优先级最高
-- **没有 TASK_BOARD** — 跳过看板快照，重点依赖 git log 和对话历史
-- **上下文极长（> 100K tokens）** — 参阅 `references/context-compression.md` 使用压缩策略
+- **Working tree has uncommitted changes** — Add a warning at the end of the prompt: `There are uncommitted changes, consider running git stash or commit first`
+- **User attached notes** — Notes become the first "Execute Immediately" item with the highest priority
+- **No TASK_BOARD** — Skip the task board snapshot, rely primarily on git log and conversation history
+- **Extremely long context (> 100K tokens)** — Refer to `references/context-compression.md` for compression strategies
 
 ---
 
-## 注意事项
+## Notes
 
-- 交接文档的核心价值在于**传递知识和状态**，禁止写客套话。
-- 如果有环境变量未能成功注入，必须明确列出缺省了哪些配置。
-- 关键文件路径必须使用绝对路径或项目相对路径，禁止用模糊描述。
+- The core value of handoff documents is **conveying knowledge and state**; pleasantries are prohibited.
+- If environment variables failed to inject, explicitly list which configurations are missing.
+- Key file paths must use absolute paths or project-relative paths; vague descriptions are prohibited.

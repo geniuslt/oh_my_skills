@@ -1,182 +1,182 @@
 ---
 name: oms-prompt-engineering
-description: 专门负责编写、优化和重构各类 LLM 的 Prompt（提示词），在需要生成复杂指令或构建基于大模型的流程时激活。负责 System Prompt 设计、Few-Shot 编排、CoT 思维链引导、多模型适配。当用户需要编写 Prompt、优化提示词、重构指令、设计 System Prompt、构建 Agent 提示词、让 AI 按特定格式输出、提升 LLM 输出质量，或提到 prompt、提示词、system prompt、few-shot、chain of thought、思维链、指令工程时激活。
+description: Specializes in writing, optimizing, and refactoring Prompts for various LLMs. Activated when generating complex instructions or building LLM-based workflows. Handles System Prompt design, Few-Shot arrangement, CoT (Chain of Thought) guidance, and multi-model adaptation. Activated when users need to write Prompts, optimize prompts, refactor instructions, design System Prompts, build Agent prompts, make AI output in specific formats, improve LLM output quality, or mention prompt, system prompt, few-shot, chain of thought, CoT, instruction engineering.
 globs: ["prompt*.md", "rules/*.md", ".github/copilot-instructions.md", ".cursorrules", "CLAUDE.md", ".claude/**/*.md"]
 ---
 
-# Skill: oms-prompt-engineering（提示词工程）
+# Skill: oms-prompt-engineering (Prompt Engineering)
 
-帮助 Agent 为自身或其他 AI 系统编写高质量、可控、低幻觉的 Prompt。无论是生成 System Prompt 还是单次对话的 User Prompt，都应遵循本 Skill 提供的方法论，确保模型输出符合预期。
+Helps Agents write high-quality, controllable, low-hallucination Prompts for themselves or other AI systems. Whether generating a System Prompt or a single-turn User Prompt, follow the methodology provided by this Skill to ensure model output meets expectations.
 
-> **核心原则**：Show, don't just tell — 一个好的示例胜过十段描述。
-
----
-
-## Technical Stack & Constraints (技术栈与约束)
-
-- **框架/库版本**: 通用 LLM 最佳实践（Markdown, XML 结构化标签）
-- **强制要求**:
-  1. 必须提供 `<example>` 或 Few-Shot 示例来展示预期输出格式。
-  2. 约束和负面指令必须明确且具体（避免「不要废话」等模糊表达）。
-  3. 复杂任务必须包含 Chain of Thought 引导。
+> **Core Principle**: Show, don't just tell — a good example is worth ten paragraphs of description.
 
 ---
 
-## 进阶参考速查
+## Technical Stack & Constraints
 
-以下详细范例库和指南请参阅 `references/` 目录。在执行对应步骤时，读取对应文件获取完整规范。
-
-| 主题 | 参考文件 | 何时读取 |
-|------|----------|----------|
-| Few-Shot 范例库 | `references/few-shot-examples.md` | Step 5 编写 Few-Shot 示例时 |
-| Prompt 评估框架 | `references/evaluation-framework.md` | 评估和迭代 Prompt 质量时 |
-| 多模型适配指南 | `references/multi-model-guide.md` | 为不同 LLM 调整 Prompt 时 |
+- **Framework/Library Version**: General LLM best practices (Markdown, XML structured tags)
+- **Mandatory Requirements**:
+  1. Must provide `<example>` or Few-Shot examples to demonstrate expected output format.
+  2. Constraints and negative instructions must be explicit and specific (avoid vague expressions like "don't ramble").
+  3. Complex tasks must include Chain of Thought guidance.
 
 ---
 
-## 执行步骤
+## Advanced Reference Quick Lookup
 
-### Step 1: 角色设定 (Role-playing)
+Detailed example libraries and guides are available in the `references/` directory. Read the corresponding file when executing the relevant step.
 
-为模型赋予一个具体的专家身份。身份设定能激活模型在特定领域的专业知识，并统一回答的基调。
-
-**指令生成建议**：引导确定角色背景、专业领域、工作年限和语气。
-
-```
-示例: 你是一位拥有 10 年经验的高级前端架构师，精通 React 和性能优化。
-你的回答应该专业、严谨，并始终关注代码的可维护性。
-```
-
-### Step 2: 任务定义与背景 (Task & Context)
-
-清晰、无歧义地描述需要模型完成的任务，并提供必要的背景信息。
-
-- **任务目标 (Objective)**: 明确说明最终产出是什么
-- **背景信息 (Context)**: 提供任务相关的约束条件、历史信息或专业名词解释
-
-> **原则**：不要假设模型知道没有写在 Prompt 里的内容。
-
-### Step 3: 思维链设计 (Chain of Thought)
-
-对于复杂的逻辑、分析或决策任务，要求模型展示推理过程，避免直接给出结论。
-
-**指令模式**：
-- 简单 CoT：`请逐步分析 (Think step-by-step)`
-- 结构化 CoT：直接约定思考步骤框架
-
-```
-1. 首先，分析输入文本中的情感倾向。
-2. 然后，列出支撑该情感的 3 个关键句子。
-3. 最后，给出一个总的应对策略。
-```
-
-### Step 4: 结构化输出与约束 (Format & Constraints)
-
-通过明确的结构和约束条件，确保模型输出可被后续流程解析。
-
-- **输出格式**：给出明确的格式声明（JSON / XML / Markdown 表格）
-- **正面约束**：优先指明「要做什么」
-- **负面约束**：明确「不要做什么」，但避免过多（过度约束会导致模型表现下降）
-
-### Step 5: 少样本提示 (Few-Shot Prompting)
-
-对于格式要求严格或风格难以用语言准确描述的任务，提供 1-3 个完整的输入-输出对比样例。
-
-**编写 Few-Shot 的要点**：
-1. 样例数量：简单任务 1 个，复杂任务 2-3 个
-2. 样例要有代表性，覆盖常见和边界情况
-3. 包含正面样例和反面样例（标注为何是反面）
-
-更多 Few-Shot 编写模式请参阅 `references/few-shot-examples.md`。
+| Topic | Reference File | When to Read |
+|-------|----------------|--------------|
+| Few-Shot Example Library | `references/few-shot-examples.md` | When writing Few-Shot examples in Step 5 |
+| Prompt Evaluation Framework | `references/evaluation-framework.md` | When evaluating and iterating on Prompt quality |
+| Multi-Model Adaptation Guide | `references/multi-model-guide.md` | When adjusting Prompts for different LLMs |
 
 ---
 
-## Prompt 输出模板
+## Execution Steps
 
-在收集和确认信息后，使用以下综合模板输出最终 Prompt：
+### Step 1: Role Setting (Role-playing)
+
+Assign the model a specific expert identity. Identity setting activates the model's domain expertise and unifies the response tone.
+
+**Instruction Generation Tip**: Guide the determination of role background, domain expertise, years of experience, and tone.
+
+```
+Example: You are a senior frontend architect with 10 years of experience, expert in React and performance optimization.
+Your responses should be professional, rigorous, and always focused on code maintainability.
+```
+
+### Step 2: Task Definition & Context (Task & Context)
+
+Clearly and unambiguously describe the task the model needs to complete, and provide necessary context.
+
+- **Objective**: Clearly state what the final deliverable is
+- **Context**: Provide constraints, historical information, or terminology explanations relevant to the task
+
+> **Principle**: Do not assume the model knows anything not written in the Prompt.
+
+### Step 3: Chain of Thought Design (Chain of Thought)
+
+For complex logic, analysis, or decision tasks, require the model to show its reasoning process rather than jumping to conclusions.
+
+**Instruction Patterns**:
+- Simple CoT: `Think step-by-step`
+- Structured CoT: Define the thinking steps framework directly
+
+```
+1. First, analyze the sentiment in the input text.
+2. Then, list 3 key sentences supporting that sentiment.
+3. Finally, provide an overall response strategy.
+```
+
+### Step 4: Structured Output & Constraints (Format & Constraints)
+
+Ensure model output is parseable by downstream processes through explicit structure and constraints.
+
+- **Output Format**: Provide a clear format declaration (JSON / XML / Markdown table)
+- **Positive Constraints**: Prioritize stating "what to do"
+- **Negative Constraints**: Clearly state "what not to do", but avoid excess (over-constraining degrades model performance)
+
+### Step 5: Few-Shot Prompting
+
+For tasks with strict format requirements or styles that are difficult to describe precisely in words, provide 1-3 complete input-output comparison examples.
+
+**Key Points for Writing Few-Shot**:
+1. Number of examples: 1 for simple tasks, 2-3 for complex tasks
+2. Examples should be representative, covering common and edge cases
+3. Include both positive and negative examples (annotate why they are negative)
+
+For more Few-Shot writing patterns, see `references/few-shot-examples.md`.
+
+---
+
+## Prompt Output Template
+
+After collecting and confirming information, use the following comprehensive template to output the final Prompt:
 
 ```markdown
-# [角色或目标名称] Prompt 模板
+# [Role or Goal Name] Prompt Template
 
-## Role & Persona（角色与人设）
-你是...
+## Role & Persona
+You are...
 
-## Context（背景上下文）
-当前的情况是...
+## Context
+The current situation is...
 
-## Objective（目标）
-你的任务是...
+## Objective
+Your task is...
 
-## Instructions / Steps（执行步骤 / 思维链）
-1. 首先...
-2. 其次...
-3. 最后...
+## Instructions / Steps (Chain of Thought)
+1. First...
+2. Then...
+3. Finally...
 
-## Constraints（限制条件与防幻觉）
-- 必须遵循...
-- 绝对不要...
-- 如果遇到[异常情况]，请...
+## Constraints (Limitations & Hallucination Prevention)
+- Must follow...
+- Never...
+- If encountering [exceptional situation], please...
 
-## Output Format（输出格式）
-请按照以下 {JSON/Markdown} 格式输出：
+## Output Format
+Please output in the following {JSON/Markdown} format:
 ...
 
-## Examples（参考样例）
+## Examples (Reference Samples)
 ...
 ```
 
 ---
 
-## Few-Shot 范例
+## Few-Shot Examples
 
-### 正向范例 (Do)
+### Positive Example (Do)
 
-**场景**: 为代码审查 Agent 编写 System Prompt
+**Scenario**: Writing a System Prompt for a code review Agent
 
 ```xml
 <instruction>
-你是一位高级代码审查专家。请审核以下代码，按严重程度分级输出问题。
-你的输出必须严格符合以下 JSON 格式，绝不包含多余的 Markdown 或前言。
+You are a senior code review expert. Please review the following code and output issues categorized by severity.
+Your output must strictly follow the JSON format below and must not include any extra Markdown or preamble.
 </instruction>
 
 <output_format>
 {
   "issues": [
-    {"severity": "error|warning|info", "line": 数字, "rule": "规则名", "message": "描述", "fix": "修复建议"}
+    {"severity": "error|warning|info", "line": number, "rule": "rule name", "message": "description", "fix": "fix suggestion"}
   ],
-  "summary": {"errors": 数字, "warnings": 数字, "score": "A/B/C/D"}
+  "summary": {"errors": number, "warnings": number, "score": "A/B/C/D"}
 }
 </output_format>
 
 <example>
-输入: function add(a, b) { return a + b; }
-输出: {"issues": [], "summary": {"errors": 0, "warnings": 0, "score": "A"}}
+Input: function add(a, b) { return a + b; }
+Output: {"issues": [], "summary": {"errors": 0, "warnings": 0, "score": "A"}}
 </example>
 ```
 
-**评析**: 角色明确、输出格式用 XML 标签隔离、提供了完整的 JSON Schema 和示例。
+**Analysis**: Clear role, output format isolated with XML tags, complete JSON Schema and example provided.
 
-### 反向范例 (Don't)
+### Negative Example (Don't)
 
 ```
-帮我看看代码，不要废话，给我 json。
+Just review my code, skip the fluff, give me json.
 ```
 
-**评析**: 太口语化，没有给出准确的格式示例和强化标签隔离，模型不知道 JSON 要包含哪些字段，输出容易失控。
+**Analysis**: Too colloquial, no precise format example or reinforcement tag isolation, model doesn't know which fields the JSON should contain, output is likely to go off track.
 
 ---
 
-## 注意事项
+## Notes
 
-- **切忌冗长**：Prompt 不是散文，每一句都必须对输出有实质约束作用。
-- **防御性思维**：考虑模型出现幻觉的可能，在 Prompt 末尾重申关键约束。
-- **过度约束反噬**：负面约束过多时模型可能表现下降，优先用正面指令。
-- **版本迭代**：提醒用户 Prompt 工程是迭代过程，需根据 bad case 持续调整。
-- **切忌复杂化**：简单任务不需要 CoT 或 Few-Shot，把目标描述清楚即可。
+- **Avoid verbosity**: A Prompt is not an essay; every sentence must have a substantive constraining effect on the output.
+- **Defensive thinking**: Consider the possibility of model hallucination and restate key constraints at the end of the Prompt.
+- **Over-constraint backlash**: Too many negative constraints may degrade model performance; prioritize positive instructions.
+- **Version iteration**: Remind users that Prompt engineering is an iterative process that requires continuous adjustment based on bad cases.
+- **Avoid overcomplication**: Simple tasks don't need CoT or Few-Shot; just describe the goal clearly.
 
 ---
 
-## 参考资料
+## References
 
 - [Anthropic Claude Prompt Engineering](https://docs.anthropic.com/en/docs/prompt-engineering)
 - [OpenAI Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)

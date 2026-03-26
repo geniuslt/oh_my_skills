@@ -1,152 +1,152 @@
 ---
 name: oms-discovery-conceive
-description: 运用 JTBD（Jobs-to-be-Done）深度访谈框架和亚马逊逆向工作法（Working Backwards）进行需求探索与头脑风暴。在项目初期与 Researcher 角色合作，将模糊的想法转化为高聚焦的 PR/FAQ 愿景文档。当用户说「我有个想法」「帮我分析需求」「做个产品调研」「我想做一个 XX」「需求探索」「头脑风暴」「用户访谈」「产品发想」，或需要从零开始构思产品方向、验证创意可行性、撰写愿景文档时激活。
+description: Conduct requirements discovery and brainstorming using the JTBD (Jobs-to-be-Done) deep interview framework and Amazon Working Backwards methodology. Collaborate with the Researcher role in the early stages of a project to transform vague ideas into a highly focused PR/FAQ vision document. Activate when the user says "I have an idea," "help me analyze requirements," "do product research," "I want to build XX," "requirements discovery," "brainstorming," "user interviews," "product ideation," or when they need to conceive a product direction from scratch, validate the feasibility of an idea, or draft a vision document.
 globs: ["README.md", "docs/*", "docs/0_discovery/*", "package.json"]
 ---
 
-# Skill: oms-discovery-conceive（构思发想）
+# Skill: oms-discovery-conceive (Conceive & Ideate)
 
-与 Researcher 角色进行头脑风暴，将模糊的想法转化为有依据的产品愿景文档（PR/FAQ 格式）。
-
----
-
-## Technical Stack & Constraints (技术栈与约束)
-
-- **框架/库版本**: 适用 **Jobs-to-be-Done (JTBD)** 探索框架与 **Amazon Working Backwards (PR/FAQ)** 文档架构。
-- **强制要求**:
-  1. 会话过程必须引导用户思考「目标任务」而非「具体功能」。
-  2. 输出的最终文档必须严格遵循 PR/FAQ 格式。
-  3. JTBD 探索阶段必须覆盖全部 5 个核心维度（情境、任务、痛点、情感、成功标准）。
+Brainstorm with the Researcher role to transform vague ideas into an evidence-based product vision document (PR/FAQ format).
 
 ---
 
-## 执行模式
+## Technical Stack & Constraints
 
-> **本 Skill 旨在辅助前期发想，绝不允许越俎代庖。**
+- **Framework/Library Versions**: Applies the **Jobs-to-be-Done (JTBD)** exploration framework and the **Amazon Working Backwards (PR/FAQ)** document architecture.
+- **Mandatory Requirements**:
+  1. The session must guide the user to think about "target jobs" rather than "specific features."
+  2. The final output document must strictly follow the PR/FAQ format.
+  3. The JTBD exploration phase must cover all 5 core dimensions (Situation, The Job, Struggles, Emotional, Success Criteria).
+
+---
+
+## Execution Mode
+
+> **This Skill is designed to assist early-stage ideation and must never overstep its boundaries.**
 >
-> - 每个 Step 执行后**必须暂停**，等待用户确认或补充后再进入下一步
-> - 标注 `CHECKPOINT` 的地方，**禁止**在用户回复之前继续执行
-> - **严格防越权的红线**：一旦输出 PR/FAQ 愿景文档完毕，必须立刻停止工作，**绝对禁止**自动继续执行后续的产品规划 (Blueprint) 和技术拆解
+> - After each Step is executed, you **must pause** and wait for the user to confirm or provide additional input before proceeding to the next step
+> - At points marked `CHECKPOINT`, it is **forbidden** to continue before the user responds
+> - **Strict boundary red line**: Once the PR/FAQ vision document is fully output, you must stop immediately. It is **absolutely forbidden** to automatically proceed with subsequent product planning (Blueprint) or technical breakdown
 
 ---
 
-## 进阶参考速查
+## Advanced Reference Quick Lookup
 
-以下详细模板和方法论指南请参阅 `references/` 目录。
+For detailed templates and methodology guides, refer to the `references/` directory.
 
-| 主题 | 参考文件 | 何时读取 |
-|------|----------|----------|
-| JTBD 创意评估矩阵与总结模板 | `references/jtbd-interview-guide.md` | 需要对多个创意进行量化评估时（可选） |
-| PR/FAQ 详细写作技巧与完整示例 | `references/pr-faq-template.md` | 对 PR/FAQ 格式不确定时参考（可选） |
-
----
-
-## 执行步骤
-
-### Step 1: 启动 JTBD 探索对话
-
-**角色上下文（可选）**: 如果 `.agents/profiles/researcher.md` 存在则读取作为角色上下文，不存在则直接以 Researcher 视角开始访谈。
-
-运用 JTBD 理论进行深度访谈。**每次只问 1-2 个问题**，追问「为什么」至少 3 层，关注行为而非态度，引导用户讲述具体经历。依次覆盖以下 5 个维度：
-
-#### 1. 触发情境 (Situation)
-「让我们回到最初的那个时刻 — 你是在什么情况下，第一次意识到你需要解决这个问题的？」
-- 追问：那个时刻具体发生了什么？当时你在做什么？
-- 追问：是什么让你觉得现有的方式不够好了？
-
-#### 2. 核心任务 (The Job)
-「如果用一句话描述，你最终想达成什么结果？」
-- 追问：完成这个任务之后，你的生活/工作会有什么变化？
-- 警惕用户描述「解决方案」而非「任务」→ 追问：这个功能帮你解决什么问题？
-
-#### 3. 痛点与替代品 (Struggles)
-「你现在是怎么处理这个问题的？能描述一下你目前的工作流程吗？」
-- 追问：最让你头疼/浪费时间的是哪个环节？
-- 追问：你试过其他工具/方法吗？为什么后来放弃了？
-
-#### 4. 社会情感 (Emotional)
-「除了完成任务本身，你在这个过程中希望获得什么样的感受？」
-- 追问：使用这个产品时，你希望别人怎么看你？
-- 追问：解决这个问题后，你最期待的心理变化是什么？
-
-#### 5. 成功标准 (Success)
-「如果这个问题被完美解决了，你怎么知道？有什么具体的标志？」
-- 追问：你能用数字描述吗？（比如从 X 分钟减少到 Y 分钟）
-- 追问：底线是什么？至少达到什么程度你才会觉得值得用？
-
-**`CHECKPOINT` — 引导用户回答上述核心信息。绝不猜测用户意图，收集齐全前禁止提前进入下一步。**
+| Topic | Reference File | When to Read |
+|-------|----------------|--------------|
+| JTBD Idea Evaluation Matrix & Summary Template | `references/jtbd-interview-guide.md` | When quantitative evaluation of multiple ideas is needed (optional) |
+| PR/FAQ Detailed Writing Tips & Complete Example | `references/pr-faq-template.md` | When uncertain about the PR/FAQ format (optional) |
 
 ---
 
-### Step 2: 撰写 Amazon PR/FAQ 愿景文档
+## Execution Steps
 
-根据收集到的信息，严格采用 **Working Backwards** 的 PR/FAQ 格式进行总结：
+### Step 1: Initiate the JTBD Exploration Conversation
 
-- **全新项目** → 生成 `docs/0_discovery/vision_{项目名}.md`
-- **现有项目新增特性** → 生成 `docs/0_discovery/vision_feature_{特性名}.md`（**绝对不要覆盖**全局愿景）
+**Role Context (optional)**: If `.agents/profiles/researcher.md` exists, read it for role context; otherwise, start the interview directly from the Researcher perspective.
 
-PR/FAQ 必须包含以下段落：
+Conduct a deep interview using JTBD theory. **Ask only 1-2 questions at a time**, probe "why" at least 3 levels deep, focus on behavior rather than attitude, and guide the user to share specific experiences. Cover the following 5 dimensions in sequence:
 
-1. **Headline** — [产品名] + [动词] + [核心价值]，一句话概括
-2. **Sub-Headline** — 补充目标人群和核心痛点
-3. **Summary** — 2-3 句话总结（假设读者只看这段：是什么 → 解决什么 → 核心好处）
-4. **Problem** — 用具体数字量化痛点，描述用户挫败感，提及现有替代方案缺陷
-5. **Solution** — 回扣 JTBD，突出差异化，不涉及技术实现细节
-6. **How it Works** — 3 步以内的用户使用流程（用户做了 X → 系统响应 Y → 获得价值 Z）
-7. **Leader Quote** — 一句项目负责人寄语，表达愿景
-8. **Customer Quote** — 虚构一句典型用户评价，体现情感/社会价值
-9. **External FAQ**（3-4 条）— 预判用户疑虑：适合谁、与竞品区别、上手难度
-10. **Internal FAQ**（3-4 条）— 暴露风险：技术挑战、成功指标、明确不做什么、时间线
+#### 1. Trigger Situation (Situation)
+"Let's go back to that initial moment — in what situation did you first realize you needed to solve this problem?"
+- Probe: What exactly happened at that moment? What were you doing at the time?
+- Probe: What made you feel the existing approach was no longer good enough?
+
+#### 2. Core Job (The Job)
+"If you could describe it in one sentence, what outcome do you ultimately want to achieve?"
+- Probe: After completing this job, how would your life/work change?
+- Watch out for users describing "solutions" instead of "jobs" → Probe: What problem does this feature solve for you?
+
+#### 3. Pain Points & Alternatives (Struggles)
+"How are you currently dealing with this problem? Can you walk me through your current workflow?"
+- Probe: Which part frustrates you the most or wastes the most time?
+- Probe: Have you tried other tools/methods? Why did you eventually give up on them?
+
+#### 4. Social & Emotional Dimensions (Emotional)
+"Beyond completing the task itself, what kind of feeling do you hope to get from this process?"
+- Probe: When using this product, how would you want others to perceive you?
+- Probe: After solving this problem, what psychological change are you most looking forward to?
+
+#### 5. Success Criteria (Success)
+"If this problem were perfectly solved, how would you know? What specific indicators would there be?"
+- Probe: Can you describe it with numbers? (e.g., reduced from X minutes to Y minutes)
+- Probe: What's the bottom line? What's the minimum level that would make you feel it's worth using?
+
+**`CHECKPOINT` — Guide the user to answer the core questions above. Never guess the user's intent; proceeding to the next step is forbidden until all information is collected.**
 
 ---
 
-### Step 3: 确认与流转 (Hard Stop)
+### Step 2: Draft the Amazon PR/FAQ Vision Document
 
-输出完成后，**必须立即终止执行**，打印竣工词：
+Based on the collected information, summarize strictly using the **Working Backwards** PR/FAQ format:
+
+- **New project** → Generate `docs/0_discovery/vision_{project_name}.md`
+- **New feature for existing project** → Generate `docs/0_discovery/vision_feature_{feature_name}.md` (**never overwrite** the global vision)
+
+The PR/FAQ must include the following sections:
+
+1. **Headline** — [Product Name] + [Verb] + [Core Value], summarized in one sentence
+2. **Sub-Headline** — Supplement with target audience and core pain point
+3. **Summary** — 2-3 sentence summary (assume the reader only reads this section: what it is → what it solves → core benefit)
+4. **Problem** — Quantify pain points with specific numbers, describe user frustration, mention flaws in existing alternatives
+5. **Solution** — Tie back to JTBD, highlight differentiation, avoid technical implementation details
+6. **How it Works** — User flow in 3 steps or fewer (user does X → system responds with Y → user gains value Z)
+7. **Leader Quote** — A message from the project leader expressing the vision
+8. **Customer Quote** — A fictional quote from a typical user reflecting emotional/social value
+9. **External FAQ** (3-4 items) — Anticipate user concerns: who it's for, how it differs from competitors, learning curve
+10. **Internal FAQ** (3-4 items) — Expose risks: technical challenges, success metrics, what's explicitly out of scope, timeline
+
+---
+
+### Step 3: Confirmation & Handoff (Hard Stop)
+
+After output is complete, **execution must terminate immediately**. Print the completion message:
 
 ```
-愿景文档 (PR/FAQ 格式) 已生成: docs/0_discovery/vision_[feature_]{名称}.md
+Vision document (PR/FAQ format) generated: docs/0_discovery/vision_[feature_]{name}.md
 
-[阶段完结锁] 构思发想阶段已彻底结束，请阅览上方的发布新闻稿。
-下一步: 若该 PR/FAQ 已让您对产品的未来足够兴奋，请另起对话或直接输入 oms-discovery-blueprint，
-将它转化为可落地排期的产品规划 (PRD)。
+[Phase Completion Lock] The Conceive & Ideate phase is now fully complete. Please review the press release above.
+Next step: If this PR/FAQ has made you sufficiently excited about the product's future, start a new conversation or directly invoke oms-discovery-blueprint
+to transform it into an actionable product plan (PRD).
 ```
 
 ---
 
-## Few-Shot 范例
+## Few-Shot Examples
 
-### 正向范例 (Do)
+### Positive Example (Do)
 
-**场景**: 探索一个团队知识管理工具的需求
-
-```
-Step 1 JTBD 对话:
-Q: 「你是在什么情况下，第一次意识到需要解决知识管理的问题？」
-A: 「上个月一个核心开发离职了，他负责的支付模块没人能接手...」
-
-Q: 「你最终想达成什么结果？」
-A: 「新人入职后一周内就能独立上手，不用反复问老人。」
-
-Q: 「现在是怎么处理的？」
-A: 「全靠 Slack 搜索和问人，但消息太多根本找不到关键决策。」
-
-Step 2 PR/FAQ 关键段落:
-Headline: TeamBrain 发布智能知识检索，让团队知识不再「只活在某个人的脑子里」
-Problem: 关键技术决策散落在 Slack 和 Notion 中，核心成员离职后知识永久消失。
-         新成员 onboarding 需要 3 周，老成员每天花 30 分钟回答重复问题。
-Solution: 自动聚合团队散落的知识片段，构建可语义搜索的知识图谱。
-```
-
-### 反向范例 (Don't)
+**Scenario**: Exploring requirements for a team knowledge management tool
 
 ```
-错误: 用户说「我想做一个知识管理工具」，AI 立即开始讨论技术选型和数据库设计
-原因: 跳过了 JTBD 探索，没有理解用户真正想解决的问题
+Step 1 JTBD Conversation:
+Q: "In what situation did you first realize you needed to solve the knowledge management problem?"
+A: "Last month a core developer left, and no one could take over the payment module they were responsible for..."
 
-错误: JTBD 访谈中直接问「你想要什么功能？」
-原因: 违反 JTBD 核心原则，应问「你想完成什么任务」而非「你想要什么功能」
+Q: "What outcome do you ultimately want to achieve?"
+A: "New hires should be able to work independently within a week without repeatedly asking senior team members."
 
-错误: PR/FAQ 输出后自动继续写 PRD 和 WBS 任务拆解
-原因: 违反阶段完结锁，Conceive 和 Blueprint 必须在不同上下文中执行
+Q: "How are you currently dealing with it?"
+A: "Entirely through Slack search and asking people, but there are too many messages to find key decisions."
+
+Step 2 PR/FAQ Key Sections:
+Headline: TeamBrain Launches Intelligent Knowledge Retrieval, Ensuring Team Knowledge No Longer "Lives Only in Someone's Head"
+Problem: Critical technical decisions are scattered across Slack and Notion; knowledge is permanently lost when core members leave.
+         Onboarding new members takes 3 weeks; senior members spend 30 minutes daily answering repetitive questions.
+Solution: Automatically aggregate scattered team knowledge fragments and build a semantically searchable knowledge graph.
+```
+
+### Negative Example (Don't)
+
+```
+Wrong: User says "I want to build a knowledge management tool," and the AI immediately starts discussing tech stack and database design
+Reason: Skipped JTBD exploration; failed to understand the problem the user truly wants to solve
+
+Wrong: During JTBD interview, directly asking "What features do you want?"
+Reason: Violates the core JTBD principle; should ask "What job do you want to get done" rather than "What features do you want"
+
+Wrong: After PR/FAQ output, automatically continuing to write PRD and WBS task breakdown
+Reason: Violates the Phase Completion Lock; Conceive and Blueprint must be executed in separate contexts
 ```

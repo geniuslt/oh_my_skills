@@ -1,87 +1,87 @@
-# Sprint 切换检查清单
+# Sprint Switch Checklist
 
-本文件为 `oms-orch-sprint-start` Skill 的参考资料，在 Step 5（最终检查）时加载使用。
-
----
-
-## 切换前检查清单
-
-在宣布 Sprint 切换完成之前，Orchestrator 必须逐项核对以下清单。任何一项未通过，**必须修正后才能继续**。
-
-### 1. 归档完整性检查
-
-| 检查项 | 操作 | 不通过时处理 |
-|--------|------|-------------|
-| 归档标题格式 | 确认旧 Sprint 标题已添加删除线 + `DONE — {日期}` | 补充格式 |
-| 归档摘要完整 | 确认包含完成数、阻塞数、归档日期 | 补充缺失字段 |
-| 完成内容列表 | 确认有 3-6 条关键产出概述 | 补充产出列表 |
-| Completed Tasks 表格 | 确认 DONE 任务已移入底部归档表格 | 移动遗漏的任务行 |
-
-### 2. 结转完整性检查
-
-| 检查项 | 操作 | 不通过时处理 |
-|--------|------|-------------|
-| 无任务遗漏 | 对比旧 Sprint 中非 DONE 任务与新 Sprint 任务列表 | 补充遗漏的结转任务 |
-| 状态保持 | 确认结转任务在新 Sprint 中保持原有 Status | 修正错误的状态 |
-| DEFERRED 处置 | 确认 DEFERRED 任务的处理已获用户确认 | 询问用户确认 |
-| BLOCKED 卡点更新 | 确认 BLOCKED 任务的卡点说明已更新 | 更新卡点说明 |
-
-### 3. 新 Sprint 结构检查
-
-| 检查项 | 操作 | 不通过时处理 |
-|--------|------|-------------|
-| Sprint 标题格式 | 确认格式为 `Phase {N} - {主题} IN PROGRESS` | 修正格式 |
-| 目标声明 | 确认有 1-2 句清晰的目标描述 | 补充目标 |
-| 策略声明 | 确认有执行策略概述 | 补充策略 |
-| 启动日期 | 确认日期正确 | 修正日期 |
-| 任务列表表头 | 确认包含 ID/Task/Owner/Status/Priority/Dependencies/AC | 补充缺失列 |
-
-### 4. Handoff History 检查
-
-| 检查项 | 操作 | 不通过时处理 |
-|--------|------|-------------|
-| Sprint 切换日志 | 确认记录了 Sprint 切换事件 | 补充切换日志 |
-| Backlog 提拔记录 | 确认记录了从 Backlog 提拔的任务（如有） | 补充提拔记录 |
-| 结转记录 | 确认记录了结转任务（如有） | 补充结转记录 |
-| DEFERRED 处置记录 | 确认记录了 DEFERRED 任务的最终处置 | 补充处置记录 |
-
-### 5. 一致性检查
-
-| 检查项 | 操作 | 不通过时处理 |
-|--------|------|-------------|
-| 任务 ID 唯一性 | 确认新 Sprint 中无重复 ID | 去重或重新编号 |
-| Dependencies 有效性 | 确认所有 Dependencies 引用的任务 ID 存在 | 修正无效引用 |
-| Owner 有效性 | 确认所有 Owner 在 `.agents/profiles/` 中有对应 Profile | 创建缺失 Profile 或修正 Owner |
+This file is reference material for the `oms-orch-sprint-start` Skill, loaded during Step 5 (Final Check).
 
 ---
 
-## 常见问题处理
+## Pre-Switch Checklist
 
-### Q: Sprint 中有 IN_PROGRESS 任务怎么办？
+Before declaring the Sprint switch complete, the Orchestrator must verify each item on the following checklist. If any item fails, **it must be corrected before proceeding**.
 
-**A:** 不阻塞 Sprint 切换，但必须：
-1. 在切换报告中**高亮标注**这些任务
-2. 在 Handoff History 中记录结转原因
-3. 在新 Sprint 中保持 `IN_PROGRESS` 状态
-4. 建议用户优先处理这些任务
+### 1. Archive Completeness Check
 
-### Q: Sprint 中有 BLOCKED 任务且卡点未解决怎么办？
+| Check Item | Action | Handling on Failure |
+|------------|--------|---------------------|
+| Archive title format | Confirm the old Sprint title has strikethrough + `DONE — {date}` | Add the formatting |
+| Archive summary complete | Confirm it includes completed count, blocked count, archive date | Add missing fields |
+| Completed content list | Confirm there are 3-6 key output summaries | Add the output list |
+| Completed Tasks table | Confirm DONE tasks have been moved to the bottom archive table | Move the missed task rows |
 
-**A:** 需要用户决策：
-1. **继续结转** — 保持 BLOCKED 状态，等待外部条件解除
-2. **降级为 DEFERRED** — 暂缓执行，移入低优先级
-3. **移入 Backlog** — 暂时搁置，未来重新评估
+### 2. Carryover Completeness Check
 
-### Q: 用户想跳过归档直接开新 Sprint 怎么办？
+| Check Item | Action | Handling on Failure |
+|------------|--------|---------------------|
+| No tasks omitted | Compare non-DONE tasks in the old Sprint against the new Sprint task list | Add the missed carryover tasks |
+| Status preserved | Confirm carried-over tasks retain their original Status in the new Sprint | Correct the erroneous statuses |
+| DEFERRED disposition | Confirm DEFERRED task handling has been approved by the user | Ask the user for confirmation |
+| BLOCKED blocker update | Confirm BLOCKED task blocker descriptions have been updated | Update the blocker descriptions |
 
-**A:** **不允许跳过归档**。归档是知识沉淀的关键环节：
-1. 解释归档的价值（历史追溯、经验复盘、知识传承）
-2. 可以简化归档内容（至少保留摘要和完成列表）
-3. 但绝不能完全跳过
+### 3. New Sprint Structure Check
 
-### Q: Backlog 为空，没有新任务可提拔怎么办？
+| Check Item | Action | Handling on Failure |
+|------------|--------|---------------------|
+| Sprint title format | Confirm format is `Phase {N} - {Theme} IN PROGRESS` | Correct the format |
+| Goal statement | Confirm there is a clear 1-2 sentence goal description | Add the goal |
+| Strategy statement | Confirm there is an execution strategy overview | Add the strategy |
+| Start date | Confirm the date is correct | Correct the date |
+| Task list header | Confirm it includes ID/Task/Owner/Status/Priority/Dependencies/AC | Add missing columns |
 
-**A:** 这是正常情况：
-1. 新 Sprint 仅包含结转的未完成任务
-2. 在切换报告中建议用户进行需求规划（`oms-discovery-conceive`）
-3. 可以在 Sprint 进行中随时通过 `oms-orch-dispatch` 添加新任务
+### 4. Handoff History Check
+
+| Check Item | Action | Handling on Failure |
+|------------|--------|---------------------|
+| Sprint switch log | Confirm the Sprint switch event has been recorded | Add the switch log |
+| Backlog promotion record | Confirm tasks promoted from Backlog have been recorded (if any) | Add the promotion record |
+| Carryover record | Confirm carried-over tasks have been recorded (if any) | Add the carryover record |
+| DEFERRED disposition record | Confirm the final disposition of DEFERRED tasks has been recorded | Add the disposition record |
+
+### 5. Consistency Check
+
+| Check Item | Action | Handling on Failure |
+|------------|--------|---------------------|
+| Task ID uniqueness | Confirm no duplicate IDs in the new Sprint | Deduplicate or renumber |
+| Dependencies validity | Confirm all referenced task IDs in Dependencies exist | Correct invalid references |
+| Owner validity | Confirm all Owners have corresponding Profiles in `.agents/profiles/` | Create missing Profiles or correct Owner |
+
+---
+
+## Common Issue Handling
+
+### Q: What if the Sprint has IN_PROGRESS tasks?
+
+**A:** This does not block the Sprint switch, but you must:
+1. **Highlight** these tasks in the switch report
+2. Record the carryover reason in Handoff History
+3. Keep the `IN_PROGRESS` status in the new Sprint
+4. Recommend the user prioritize these tasks
+
+### Q: What if the Sprint has BLOCKED tasks with unresolved blockers?
+
+**A:** User decision is needed:
+1. **Continue carryover** — Keep BLOCKED status, wait for external conditions to clear
+2. **Downgrade to DEFERRED** — Defer execution, move to low priority
+3. **Move to Backlog** — Shelve temporarily, re-evaluate in the future
+
+### Q: What if the user wants to skip archiving and go straight to a new Sprint?
+
+**A:** **Skipping archiving is not allowed**. Archiving is a critical step for knowledge retention:
+1. Explain the value of archiving (historical traceability, experience review, knowledge transfer)
+2. The archive content can be simplified (at minimum keep the summary and completed list)
+3. But it must never be skipped entirely
+
+### Q: What if the Backlog is empty with no new tasks to promote?
+
+**A:** This is a normal situation:
+1. The new Sprint will only contain carried-over incomplete tasks
+2. In the switch report, recommend the user conduct requirements planning (`oms-discovery-conceive`)
+3. New tasks can be added at any time during the Sprint via `oms-orch-dispatch`

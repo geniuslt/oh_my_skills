@@ -1,194 +1,194 @@
-# 状态日志模板库
+# Status Log Template Library
 
-本文件为 `oms-session-handoff` Skill 的参考资料，按场景提供不同类型的交接文档模板。
+This file is a reference for the `oms-session-handoff` Skill, providing different types of handoff document templates for various scenarios.
 
 ---
 
-## 1. 功能开发中途交接模板
+## 1. Mid-Feature Development Handoff Template
 
-适用于功能开发进行到一半，需要暂停交接的场景。
+Applicable when feature development is halfway through and needs to be paused for handoff.
 
 ```markdown
-# 上下文交接文档 -- {YYYY-MM-DD HH:mm}
+# Context Handoff Document -- {YYYY-MM-DD HH:mm}
 
-## 项目基本信息
-- **仓库:** {远程 URL}
-- **当前分支:** feature/{task-id}-{描述}
-- **技术栈:** {主要技术栈}
+## Project Basic Information
+- **Repository:** {remote URL}
+- **Current Branch:** feature/{task-id}-{description}
+- **Tech Stack:** {main tech stack}
 
-## Git 状态
-**最近提交:**
+## Git Status
+**Recent Commits:**
 {git log --oneline -5}
 
-**未提交变更:**
+**Uncommitted Changes:**
 {git status --short}
 
-**暂存区状态:**
-{git stash list，如有}
+**Stash Status:**
+{git stash list, if any}
 
-## 当前任务上下文
-- **任务 ID:** {task-id}
-- **任务目标:** {一句话描述}
-- **完成进度:** {已完成 N/M 步}
+## Current Task Context
+- **Task ID:** {task-id}
+- **Task Objective:** {one-sentence description}
+- **Completion Progress:** {completed N/M steps}
 
-## 本次会话完成的工作
-1. {具体完成的文件和功能}
-2. {关键决策和原因}
+## Work Completed in This Session
+1. {specific files and features completed}
+2. {key decisions and reasons}
 
-## 进行中 / 未完成
-1. **{文件路径:行号}** — {正在做什么，做到哪一步了}
-2. **{文件路径}** — {还没开始的部分}
+## In Progress / Incomplete
+1. **{file-path:line-number}** — {what is being done, how far along}
+2. **{file-path}** — {parts not yet started}
 
-## 当前卡点（如有）
-- **问题:** {具体的报错信息或逻辑困难}
-- **已尝试:** {已经尝试过的方案}
-- **推测方向:** {下一步可能的解决方向}
+## Current Blockers (if any)
+- **Problem:** {specific error message or logical difficulty}
+- **Already Tried:** {solutions already attempted}
+- **Suspected Direction:** {possible next steps for resolution}
 
-## 关键文件清单
-| 文件 | 状态 | 说明 |
-|------|------|------|
-| `{path}` | 已完成 | {简述} |
-| `{path}` | 进行中 | {简述当前进度} |
-| `{path}` | 未开始 | {简述预期内容} |
+## Key File List
+| File | Status | Description |
+|------|--------|-------------|
+| `{path}` | Completed | {brief description} |
+| `{path}` | In Progress | {brief description of current progress} |
+| `{path}` | Not Started | {brief description of expected content} |
 
-## 下一步推荐行动
-1. {最高优先级 — 含具体命令或操作}
-2. {次优先级}
-3. {第三优先级}
+## Recommended Next Actions
+1. {highest priority — with specific command or operation}
+2. {second priority}
+3. {third priority}
 
-## 环境配置备忘
-- {需要的环境变量}
-- {需要的本地服务}
-- {需要的权限或密钥}
+## Environment Configuration Notes
+- {required environment variables}
+- {required local services}
+- {required permissions or keys}
 ```
 
 ---
 
-## 2. Bug 调试交接模板
+## 2. Bug Debugging Handoff Template
 
-适用于 Bug 排查进行中，需要交接给下一个 Agent 继续调试的场景。
+Applicable when bug investigation is in progress and needs to be handed off to the next Agent to continue debugging.
 
 ```markdown
-# Bug 调试交接文档 -- {YYYY-MM-DD HH:mm}
+# Bug Debugging Handoff Document -- {YYYY-MM-DD HH:mm}
 
-## Bug 基本信息
-- **Issue:** {issue 编号或描述}
-- **严重等级:** {P0/P1/P2}
-- **影响范围:** {受影响的功能/用户}
+## Bug Basic Information
+- **Issue:** {issue number or description}
+- **Severity Level:** {P0/P1/P2}
+- **Impact Scope:** {affected features/users}
 
-## 复现步骤
-1. {精确的复现步骤}
-2. {包含具体的输入数据}
-3. {预期行为 vs 实际行为}
+## Reproduction Steps
+1. {precise reproduction steps}
+2. {including specific input data}
+3. {expected behavior vs actual behavior}
 
-## 报错信息
+## Error Information
 ```
-{完整的错误堆栈或日志}
+{complete error stack trace or logs}
 ```
 
-## 已排查的方向
-| 方向 | 结论 | 证据 |
-|------|------|------|
-| {方向 1} | 已排除 | {排除的原因和证据} |
-| {方向 2} | 疑似根因 | {支持的证据} |
-| {方向 3} | 未排查 | {原因} |
+## Investigated Directions
+| Direction | Conclusion | Evidence |
+|-----------|------------|----------|
+| {direction 1} | Ruled out | {reason and evidence for ruling out} |
+| {direction 2} | Suspected root cause | {supporting evidence} |
+| {direction 3} | Not investigated | {reason} |
 
-## 当前推测
-- **疑似根因:** {最可能的原因}
-- **疑似文件:** `{文件路径:行号}`
-- **推测依据:** {为什么这样推测}
+## Current Hypothesis
+- **Suspected Root Cause:** {most likely cause}
+- **Suspected File:** `{file-path:line-number}`
+- **Reasoning:** {why this is suspected}
 
-## 已尝试的修复方案
-1. **方案 A:** {描述} — 结果: {失败/部分成功/引入新问题}
-2. **方案 B:** {描述} — 结果: {失败/部分成功}
+## Fix Attempts So Far
+1. **Approach A:** {description} — Result: {failed/partially succeeded/introduced new issues}
+2. **Approach B:** {description} — Result: {failed/partially succeeded}
 
-## 下一步建议
-1. {继续排查的方向}
-2. {可以尝试的修复方案}
-3. {需要确认的信息或需要的权限}
+## Recommended Next Steps
+1. {direction to continue investigating}
+2. {fix approaches to try}
+3. {information to confirm or permissions needed}
 ```
 
 ---
 
-## 3. Sprint 交接模板
+## 3. Sprint Handoff Template
 
-适用于 Sprint 结束或角色交接，需要完整移交项目状态的场景。
+Applicable at the end of a Sprint or during role handoff, when a complete project state transfer is needed.
 
 ```markdown
-# Sprint 交接文档 -- {YYYY-MM-DD HH:mm}
+# Sprint Handoff Document -- {YYYY-MM-DD HH:mm}
 
-## 项目概况
-- **项目:** {项目名}
-- **Sprint:** {sprint 编号或名称}
-- **时间跨度:** {开始日期} ~ {结束日期}
+## Project Overview
+- **Project:** {project name}
+- **Sprint:** {sprint number or name}
+- **Time Span:** {start date} ~ {end date}
 
-## Sprint 完成情况
-| 任务 ID | 名称 | 状态 | 备注 |
-|---------|------|------|------|
-| {id} | {名称} | DONE | {交付物说明} |
-| {id} | {名称} | IN_PROGRESS | {当前进度和卡点} |
-| {id} | {名称} | TODO | {未开始的原因} |
+## Sprint Completion Status
+| Task ID | Name | Status | Notes |
+|---------|------|--------|-------|
+| {id} | {name} | DONE | {deliverable description} |
+| {id} | {name} | IN_PROGRESS | {current progress and blockers} |
+| {id} | {name} | TODO | {reason not started} |
 
-## 已交付的功能
-1. {功能 1}: {简述 + 关键文件路径}
-2. {功能 2}: {简述 + 关键文件路径}
+## Delivered Features
+1. {feature 1}: {brief description + key file paths}
+2. {feature 2}: {brief description + key file paths}
 
-## 未完成项目及风险
-1. **{任务}** — 进度: {百分比}，卡点: {原因}
-2. **{任务}** — 进度: {百分比}，风险: {潜在风险}
+## Incomplete Items and Risks
+1. **{task}** — Progress: {percentage}, Blocker: {reason}
+2. **{task}** — Progress: {percentage}, Risk: {potential risk}
 
-## 技术债务
-1. {技术债务描述} — 优先级: {高/中/低}
-2. {技术债务描述} — 优先级: {高/中/低}
+## Technical Debt
+1. {technical debt description} — Priority: {High/Medium/Low}
+2. {technical debt description} — Priority: {High/Medium/Low}
 
-## 架构决策记录
-| 决策 | 原因 | 影响 |
-|------|------|------|
-| {决策 1} | {原因} | {对后续开发的影响} |
-| {决策 2} | {原因} | {对后续开发的影响} |
+## Architecture Decision Records
+| Decision | Reason | Impact |
+|----------|--------|--------|
+| {decision 1} | {reason} | {impact on subsequent development} |
+| {decision 2} | {reason} | {impact on subsequent development} |
 
-## 下一个 Sprint 建议
-1. {最高优先级任务}
-2. {次优先级任务}
-3. {需要关注的风险}
+## Recommendations for Next Sprint
+1. {highest priority task}
+2. {second priority task}
+3. {risks to watch}
 ```
 
 ---
 
-## 4. 恢复流程示例
+## 4. Recovery Flow Example
 
-新会话收到交接文档后，按以下步骤恢复上下文：
+After a new session receives the handoff document, follow these steps to restore context:
 
-### 标准恢复流程
-
-```
-1. 读取交接文档
-   → 打开 .agents/memory/handoff/{最新文件}
-
-2. 验证环境状态
-   → git branch --show-current  （确认分支一致）
-   → git status --short          （确认文件状态）
-   → git log --oneline -3        （确认提交历史）
-
-3. 对照检查
-   → 交接文档中的「未提交变更」是否与当前 git status 一致
-   → 如果不一致，询问用户是否有人在中间做了额外操作
-
-4. 恢复上下文
-   → 读取交接文档中提到的关键文件
-   → 阅读 TASK_BOARD 确认任务状态
-   → 阅读最近的执行日志
-
-5. 确认并开始
-   → 向用户确认当前状态理解是否正确
-   → 执行交接文档中「下一步推荐行动」的第 1 条
-```
-
-### 快速恢复（启动提示词方式）
+### Standard Recovery Flow
 
 ```
-1. 用户粘贴启动提示词到新会话
-2. Agent 读取提示词中的关键信息
-3. 读取完整交接文档获取细节
-4. 直接执行「立即执行」指令
+1. Read the handoff document
+   → Open .agents/memory/handoff/{latest file}
+
+2. Verify environment state
+   → git branch --show-current  (confirm branch matches)
+   → git status --short          (confirm file status)
+   → git log --oneline -3        (confirm commit history)
+
+3. Cross-check
+   → Check if "Uncommitted Changes" in the handoff document matches current git status
+   → If inconsistent, ask the user if someone performed additional operations in between
+
+4. Restore context
+   → Read the key files mentioned in the handoff document
+   → Review TASK_BOARD to confirm task status
+   → Review recent execution logs
+
+5. Confirm and begin
+   → Confirm with the user that the current state understanding is correct
+   → Execute item 1 from "Recommended Next Actions" in the handoff document
+```
+
+### Quick Recovery (Startup Prompt Method)
+
+```
+1. User pastes the startup prompt into a new session
+2. Agent reads the key information from the prompt
+3. Reads the full handoff document for details
+4. Directly executes the "Execute Immediately" instruction
 ```

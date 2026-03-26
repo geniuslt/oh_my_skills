@@ -1,171 +1,171 @@
-# 移动端 App 架构设计参考指南
+# Mobile App Architecture Design Reference Guide
 
-本文件为 `oms-discovery-architecture` Skill 的参考资料，当识别到项目为移动端 App 技术栈（Flutter / SwiftUI / Kotlin / React Native 等）时加载。
-
----
-
-## 状态管理架构设计
-
-移动端架构的核心是**状态管理** — 决定数据如何流动、在哪里持有、如何响应变化。
-
-### 状态分层模板
-
-```
-## 状态架构树
-
-### 全局状态 (应用级，跨页面共享)
-| 状态名 | 数据内容 | 生命周期 | 持久化 |
-|--------|----------|----------|--------|
-| AuthState | 用户登录态、Token、角色 | App 生命周期 | 是 (Secure Storage) |
-| AppConfigState | 主题、语言、功能开关 | App 生命周期 | 是 (本地存储) |
-| {StateName} | {描述} | {生命周期} | {是/否} |
-
-### 页面级状态 (随页面创建/销毁)
-| 状态名 | 所属页面 | 数据内容 | 来源 |
-|--------|----------|----------|------|
-| ProductListState | 商品列表页 | 商品数组、分页信息、筛选条件 | API + 本地缓存 |
-| {StateName} | {页面} | {描述} | {来源} |
-
-### 瞬时状态 (UI 级，不持久化)
-- 表单输入中间值
-- 动画进度
-- 下拉刷新/加载更多的 loading 状态
-```
-
-### 各框架的状态管理选型参考
-
-| 框架 | 推荐方案 | 适用场景 | 备选 |
-|------|----------|----------|------|
-| Flutter | Riverpod 2.x | 中大型项目，需要依赖注入 | Bloc（团队偏好事件驱动） |
-| SwiftUI | TCA (The Composable Architecture) | 注重可测试性与模块化 | MVVM + Combine |
-| Kotlin/Android | MVI + Kotlin Flow | 单向数据流 | MVVM + LiveData |
-| React Native | Zustand / Jotai | 轻量灵活 | Redux Toolkit（大型项目） |
+This file is a reference for the `oms-discovery-architecture` Skill, loaded when the project is identified as a mobile app tech stack (Flutter / SwiftUI / Kotlin / React Native, etc.).
 
 ---
 
-## 数据实体与本地缓存设计
+## State Management Architecture Design
 
-### 数据实体定义模板
+The core of mobile architecture is **state management** — determining how data flows, where it is held, and how it responds to changes.
 
-```
-## 实体: {EntityName} — {用途}
-
-| 字段 | 类型 | 可空 | 说明 | 来源 |
-|------|------|------|------|------|
-| id | String | 否 | 唯一标识 | API |
-| {field} | {type} | {是/否} | {说明} | {API/本地计算/用户输入} |
-| syncedAt | DateTime | 是 | 最后同步时间 | 本地记录 |
-
-### 序列化
-- JSON 序列化方案: {json_serializable / Codable / Moshi / 手写}
-- 特殊处理: {如 DateTime 格式、枚举映射}
-```
-
-### 本地存储方案对比
-
-| 方案 | 适用场景 | 查询能力 | Flutter | iOS | Android |
-|------|----------|----------|---------|-----|---------|
-| Key-Value | 设置、Token、简单标记 | 无 | SharedPreferences | UserDefaults | SharedPreferences |
-| 文档存储 | 中等复杂度缓存 | 按 Key | Hive | 文件系统 | DataStore |
-| 关系型 DB | 复杂查询、离线优先 | SQL 全功能 | Drift (Moor) | Core Data / GRDB | Room |
-| 安全存储 | Token、密码、密钥 | 无 | flutter_secure_storage | Keychain | EncryptedSharedPreferences |
-
-### 缓存策略模板
+### State Layering Template
 
 ```
-## 缓存策略: {资源名}
+## State Architecture Tree
 
-- 策略: {Cache-First / Network-First / Stale-While-Revalidate}
-- TTL: {过期时间，如 30 分钟 / 永不过期由用户手动刷新}
-- 失效条件: {用户登出时清除 / 版本升级时迁移 / 手动下拉刷新}
-- 冲突解决: {服务端优先 / 本地优先 / 合并策略}
+### Global State (App-level, shared across pages)
+| State Name | Data Content | Lifecycle | Persistence |
+|------------|-------------|-----------|-------------|
+| AuthState | User login status, Token, role | App lifecycle | Yes (Secure Storage) |
+| AppConfigState | Theme, language, feature flags | App lifecycle | Yes (Local Storage) |
+| {StateName} | {description} | {lifecycle} | {Yes/No} |
+
+### Page-Level State (created/destroyed with page)
+| State Name | Parent Page | Data Content | Source |
+|------------|-------------|-------------|--------|
+| ProductListState | Product List Page | Product array, pagination info, filter criteria | API + Local Cache |
+| {StateName} | {page} | {description} | {source} |
+
+### Ephemeral State (UI-level, not persisted)
+- Form input intermediate values
+- Animation progress
+- Pull-to-refresh / load-more loading state
 ```
+
+### State Management Selection Reference by Framework
+
+| Framework | Recommended | Use Case | Alternative |
+|-----------|-------------|----------|-------------|
+| Flutter | Riverpod 2.x | Medium to large projects requiring dependency injection | Bloc (team prefers event-driven) |
+| SwiftUI | TCA (The Composable Architecture) | Emphasis on testability and modularity | MVVM + Combine |
+| Kotlin/Android | MVI + Kotlin Flow | Unidirectional data flow | MVVM + LiveData |
+| React Native | Zustand / Jotai | Lightweight and flexible | Redux Toolkit (large projects) |
 
 ---
 
-## 分层架构参考
+## Data Entity and Local Cache Design
 
-### Clean Architecture 分层
-
-```
-Presentation (UI 层)
-  ├── Pages / Screens — 页面组件
-  ├── Widgets / Views — 可复用 UI 组件
-  └── ViewModels / Blocs — 页面逻辑与状态管理
-      ↓ 调用
-Domain (领域层, 可选)
-  ├── UseCases — 业务用例
-  └── Entities — 领域模型
-      ↓ 调用
-Data (数据层)
-  ├── Repositories — 数据编排 (远程 + 本地)
-  ├── Remote DataSources — API 调用
-  └── Local DataSources — 本地存储
-```
-
-### 各层职责边界
-
-| 层 | 职责 | 禁忌 |
-|---|------|------|
-| Presentation | UI 渲染、用户交互响应、状态绑定 | 不直接调用 API 或操作数据库 |
-| Domain | 业务规则封装（如价格计算、权限判断） | 不依赖任何框架 API |
-| Data/Repository | 数据来源决策（缓存优先还是网络优先） | 不包含 UI 逻辑 |
-| DataSource | 单一数据源的原子操作 | 不做数据来源决策 |
-
----
-
-## 网络层设计
-
-### 网络层封装模板
+### Data Entity Definition Template
 
 ```
-## 网络层架构
+## Entity: {EntityName} — {purpose}
 
-### 基础配置
-- Base URL: {配置管理方式，如环境变量 / Flavor}
-- 超时: 连接 {10s}，读取 {30s}
-- 重试: {自动重试策略，如 3 次指数退避}
+| Field | Type | Nullable | Description | Source |
+|-------|------|----------|-------------|--------|
+| id | String | No | Unique identifier | API |
+| {field} | {type} | {Yes/No} | {description} | {API / Local Computation / User Input} |
+| syncedAt | DateTime | Yes | Last sync time | Local Record |
 
-### Interceptor / Middleware 清单
-| 顺序 | 名称 | 职责 |
-|------|------|------|
-| 1 | AuthInterceptor | 自动注入 Token，处理 401 刷新 |
-| 2 | LogInterceptor | 请求/响应日志（仅 Debug） |
-| 3 | ErrorInterceptor | 统一异常转换为应用层错误类型 |
-| 4 | CacheInterceptor | 条件缓存（如 ETag / Last-Modified） |
+### Serialization
+- JSON serialization approach: {json_serializable / Codable / Moshi / manual}
+- Special handling: {e.g., DateTime format, enum mapping}
+```
 
-### 错误处理
-- 网络不可达 → 提示用户检查网络，显示缓存数据（如有）
-- 401 Unauthorized → 尝试 Token 刷新，失败则跳转登录
-- 5xx Server Error → 显示通用错误页，自动上报
-- 业务错误 → 解析错误 code，显示对应提示
+### Local Storage Options Comparison
+
+| Option | Use Case | Query Capability | Flutter | iOS | Android |
+|--------|----------|-----------------|---------|-----|---------|
+| Key-Value | Settings, Token, simple flags | None | SharedPreferences | UserDefaults | SharedPreferences |
+| Document Store | Medium complexity caching | By Key | Hive | File System | DataStore |
+| Relational DB | Complex queries, offline-first | Full SQL | Drift (Moor) | Core Data / GRDB | Room |
+| Secure Storage | Token, passwords, secret keys | None | flutter_secure_storage | Keychain | EncryptedSharedPreferences |
+
+### Caching Strategy Template
+
+```
+## Caching Strategy: {resource name}
+
+- Strategy: {Cache-First / Network-First / Stale-While-Revalidate}
+- TTL: {expiration time, e.g., 30 minutes / never expires, manual refresh by user}
+- Invalidation conditions: {clear on user logout / migrate on version upgrade / manual pull-to-refresh}
+- Conflict resolution: {server-first / local-first / merge strategy}
 ```
 
 ---
 
-## 导航方案设计
+## Layered Architecture Reference
 
-### 导航结构模板
+### Clean Architecture Layers
 
 ```
-## 导航架构
+Presentation (UI Layer)
+  ├── Pages / Screens — Page components
+  ├── Widgets / Views — Reusable UI components
+  └── ViewModels / Blocs — Page logic and state management
+      ↓ calls
+Domain (Domain Layer, optional)
+  ├── UseCases — Business use cases
+  └── Entities — Domain models
+      ↓ calls
+Data (Data Layer)
+  ├── Repositories — Data orchestration (remote + local)
+  ├── Remote DataSources — API calls
+  └── Local DataSources — Local storage
+```
 
-### 路由表
-| 路由 | 页面 | 参数 | 认证要求 |
-|------|------|------|----------|
-| / | SplashScreen | 无 | 否 |
-| /login | LoginScreen | 无 | 否 |
-| /home | HomeScreen | 无 | 是 |
-| /product/:id | ProductDetailScreen | id: String | 是 |
+### Responsibility Boundaries per Layer
 
-### 导航守卫 (Route Guards)
-- 未登录用户访问需认证页面 → 重定向到 /login，登录后回跳
-- 深链接 (Deep Link) → 解析 URL Scheme，路由到对应页面
+| Layer | Responsibilities | Anti-Patterns |
+|-------|-----------------|---------------|
+| Presentation | UI rendering, user interaction response, state binding | Must not call APIs or operate databases directly |
+| Domain | Business rule encapsulation (e.g., price calculation, permission checks) | Must not depend on any framework APIs |
+| Data/Repository | Data source decisions (cache-first vs network-first) | Must not contain UI logic |
+| DataSource | Atomic operations on a single data source | Must not make data source decisions |
 
-### Tab 导航结构 (如有)
+---
+
+## Network Layer Design
+
+### Network Layer Encapsulation Template
+
+```
+## Network Layer Architecture
+
+### Base Configuration
+- Base URL: {configuration approach, e.g., environment variables / Flavor}
+- Timeout: Connection {10s}, Read {30s}
+- Retry: {automatic retry strategy, e.g., 3 times with exponential backoff}
+
+### Interceptor / Middleware List
+| Order | Name | Responsibility |
+|-------|------|---------------|
+| 1 | AuthInterceptor | Automatically inject Token, handle 401 refresh |
+| 2 | LogInterceptor | Request/response logging (Debug only) |
+| 3 | ErrorInterceptor | Unified exception conversion to app-level error types |
+| 4 | CacheInterceptor | Conditional caching (e.g., ETag / Last-Modified) |
+
+### Error Handling
+- Network unreachable → Prompt user to check network, display cached data (if available)
+- 401 Unauthorized → Attempt Token refresh, redirect to login on failure
+- 5xx Server Error → Display generic error page, auto-report
+- Business error → Parse error code, display corresponding message
+```
+
+---
+
+## Navigation Design
+
+### Navigation Structure Template
+
+```
+## Navigation Architecture
+
+### Route Table
+| Route | Page | Parameters | Authentication Required |
+|-------|------|-----------|----------------------|
+| / | SplashScreen | None | No |
+| /login | LoginScreen | None | No |
+| /home | HomeScreen | None | Yes |
+| /product/:id | ProductDetailScreen | id: String | Yes |
+
+### Route Guards
+- Unauthenticated user accessing a protected page → Redirect to /login, return after login
+- Deep Link → Parse URL Scheme, route to corresponding page
+
+### Tab Navigation Structure (if applicable)
 BottomNavigation
-  ├── Tab 0: 首页 (HomeScreen)
-  ├── Tab 1: 分类 (CategoryScreen)
-  ├── Tab 2: 购物车 (CartScreen)
-  └── Tab 3: 我的 (ProfileScreen)
+  ├── Tab 0: Home (HomeScreen)
+  ├── Tab 1: Categories (CategoryScreen)
+  ├── Tab 2: Cart (CartScreen)
+  └── Tab 3: Profile (ProfileScreen)
 ```

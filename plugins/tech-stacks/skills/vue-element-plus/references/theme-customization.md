@@ -1,20 +1,20 @@
-# Element Plus 主题定制指南
+# Element Plus Theme Customization Guide
 
-> 本文件说明如何通过 CSS 变量和 SCSS 覆盖来定制 Element Plus 的主题，适用于中后台项目的品牌化需求。
+> This file explains how to customize the Element Plus theme through CSS variables and SCSS overrides, suitable for branding needs in admin panel projects.
 
 ---
 
-## 方式一：CSS 变量覆盖（推荐）
+## Method 1: CSS Variable Overrides (Recommended)
 
-Element Plus 从 v2.2.0 起全面支持 CSS 变量。这是最轻量的定制方式，无需引入 SCSS。
+Element Plus fully supports CSS variables since v2.2.0. This is the lightest customization method, requiring no SCSS.
 
-### 全局覆盖
+### Global Override
 
-在项目的入口样式文件（如 `src/styles/element-variables.css`）中：
+In the project's entry style file (e.g., `src/styles/element-variables.css`):
 
 ```css
 :root {
-  /* 主色 */
+  /* Primary Color */
   --el-color-primary: #409eff;
   --el-color-primary-light-3: #79bbff;
   --el-color-primary-light-5: #a0cfff;
@@ -23,19 +23,19 @@ Element Plus 从 v2.2.0 起全面支持 CSS 变量。这是最轻量的定制方
   --el-color-primary-light-9: #ecf5ff;
   --el-color-primary-dark-2: #337ecc;
 
-  /* 圆角 */
+  /* Border Radius */
   --el-border-radius-base: 4px;
   --el-border-radius-small: 2px;
   --el-border-radius-round: 20px;
 
-  /* 字体 */
+  /* Font */
   --el-font-size-base: 14px;
   --el-font-size-small: 12px;
   --el-font-size-large: 16px;
 }
 ```
 
-### 暗色模式支持
+### Dark Mode Support
 
 ```css
 html.dark {
@@ -48,7 +48,7 @@ html.dark {
 }
 ```
 
-在 `main.ts` 中引入：
+Import in `main.ts`:
 
 ```typescript
 import 'element-plus/theme-chalk/dark/css-vars.css'
@@ -57,11 +57,11 @@ import '@/styles/element-variables.css'
 
 ---
 
-## 方式二：SCSS 变量覆盖（深度定制）
+## Method 2: SCSS Variable Overrides (Deep Customization)
 
-当需要修改组件内部样式时，使用 SCSS 覆盖。
+Use SCSS overrides when you need to modify internal component styles.
 
-### Vite 配置
+### Vite Configuration
 
 ```typescript
 // vite.config.ts
@@ -76,7 +76,7 @@ export default defineConfig({
 })
 ```
 
-### 变量覆盖文件
+### Variable Override File
 
 ```scss
 // src/styles/element-overrides.scss
@@ -103,9 +103,9 @@ export default defineConfig({
 
 ---
 
-## 方式三：按需主题色生成工具函数
+## Method 3: On-Demand Theme Color Generation Utility
 
-当品牌色需要从服务器动态获取时，在运行时动态生成色阶：
+When the brand color needs to be dynamically fetched from the server, generate the color scale at runtime:
 
 ```typescript
 // src/utils/theme.ts
@@ -115,7 +115,8 @@ import mixPlugin from 'colord/plugins/mix'
 extend([mixPlugin])
 
 /**
- * 根据主色生成 Element Plus 所需的完整色阶，并注入 CSS 变量
+ * Generate the complete color scale required by Element Plus from a primary color
+ * and inject CSS variables
  */
 export function setThemeColor(primaryColor: string) {
   const el = document.documentElement
@@ -125,13 +126,13 @@ export function setThemeColor(primaryColor: string) {
 
   el.style.setProperty('--el-color-primary', primaryColor)
 
-  // 生成 light-1 到 light-9
+  // Generate light-1 through light-9
   for (let i = 1; i <= 9; i++) {
     const mixed = color.mix(white, i * 0.1).toHex()
     el.style.setProperty(`--el-color-primary-light-${i}`, mixed)
   }
 
-  // 生成 dark-2
+  // Generate dark-2
   const dark2 = color.mix(black, 0.2).toHex()
   el.style.setProperty('--el-color-primary-dark-2', dark2)
 }
@@ -139,9 +140,9 @@ export function setThemeColor(primaryColor: string) {
 
 ---
 
-## 最佳实践
+## Best Practices
 
-1. **优先使用 CSS 变量覆盖**：无构建开销，热更新友好
-2. **暗色模式统一用 `html.dark` 类名切换**：配合 VueUse 的 `useDark()` composable
-3. **不要直接修改 node_modules 中的源文件**：升级时会丢失
-4. **主题变量集中管理**：统一放在 `src/styles/` 目录下，不散落在各组件中
+1. **Prefer CSS variable overrides**: No build overhead, hot-reload friendly
+2. **Use `html.dark` class name for unified dark mode switching**: Pair with VueUse's `useDark()` composable
+3. **Do not directly modify source files in node_modules**: Changes will be lost during upgrades
+4. **Centralize theme variable management**: Keep everything in the `src/styles/` directory, not scattered across components

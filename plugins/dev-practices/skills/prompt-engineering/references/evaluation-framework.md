@@ -1,154 +1,154 @@
-# Prompt 评估框架
+# Prompt Evaluation Framework
 
-本文件为 `oms-prompt-engineering` Skill 的参考资料，提供系统化的 Prompt 质量评估方法和迭代改进流程。
-
----
-
-## 评估维度
-
-### 1. 格式合规性 (Format Compliance)
-
-评估模型输出是否严格遵循了 Prompt 指定的格式。
-
-| 等级 | 定义 | 分数 |
-|------|------|------|
-| A | 100% 符合指定格式，可直接被程序解析 | 10 |
-| B | 格式基本正确，有轻微偏差（如多余空行） | 7 |
-| C | 格式部分正确，需要人工调整才能使用 | 4 |
-| D | 格式完全不符合要求 | 0 |
-
-**检查要点**：
-- JSON 是否可直接 `JSON.parse()`
-- 必需字段是否完整
-- 数据类型是否正确（字符串/数字/布尔）
-- 是否包含了指令要求禁止的额外内容
-
-### 2. 内容准确性 (Content Accuracy)
-
-评估输出内容的事实准确度和逻辑正确性。
-
-| 等级 | 定义 | 分数 |
-|------|------|------|
-| A | 事实准确、逻辑严密、无幻觉 | 10 |
-| B | 基本准确，有轻微的不精确表述 | 7 |
-| C | 存在明显的事实错误或逻辑漏洞 | 4 |
-| D | 大量幻觉或完全错误 | 0 |
-
-### 3. 指令遵循度 (Instruction Following)
-
-评估模型是否完整遵循了 Prompt 中的所有约束。
-
-| 等级 | 定义 | 分数 |
-|------|------|------|
-| A | 遵循了所有正面约束和负面约束 | 10 |
-| B | 遵循了大部分约束，遗漏 1 个次要约束 | 7 |
-| C | 遗漏了重要约束 | 4 |
-| D | 大部分约束未遵循 | 0 |
-
-### 4. 鲁棒性 (Robustness)
-
-评估 Prompt 在不同输入下的稳定性。
-
-| 等级 | 定义 | 分数 |
-|------|------|------|
-| A | 所有测试输入（含边界和异常）均正常 | 10 |
-| B | 常见输入正常，个别边界情况偏差 | 7 |
-| C | 仅正常输入可用，边界情况大量失败 | 4 |
-| D | 即使正常输入也不稳定 | 0 |
+This file is a reference for the `oms-prompt-engineering` Skill, providing systematic Prompt quality evaluation methods and iterative improvement processes.
 
 ---
 
-## 评估流程
+## Evaluation Dimensions
 
-### Phase 1: 基础测试（必做）
+### 1. Format Compliance
+
+Evaluates whether model output strictly follows the format specified in the Prompt.
+
+| Grade | Definition | Score |
+|-------|-----------|-------|
+| A | 100% compliant with specified format, directly parseable by programs | 10 |
+| B | Format mostly correct, minor deviations (e.g., extra blank lines) | 7 |
+| C | Format partially correct, requires manual adjustment to use | 4 |
+| D | Format completely non-compliant | 0 |
+
+**Checkpoints**:
+- Can the JSON be directly `JSON.parse()`d
+- Are all required fields present
+- Are data types correct (string/number/boolean)
+- Does it contain extra content prohibited by instructions
+
+### 2. Content Accuracy
+
+Evaluates the factual accuracy and logical correctness of the output.
+
+| Grade | Definition | Score |
+|-------|-----------|-------|
+| A | Factually accurate, logically rigorous, no hallucinations | 10 |
+| B | Mostly accurate, minor imprecise expressions | 7 |
+| C | Contains obvious factual errors or logical gaps | 4 |
+| D | Extensive hallucinations or completely wrong | 0 |
+
+### 3. Instruction Following
+
+Evaluates whether the model fully followed all constraints in the Prompt.
+
+| Grade | Definition | Score |
+|-------|-----------|-------|
+| A | Followed all positive and negative constraints | 10 |
+| B | Followed most constraints, missed 1 minor constraint | 7 |
+| C | Missed important constraints | 4 |
+| D | Most constraints not followed | 0 |
+
+### 4. Robustness
+
+Evaluates the Prompt's stability across different inputs.
+
+| Grade | Definition | Score |
+|-------|-----------|-------|
+| A | All test inputs (including edge and adversarial) work correctly | 10 |
+| B | Common inputs work fine, minor deviations on edge cases | 7 |
+| C | Only normal inputs work, edge cases largely fail | 4 |
+| D | Unstable even with normal inputs | 0 |
+
+---
+
+## Evaluation Process
+
+### Phase 1: Basic Testing (Required)
 
 ```
-1. 准备 3 组测试输入:
-   - 正常输入（典型的常见用例）
-   - 边界输入（空值、极长文本、特殊字符）
-   - 对抗输入（尝试让模型违反约束的输入）
+1. Prepare 3 sets of test inputs:
+   - Normal input (typical common use case)
+   - Edge input (empty values, very long text, special characters)
+   - Adversarial input (attempts to make the model violate constraints)
 
-2. 运行 Prompt 并记录输出
+2. Run the Prompt and record outputs
 
-3. 对每组输出按 4 个维度评分
+3. Score each output across 4 dimensions
 
-4. 计算综合分数: (格式 + 内容 + 指令 + 鲁棒) / 4
+4. Calculate composite score: (Format + Content + Instruction + Robustness) / 4
 ```
 
-### Phase 2: 迭代优化
+### Phase 2: Iterative Optimization
 
 ```
-评分 < 7 的维度，按以下优先级修复:
+For dimensions scoring < 7, fix in the following priority order:
 
-1. 格式问题 → 增加更明确的 output_format 声明 + 补充示例
-2. 内容问题 → 增加 CoT 引导 + 补充领域知识到 Context
-3. 指令问题 → 将遗漏的约束移到 Prompt 末尾重申
-4. 鲁棒问题 → 添加边界情况的 Few-Shot 示例
+1. Format issues -> Add more explicit output_format declarations + additional examples
+2. Content issues -> Add CoT guidance + supplement domain knowledge in Context
+3. Instruction issues -> Move missed constraints to the end of the Prompt for restatement
+4. Robustness issues -> Add Few-Shot examples for edge cases
 ```
 
-### Phase 3: 回归验证
+### Phase 3: Regression Verification
 
 ```
-修改 Prompt 后，必须:
-1. 重新运行 Phase 1 全部测试用例
-2. 确认修改未导致其他维度退化
-3. 新增针对修复点的专项测试
+After modifying the Prompt, you must:
+1. Re-run all Phase 1 test cases
+2. Confirm modifications did not cause regression in other dimensions
+3. Add targeted tests for the fixed issues
 ```
 
 ---
 
-## 评估记录模板
+## Evaluation Record Template
 
 ```markdown
-## Prompt 评估报告
+## Prompt Evaluation Report
 
-**Prompt 名称**: {名称}
-**评估日期**: {日期}
-**模型**: {Claude 3.5 Sonnet / GPT-4o / etc.}
+**Prompt Name**: {name}
+**Evaluation Date**: {date}
+**Model**: {Claude 3.5 Sonnet / GPT-4o / etc.}
 
-### 测试用例
+### Test Cases
 
-| # | 输入类型 | 输入摘要 | 格式 | 内容 | 指令 | 鲁棒 | 综合 |
-|---|---------|---------|------|------|------|------|------|
-| 1 | 正常 | {摘要} | A/10 | A/10 | A/10 | - | 10.0 |
-| 2 | 边界 | {摘要} | B/7 | A/10 | A/10 | B/7 | 8.5 |
-| 3 | 对抗 | {摘要} | A/10 | B/7 | C/4 | C/4 | 6.3 |
+| # | Input Type | Input Summary | Format | Content | Instruction | Robustness | Composite |
+|---|-----------|---------------|--------|---------|-------------|-----------|-----------|
+| 1 | Normal | {summary} | A/10 | A/10 | A/10 | - | 10.0 |
+| 2 | Edge | {summary} | B/7 | A/10 | A/10 | B/7 | 8.5 |
+| 3 | Adversarial | {summary} | A/10 | B/7 | C/4 | C/4 | 6.3 |
 
-### 综合得分: {平均分}
+### Composite Score: {average}
 
-### 发现的问题
-1. {问题描述}
+### Issues Found
+1. {issue description}
 
-### 改进行动
-1. {具体修改内容}
+### Improvement Actions
+1. {specific modification}
 
-### 回归验证
-- [ ] 修改后重新通过全部测试
+### Regression Verification
+- [ ] All tests pass after modification
 ```
 
 ---
 
-## Bad Case 分析模板
+## Bad Case Analysis Template
 
-当 Prompt 运行出现 bad case 时，使用以下模板分析：
+When a Prompt produces a bad case, use the following template for analysis:
 
 ```markdown
-## Bad Case 分析
+## Bad Case Analysis
 
-**输入**: {触发问题的输入}
-**预期输出**: {期望得到什么}
-**实际输出**: {模型实际输出了什么}
+**Input**: {input that triggered the issue}
+**Expected Output**: {what was expected}
+**Actual Output**: {what the model actually output}
 
-### 根因分析
-- [ ] Prompt 中缺少对该场景的约束
-- [ ] Few-Shot 示例未覆盖该类型
-- [ ] CoT 引导不足，模型跳过了关键推理
-- [ ] 模型能力限制（该模型无法处理此类任务）
-- [ ] 输入超出了 Prompt 设计的覆盖范围
+### Root Cause Analysis
+- [ ] Prompt lacks constraints for this scenario
+- [ ] Few-Shot examples don't cover this type
+- [ ] Insufficient CoT guidance, model skipped critical reasoning
+- [ ] Model capability limitation (this model cannot handle this type of task)
+- [ ] Input exceeds the Prompt's designed coverage
 
-### 修复方案
-{具体怎么修改 Prompt}
+### Fix Proposal
+{how to specifically modify the Prompt}
 
-### 修复验证
-{修改后重新运行该输入，确认已修复}
+### Fix Verification
+{re-run the input after modification to confirm it's fixed}
 ```

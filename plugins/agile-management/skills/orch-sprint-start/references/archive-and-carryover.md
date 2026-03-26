@@ -1,136 +1,136 @@
-# 归档模板与结转规则
+# Archive Template & Carryover Rules
 
-本文件为 `oms-orch-sprint-start` Skill 的参考资料，在 Step 2（归档已完成任务）和 Step 3（结转未完成任务）时加载使用。
+This file is reference material for the `oms-orch-sprint-start` Skill, loaded during Step 2 (Archive Completed Tasks) and Step 3 (Carry Over Incomplete Tasks).
 
 ---
 
-## 1. Sprint 归档模板
+## 1. Sprint Archive Template
 
-将已完成的 Sprint 区块改写为以下格式：
+Rewrite the completed Sprint block into the following format:
 
 ```markdown
-## ~~Phase {N} - {Sprint 主题}~~ DONE — {归档日期}
+## ~~Phase {N} - {Sprint Theme}~~ DONE — {archive date}
 
-> **归档摘要:** 完成 {完成数}/{活跃总数} 个任务 | {阻塞数} 个阻塞 | {DEFERRED 数} 个 DEFERRED 结转至 Phase {N+1} | {归档日期} 归档
-> **遗留任务:** {列出结转任务 ID 和状态}（如无则写「无」）
+> **Archive Summary:** Completed {completed count}/{active total} tasks | {blocked count} blocked | {DEFERRED count} DEFERRED carried over to Phase {N+1} | Archived {archive date}
+> **Carry-over Tasks:** {List carried-over task IDs and statuses} (if none, write "None")
 
-### 完成内容
-- {关键产出 1 — 用一句话概述}
-- {关键产出 2}
-- {关键产出 3}
-...（控制在 3-6 条）
+### Completed Content
+- {Key output 1 — summarize in one sentence}
+- {Key output 2}
+- {Key output 3}
+...(keep to 3-6 items)
 
-### 关键决策（如有）
-| 日期 | 决策 | 原因 |
-|------|------|------|
-| {日期} | {决策内容} | {决策原因} |
+### Key Decisions (If Any)
+| Date | Decision | Reason |
+|------|----------|--------|
+| {date} | {Decision content} | {Decision reason} |
 ```
 
-### 归档摘要字段说明
+### Archive Summary Field Descriptions
 
-| 字段 | 计算方式 | 示例 |
-|------|---------|------|
-| 完成数 | 当前 Sprint 中 Status = DONE 的任务总数 | 9 |
-| 活跃总数 | 当前 Sprint 中排除 DEFERRED 的任务总数 | 9 |
-| 阻塞数 | 当前 Sprint 中 Status = BLOCKED 的任务总数 | 0 |
-| DEFERRED 数 | 当前 Sprint 中 Status = DEFERRED 的任务总数 | 4 |
-| 归档日期 | 执行归档的日期 | 2026-03-13 |
+| Field | Calculation Method | Example |
+|-------|-------------------|---------|
+| Completed count | Total tasks with Status = DONE in the current Sprint | 9 |
+| Active total | Total tasks in the current Sprint excluding DEFERRED | 9 |
+| Blocked count | Total tasks with Status = BLOCKED in the current Sprint | 0 |
+| DEFERRED count | Total tasks with Status = DEFERRED in the current Sprint | 4 |
+| Archive date | The date the archive is performed | 2026-03-13 |
 
-### 完成内容编写规则
+### Completed Content Writing Rules
 
-1. **聚焦产出而非过程** — 写「完成了什么」而非「做了什么步骤」
-2. **按主题归类** — 相关任务合并为一条（如 3 个 Skill 升级合并为一条）
-3. **控制条目数** — 3-6 条为宜，过多说明粒度太细
-4. **包含关键数据** — 如有具体数字（通过率、文件数等）应包含
+1. **Focus on outputs, not process** — Write "what was accomplished" rather than "what steps were taken"
+2. **Group by theme** — Merge related tasks into one item (e.g., 3 Skill upgrades merged into one item)
+3. **Control item count** — 3-6 items is ideal; too many means the granularity is too fine
+4. **Include key data** — If there are specific numbers (pass rates, file counts, etc.), they should be included
 
 ---
 
-## 2. Completed Tasks 表格模板
+## 2. Completed Tasks Table Template
 
-将 DONE 状态的任务行移入底部的 `## Completed Tasks` 表格：
+Move DONE-status task rows to the `## Completed Tasks` table at the bottom:
 
 ```markdown
 ## Completed Tasks
 
 | ID | Task | Owner | Completed | Notes |
 |----|------|-------|-----------|-------|
-| {ID} | {任务名称} | {Owner} | {完成日期} | {简要备注} |
+| {ID} | {Task name} | {Owner} | {Completion date} | {Brief notes} |
 ```
 
-### 表格字段说明
+### Table Field Descriptions
 
-| 字段 | 来源 | 说明 |
-|------|------|------|
-| ID | Sprint 任务列表的 ID | 保持原始 ID 不变 |
-| Task | Sprint 任务列表的 Task | 可适当精简名称 |
-| Owner | Sprint 任务列表的 Owner | 保持原始 Owner |
-| Completed | 任务实际完成日期 | 从 Handoff History 中查找 |
-| Notes | 归纳关键成果 | 1 句话概述产出（如：「3 个 references/ + Eval 100%」） |
+| Field | Source | Notes |
+|-------|--------|-------|
+| ID | ID from Sprint task list | Keep original ID unchanged |
+| Task | Task from Sprint task list | May be slightly abbreviated |
+| Owner | Owner from Sprint task list | Keep original Owner |
+| Completed | Actual task completion date | Look up in Handoff History |
+| Notes | Summarize key results | One sentence summarizing output (e.g., "3 references/ + Eval 100%") |
 
 ---
 
-## 3. 任务结转规则
+## 3. Task Carryover Rules
 
-### 结转状态矩阵
+### Carryover Status Matrix
 
-| 原状态 | 结转行为 | 新 Sprint 中的状态 | 是否需要用户确认 |
-|--------|---------|-------------------|----------------|
-| `TODO` | **自动结转** | `TODO` | 否 |
-| `IN_PROGRESS` | **自动结转** + 警告 | `IN_PROGRESS` | 否，但需在报告中标注 |
-| `BLOCKED` | **自动结转** + 标注卡点 | `BLOCKED` | 是 — 需确认卡点是否仍然存在 |
-| `DEFERRED` | **需用户确认** | `TODO` 或保持 `DEFERRED` | 是 — 需确认暂缓原因是否消除 |
-| `DONE` | **归档，不结转** | — | 否 |
+| Original Status | Carryover Behavior | Status in New Sprint | User Confirmation Required |
+|-----------------|--------------------|-----------------------|---------------------------|
+| `TODO` | **Auto carryover** | `TODO` | No |
+| `IN_PROGRESS` | **Auto carryover** + warning | `IN_PROGRESS` | No, but must be flagged in the report |
+| `BLOCKED` | **Auto carryover** + annotate blocker | `BLOCKED` | Yes — need to confirm whether the blocker still exists |
+| `DEFERRED` | **Requires user confirmation** | `TODO` or remains `DEFERRED` | Yes — need to confirm whether the deferral reason has been resolved |
+| `DONE` | **Archived, not carried over** | — | No |
 
-### 结转注意事项
+### Carryover Notes
 
-1. **IN_PROGRESS 任务**：结转时应在 Handoff History 中记录「结转原因」，避免信息断裂
-2. **BLOCKED 任务**：结转时必须保留并更新卡点说明，检查阻塞条件是否发生变化
-3. **DEFERRED 任务**：
-   - 如果暂缓原因已消除 → 恢复为 `TODO`
-   - 如果暂缓原因仍在 → 保持 `DEFERRED` 或移入 Backlog
-   - 如果已不再需要 → 移除并在 Handoff History 记录
+1. **IN_PROGRESS tasks**: Record the "carryover reason" in Handoff History during carryover to avoid information gaps
+2. **BLOCKED tasks**: Must retain and update the blocker description during carryover; check whether the blocking condition has changed
+3. **DEFERRED tasks**:
+   - If the deferral reason has been resolved -> Restore to `TODO`
+   - If the deferral reason persists -> Keep as `DEFERRED` or move to Backlog
+   - If no longer needed -> Remove and record in Handoff History
 
-### 结转日志模板
+### Carryover Log Template
 
-在 Handoff History 中记录结转详情：
+Record carryover details in Handoff History:
 
 ```markdown
-### {今天日期}
-- **[Sprint 切换]** Phase {N} 竣工（{完成数}/{活跃数} 活跃任务完成），归档封存。Phase {N+1}「{主题}」启动！
-- **[结转]** {M} 项任务结转至 Phase {N+1}：{T-XXX (STATUS), T-YYY (STATUS)}
-- **[Backlog → Sprint]** {从 Backlog 提拔的任务说明}
-- **[DEFERRED 处置]** {T-ZZZ 暂缓原因已消除，恢复为 TODO / T-WWW 移入 Backlog}
+### {today's date}
+- **[Sprint Switch]** Phase {N} completed ({completed count}/{active count} active tasks completed), archived and sealed. Phase {N+1} "{Theme}" launched!
+- **[Carryover]** {M} tasks carried over to Phase {N+1}: {T-XXX (STATUS), T-YYY (STATUS)}
+- **[Backlog -> Sprint]** {Description of tasks promoted from Backlog}
+- **[DEFERRED Disposition]** {T-ZZZ deferral reason resolved, restored to TODO / T-WWW moved to Backlog}
 ```
 
 ---
 
-## 4. 新 Sprint 区块模板
+## 4. New Sprint Block Template
 
 ```markdown
-## Current Sprint: Phase {N+1} - {Sprint 主题} IN PROGRESS
+## Current Sprint: Phase {N+1} - {Sprint Theme} IN PROGRESS
 
-> **目标:** {1-2 句描述本期目标}
-> **策略:** {执行策略概述}
-> **启动日期:** {今天日期}
+> **Goal:** {1-2 sentences describing this phase's objective}
+> **Strategy:** {Execution strategy overview}
+> **Start Date:** {today's date}
 
-### 关键决策
+### Key Decisions
 
-| 日期 | 决策 | 原因 |
-|------|------|------|
-| {今天日期} | {初始决策} | {原因} |
+| Date | Decision | Reason |
+|------|----------|--------|
+| {today's date} | {Initial decision} | {Reason} |
 
 ---
 
-### Sprint {N+1} 任务列表
+### Sprint {N+1} Task List
 
 | ID | Task | Owner | Status | Priority | Dependencies | AC |
 |----|------|-------|--------|----------|--------------|-----|
-| {结转任务} | ... | ... | {保持原状态} | ... | ... | ... |
-| {新增任务} | ... | ... | TODO | ... | ... | ... |
+| {carried-over task} | ... | ... | {keep original status} | ... | ... | ... |
+| {new task} | ... | ... | TODO | ... | ... | ... |
 ```
 
-### Sprint 命名规则
+### Sprint Naming Rules
 
-- 格式：`Phase {递增数字} - {主题关键词}`
-- 主题应反映本期的核心目标（如：「质量加固 & 生态扩展」「标准化提效」）
-- 避免过于笼统的主题（如：「继续开发」「第二期」）
+- Format: `Phase {incrementing number} - {theme keywords}`
+- The theme should reflect this phase's core objective (e.g., "Quality Hardening & Ecosystem Expansion", "Standardization & Efficiency")
+- Avoid overly generic themes (e.g., "Continue Development", "Phase Two")

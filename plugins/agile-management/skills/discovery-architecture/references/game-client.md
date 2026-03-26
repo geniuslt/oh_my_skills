@@ -1,175 +1,175 @@
-# 游戏客户端架构设计参考指南
+# Game Client Architecture Design Reference Guide
 
-本文件为 `oms-discovery-architecture` Skill 的参考资料，当识别到项目为游戏客户端技术栈（Unity / Unreal / Godot 等）时加载。
-
----
-
-## 子系统模块划分模板
-
-游戏架构的核心是**子系统 (Subsystem)** 的清晰划分和松耦合通信。每个子系统按以下格式描述：
-
-```
-## 子系统: {SystemName} — {职责一句话}
-
-### 职责边界
-- 负责: {列出该系统管辖的功能}
-- 不负责: {明确不属于该系统的功能，避免职责模糊}
-
-### 公共接口
-| 方法/属性 | 签名 | 说明 |
-|-----------|------|------|
-| {MethodName} | {ReturnType} {Method}({Params}) | {用途} |
-
-### 事件/信号 (向外广播)
-| 事件名 | 参数 | 触发时机 |
-|--------|------|----------|
-| {OnEventName} | {EventArgs} | {何时触发} |
-
-### 依赖关系
-- 依赖: {列出该系统需要调用的其他系统}
-- 被依赖: {列出依赖该系统的其他系统}
-```
-
-### 常见子系统划分参考
-
-| 子系统 | 典型职责 | 通信方式 |
-|--------|----------|----------|
-| GameManager | 游戏状态机、流程控制 | 全局单例，事件广播 |
-| UIManager | UI 面板生命周期、层级管理 | 消息队列 / 事件总线 |
-| AudioManager | BGM、SFX 播放与混音 | 直接调用 |
-| InputManager | 输入映射与分发 | 事件/委托 |
-| NetworkManager | 服务器通信、协议序列化 | 回调/协程 |
-| DataManager | 配表加载、运行时数据缓存 | 直接调用 |
-| ResourceManager | 资源加载/卸载/缓存池 | 异步回调 |
+This file is a reference for the `oms-discovery-architecture` Skill, loaded when the project is identified as a game client tech stack (Unity / Unreal / Godot, etc.).
 
 ---
 
-## 数据存储与配表方案
+## Subsystem Module Decomposition Template
 
-### 配置数据 (策划填表)
-
-适合存储关卡配置、物品属性、技能参数等由策划维护的静态数据。
-
-#### ScriptableObject 方案 (Unity)
+The core of game architecture is a clear decomposition of **subsystems** with loosely coupled communication. Each subsystem is described in the following format:
 
 ```
-## 配表: {ConfigName}Config — {用途}
+## Subsystem: {SystemName} — {one-line responsibility}
 
-| 字段 | 类型 | 说明 | 示例值 |
-|------|------|------|--------|
-| id | int | 唯一标识 | 1001 |
-| {field} | {type} | {说明} | {示例} |
+### Responsibility Boundaries
+- Responsible for: {list the functions this system manages}
+- Not responsible for: {explicitly list functions that do not belong to this system, to avoid ambiguity}
 
-### 使用方式
-- 编辑器中创建 Asset，Inspector 直接编辑
-- 运行时通过 DataManager 统一访问
+### Public Interface
+| Method/Property | Signature | Description |
+|----------------|-----------|-------------|
+| {MethodName} | {ReturnType} {Method}({Params}) | {purpose} |
+
+### Events/Signals (outbound broadcast)
+| Event Name | Parameters | Trigger Condition |
+|------------|-----------|-------------------|
+| {OnEventName} | {EventArgs} | {when it fires} |
+
+### Dependencies
+- Depends on: {list other systems this system calls}
+- Depended on by: {list systems that depend on this system}
 ```
 
-#### JSON / CSV 配表方案
+### Common Subsystem Decomposition Reference
+
+| Subsystem | Typical Responsibilities | Communication Method |
+|-----------|------------------------|---------------------|
+| GameManager | Game state machine, flow control | Global singleton, event broadcast |
+| UIManager | UI panel lifecycle, layer management | Message queue / Event bus |
+| AudioManager | BGM, SFX playback and mixing | Direct call |
+| InputManager | Input mapping and dispatching | Events / Delegates |
+| NetworkManager | Server communication, protocol serialization | Callbacks / Coroutines |
+| DataManager | Config table loading, runtime data caching | Direct call |
+| ResourceManager | Resource loading / unloading / pooling | Async callbacks |
+
+---
+
+## Data Storage and Configuration Tables
+
+### Configuration Data (designer-maintained tables)
+
+Suitable for storing level configurations, item attributes, skill parameters, and other static data maintained by game designers.
+
+#### ScriptableObject Approach (Unity)
 
 ```
-## 配表: {table_name}.json — {用途}
+## Config Table: {ConfigName}Config — {purpose}
 
-结构示例:
+| Field | Type | Description | Example Value |
+|-------|------|-------------|---------------|
+| id | int | Unique identifier | 1001 |
+| {field} | {type} | {description} | {example} |
+
+### Usage
+- Create Asset in the editor, edit directly in Inspector
+- Access at runtime through DataManager
+```
+
+#### JSON / CSV Configuration Table Approach
+
+```
+## Config Table: {table_name}.json — {purpose}
+
+Structure example:
 [
   {
     "id": 1001,
-    "name": "铁剑",
+    "name": "Iron Sword",
     "atk": 15,
     "rarity": "common"
   }
 ]
 
-### 字段定义
-| 字段 | 类型 | 必填 | 说明 |
-|------|------|------|------|
-| id | int | 是 | 唯一 ID |
-| {field} | {type} | {是/否} | {说明} |
+### Field Definitions
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| id | int | Yes | Unique ID |
+| {field} | {type} | {Yes/No} | {description} |
 ```
 
-### 运行时数据 (玩家存档)
+### Runtime Data (player save data)
 
-适合存储玩家进度、背包物品、设置偏好等需要持久化的动态数据。
+Suitable for storing player progress, inventory items, settings preferences, and other dynamic data that needs persistence.
 
-| 方案 | 适用场景 | 优缺点 |
-|------|----------|--------|
-| PlayerPrefs | 简单设置（音量、语言） | 简单但不安全，不适合大量数据 |
-| JSON 序列化 | 中等复杂度存档 | 灵活，但需自行管理文件 I/O |
-| SQLite | 复杂查询需求（如背包筛选） | 查询高效，但增加依赖 |
-| 云存档 | 跨设备同步 | 需要服务端支持 |
+| Option | Use Case | Pros & Cons |
+|--------|----------|-------------|
+| PlayerPrefs | Simple settings (volume, language) | Simple but insecure, not suitable for large amounts of data |
+| JSON Serialization | Medium complexity save data | Flexible, but requires manual file I/O management |
+| SQLite | Complex query needs (e.g., inventory filtering) | Efficient queries, but adds a dependency |
+| Cloud Save | Cross-device sync | Requires server-side support |
 
 ---
 
-## 架构模式参考
+## Architecture Pattern Reference
 
-### Manager 单例模式 (最常用)
-
-```
-GameManager (全局入口)
-  ├── UIManager — UI 面板栈管理
-  ├── DataManager — 配表加载与缓存
-  ├── AudioManager — 音频播放
-  ├── NetworkManager — 网络通信
-  └── SceneManager — 场景加载与切换
-
-各 Manager 通过事件总线 (EventBus) 松耦合通信
-```
-
-适用场景：中小型项目，团队对 Manager 模式熟悉。
-注意点：避免 Manager 之间形成循环依赖，通过事件总线解耦。
-
-### MVC / MVP 模式
+### Manager Singleton Pattern (most common)
 
 ```
-Model (数据层)
-  ├── PlayerData — 玩家运行时数据
-  └── ConfigData — 配表静态数据
+GameManager (Global Entry Point)
+  ├── UIManager — UI panel stack management
+  ├── DataManager — Config table loading and caching
+  ├── AudioManager — Audio playback
+  ├── NetworkManager — Network communication
+  └── SceneManager — Scene loading and transitions
 
-View (表现层)
-  ├── UIView — UI 界面
-  └── SceneView — 场景表现
-
-Controller / Presenter (逻辑层)
-  ├── BattleController — 战斗逻辑
-  └── InventoryPresenter — 背包逻辑
+Managers communicate via Event Bus for loose coupling
 ```
 
-适用场景：中大型项目，需要清晰的数据/表现分离。
+Use case: Small to medium projects where the team is familiar with the Manager pattern.
+Note: Avoid circular dependencies between Managers; decouple via Event Bus.
 
-### ECS 模式 (Unity DOTS)
+### MVC / MVP Pattern
 
 ```
-Entity: 纯 ID，无逻辑
-Component: 纯数据（struct），无方法
-System: 纯逻辑，批量处理同类 Component
+Model (Data Layer)
+  ├── PlayerData — Player runtime data
+  └── ConfigData — Config table static data
 
-示例:
+View (Presentation Layer)
+  ├── UIView — UI interfaces
+  └── SceneView — Scene visuals
+
+Controller / Presenter (Logic Layer)
+  ├── BattleController — Combat logic
+  └── InventoryPresenter — Inventory logic
+```
+
+Use case: Medium to large projects requiring clear data/presentation separation.
+
+### ECS Pattern (Unity DOTS)
+
+```
+Entity: Pure ID, no logic
+Component: Pure data (struct), no methods
+System: Pure logic, batch-processes Components of the same type
+
+Example:
   Entity: Enemy_001
   Components: Position, Health, MoveSpeed, AITarget
   Systems: MovementSystem, DamageSystem, AISystem
 ```
 
-适用场景：大量同类实体的高性能处理（如弹幕、RTS 单位）。
+Use case: High-performance processing of large numbers of similar entities (e.g., bullet hell, RTS units).
 
 ---
 
-## 场景管理参考
+## Scene Management Reference
 
-### 场景切换策略
+### Scene Transition Strategies
 
-| 策略 | 说明 | 适用 |
-|------|------|------|
-| 单场景 + Additive | 主场景常驻，功能场景叠加加载 | UI 密集型游戏 |
-| 场景切换 + Loading | 完全卸载旧场景，加载新场景 | 关卡制游戏 |
-| 场景分区 + 流式加载 | 按区域动态加载/卸载 | 开放世界 |
+| Strategy | Description | Use Case |
+|----------|-------------|----------|
+| Single Scene + Additive | Main scene persists, feature scenes loaded additively | UI-intensive games |
+| Scene Switch + Loading | Fully unload old scene, load new scene | Level-based games |
+| Scene Partitioning + Streaming | Dynamically load/unload by region | Open world |
 
-### 资源生命周期
+### Resource Lifecycle
 
 ```
-预加载 (Preload) → 使用中 (Active) → 缓存池 (Pool) → 卸载 (Unload)
+Preload → Active → Pool → Unload
 
-原则:
-- 高频使用的资源放入对象池 (Object Pool)，避免频繁 Instantiate/Destroy
-- 低频大资源使用 Addressables 异步加载，用完释放引用计数
-- 场景切换时，通过引用计数决定是否卸载
+Principles:
+- Place frequently used resources in an Object Pool to avoid frequent Instantiate/Destroy
+- Load infrequently used large resources asynchronously via Addressables, release reference count when done
+- On scene transitions, use reference counting to decide whether to unload
 ```

@@ -1,18 +1,18 @@
-# Vue 3 + Element Plus 组件封装模式
+# Vue 3 + Element Plus Component Encapsulation Patterns
 
-> 本文件收录中后台开发中最常见的组件封装模式，供 Agent 在生成组件代码时参考。
+> This file contains the most common component encapsulation patterns in admin panel development, for Agents to reference when generating component code.
 
 ---
 
-## 1. 弹窗组件封装（Dialog / Drawer）
+## 1. Dialog/Drawer Component Encapsulation
 
-弹窗类组件是中后台最高频的封装场景。核心原则：**可见性由父组件控制，弹窗自身不持有显示状态**。
+Dialog components are the most frequently encapsulated pattern in admin panels. Core principle: **Visibility is controlled by the parent component; the dialog itself does not hold display state**.
 
-### 标准模板
+### Standard Template
 
 ```vue
 <script setup lang="ts">
-// 使用 defineModel 双向绑定可见性
+// Use defineModel for two-way binding of visibility
 const visible = defineModel<boolean>('visible', { default: false })
 
 interface Props {
@@ -21,7 +21,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  title: '弹窗标题',
+  title: 'Dialog Title',
   width: '600px',
 })
 
@@ -51,14 +51,14 @@ function handleCancel() {
   >
     <slot />
     <template #footer>
-      <el-button @click="handleCancel">取消</el-button>
-      <el-button type="primary" @click="handleConfirm">确认</el-button>
+      <el-button @click="handleCancel">Cancel</el-button>
+      <el-button type="primary" @click="handleConfirm">Confirm</el-button>
     </template>
   </el-dialog>
 </template>
 ```
 
-### 使用方式
+### Usage
 
 ```vue
 <script setup lang="ts">
@@ -66,24 +66,24 @@ const dialogVisible = ref(false)
 </script>
 
 <template>
-  <el-button @click="dialogVisible = true">打开弹窗</el-button>
+  <el-button @click="dialogVisible = true">Open Dialog</el-button>
   <MyDialog v-model:visible="dialogVisible" @confirm="handleSave">
-    <p>弹窗内容</p>
+    <p>Dialog content</p>
   </MyDialog>
 </template>
 ```
 
 ---
 
-## 2. 搜索表单 + 表格联动组件
+## 2. Search Form + Table Linkage Component
 
-### 标准模板
+### Standard Template
 
 ```vue
 <script setup lang="ts">
 import type { FormInstance } from 'element-plus'
 
-// ---- 类型定义 ----
+// ---- Type Definitions ----
 interface QueryParams {
   keyword: string
   status: string
@@ -98,7 +98,7 @@ interface TableItem {
   createdAt: string
 }
 
-// ---- 状态 ----
+// ---- State ----
 const formRef = ref<FormInstance>()
 const loading = ref(false)
 const tableData = ref<TableItem[]>([])
@@ -111,7 +111,7 @@ const queryParams = reactive<QueryParams>({
   pageSize: 20,
 })
 
-// ---- 方法 ----
+// ---- Methods ----
 async function fetchData() {
   loading.value = true
   try {
@@ -142,47 +142,47 @@ onMounted(() => fetchData())
 </script>
 
 <template>
-  <!-- 搜索区域 -->
+  <!-- Search Area -->
   <el-form ref="formRef" :model="queryParams" inline>
-    <el-form-item label="关键词" prop="keyword">
-      <el-input v-model="queryParams.keyword" placeholder="请输入" clearable />
+    <el-form-item label="Keyword" prop="keyword">
+      <el-input v-model="queryParams.keyword" placeholder="Enter keyword" clearable />
     </el-form-item>
-    <el-form-item label="状态" prop="status">
-      <el-select v-model="queryParams.status" placeholder="全部" clearable>
-        <el-option label="启用" value="active" />
-        <el-option label="禁用" value="inactive" />
+    <el-form-item label="Status" prop="status">
+      <el-select v-model="queryParams.status" placeholder="All" clearable>
+        <el-option label="Active" value="active" />
+        <el-option label="Inactive" value="inactive" />
       </el-select>
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" @click="handleSearch">搜索</el-button>
-      <el-button @click="handleReset">重置</el-button>
+      <el-button type="primary" @click="handleSearch">Search</el-button>
+      <el-button @click="handleReset">Reset</el-button>
     </el-form-item>
   </el-form>
 
-  <!-- 表格区域 -->
+  <!-- Table Area -->
   <el-table v-loading="loading" :data="tableData" border>
-    <el-table-column prop="name" label="名称" />
-    <el-table-column prop="status" label="状态">
+    <el-table-column prop="name" label="Name" />
+    <el-table-column prop="status" label="Status">
       <template #default="{ row }">
         <el-tag :type="row.status === 'active' ? 'success' : 'danger'">
-          {{ row.status === 'active' ? '启用' : '禁用' }}
+          {{ row.status === 'active' ? 'Active' : 'Inactive' }}
         </el-tag>
       </template>
     </el-table-column>
-    <el-table-column prop="createdAt" label="创建时间" />
-    <el-table-column label="操作" width="200">
+    <el-table-column prop="createdAt" label="Created At" />
+    <el-table-column label="Actions" width="200">
       <template #default="{ row }">
-        <el-button link type="primary" @click="handleEdit(row)">编辑</el-button>
-        <el-popconfirm title="确定删除？" @confirm="handleDelete(row.id)">
+        <el-button link type="primary" @click="handleEdit(row)">Edit</el-button>
+        <el-popconfirm title="Confirm delete?" @confirm="handleDelete(row.id)">
           <template #reference>
-            <el-button link type="danger">删除</el-button>
+            <el-button link type="danger">Delete</el-button>
           </template>
         </el-popconfirm>
       </template>
     </el-table-column>
   </el-table>
 
-  <!-- 分页 -->
+  <!-- Pagination -->
   <el-pagination
     v-model:current-page="queryParams.page"
     :page-size="queryParams.pageSize"
@@ -195,9 +195,9 @@ onMounted(() => fetchData())
 
 ---
 
-## 3. 高级表单封装（多步骤 / 动态字段）
+## 3. Advanced Form Encapsulation (Multi-Step / Dynamic Fields)
 
-### 动态表单项模板
+### Dynamic Form Item Template
 
 ```vue
 <script setup lang="ts">
@@ -222,26 +222,26 @@ function removeItem(index: number) {
 
 <template>
   <el-form :model="formData" label-width="100px">
-    <el-form-item label="名称" prop="name" :rules="[{ required: true, message: '必填' }]">
+    <el-form-item label="Name" prop="name" :rules="[{ required: true, message: 'Required' }]">
       <el-input v-model="formData.name" />
     </el-form-item>
 
     <el-form-item
       v-for="(item, index) in formData.items"
       :key="index"
-      :label="`配置项 ${index + 1}`"
+      :label="`Config Item ${index + 1}`"
       :prop="`items.${index}.key`"
-      :rules="[{ required: true, message: '必填' }]"
+      :rules="[{ required: true, message: 'Required' }]"
     >
       <div style="display: flex; gap: 8px; width: 100%">
-        <el-input v-model="item.key" placeholder="键" />
-        <el-input v-model="item.value" placeholder="值" />
+        <el-input v-model="item.key" placeholder="Key" />
+        <el-input v-model="item.value" placeholder="Value" />
         <el-button :icon="Delete" circle @click="removeItem(index)" />
       </div>
     </el-form-item>
 
     <el-form-item>
-      <el-button :icon="Plus" @click="addItem">添加配置项</el-button>
+      <el-button :icon="Plus" @click="addItem">Add Config Item</el-button>
     </el-form-item>
   </el-form>
 </template>

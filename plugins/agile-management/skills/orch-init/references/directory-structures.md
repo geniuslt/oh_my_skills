@@ -1,47 +1,47 @@
-# 项目目录结构参考
+# Project Directory Structure Reference
 
-> 本文件展示 oh_my_skills Agent 脚手架在不同项目类型下的**推荐目录布局**。
-> Agent 目录（`.agents/` + `docs/master/`）为固定结构，业务代码目录随技术栈调整。
+> This file shows the **recommended directory layouts** for oh_my_skills Agent scaffolding across different project types.
+> The Agent directories (`.agents/` + `docs/master/`) have a fixed structure; business code directories vary by tech stack.
 
 ---
 
-## 通用 Agent 协作层（所有项目必备）
+## Common Agent Collaboration Layer (Required for All Projects)
 
 ```
 .agents/
-  profiles/                     # 角色 Profile（扁平化）
-    orchestrator.md             # 初始化时唯一自动生成的角色
+  profiles/                     # Role Profiles (flat structure)
+    orchestrator.md             # The only role auto-generated during init
   memory/
-    inbox/                      # 任务简报分发区
-    logs/                       # 交付日志
-    archive/                    # Sprint 归档区
+    inbox/                      # Task briefing dispatch area
+    logs/                       # Delivery logs
+    archive/                    # Sprint archive area
 
 docs/
   master/
-    TASK_BOARD.md               # 任务看板 (SSOT)
+    TASK_BOARD.md               # Task Board (SSOT)
 ```
 
 ---
 
-## 前端项目（Next.js / Nuxt / Vite）
+## Frontend Projects (Next.js / Nuxt / Vite)
 
 ```
 {PROJECT_NAME}/
-├── .agents/                    # Agent 协作层（见上）
+├── .agents/                    # Agent collaboration layer (see above)
 ├── docs/
 │   ├── master/
 │   │   └── TASK_BOARD.md
-│   ├── 0_discovery/            # 调研文档（按需创建）
-│   └── 1_prd/                  # 产品文档（按需创建）
+│   ├── 0_discovery/            # Research documents (created as needed)
+│   └── 1_prd/                  # Product documents (created as needed)
 ├── src/
-│   ├── components/             # 通用组件
-│   ├── pages/ 或 app/          # 页面 / 路由
-│   ├── stores/ 或 composables/ # 状态管理
-│   ├── services/               # API 调用层
-│   ├── types/                  # TypeScript 类型定义
-│   └── utils/                  # 工具函数
-├── public/                     # 静态资源
-├── tests/                      # 测试代码
+│   ├── components/             # Common components
+│   ├── pages/ or app/          # Pages / Routes
+│   ├── stores/ or composables/ # State management
+│   ├── services/               # API call layer
+│   ├── types/                  # TypeScript type definitions
+│   └── utils/                  # Utility functions
+├── public/                     # Static assets
+├── tests/                      # Test code
 ├── .gitignore
 ├── package.json
 ├── tsconfig.json
@@ -50,85 +50,85 @@ docs/
 
 ---
 
-## 后端项目（Nest.js / FastAPI / Go）
+## Backend Projects (Nest.js / FastAPI / Go)
 
 ```
 {PROJECT_NAME}/
-├── .agents/                    # Agent 协作层
+├── .agents/                    # Agent collaboration layer
 ├── docs/
 │   ├── master/
 │   │   └── TASK_BOARD.md
-│   └── specs/                  # API 接口规范
+│   └── specs/                  # API interface specifications
 ├── src/
-│   ├── modules/                # 业务模块（按领域划分）
-│   ├── common/                 # 公共中间件 / 拦截器 / 管道
-│   ├── config/                 # 配置管理
-│   └── database/               # 数据库 Migration / Seed
+│   ├── modules/                # Business modules (organized by domain)
+│   ├── common/                 # Common middleware / interceptors / pipes
+│   ├── config/                 # Configuration management
+│   └── database/               # Database Migration / Seed
 ├── tests/
-├── .env.example                # 环境变量模板（不提交 .env）
+├── .env.example                # Environment variable template (do not commit .env)
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## 全栈项目（Monorepo）
+## Full-Stack Projects (Monorepo)
 
 ```
 {PROJECT_NAME}/
-├── .agents/                    # Agent 协作层
+├── .agents/                    # Agent collaboration layer
 ├── docs/
 │   └── master/
 │       └── TASK_BOARD.md
 ├── apps/
-│   ├── web/                    # 前端应用
-│   └── api/                    # 后端服务
+│   ├── web/                    # Frontend application
+│   └── api/                    # Backend service
 ├── packages/
-│   ├── shared/                 # 共享类型 / 工具
-│   └── ui/                     # 共享 UI 组件库
+│   ├── shared/                 # Shared types / utilities
+│   └── ui/                     # Shared UI component library
 ├── .gitignore
-├── package.json                # Workspace 根配置
-├── turbo.json 或 pnpm-workspace.yaml
+├── package.json                # Workspace root configuration
+├── turbo.json or pnpm-workspace.yaml
 └── README.md
 ```
 
 ---
 
-## 移动端项目（Flutter / iOS）
+## Mobile Projects (Flutter / iOS)
 
 ```
 {PROJECT_NAME}/
-├── .agents/                    # Agent 协作层
+├── .agents/                    # Agent collaboration layer
 ├── docs/
 │   └── master/
 │       └── TASK_BOARD.md
-├── lib/                        # Flutter: Dart 业务代码
-│   ├── features/               # 按功能模块划分
-│   ├── core/                   # 核心层（网络、存储、路由）
-│   └── shared/                 # 共享 Widget / 工具
-├── test/                       # 测试代码
-├── assets/                     # 资源文件
-├── pubspec.yaml                # Flutter 依赖
+├── lib/                        # Flutter: Dart business code
+│   ├── features/               # Organized by feature module
+│   ├── core/                   # Core layer (network, storage, routing)
+│   └── shared/                 # Shared Widgets / utilities
+├── test/                       # Test code
+├── assets/                     # Resource files
+├── pubspec.yaml                # Flutter dependencies
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Supabase 全栈项目
+## Supabase Full-Stack Projects
 
 ```
 {PROJECT_NAME}/
-├── .agents/                    # Agent 协作层
+├── .agents/                    # Agent collaboration layer
 ├── docs/
 │   └── master/
 │       └── TASK_BOARD.md
-├── src/                        # 前端代码
+├── src/                        # Frontend code
 ├── supabase/
 │   ├── functions/              # Edge Functions
-│   │   └── _shared/            # 公共模块（CORS、鉴权）
-│   ├── migrations/             # 数据库 Migration
-│   └── seed.sql                # 种子数据
+│   │   └── _shared/            # Common modules (CORS, auth)
+│   ├── migrations/             # Database Migrations
+│   └── seed.sql                # Seed data
 ├── .gitignore
 └── README.md
 ```

@@ -1,235 +1,235 @@
-# Inbox 简报模板库
+# Inbox Brief Template Library
 
-本文件为 `oms-orch-dispatch` Skill 的参考资料，包含不同任务类型的 Inbox 简报模板。分发任务时根据任务类型选择对应模板。
+This file is reference material for the `oms-orch-dispatch` Skill, containing Inbox brief templates for different task types. Select the corresponding template based on task type when dispatching tasks.
 
 ---
 
-## 1. 代码开发类任务模板
+## 1. Code Development Task Template
 
-适用于需要编写或修改代码的任务（如 API 开发、页面开发、组件开发）。
+Applicable to tasks requiring code writing or modification (e.g., API development, page development, component development).
 
 ```markdown
 ---
 oms:status: IN_PROGRESS
 ---
 
-# [{角色名}] {任务ID}: {任务名称}
+# [{role_name}] {Task_ID}: {Task_Name}
 
-> **优先级:** {P0/P1/P2}
-> **前置:** {前置任务ID} ✅ / 无
-> **分发时间:** {今天日期}
+> **Priority:** {P0/P1/P2}
+> **Prerequisites:** {prerequisite_task_ID} ✅ / None
+> **Dispatch Time:** {today's date}
 
 ---
 
-## 任务目标
-{用 2-4 句话描述要实现什么，包含业务背景}
+## Task Objective
+{Describe what needs to be implemented in 2-4 sentences, including business context}
 
-## 已有代码（勿修改，只读参考）
-### {文件路径}
-- {简要说明当前状态和关键接口}
+## Existing Code (Do Not Modify, Read-Only Reference)
+### {file_path}
+- {Brief description of current state and key interfaces}
 
-## 后端 API / 接口约定
-### {接口名称}
-{HTTP方法} {路径}
-Body: {请求体结构}
-Response: {响应结构}
+## Backend API / Interface Contracts
+### {Interface Name}
+{HTTP Method} {Path}
+Body: {Request body structure}
+Response: {Response structure}
 
-## 需要创建 / 修改的文件
-### {文件路径}（新建/修改）
-{描述该文件要实现的内容，包含关键类/函数签名}
+## Files to Create / Modify
+### {file_path} (New/Modify)
+{Describe what the file should implement, including key class/function signatures}
 
-## 测试要求
-- 在 `{测试目录}/` 下创建 ≥{N} 个测试
-- 覆盖: {列出必须覆盖的核心路径}
-- 边界: {列出需要测试的边界条件}
+## Test Requirements
+- Create >= {N} tests under `{test_directory}/`
+- Coverage: {List core paths that must be covered}
+- Edge cases: {List boundary conditions to test}
 
-## 遵循规范 (Guidelines)
-开始编码前，请**务必调用你的工具自行阅读**以下相关规约：
-- `skills/dev-practices/coding-standards/SKILL.md` (必读的通用代码规约)
-- `skills/dev-practices/git-workflow/SKILL.md` (必读的 Git 提交与分支规范)
-- `skills/tech-stacks/{相关栈}/SKILL.md` (如适用于当前任务)
+## Guidelines to Follow
+Before starting to code, **make sure to use your tools to read** the following relevant guidelines:
+- `skills/dev-practices/coding-standards/SKILL.md` (Required: general code guidelines)
+- `skills/dev-practices/git-workflow/SKILL.md` (Required: Git commit and branch guidelines)
+- `skills/tech-stacks/{relevant_stack}/SKILL.md` (If applicable to the current task)
 
-## 验收标准 (AC)
-- [ ] {可量化的验收条件 1}
-- [ ] {可量化的验收条件 2}
-- [ ] 所有测试通过
-- [ ] 代码符合 coding-standards 规范
+## Acceptance Criteria (AC)
+- [ ] {Quantifiable acceptance condition 1}
+- [ ] {Quantifiable acceptance condition 2}
+- [ ] All tests pass
+- [ ] Code conforms to coding-standards guidelines
 
-## 注意事项
-1. {重要约束 — 技术限制或性能要求}
-2. **不要修改** `{其他 Agent 的工作目录}`
-3. {数据安全相关注意事项}
+## Notes
+1. {Important constraints — technical limitations or performance requirements}
+2. **Do not modify** `{other Agent's working directory}`
+3. {Data security considerations}
 ```
 
 ---
 
-## 2. Skill 开发/升级类任务模板
+## 2. Skill Development/Upgrade Task Template
 
-适用于 Oh My Skills 仓库自身的 Skill 新建或升级任务。
+Applicable to Skill creation or upgrade tasks within the Oh My Skills repository itself.
 
 ```markdown
 ---
 oms:status: IN_PROGRESS
 ---
 
-# [{角色名}] {任务ID}: {任务名称}
+# [{role_name}] {Task_ID}: {Task_Name}
 
-> **优先级:** {P0/P1/P2}
-> **前置:** {前置任务ID} ✅ / 无
-> **分发时间:** {今天日期}
+> **Priority:** {P0/P1/P2}
+> **Prerequisites:** {prerequisite_task_ID} ✅ / None
+> **Dispatch Time:** {today's date}
 
 ---
 
-## 任务目标
-{用 2-4 句话描述 Skill 升级/创建的目标和预期收益}
+## Task Objective
+{Describe the Skill upgrade/creation goal and expected benefits in 2-4 sentences}
 
-### 升级目标清单（如适用）
-| # | Skill | 路径 | 当前行数 | 升级重点 |
-|---|-------|------|---------|---------|
-| 1 | `{skill-name}` | `{path}` | {N} 行 | {具体升级内容} |
+### Upgrade Target List (If Applicable)
+| # | Skill | Path | Current Lines | Upgrade Focus |
+|---|-------|------|---------------|---------------|
+| 1 | `{skill-name}` | `{path}` | {N} lines | {Specific upgrade content} |
 
-## 已有代码（勿修改，只读参考）
+## Existing Code (Do Not Modify, Read-Only Reference)
 ### `~/.claude/skills/skill-creator/SKILL.md`
-- Anthropic 官方 Skill-Creator 完整工作流，**必须完整阅读**
+- Anthropic's official Skill-Creator complete workflow, **must be read in full**
 
-### 已升级的标杆 Skill（参照其升级模式）
-- `{标杆路径1}` + `references/`
-- `{标杆路径2}` + `references/`
+### Already-Upgraded Benchmark Skills (Follow Their Upgrade Patterns)
+- `{benchmark_path_1}` + `references/`
+- `{benchmark_path_2}` + `references/`
 
-## 后端 API / 接口约定
-不适用
+## Backend API / Interface Contracts
+Not applicable
 
-## 需要创建 / 修改的文件
-### 每个 Skill 需要修改/创建的文件
-1. **修改 `SKILL.md`** — 优化 Description 触发关键词、增强执行步骤指导深度、添加 Few-Shot 正反范例
-2. **新建 `references/` 目录** — 按 Progressive Disclosure 拆分详细模板和示例
+## Files to Create / Modify
+### Files to Modify/Create for Each Skill
+1. **Modify `SKILL.md`** — Optimize Description trigger keywords, enhance execution step guidance depth, add Few-Shot positive and negative examples
+2. **Create `references/` directory** — Split detailed templates and examples following Progressive Disclosure
 
-## 测试要求
-对每个 Skill 执行：
-1. 创建 ≥ 2 个测试用例（Eval scenarios）
-2. 创建 20 条 trigger eval 查询（10 正 + 10 负）
+## Test Requirements
+For each Skill, execute:
+1. Create >= 2 test cases (Eval scenarios)
+2. Create 20 trigger eval queries (10 positive + 10 negative)
 
-## 遵循规范 (Guidelines)
-开始编码前，请**务必调用你的工具自行阅读**以下相关规约：
-- `skills/dev-practices/coding-standards/SKILL.md` (必读的通用代码规约)
-- `skills/dev-practices/git-workflow/SKILL.md` (必读的 Git 提交与分支规范)
-- `~/.claude/skills/skill-creator/SKILL.md` (**必读** — Skill-Creator 的完整改进工作流)
+## Guidelines to Follow
+Before starting to code, **make sure to use your tools to read** the following relevant guidelines:
+- `skills/dev-practices/coding-standards/SKILL.md` (Required: general code guidelines)
+- `skills/dev-practices/git-workflow/SKILL.md` (Required: Git commit and branch guidelines)
+- `~/.claude/skills/skill-creator/SKILL.md` (**Required** — Skill-Creator's complete improvement workflow)
 
-## 验收标准 (AC)
-- [ ] {N} 个 Skill 全部完成升级闭环
-- [ ] 每个 Skill 都有 `references/` 目录，内含详细模板和示例
-- [ ] 每个 Skill 的 SKILL.md < 300 行
-- [ ] 每个 Skill 都有正反 Few-Shot 范例
-- [ ] Git 提交遵循 Conventional Commits 格式
+## Acceptance Criteria (AC)
+- [ ] All {N} Skills have completed the upgrade cycle
+- [ ] Each Skill has a `references/` directory containing detailed templates and examples
+- [ ] Each Skill's SKILL.md < 300 lines
+- [ ] Each Skill has positive and negative Few-Shot examples
+- [ ] Git commits follow Conventional Commits format
 
-## 注意事项
-1. **必须先完整阅读 Skill-Creator 工作流** 了解改进流程
-2. **不要修改** 已升级的标杆 Skill
-3. **不要修改** `.agents/profiles/` 等其他 Agent 的工作目录
-4. 每个 Skill 保持核心设计理念不变，重点是补充深度和模板
+## Notes
+1. **Must first read the Skill-Creator workflow in full** to understand the improvement process
+2. **Do not modify** already-upgraded benchmark Skills
+3. **Do not modify** `.agents/profiles/` or other Agents' working directories
+4. Keep each Skill's core design philosophy unchanged; focus on adding depth and templates
 ```
 
 ---
 
-## 3. 文档/规划类任务模板
+## 3. Documentation/Planning Task Template
 
-适用于 PRD 编写、架构设计、调研报告等纯文档产出任务。
+Applicable to pure documentation output tasks such as PRD writing, architecture design, and research reports.
 
 ```markdown
 ---
 oms:status: IN_PROGRESS
 ---
 
-# [{角色名}] {任务ID}: {任务名称}
+# [{role_name}] {Task_ID}: {Task_Name}
 
-> **优先级:** {P0/P1/P2}
-> **前置:** {前置任务ID} ✅ / 无
-> **分发时间:** {今天日期}
+> **Priority:** {P0/P1/P2}
+> **Prerequisites:** {prerequisite_task_ID} ✅ / None
+> **Dispatch Time:** {today's date}
 
 ---
 
-## 任务目标
-{用 2-4 句话描述文档产出目标和预期受众}
+## Task Objective
+{Describe the documentation output goal and target audience in 2-4 sentences}
 
-## 已有代码（勿修改，只读参考）
-### {参考文档路径}
-- {简要说明当前状态和可参考的内容}
+## Existing Code (Do Not Modify, Read-Only Reference)
+### {reference_document_path}
+- {Brief description of current state and referenceable content}
 
-## 后端 API / 接口约定
-不适用（或列出需要文档化的接口）
+## Backend API / Interface Contracts
+Not applicable (or list interfaces that need to be documented)
 
-## 需要创建 / 修改的文件
-### `docs/{目录}/{文件名}.md`（新建/修改）
-{描述该文档要包含的核心内容结构}
+## Files to Create / Modify
+### `docs/{directory}/{filename}.md` (New/Modify)
+{Describe the core content structure the document should contain}
 
-## 测试要求
-- 文档结构完整性自检
-- 交叉引用一致性检查
+## Test Requirements
+- Document structural completeness self-check
+- Cross-reference consistency check
 
-## 遵循规范 (Guidelines)
-开始编码前，请**务必调用你的工具自行阅读**以下相关规约：
-- `skills/dev-practices/coding-standards/SKILL.md` (必读的通用代码规约)
-- `skills/dev-practices/git-workflow/SKILL.md` (必读的 Git 提交与分支规范)
+## Guidelines to Follow
+Before starting to code, **make sure to use your tools to read** the following relevant guidelines:
+- `skills/dev-practices/coding-standards/SKILL.md` (Required: general code guidelines)
+- `skills/dev-practices/git-workflow/SKILL.md` (Required: Git commit and branch guidelines)
 
-## 验收标准 (AC)
-- [ ] {文档覆盖了所有必要的章节}
-- [ ] {术语和格式统一}
-- [ ] Git 提交遵循 Conventional Commits 格式
+## Acceptance Criteria (AC)
+- [ ] {Document covers all necessary sections}
+- [ ] {Terminology and formatting are consistent}
+- [ ] Git commits follow Conventional Commits format
 
-## 注意事项
-1. {增量原则 — 不覆盖已有文档}
-2. **不要修改** `{其他 Agent 的工作目录}`
+## Notes
+1. {Incremental principle — do not overwrite existing documents}
+2. **Do not modify** `{other Agent's working directory}`
 ```
 
 ---
 
-## 4. 基建/工具类任务模板
+## 4. Infrastructure/Tooling Task Template
 
-适用于脚本编写、CI/CD 配置、构建系统等基础设施任务。
+Applicable to infrastructure tasks such as script writing, CI/CD configuration, and build systems.
 
 ```markdown
 ---
 oms:status: IN_PROGRESS
 ---
 
-# [{角色名}] {任务ID}: {任务名称}
+# [{role_name}] {Task_ID}: {Task_Name}
 
-> **优先级:** {P0/P1/P2}
-> **前置:** {前置任务ID} ✅ / 无
-> **分发时间:** {今天日期}
+> **Priority:** {P0/P1/P2}
+> **Prerequisites:** {prerequisite_task_ID} ✅ / None
+> **Dispatch Time:** {today's date}
 
 ---
 
-## 任务目标
-{用 2-4 句话描述工具/基建要解决的问题}
+## Task Objective
+{Describe the problem the tool/infrastructure aims to solve in 2-4 sentences}
 
-## 已有代码（勿修改，只读参考）
-### {现有脚本/配置路径}
-- {简要说明当前状态和需要兼容的接口}
+## Existing Code (Do Not Modify, Read-Only Reference)
+### {existing_script/config_path}
+- {Brief description of current state and interfaces to maintain compatibility with}
 
-## 后端 API / 接口约定
-不适用
+## Backend API / Interface Contracts
+Not applicable
 
-## 需要创建 / 修改的文件
-### {脚本/配置路径}（新建/修改）
-{描述该文件的输入、输出和核心逻辑}
+## Files to Create / Modify
+### {script/config_path} (New/Modify)
+{Describe the file's input, output, and core logic}
 
-## 测试要求
-- 在 {平台} 上验证脚本正常运行
-- 测试 {N} 种边界场景（空输入、重复运行、路径不存在等）
+## Test Requirements
+- Verify the script runs correctly on {platform}
+- Test {N} edge case scenarios (empty input, repeated runs, nonexistent paths, etc.)
 
-## 遵循规范 (Guidelines)
-开始编码前，请**务必调用你的工具自行阅读**以下相关规约：
-- `skills/dev-practices/coding-standards/SKILL.md` (必读的通用代码规约)
-- `skills/dev-practices/git-workflow/SKILL.md` (必读的 Git 提交与分支规范)
+## Guidelines to Follow
+Before starting to code, **make sure to use your tools to read** the following relevant guidelines:
+- `skills/dev-practices/coding-standards/SKILL.md` (Required: general code guidelines)
+- `skills/dev-practices/git-workflow/SKILL.md` (Required: Git commit and branch guidelines)
 
-## 验收标准 (AC)
-- [ ] {脚本在目标平台上运行通过}
-- [ ] {幂等性 — 重复运行不产生副作用}
-- [ ] {向后兼容 — 不破坏现有行为}
+## Acceptance Criteria (AC)
+- [ ] {Script runs successfully on the target platform}
+- [ ] {Idempotency — repeated runs produce no side effects}
+- [ ] {Backward compatibility — does not break existing behavior}
 
-## 注意事项
-1. {跨平台兼容性要求}
-2. {安全性 — 不硬编码凭据}
-3. **不要修改** `{其他 Agent 的工作目录}`
+## Notes
+1. {Cross-platform compatibility requirements}
+2. {Security — do not hardcode credentials}
+3. **Do not modify** `{other Agent's working directory}`
 ```

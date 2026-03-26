@@ -1,94 +1,94 @@
 ---
 name: oms-flutter-development
-description: Flutter 和 Dart 跨平台移动开发专家级指导。涵盖 Widget 组合与布局、状态管理架构（Riverpod/Bloc）、Feature-first 模块化目录结构、Dio 网络层封装、go_router 路由导航、Material 3 主题设计、Widget 测试与集成测试、Platform Channel 原生通信、性能优化（const 构造、RepaintBoundary、列表懒加载）。当用户编写 Flutter Widget、重构状态管理、封装网络请求、配置路由导航、编写测试用例、调用原生平台 API、或优化渲染性能时激活。即使用户未明确提及 Flutter，只要涉及 Riverpod、Bloc、Cubit、go_router、Dio、MethodChannel、EventChannel、Widget 测试、pubspec.yaml、BuildContext、StatelessWidget、StatefulWidget、ConsumerWidget、AsyncNotifier 等关键词也应激活。
+description: Expert-level guidance for Flutter and Dart cross-platform mobile development. Covers Widget composition and layout, state management architecture (Riverpod/Bloc), Feature-first modular directory structure, Dio network layer abstraction, go_router routing and navigation, Material 3 theming, Widget testing and integration testing, Platform Channel native communication, performance optimization (const constructors, RepaintBoundary, lazy-loaded lists). Activates when users write Flutter Widgets, refactor state management, wrap network requests, configure routing and navigation, write test cases, call native platform APIs, or optimize rendering performance. Even if the user does not explicitly mention Flutter, activate when keywords such as Riverpod, Bloc, Cubit, go_router, Dio, MethodChannel, EventChannel, Widget testing, pubspec.yaml, BuildContext, StatelessWidget, StatefulWidget, ConsumerWidget, AsyncNotifier are involved.
 globs: ["pubspec.yaml", "lib/**/*.dart", "test/**/*.dart", "android/app/build.gradle", "ios/Podfile", "analysis_options.yaml", "l10n.yaml", "*.arb"]
 ---
 
 # Skill: flutter-development
 
-指导 AI Assistant 在 Flutter 项目中生成高质量、架构清晰、可测试的 Dart 代码。
+Guide the AI Assistant to generate high-quality, well-architected, testable Dart code in Flutter projects.
 
-## 适用场景
+## Applicable Scenarios
 
-当对话涉及以下任何主题时，自动应用本规范：
-- Widget 组合、布局优化与自定义绘制
-- 状态管理架构设计（Riverpod / Bloc / Cubit）
-- Feature-first 模块化项目结构
-- Dio 网络层与拦截器封装
-- go_router 路由导航与守卫
-- Material 3 主题与响应式 UI
-- Widget 测试、单元测试与集成测试
-- Platform Channel 原生平台通信
-- 性能优化（const、RepaintBoundary、列表懒加载）
-
----
-
-## 技术栈与约束
-
-- **框架版本**: Flutter 3.24+ / Dart 3+ / Material 3
-- **核心原则**:
-
-### 1. 状态与 UI 分离
-业务逻辑和状态变更必须放在 Notifier/Bloc 中，Widget 层只负责绑定状态和触发事件。这样做的好处是逻辑可以独立单元测试，且 Widget 层保持简洁。禁止在 `build()` 方法中执行副作用（网络请求、写入存储等）。
-
-### 2. const 构造优先
-所有无状态子 Widget 必须使用 `const` 构造函数，减少不必要的重建。Flutter 框架在 Element 树 diff 时会跳过 const Widget，这是最低成本的性能优化。
-
-### 3. 强类型优先
-禁止使用 `dynamic` 作为数据传递类型。API 响应必须定义 DTO 类并使用 `json_serializable` 或 `freezed` 生成序列化代码。
-
-### 4. Feature-first 目录结构
-按功能模块组织代码（`features/auth/`、`features/home/`），每个模块内再按层级分 `data/`、`domain/`、`presentation/`。共享代码放 `core/` 和 `shared/`。
-
-### 5. 资源释放
-`TextEditingController`、`ScrollController`、`AnimationController` 等必须在 `dispose()` 中释放。使用 Riverpod 的 `ref.onDispose()` 管理 Provider 的资源清理。
+Automatically apply this specification when the conversation involves any of the following topics:
+- Widget composition, layout optimization, and custom painting
+- State management architecture design (Riverpod / Bloc / Cubit)
+- Feature-first modular project structure
+- Dio network layer and interceptor abstraction
+- go_router routing, navigation, and guards
+- Material 3 theming and responsive UI
+- Widget testing, unit testing, and integration testing
+- Platform Channel native platform communication
+- Performance optimization (const, RepaintBoundary, lazy-loaded lists)
 
 ---
 
-## 进阶主题速查
+## Tech Stack & Constraints
 
-以下主题的详细指南请参阅 `references/` 目录。在遇到相关需求时，读取对应文件获取完整规范。
+- **Framework Version**: Flutter 3.24+ / Dart 3+ / Material 3
+- **Core Principles**:
 
-| 主题 | 参考文件 | 何时读取 |
-|------|----------|----------|
-| Riverpod 状态管理 | `references/riverpod.md` | 涉及状态管理架构、Provider 设计、AsyncNotifier |
-| Bloc 状态管理 | `references/bloc.md` | 涉及 Bloc/Cubit 架构、事件驱动状态管理 |
-| Widget 测试 | `references/widget-testing.md` | 涉及测试编写、Mock 注入、Golden 测试 |
-| Platform Channel | `references/platform-channel.md` | 涉及原生平台通信、MethodChannel、EventChannel |
-| 性能优化 | `references/performance.md` | 涉及渲染优化、内存分析、列表性能 |
+### 1. Separate State from UI
+Business logic and state mutations must reside in Notifier/Bloc; the Widget layer is only responsible for binding state and dispatching events. The benefit is that logic can be unit tested independently, and the Widget layer stays clean. Performing side effects (network requests, writing to storage, etc.) in the `build()` method is prohibited.
 
----
+### 2. Prefer const Constructors
+All stateless child Widgets must use `const` constructors to reduce unnecessary rebuilds. The Flutter framework skips const Widgets during Element tree diffing — this is the lowest-cost performance optimization.
 
-## 执行步骤
+### 3. Strong Typing First
+Using `dynamic` as a data transfer type is prohibited. API responses must define DTO classes and use `json_serializable` or `freezed` for serialization code generation.
 
-### Step 1: 需求分析与架构选型
-- 明确功能在 Feature-first 目录中的位置
-- 选择状态管理方案（Riverpod 推荐新项目，Bloc 适合大团队协作）
-- 判断是否需要 Platform Channel（调用原生 API 如相机、蓝牙）
+### 4. Feature-first Directory Structure
+Organize code by feature modules (`features/auth/`, `features/home/`), with each module further divided by layers: `data/`, `domain/`, `presentation/`. Shared code goes in `core/` and `shared/`.
 
-### Step 2: 数据层设计
-- 定义 DTO 模型类（使用 `freezed` 或 `json_serializable`）
-- 封装 Repository 接口（`domain/`）和实现（`data/`）
-- 网络请求通过 Dio 拦截器统一处理 Token、错误、日志
-
-### Step 3: 代码生成
-- Notifier/Bloc 中编写业务逻辑，暴露不可变状态
-- Widget 层使用 `ref.watch()` 或 `BlocBuilder` 绑定状态
-- 提取可复用子 Widget 到 `shared/widgets/`
-- 所有字符串走国际化（`AppLocalizations`）
-
-### Step 4: 测试验证
-- Notifier/Bloc 单元测试覆盖核心业务逻辑
-- Widget 测试使用 `ProviderScope.overrides` 或 `MockBloc` 注入依赖
-- 运行 `flutter analyze` 确保 0 error、`flutter test --coverage`
+### 5. Resource Disposal
+`TextEditingController`, `ScrollController`, `AnimationController`, etc. must be disposed in `dispose()`. Use Riverpod's `ref.onDispose()` to manage Provider resource cleanup.
 
 ---
 
-## Few-Shot 范例
+## Advanced Topics Quick Reference
 
-### 正向范例 (Do)
+For detailed guides on the following topics, refer to the `references/` directory. When encountering related requirements, read the corresponding file for the complete specification.
+
+| Topic | Reference File | When to Read |
+|-------|---------------|--------------|
+| Riverpod State Management | `references/riverpod.md` | Involving state management architecture, Provider design, AsyncNotifier |
+| Bloc State Management | `references/bloc.md` | Involving Bloc/Cubit architecture, event-driven state management |
+| Widget Testing | `references/widget-testing.md` | Involving test writing, Mock injection, Golden testing |
+| Platform Channel | `references/platform-channel.md` | Involving native platform communication, MethodChannel, EventChannel |
+| Performance Optimization | `references/performance.md` | Involving rendering optimization, memory profiling, list performance |
+
+---
+
+## Execution Steps
+
+### Step 1: Requirements Analysis & Architecture Selection
+- Clarify the feature's location in the Feature-first directory
+- Choose a state management solution (Riverpod recommended for new projects, Bloc suited for large team collaboration)
+- Determine whether Platform Channel is needed (calling native APIs like camera, Bluetooth)
+
+### Step 2: Data Layer Design
+- Define DTO model classes (using `freezed` or `json_serializable`)
+- Abstract Repository interfaces (`domain/`) and implementations (`data/`)
+- Handle Token, errors, and logging uniformly through Dio interceptors
+
+### Step 3: Code Generation
+- Write business logic in Notifier/Bloc, exposing immutable state
+- Bind state in the Widget layer using `ref.watch()` or `BlocBuilder`
+- Extract reusable child Widgets to `shared/widgets/`
+- Route all strings through internationalization (`AppLocalizations`)
+
+### Step 4: Testing & Verification
+- Unit test Notifier/Bloc covering core business logic
+- Widget tests use `ProviderScope.overrides` or `MockBloc` for dependency injection
+- Run `flutter analyze` ensuring 0 errors, `flutter test --coverage`
+
+---
+
+## Few-Shot Examples
+
+### Positive Example (Do)
 ```dart
-// 逻辑层：Riverpod AsyncNotifier，纯业务逻辑，可独立测试
+// Logic layer: Riverpod AsyncNotifier, pure business logic, independently testable
 @riverpod
 class TodoList extends _$TodoList {
   @override
@@ -105,7 +105,7 @@ class TodoList extends _$TodoList {
   }
 }
 
-// 表现层：Widget 只负责绑定状态和触发事件
+// Presentation layer: Widget only binds state and dispatches events
 class TodoListScreen extends ConsumerWidget {
   const TodoListScreen({super.key});
 
@@ -125,37 +125,37 @@ class TodoListScreen extends ConsumerWidget {
 }
 ```
 
-### 反向范例 (Don't)
+### Negative Example (Don't)
 ```dart
-// 状态、网络请求、UI 全部耦合在一个 StatefulWidget 中
+// State, network requests, and UI all coupled in a single StatefulWidget
 class BadTodoPage extends StatefulWidget {
   @override
   State<BadTodoPage> createState() => _BadTodoPageState();
 }
 
 class _BadTodoPageState extends State<BadTodoPage> {
-  List<dynamic> todos = []; // dynamic 类型 — 丧失类型安全
+  List<dynamic> todos = []; // dynamic type — loses type safety
 
   @override
   Widget build(BuildContext context) {
-    // build() 中发起网络请求 — 每次重建都会触发
+    // Network request in build() — triggers on every rebuild
     Dio().get('/api/todos').then((res) {
-      setState(() => todos = res.data); // 异步 setState 可能在 dispose 后调用
+      setState(() => todos = res.data); // async setState may be called after dispose
     });
 
-    // 用 Column 渲染长列表 — 无懒加载，内存暴涨
+    // Rendering a long list with Column — no lazy loading, memory blowup
     return Column(children: todos.map((t) => Text(t['title'])).toList());
   }
-  // 缺少 dispose()，未释放任何资源
+  // Missing dispose(), no resources released
 }
 ```
 
 ---
 
-## 参考资料
+## References
 
-- [Flutter 官方文档](https://docs.flutter.dev/)
-- [Riverpod 官方文档](https://riverpod.dev/)
-- [Bloc 官方文档](https://bloclibrary.dev/)
-- [Dart 编码规范](https://dart.dev/effective-dart)
-- [Flutter 性能最佳实践](https://docs.flutter.dev/perf/best-practices)
+- [Flutter Official Documentation](https://docs.flutter.dev/)
+- [Riverpod Official Documentation](https://riverpod.dev/)
+- [Bloc Official Documentation](https://bloclibrary.dev/)
+- [Dart Coding Conventions](https://dart.dev/effective-dart)
+- [Flutter Performance Best Practices](https://docs.flutter.dev/perf/best-practices)

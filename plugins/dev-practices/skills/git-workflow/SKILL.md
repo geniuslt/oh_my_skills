@@ -1,57 +1,57 @@
 ---
 name: oms-git-workflow
-description: 在执行代码版本控制操作时调用，确保符合团队版本管理规范。负责生成 Commit Message、管理分支策略、发起 PR/MR、解决合并冲突。当用户需要提交代码、生成提交说明、创建分支、发起 Pull Request、解决 merge conflict、查看 git diff、规范化版本管理，或提到 commit、branch、merge、rebase、PR、MR、git flow、版本控制、提交信息时激活。
+description: Invoked during code version control operations to ensure compliance with team version management standards. Handles generating Commit Messages, managing branch strategies, initiating PRs/MRs, and resolving merge conflicts. Activated when users need to commit code, generate commit messages, create branches, initiate Pull Requests, resolve merge conflicts, view git diff, standardize version management, or mention commit, branch, merge, rebase, PR, MR, git flow, version control, commit message.
 globs: [".git/*", "COMMIT_EDITMSG", ".github/workflows/*", ".github/PULL_REQUEST_TEMPLATE.md"]
 ---
 
-# Skill: oms-git-workflow（Git 版本管理）
+# Skill: oms-git-workflow (Git Version Management)
 
-帮助开发者和 Agent 规范化执行 Git 版本控制操作，包括 Commit Message 编写、分支管理、PR 提交和合并冲突解决。确保团队协作中的版本历史清晰、可追溯、可审计。
+Helps developers and Agents standardize Git version control operations, including Commit Message writing, branch management, PR submission, and merge conflict resolution. Ensures version history in team collaboration is clear, traceable, and auditable.
 
-> **核心原则**：每一次提交都是一份对团队的承诺 —— 清晰的提交信息让队友无需读代码就能理解变更意图。
-
----
-
-## Technical Stack & Constraints (技术栈与约束)
-
-- **框架/库版本**: Git, Conventional Commits v1.0.0
-- **强制要求**:
-  1. Commit Message 必须符合 `<type>(<scope>): <subject>` 格式。
-  2. 生成提交信息前必须先通过 `git diff` 读取实际变更，严禁编造。
-  3. subject 不超过 50 字符，body 说明 **Why** 而不只是 What。
-  4. 破坏性变更在 footer 中标注 `BREAKING CHANGE:`。
+> **Core Principle**: Every commit is a promise to the team -- a clear commit message lets teammates understand the change intent without reading the code.
 
 ---
 
-## 进阶参考速查
+## Technical Stack & Constraints
 
-以下详细模板和示例库请参阅 `references/` 目录。在执行对应步骤时，读取对应文件获取完整规范。
-
-| 主题 | 参考文件 | 何时读取 |
-|------|----------|----------|
-| Commit Message 示例库 | `references/commit-message-examples.md` | 编写提交信息时，查阅同类型的示例 |
-| 分支策略模板 | `references/branch-strategy-templates.md` | 创建分支或规划分支策略时 |
-| PR 规范模板 | `references/pr-templates.md` | 发起 Pull Request 时 |
+- **Framework/Library Version**: Git, Conventional Commits v1.0.0
+- **Mandatory Requirements**:
+  1. Commit Messages must follow the `<type>(<scope>): <subject>` format.
+  2. Must read actual changes via `git diff` before generating commit messages; fabrication is strictly prohibited.
+  3. Subject must not exceed 50 characters; body should explain **Why**, not just What.
+  4. Breaking changes must be annotated in the footer with `BREAKING CHANGE:`.
 
 ---
 
-## 执行步骤
+## Advanced Reference Quick Lookup
 
-### Step 1: 读取变更内容
+Detailed templates and example libraries are available in the `references/` directory. Read the corresponding file when executing the relevant step.
 
-在生成任何提交信息之前，必须先执行：
+| Topic | Reference File | When to Read |
+|-------|----------------|--------------|
+| Commit Message Example Library | `references/commit-message-examples.md` | When writing commit messages, consult examples of the same type |
+| Branch Strategy Templates | `references/branch-strategy-templates.md` | When creating branches or planning branch strategies |
+| PR Standard Templates | `references/pr-templates.md` | When initiating a Pull Request |
+
+---
+
+## Execution Steps
+
+### Step 1: Read Change Content
+
+Before generating any commit message, you must first execute:
 
 ```bash
-git diff --staged          # 查看已暂存的变更
-git diff                   # 查看未暂存的变更
-git status --short         # 查看文件状态概览
+git diff --staged          # View staged changes
+git diff                   # View unstaged changes
+git status --short         # View file status overview
 ```
 
-根据 diff 内容分析：变更的**目的**是什么（feat / fix / refactor 等）？涉及**哪个模块**（scope）？
+Analyze based on diff content: What is the **purpose** of the change (feat / fix / refactor, etc.)? Which **module** (scope) is involved?
 
-### Step 2: 生成 Commit Message
+### Step 2: Generate Commit Message
 
-使用 Conventional Commits 格式：
+Use Conventional Commits format:
 
 ```
 <type>(<scope>): <subject>
@@ -61,126 +61,126 @@ git status --short         # 查看文件状态概览
 <footer>
 ```
 
-**Type 速查表**：
+**Type Quick Reference**:
 
-| type | 说明 | 示例 |
-|------|------|------|
-| `feat` | 新功能 | feat(auth): 添加微信登录 |
-| `fix` | Bug 修复 | fix(cart): 修复数量为 0 时崩溃 |
-| `docs` | 文档变更 | docs: 更新 API 文档 |
-| `style` | 格式调整（不影响逻辑） | style: 统一缩进为 2 空格 |
-| `refactor` | 重构（不改功能） | refactor(user): 提取公共验证逻辑 |
-| `perf` | 性能优化 | perf: 首页列表懒加载 |
-| `test` | 测试相关 | test(auth): 添加登录单元测试 |
-| `chore` | 构建/工具变更 | chore: 升级 Flutter 到 3.24 |
-| `ci` | CI/CD 变更 | ci: 添加 GitHub Actions 部署 |
+| type | Description | Example |
+|------|------------|---------|
+| `feat` | New feature | feat(auth): add WeChat login |
+| `fix` | Bug fix | fix(cart): fix crash when quantity is 0 |
+| `docs` | Documentation change | docs: update API documentation |
+| `style` | Formatting adjustment (no logic change) | style: standardize indentation to 2 spaces |
+| `refactor` | Refactoring (no feature change) | refactor(user): extract common validation logic |
+| `perf` | Performance optimization | perf: lazy load homepage list |
+| `test` | Test related | test(auth): add login unit tests |
+| `chore` | Build/tooling change | chore: upgrade Flutter to 3.24 |
+| `ci` | CI/CD change | ci: add GitHub Actions deployment |
 
-更多示例请参阅 `references/commit-message-examples.md`。
+For more examples, see `references/commit-message-examples.md`.
 
-### Step 3: 管理分支
+### Step 3: Manage Branches
 
-遵循简化 Git Flow 模型：
+Follow the simplified Git Flow model:
 
 ```
-main（生产环境）
-  └── develop（开发主线）
-        ├── feature/T-023-profile-edit（功能分支）
-        ├── fix/T-025-crash-on-login（修复分支）
-        └── hotfix/critical-fix（热修复分支）
+main (production, always deployable)
+  +-- develop (development mainline)
+        +-- feature/T-023-profile-edit (feature branch)
+        +-- fix/T-025-crash-on-login (fix branch)
+        +-- hotfix/critical-fix (hotfix branch)
 ```
 
-**分支命名规则**：
-- `feature/{task-id}-{简要描述}` — 新功能
-- `fix/{task-id}-{简要描述}` — Bug 修复
-- `hotfix/{描述}` — 生产热修复
-- `release/{version}` — 发布分支
+**Branch Naming Rules**:
+- `feature/{task-id}-{brief-description}` -- New feature
+- `fix/{task-id}-{brief-description}` -- Bug fix
+- `hotfix/{description}` -- Production hotfix
+- `release/{version}` -- Release branch
 
-更多分支策略（Trunk-Based、GitHub Flow）请参阅 `references/branch-strategy-templates.md`。
+For more branch strategies (Trunk-Based, GitHub Flow), see `references/branch-strategy-templates.md`.
 
-### Step 4: 提交 PR
+### Step 4: Submit PR
 
-PR 标题格式同 Commit Message：`type(scope): subject`
+PR title format follows Commit Message: `type(scope): subject`
 
-PR 描述必须包含：变更说明、变更类型、关联任务、测试说明。完整模板请参阅 `references/pr-templates.md`。
+PR description must include: change description, change type, linked task, and test notes. For complete templates, see `references/pr-templates.md`.
 
-**合并策略**：
-- **Squash Merge** — 功能分支 → develop（保持历史干净）
-- **Merge Commit** — develop → main（保留完整历史）
-- 合并前 Rebase 到最新 base 分支
+**Merge Strategy**:
+- **Squash Merge** -- Feature branch -> develop (keep history clean)
+- **Merge Commit** -- develop -> main (preserve full history)
+- Rebase to latest base branch before merging
 
-### Step 5: 冲突解决
+### Step 5: Conflict Resolution
 
-1. 先执行 `git fetch origin` 同步远程
-2. 使用 `git rebase origin/{base-branch}` 而非 `git merge`
-3. 逐个解决冲突文件，优先保留功能完整性
-4. 解决后执行 `git rebase --continue`
-5. 如果冲突过于复杂，执行 `git rebase --abort` 回退，寻求人工协助
+1. First run `git fetch origin` to sync remote
+2. Use `git rebase origin/{base-branch}` instead of `git merge`
+3. Resolve conflict files one by one, prioritizing feature completeness
+4. After resolution, run `git rebase --continue`
+5. If conflicts are too complex, run `git rebase --abort` to roll back, seek manual assistance
 
 ---
 
-## 日常操作速查
+## Daily Operations Quick Reference
 
 ```bash
-# 开始新功能
+# Start new feature
 git checkout develop && git pull origin develop
 git checkout -b feature/T-023-profile-edit
 
-# 开发过程中同步 develop
+# Sync develop during development
 git fetch origin develop && git rebase origin/develop
 
-# 提交
-git add . && git commit -m "feat(profile): 添加用户资料编辑页面"
+# Commit
+git add . && git commit -m "feat(profile): add user profile edit page"
 
-# 推送并创建 PR
+# Push and create PR
 git push -u origin feature/T-023-profile-edit
 ```
 
 ---
 
-## .gitignore 必备项
+## .gitignore Essentials
 
-- IDE 配置（`.idea/`, `.vscode/`, `*.iml`）
-- 依赖目录（`node_modules/`, `.dart_tool/`, `Pods/`）
-- 构建产物（`build/`, `dist/`, `.next/`）
-- 环境文件（`.env`, `.env.local`）
-- OS 文件（`.DS_Store`, `Thumbs.db`）
-- 日志文件（`*.log`）
+- IDE configuration (`.idea/`, `.vscode/`, `*.iml`)
+- Dependency directories (`node_modules/`, `.dart_tool/`, `Pods/`)
+- Build artifacts (`build/`, `dist/`, `.next/`)
+- Environment files (`.env`, `.env.local`)
+- OS files (`.DS_Store`, `Thumbs.db`)
+- Log files (`*.log`)
 
 ---
 
-## Few-Shot 范例
+## Few-Shot Examples
 
-### 正向范例 (Do)
+### Positive Example (Do)
 
-**场景**: 完成一个包含多个改动的功能开发后提交
+**Scenario**: Committing after completing a feature with multiple changes
 
 ```
-feat(auth): 增加基于 JWT 的双因素认证流程
+feat(auth): add JWT-based two-factor authentication flow
 
-- 新增 TOTP 验证接口 POST /api/v1/auth/totp/verify
-- 调整 user 表 schema，增加 totp_secret 字段
-- 添加 3 个单元测试覆盖正常/过期/错误 token 路径
+- Added TOTP verification endpoint POST /api/v1/auth/totp/verify
+- Modified user table schema, added totp_secret field
+- Added 3 unit tests covering normal/expired/invalid token paths
 
-关联: T-042
+Related: T-042
 ```
 
-**评析**: type 准确、scope 明确、body 逐条列出改动并说明 Why、关联了任务 ID。
+**Analysis**: Accurate type, clear scope, body lists changes with Why explanation, linked to task ID.
 
-### 反向范例 (Don't)
+### Negative Example (Don't)
 
 ```
 Update files
 fix some bugs and added 2fa
 ```
 
-**评析**: 缺少 type 和 scope 前缀，信息模糊无法追溯，多种改动混在一起（fix + feat），没有分条列出具体变更。
+**Analysis**: Missing type and scope prefix, information is vague and untraceable, multiple types of changes mixed together (fix + feat), no itemized list of specific changes.
 
 ---
 
-## 注意事项
+## Notes
 
-- 当 diff 极其巨大时，提醒用户使用 `git add -p` 拆分 commit，避免一个 commit 杂糅多种功能。
-- 绝不执行 `git push -f` 到共享分支（`main`/`develop`），除非用户明确强制要求并已确认风险。
-- 不要提交 `.env` 文件（用 `.env.example` 作为模板）。
-- 不要提交大文件（用 Git LFS 或 CDN）。
-- 不要用无意义的 commit message（`fix`, `update`, `wip`）。
+- When the diff is extremely large, remind the user to use `git add -p` to split commits, avoiding a single commit that mixes multiple features.
+- Never run `git push -f` to shared branches (`main`/`develop`), unless the user explicitly requests it and has confirmed the risk.
+- Don't commit `.env` files (use `.env.example` as a template).
+- Don't commit large files (use Git LFS or CDN).
+- Don't use meaningless commit messages (`fix`, `update`, `wip`).

@@ -1,113 +1,113 @@
-# 建议生成规则与风险识别
+# Recommendation Generation Rules & Risk Identification
 
-本文件为 `oms-orch-status` Skill 的参考资料，在 Step 4（生成行动建议）时加载使用。
-
----
-
-## 1. 行动建议生成规则
-
-建议必须**基于数据驱动**，每条建议需关联具体的任务 ID 和推荐的 Skill/操作。
-
-### 规则优先级矩阵
-
-按优先级从高到低执行规则匹配，输出前 2-4 条最相关的建议：
-
-| 优先级 | 触发条件 | 建议模板 | 关联 Skill |
-|--------|---------|---------|-----------|
-| P0 | 有 BLOCKED 任务 | 「{任务ID} 被阻塞（{卡点}），建议优先解除阻塞」 | 需人工介入 |
-| P0 | P0 任务仍为 TODO | 「P0 任务 {任务ID} 尚未开始，建议立即分发」 | `oms-orch-dispatch` |
-| P1 | 有 IN_PROGRESS > 2 天 | 「{任务ID} 已执行超过 2 天，建议检查进度或拆分」 | `oms-orch-verify` |
-| P1 | 完成率 > 80% | 「Sprint 完成率 {X}%，建议开始规划下一 Sprint」 | `oms-orch-sprint-start` |
-| P2 | 完成率 100% | 「当前 Sprint 全部完成！建议立即执行 Sprint 切换」 | `oms-orch-sprint-start` |
-| P2 | 有 TODO 任务且前置已完成 | 「{任务ID} 前置已就绪，可以分发执行」 | `oms-orch-dispatch` |
-| P2 | Backlog 中有高优先级任务 | 「Backlog 中有 {N} 个 P1 任务可提拔」 | `oms-orch-sprint-start` |
-| P3 | 所有任务正常推进 | 「当前进展顺利，无需干预」 | — |
-
-### 建议编写规范
-
-1. **必须具体** — 指向明确的任务 ID，不写泛泛之谈
-2. **必须可操作** — 每条建议包含下一步动作（分发/检查/切换等）
-3. **必须关联 Skill** — 告诉用户可以用什么 Skill 执行建议
-4. **控制数量** — 2-4 条为宜，过多会分散注意力
+This file is reference material for the `oms-orch-status` Skill, loaded during Step 4 (Generate Action Recommendations).
 
 ---
 
-## 2. 风险识别规则
+## 1. Action Recommendation Generation Rules
 
-### 风险等级定义
+Recommendations must be **data-driven**; each recommendation needs to reference specific task IDs and recommended Skills/operations.
 
-| 等级 | 标记 | 定义 | 响应要求 |
-|------|------|------|---------|
-| 严重 | `[CRITICAL]` | 阻塞关键路径，影响 Sprint 目标 | 立即处理 |
-| 高 | `[HIGH]` | 可能影响交付时间或质量 | 本次报告后处理 |
-| 中 | `[MEDIUM]` | 需要关注但不紧急 | 下次检查时处理 |
-| 低 | `[LOW]` | 潜在风险，暂无实际影响 | 持续观察 |
+### Rule Priority Matrix
 
-### 自动风险检测规则
+Execute rule matching from highest to lowest priority, and output the top 2-4 most relevant recommendations:
 
-| 规则编号 | 检测条件 | 风险等级 | 风险描述 |
-|---------|---------|---------|---------|
-| R-001 | P0 任务 Status = BLOCKED | 严重 | 关键任务被阻塞 |
-| R-002 | P0 任务 Status = TODO 且 Sprint 过半 | 高 | 高优先级任务未启动 |
-| R-003 | IN_PROGRESS 任务持续 > 3 天 | 高 | 任务可能卡住或范围过大 |
-| R-004 | 同一 Owner 有 > 2 个 IN_PROGRESS | 中 | 并行任务过多，可能影响效率 |
-| R-005 | BLOCKED 任务数 > 总任务数 25% | 高 | 大面积阻塞 |
-| R-006 | 完成率 < 30% 且 Sprint 过半 | 高 | Sprint 可能无法按期完成 |
-| R-007 | Dependencies 链条过长（> 3 层） | 中 | 串行依赖风险 |
-| R-008 | Backlog 积压 > 10 项 | 低 | 积压过多需定期清理 |
+| Priority | Trigger Condition | Recommendation Template | Associated Skill |
+|----------|-------------------|-------------------------|------------------|
+| P0 | Has BLOCKED tasks | "{Task_ID} is blocked ({blocker}), recommend prioritizing unblocking" | Requires manual intervention |
+| P0 | P0 task still TODO | "P0 task {Task_ID} has not started, recommend immediate dispatch" | `oms-orch-dispatch` |
+| P1 | Has IN_PROGRESS > 2 days | "{Task_ID} has been executing for over 2 days, recommend checking progress or splitting" | `oms-orch-verify` |
+| P1 | Completion rate > 80% | "Sprint completion rate is {X}%, recommend starting to plan the next Sprint" | `oms-orch-sprint-start` |
+| P2 | Completion rate 100% | "Current Sprint fully complete! Recommend executing Sprint transition immediately" | `oms-orch-sprint-start` |
+| P2 | Has TODO tasks with completed prerequisites | "{Task_ID} prerequisites are ready, can be dispatched for execution" | `oms-orch-dispatch` |
+| P2 | Backlog has high-priority tasks | "Backlog has {N} P1 tasks available for promotion" | `oms-orch-sprint-start` |
+| P3 | All tasks progressing normally | "Current progress is smooth, no intervention needed" | — |
 
-### 风险报告格式
+### Recommendation Writing Guidelines
+
+1. **Must be specific** — Point to explicit task IDs; do not write generalities
+2. **Must be actionable** — Each recommendation includes a next step action (dispatch/check/transition, etc.)
+3. **Must reference a Skill** — Tell the user which Skill can be used to execute the recommendation
+4. **Control the quantity** — 2-4 items is ideal; too many will dilute attention
+
+---
+
+## 2. Risk Identification Rules
+
+### Risk Level Definitions
+
+| Level | Label | Definition | Response Required |
+|-------|-------|------------|-------------------|
+| Critical | `[CRITICAL]` | Blocks the critical path, impacts Sprint goals | Handle immediately |
+| High | `[HIGH]` | May affect delivery timeline or quality | Handle after this report |
+| Medium | `[MEDIUM]` | Needs attention but not urgent | Handle at next check |
+| Low | `[LOW]` | Potential risk, no actual impact yet | Continue monitoring |
+
+### Automated Risk Detection Rules
+
+| Rule # | Detection Condition | Risk Level | Risk Description |
+|--------|---------------------|------------|------------------|
+| R-001 | P0 task Status = BLOCKED | Critical | Critical task is blocked |
+| R-002 | P0 task Status = TODO and Sprint is past halfway | High | High-priority task not started |
+| R-003 | IN_PROGRESS task duration > 3 days | High | Task may be stuck or scope too large |
+| R-004 | Same Owner has > 2 IN_PROGRESS tasks | Medium | Too many parallel tasks, may affect efficiency |
+| R-005 | BLOCKED task count > 25% of total tasks | High | Widespread blocking |
+| R-006 | Completion rate < 30% and Sprint is past halfway | High | Sprint may not finish on schedule |
+| R-007 | Dependencies chain length > 3 levels | Medium | Serial dependency risk |
+| R-008 | Backlog backlog > 10 items | Low | Excessive backlog needs periodic cleanup |
+
+### Risk Report Format
 
 ```markdown
-### 风险与阻塞
+### Risks & Blockers
 
-- **[CRITICAL]** T-XXX: P0 任务被 {卡点} 阻塞 → 建议: 优先协调解除阻塞
-- **[HIGH]** T-YYY: 已 IN_PROGRESS 3 天未完成 → 建议: 使用 `oms-orch-verify` 检查进度
-- **[MEDIUM]** @Frontend 同时有 3 个 IN_PROGRESS 任务 → 建议: 考虑重新分配
+- **[CRITICAL]** T-XXX: P0 task blocked by {blocker} -> Recommendation: Prioritize coordinating to unblock
+- **[HIGH]** T-YYY: Has been IN_PROGRESS for 3 days without completion -> Recommendation: Use `oms-orch-verify` to check progress
+- **[MEDIUM]** @Frontend has 3 simultaneous IN_PROGRESS tasks -> Recommendation: Consider reassignment
 ```
 
-如无风险：
+If no risks:
 ```markdown
-### 风险与阻塞
+### Risks & Blockers
 
-当前无阻塞风险，项目进展正常。
+No blocker risks at this time; project progress is normal.
 ```
 
 ---
 
-## 3. Sprint 过半判定
+## 3. Sprint Halfway Point Assessment
 
-### 计算方式
+### Calculation Method
 
-由于 TASK_BOARD 不记录 Sprint 预期结束日期，使用以下启发式规则判定 Sprint 是否「过半」：
+Since TASK_BOARD does not record the Sprint's expected end date, use the following heuristic rules to determine whether the Sprint is "past halfway":
 
-1. **如果有启动日期** — `(今天 - 启动日期) > 7 天` 视为过半（默认 Sprint 为 2 周）
-2. **如果无启动日期** — 基于完成率判断：
-   - 完成率 < 30% 且已有任务 IN_PROGRESS → 视为 Sprint 进行中
-   - 完成率 > 50% → 视为 Sprint 后半段
+1. **If there is a start date** — `(today - start date) > 7 days` is considered past halfway (default Sprint is 2 weeks)
+2. **If there is no start date** — Assess based on completion rate:
+   - Completion rate < 30% and tasks are already IN_PROGRESS -> Sprint is in progress
+   - Completion rate > 50% -> Sprint is in the second half
 
 ---
 
-## 4. 历史趋势分析（可选）
+## 4. Historical Trend Analysis (Optional)
 
-如果 Handoff History 中有多次状态报告记录，可以进行趋势分析：
+If Handoff History contains multiple status report records, trend analysis can be performed:
 
-### 趋势指标
+### Trend Metrics
 
-| 指标 | 计算方式 | 解读 |
-|------|---------|------|
-| 完成速度 | 本周 DONE 数 / 上周 DONE 数 | > 1 加速，< 1 减速 |
-| 阻塞趋势 | 本次 BLOCKED 数 - 上次 BLOCKED 数 | 正值 = 阻塞增加 |
-| 新增任务率 | 本周新增任务数 / Sprint 初始任务数 | > 20% = 范围蔓延风险 |
+| Metric | Calculation Method | Interpretation |
+|--------|-------------------|----------------|
+| Completion velocity | This week's DONE count / last week's DONE count | > 1 accelerating, < 1 decelerating |
+| Blocker trend | Current BLOCKED count - previous BLOCKED count | Positive value = blocking increasing |
+| New task rate | This week's new task count / Sprint initial task count | > 20% = scope creep risk |
 
-### 趋势报告格式（可选附加）
+### Trend Report Format (Optional Addition)
 
 ```markdown
-### 趋势分析
+### Trend Analysis
 
-| 指标 | 上次 | 本次 | 趋势 |
-|------|------|------|------|
-| 完成率 | {X}% | {Y}% | {+/-} |
+| Metric | Previous | Current | Trend |
+|--------|----------|---------|-------|
+| Completion Rate | {X}% | {Y}% | {+/-} |
 | BLOCKED | {A} | {B} | {+/-} |
-| 活跃任务 | {C} | {D} | {+/-} |
+| Active Tasks | {C} | {D} | {+/-} |
 ```

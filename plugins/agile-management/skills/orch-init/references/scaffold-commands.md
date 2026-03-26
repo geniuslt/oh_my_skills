@@ -1,60 +1,60 @@
-# 各框架非交互式脚手架命令速查
+# Non-Interactive Scaffold Command Quick Reference
 
-> 本文件为 `oms-orch-init` 的参考指南，汇总主流框架的非交互式初始化命令。
-> Agent 在执行 Step 2 时查阅此文件，根据用户指定的技术栈选取对应命令。
+> This file is a reference guide for `oms-orch-init`, summarizing non-interactive initialization commands for mainstream frameworks.
+> The Agent consults this file during Step 2, selecting the corresponding command based on the user-specified tech stack.
 
 ---
 
-## 前端框架
+## Frontend Frameworks
 
 ### Next.js (React)
 
 ```bash
-npx create-next-app@latest {项目名} --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --use-{npm|pnpm|yarn}
+npx create-next-app@latest {project-name} --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --use-{npm|pnpm|yarn}
 ```
 
-**关键参数说明**:
-- `--app`: 使用 App Router（Next.js 13+ 推荐）
-- `--src-dir`: 代码放在 `src/` 目录下，与配置文件分离
-- `--import-alias "@/*"`: 统一路径别名
+**Key parameter notes**:
+- `--app`: Use App Router (recommended for Next.js 13+)
+- `--src-dir`: Place code under `src/` directory, separated from config files
+- `--import-alias "@/*"`: Unified path alias
 
 ### Vue 3 (Vite)
 
 ```bash
-npm create vue@latest {项目名} -- --typescript --jsx --router --pinia --eslint --prettier
+npm create vue@latest {project-name} -- --typescript --jsx --router --pinia --eslint --prettier
 ```
 
-**关键参数说明**:
-- `--typescript`: 启用 TypeScript 支持
-- `--router`: 集成 Vue Router
-- `--pinia`: 集成 Pinia 状态管理
+**Key parameter notes**:
+- `--typescript`: Enable TypeScript support
+- `--router`: Integrate Vue Router
+- `--pinia`: Integrate Pinia state management
 
 ### Nuxt 3
 
 ```bash
-npx nuxi@latest init {项目名} --package-manager {npm|pnpm|yarn}
+npx nuxi@latest init {project-name} --package-manager {npm|pnpm|yarn}
 ```
 
 ### Svelte (SvelteKit)
 
 ```bash
-npx sv create {项目名} --template minimal --types ts
+npx sv create {project-name} --template minimal --types ts
 ```
 
 ### Angular
 
 ```bash
-npx @angular/cli@latest new {项目名} --style=scss --routing --ssr=false --skip-git
+npx @angular/cli@latest new {project-name} --style=scss --routing --ssr=false --skip-git
 ```
 
 ---
 
-## 后端框架
+## Backend Frameworks
 
 ### Node.js (Express + TypeScript)
 
 ```bash
-mkdir {项目名} && cd {项目名}
+mkdir {project-name} && cd {project-name}
 npm init -y
 npm install express
 npm install -D typescript @types/express @types/node ts-node nodemon
@@ -64,13 +64,13 @@ npx tsc --init --rootDir src --outDir dist --strict --esModuleInterop
 ### Nest.js
 
 ```bash
-npx @nestjs/cli@latest new {项目名} --package-manager {npm|pnpm|yarn} --strict
+npx @nestjs/cli@latest new {project-name} --package-manager {npm|pnpm|yarn} --strict
 ```
 
 ### Go (Gin)
 
 ```bash
-mkdir {项目名} && cd {项目名}
+mkdir {project-name} && cd {project-name}
 go mod init {module-path}
 go get -u github.com/gin-gonic/gin
 ```
@@ -78,7 +78,7 @@ go get -u github.com/gin-gonic/gin
 ### Python (FastAPI)
 
 ```bash
-mkdir {项目名} && cd {项目名}
+mkdir {project-name} && cd {project-name}
 python -m venv .venv
 pip install fastapi uvicorn[standard]
 ```
@@ -86,55 +86,55 @@ pip install fastapi uvicorn[standard]
 ### Spring Boot (Java/Kotlin)
 
 ```bash
-# 使用 Spring Initializr CLI
+# Using Spring Initializr CLI
 curl https://start.spring.io/starter.zip \
   -d type=gradle-project \
   -d language=kotlin \
   -d dependencies=web,data-jpa,security \
-  -d name={项目名} \
-  -o {项目名}.zip && unzip {项目名}.zip -d {项目名}
+  -d name={project-name} \
+  -o {project-name}.zip && unzip {project-name}.zip -d {project-name}
 ```
 
 ---
 
-## 移动端框架
+## Mobile Frameworks
 
 ### Flutter
 
 ```bash
-flutter create {项目名} --org com.example --platforms ios,android --template app
+flutter create {project-name} --org com.example --platforms ios,android --template app
 ```
 
 ### React Native (Expo)
 
 ```bash
-npx create-expo-app@latest {项目名} --template blank-typescript
+npx create-expo-app@latest {project-name} --template blank-typescript
 ```
 
 ---
 
-## 全栈框架
+## Full-Stack Frameworks
 
 ### T3 Stack (Next.js + tRPC + Prisma + Tailwind)
 
 ```bash
-npx create-t3-app@latest {项目名} --CI
+npx create-t3-app@latest {project-name} --CI
 ```
 
 ### Supabase + Next.js
 
 ```bash
-npx create-next-app@latest {项目名} --typescript --tailwind --eslint --app --src-dir --import-alias "@/*"
-cd {项目名}
+npx create-next-app@latest {project-name} --typescript --tailwind --eslint --app --src-dir --import-alias "@/*"
+cd {project-name}
 npm install @supabase/supabase-js @supabase/ssr
 npx supabase init
 ```
 
 ---
 
-## 通用注意事项
+## General Notes
 
-1. **所有命令必须是非交互式的**，即不会弹出问卷阻塞 Agent
-2. 如果某个框架的 CLI 没有提供完整的非交互式参数，使用 `--yes` 或 `--default` 跳过
-3. 命令执行后必须检查退出码，失败时向用户报告错误而非静默继续
-4. 优先使用用户指定的包管理器（npm/pnpm/yarn），未指定时须询问
+1. **All commands must be non-interactive**, meaning they won't pop up questionnaires that block the Agent
+2. If a framework's CLI doesn't provide complete non-interactive parameters, use `--yes` or `--default` to skip
+3. After command execution, the exit code must be checked; failures should be reported to the user rather than silently continuing
+4. Prefer the user-specified package manager (npm/pnpm/yarn); if not specified, ask the user

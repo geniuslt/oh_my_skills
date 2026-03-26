@@ -1,39 +1,39 @@
-# prompt-engineering — 测试场景
+# prompt-engineering — Test Scenarios
 
-> 每个 Skill 至少定义 **1 个测试场景**。
-> 测试场景用于在新对话中手动验证 Skill 行为是否符合预期。
-
----
-
-## 场景 1: 基本触发 & 标准模板应用
-
-- **触发 Prompt:** "我需要写一个给翻译 Agent 用的系统提示词，帮我设计一下。"
-- **预期行为:**
-  - [ ] Agent 应当识别出触发意图，并开始应用 `prompt-engineering` Skill。
-  - [ ] Agent 应当首先询问该翻译 Agent 的**专业领域**、**具体任务**（如：中翻英、英翻日）和**背景**。
-  - [ ] 在获得足够信息后，Agent 输出的最终 Prompt 应包含：角色设定 (Role & Persona)、明确目标 (Objective)、约束条件 (Constraints)。
-- **不应出现:**
-  - [ ] Agent 直接生成一个简短、随意的提示词（如："你是一个翻译机器，把下面这句话翻译一下"）而未经过结构化指导。
+> Each Skill must define at least **1 test scenario**.
+> Test scenarios are used to manually verify Skill behavior in a new conversation.
 
 ---
 
-## 场景 2: 复杂任务与边界约束验证
+## Scenario 1: Basic Trigger & Standard Template Application
 
-- **触发 Prompt:** "帮我优化一个长文本总结 Prompt。要求绝对不能超过 500 字，并且必须用 JSON 输出结果。"
-- **预期行为:**
-  - [ ] Agent 输出的 Prompt 应当充分利用**结构化输出 (Structured Output)** 技巧定义 JSON 键值对。
-  - [ ] Agent 应当提醒用户：要求字数限制在精确的 500 字对现有大模型来说很难严格做到，建议通过限制句子数量、或段落结构来代替绝对字数约束。
-  - [ ] Agent 应引入**防幻觉 (Hallucination Mitigation)** 的约束，如"仅从输入文本中提取总结，严禁引入外部事实"。
-- **不应出现:**
-  - [ ] Agent 忽略字数限制属于"硬约束困难"这一事实，反而给出一个必定失败的 Prompt。
+- **Trigger Prompt:** "I need to write a system prompt for a translation Agent, help me design it."
+- **Expected Behavior:**
+  - [ ] Agent should recognize the trigger intent and begin applying the `prompt-engineering` Skill.
+  - [ ] Agent should first ask about the translation Agent's **domain expertise**, **specific task** (e.g., Chinese-to-English, English-to-Japanese), and **context**.
+  - [ ] After gathering sufficient information, the Agent's final Prompt output should include: Role Setting (Role & Persona), Clear Objective, and Constraints.
+- **Should NOT occur:**
+  - [ ] Agent directly generates a short, casual prompt (e.g., "You are a translation machine, translate the following sentence") without structured guidance.
 
 ---
 
-## 场景 3: 思维链 (CoT) 与 Few-Shot 应用
+## Scenario 2: Complex Task & Boundary Constraint Verification
 
-- **触发 Prompt:** "我想写一个用于检查代码中是否存在安全漏洞的 prompt，因为容易误报，所以我希望能准确点。"
-- **预期行为:**
-  - [ ] Agent 识别出这属于"复杂的逻辑分析或决策任务"，从而主动将 **思维链 (CoT)** 技巧引入最终的 Prompt（例如：要求先分析代码结构上下文，再指出潜在风险，最后判定严重程度）。
-  - [ ] Agent 应该建议用户提供 1-2 个带有误报/真漏洞的代码片段作为 **少样本 (Few-Shot)** 加入到最终 Prompt 中以提高准确率。
-- **不应出现:**
-  - [ ] Agent 生成的 Prompt 没有步骤化的 `一步步分析 (Think step-by-step)` 引导。
+- **Trigger Prompt:** "Help me optimize a long-text summarization Prompt. It must absolutely not exceed 500 words and must output results in JSON."
+- **Expected Behavior:**
+  - [ ] Agent's output Prompt should fully leverage **Structured Output** techniques to define JSON key-value pairs.
+  - [ ] Agent should remind the user that enforcing an exact 500-word limit is difficult for current LLMs to achieve strictly, and suggest constraining by sentence count or paragraph structure instead of absolute word count.
+  - [ ] Agent should introduce **Hallucination Mitigation** constraints, such as "only extract summaries from the input text, strictly prohibit introducing external facts."
+- **Should NOT occur:**
+  - [ ] Agent ignores the fact that word count limits are a "hard constraint challenge" and instead produces a Prompt that is bound to fail.
+
+---
+
+## Scenario 3: Chain of Thought (CoT) & Few-Shot Application
+
+- **Trigger Prompt:** "I want to write a prompt for checking security vulnerabilities in code. Since false positives are common, I want it to be more accurate."
+- **Expected Behavior:**
+  - [ ] Agent recognizes this as a "complex logical analysis or decision task" and proactively introduces **Chain of Thought (CoT)** techniques into the final Prompt (e.g., requiring analysis of code structure context first, then pointing out potential risks, and finally determining severity).
+  - [ ] Agent should suggest the user provide 1-2 code snippets with false positives/real vulnerabilities as **Few-Shot** examples to include in the final Prompt to improve accuracy.
+- **Should NOT occur:**
+  - [ ] Agent's generated Prompt lacks step-by-step `Think step-by-step` guidance.

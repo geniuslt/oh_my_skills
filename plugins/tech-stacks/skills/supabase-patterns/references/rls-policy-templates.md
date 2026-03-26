@@ -1,36 +1,36 @@
-# RLS 策略模板库
+# RLS Policy Template Library
 
-> 本文件提供 Supabase Row Level Security (RLS) 的常见策略模板。
-> 建表后的第一条语句必须是 `ALTER TABLE ... ENABLE ROW LEVEL SECURITY`。
+> This file provides common Row Level Security (RLS) policy templates for Supabase.
+> The first statement after creating a table must be `ALTER TABLE ... ENABLE ROW LEVEL SECURITY`.
 
 ---
 
-## 1. 个人数据保护（用户只能访问自己的数据）
+## 1. Personal Data Protection (Users Can Only Access Their Own Data)
 
 ```sql
--- 启用 RLS
+-- Enable RLS
 ALTER TABLE public.user_profiles ENABLE ROW LEVEL SECURITY;
 
--- 读：仅查看自己的数据
+-- Read: view own data only
 CREATE POLICY "user_profiles_select_own"
   ON public.user_profiles
   FOR SELECT
   USING (auth.uid() = user_id);
 
--- 写：仅修改自己的数据
+-- Write: modify own data only
 CREATE POLICY "user_profiles_update_own"
   ON public.user_profiles
   FOR UPDATE
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
--- 插入：只能为自己创建记录
+-- Insert: can only create records for self
 CREATE POLICY "user_profiles_insert_own"
   ON public.user_profiles
   FOR INSERT
   WITH CHECK (auth.uid() = user_id);
 
--- 删除：只能删自己的
+-- Delete: can only delete own records
 CREATE POLICY "user_profiles_delete_own"
   ON public.user_profiles
   FOR DELETE
@@ -39,12 +39,12 @@ CREATE POLICY "user_profiles_delete_own"
 
 ---
 
-## 2. 组织 / 团队数据隔离
+## 2. Organization / Team Data Isolation
 
 ```sql
 ALTER TABLE public.team_documents ENABLE ROW LEVEL SECURITY;
 
--- 读：同团队成员可查看
+-- Read: team members can view
 CREATE POLICY "team_documents_select"
   ON public.team_documents
   FOR SELECT
@@ -55,7 +55,7 @@ CREATE POLICY "team_documents_select"
     )
   );
 
--- 写：仅团队管理员可修改
+-- Write: only team admins can modify
 CREATE POLICY "team_documents_modify"
   ON public.team_documents
   FOR ALL
@@ -75,20 +75,20 @@ CREATE POLICY "team_documents_modify"
 
 ---
 
-## 3. 公开读 + 仅作者写
+## 3. Public Read + Author-Only Write
 
-适用于博客文章、公开评论等场景。
+Suitable for blog posts, public comments, and similar scenarios.
 
 ```sql
 ALTER TABLE public.posts ENABLE ROW LEVEL SECURITY;
 
--- 读：所有已认证用户（或匿名用户）可读
+-- Read: all authenticated users (or anonymous users) can read
 CREATE POLICY "posts_public_read"
   ON public.posts
   FOR SELECT
   USING (published = true);
 
--- 写：仅作者本人
+-- Write: author only
 CREATE POLICY "posts_author_write"
   ON public.posts
   FOR ALL
@@ -98,12 +98,12 @@ CREATE POLICY "posts_author_write"
 
 ---
 
-## 4. 管理员全权 + 普通用户受限
+## 4. Admin Full Access + Regular Users Restricted
 
 ```sql
 ALTER TABLE public.settings ENABLE ROW LEVEL SECURITY;
 
--- 管理员：全部操作
+-- Admin: all operations
 CREATE POLICY "settings_admin_all"
   ON public.settings
   FOR ALL
@@ -114,7 +114,7 @@ CREATE POLICY "settings_admin_all"
     )
   );
 
--- 普通用户：只读
+-- Regular users: read-only
 CREATE POLICY "settings_user_read"
   ON public.settings
   FOR SELECT
@@ -123,12 +123,12 @@ CREATE POLICY "settings_user_read"
 
 ---
 
-## 5. Service Role 旁路模式
+## 5. Service Role Bypass Pattern
 
-当业务逻辑过于复杂，无法用 RLS 策略表达时，使用 `SECURITY DEFINER` 函数：
+When business logic is too complex to express with RLS policies, use `SECURITY DEFINER` functions:
 
 ```sql
--- 创建安全函数（以超级权限执行，绕过 RLS）
+-- Create a secure function (executes with superuser privileges, bypassing RLS)
 CREATE OR REPLACE FUNCTION public.admin_get_all_users()
 RETURNS SETOF public.user_profiles
 LANGUAGE sql
@@ -138,7 +138,7 @@ AS $$
   SELECT * FROM public.user_profiles;
 $$;
 
--- 在函数内部手动检查权限
+-- Manually check permissions inside the function
 CREATE OR REPLACE FUNCTION public.transfer_ownership(
   p_document_id uuid,
   p_new_owner_id uuid
@@ -149,7 +149,7 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  -- 手动权限校验
+  -- Manual permission check
   IF NOT EXISTS (
     SELECT 1 FROM public.documents
     WHERE id = p_document_id AND owner_id = auth.uid()
@@ -166,14 +166,14 @@ $$;
 
 ---
 
-## RLS 调试技巧
+## RLS Debugging Tips
 
 ```sql
--- 检查某张表的所有 RLS 策略
+-- Check all RLS policies for a table
 SELECT * FROM pg_policies WHERE tablename = 'your_table';
 
--- 临时以某用户身份测试 RLS
+-- Temporarily test RLS as a specific user
 SET request.jwt.claims = '{"sub": "user-uuid-here"}';
-SELECT * FROM public.your_table;  -- 验证 RLS 是否生效
+SELECT * FROM public.your_table;  -- Verify RLS is working
 RESET request.jwt.claims;
 ```

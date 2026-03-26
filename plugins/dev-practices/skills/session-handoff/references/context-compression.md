@@ -1,184 +1,184 @@
-# 上下文压缩策略
+# Context Compression Strategies
 
-本文件为 `oms-session-handoff` Skill 的参考资料，帮助在上下文过长时选择合适的压缩策略，在信息保真度和 token 消耗之间取得平衡。
-
----
-
-## 压缩场景判断
-
-| 当前上下文长度 | 策略 | 信息损失 |
-|--------------|------|---------|
-| < 50K tokens | 不需要压缩，全量交接 | 无 |
-| 50K - 100K tokens | Level 1: 摘要压缩 | 低 |
-| 100K - 200K tokens | Level 2: 结构化提炼 | 中 |
-| > 200K tokens | Level 3: 核心断点提取 | 高（仅保留关键信息） |
+This file is a reference for the `oms-session-handoff` Skill, helping select appropriate compression strategies when the context is too long, balancing information fidelity and token consumption.
 
 ---
 
-## Level 1: 摘要压缩
+## Compression Scenario Assessment
 
-适用于上下文中等长度（50K-100K），需要保留大部分信息但缩短表述。
+| Current Context Length | Strategy | Information Loss |
+|----------------------|----------|-----------------|
+| < 50K tokens | No compression needed, full handoff | None |
+| 50K - 100K tokens | Level 1: Summary Compression | Low |
+| 100K - 200K tokens | Level 2: Structured Distillation | Medium |
+| > 200K tokens | Level 3: Core Breakpoint Extraction | High (only key information retained) |
 
-### 策略
+---
 
-1. **对话摘要**：将多轮对话压缩为结论性总结
-2. **代码引用替换**：将完整代码块替换为文件路径 + 行号引用
-3. **去除探索性讨论**：删除被否决的方案讨论，只保留最终决策
+## Level 1: Summary Compression
 
-### 模板
+Applicable for medium-length contexts (50K-100K), where most information needs to be preserved but with shorter expression.
+
+### Strategy
+
+1. **Conversation Summary**: Compress multi-turn conversations into conclusive summaries
+2. **Code Reference Replacement**: Replace complete code blocks with file path + line number references
+3. **Remove Exploratory Discussions**: Delete discussions of rejected approaches, keep only final decisions
+
+### Template
 
 ```markdown
-## 会话摘要（压缩自 {N} 轮对话）
+## Session Summary (Compressed from {N} conversation turns)
 
-### 关键决策
-1. {决策} — 原因: {一句话}
+### Key Decisions
+1. {decision} — Reason: {one sentence}
 
-### 已完成
-1. {文件路径} — {做了什么}
+### Completed
+1. {file path} — {what was done}
 
-### 代码变更摘要
-- `{file}:{line-range}` — {改动描述}
+### Code Change Summary
+- `{file}:{line-range}` — {change description}
 
-### 当前状态
-{一段话概括}
+### Current Status
+{one paragraph overview}
 ```
 
-### 压缩比
+### Compression Ratio
 
-- 输入: ~80K tokens
-- 输出: ~5K tokens
-- 压缩率: ~94%
-- 信息损失: 低（丢失讨论过程，保留结论）
+- Input: ~80K tokens
+- Output: ~5K tokens
+- Compression rate: ~94%
+- Information loss: Low (discussion process lost, conclusions retained)
 
 ---
 
-## Level 2: 结构化提炼
+## Level 2: Structured Distillation
 
-适用于上下文较长（100K-200K），需要大幅压缩但保留关键路径。
+Applicable for longer contexts (100K-200K), requiring significant compression while preserving the critical path.
 
-### 策略
+### Strategy
 
-1. **问题-决策链**：只保留「遇到了什么问题 → 做了什么决策」的因果链
-2. **文件级摘要**：每个修改的文件只保留一句话描述
-3. **删除中间过程**：调试过程、试错记录等只保留最终结论
-4. **数值化进度**：用百分比替代详细进度描述
+1. **Problem-Decision Chain**: Only retain the causal chain of "what problem was encountered → what decision was made"
+2. **File-Level Summaries**: Keep only a one-sentence description for each modified file
+3. **Remove Intermediate Processes**: Debugging processes, trial-and-error records, etc. — keep only final conclusions
+4. **Quantified Progress**: Replace detailed progress descriptions with percentages
 
-### 模板
+### Template
 
 ```markdown
-## 核心提炼（压缩自 {N} 轮对话，原始 ~{X}K tokens）
+## Core Distillation (Compressed from {N} conversation turns, original ~{X}K tokens)
 
-### 任务: {任务ID} {名称}
-**进度:** {完成百分比}
+### Task: {task-ID} {name}
+**Progress:** {completion percentage}
 
-### 决策链
-| 问题 | 决策 | 文件影响 |
-|------|------|---------|
-| {问题 1} | {决策} | `{file}` |
-| {问题 2} | {决策} | `{file}` |
+### Decision Chain
+| Problem | Decision | File Impact |
+|---------|----------|-------------|
+| {problem 1} | {decision} | `{file}` |
+| {problem 2} | {decision} | `{file}` |
 
-### 文件变更一览
-| 文件 | 操作 | 状态 |
-|------|------|------|
-| `{path}` | 新建 | 完成 |
-| `{path}` | 修改 | 进行中(80%) |
+### File Changes Overview
+| File | Operation | Status |
+|------|-----------|--------|
+| `{path}` | Created | Completed |
+| `{path}` | Modified | In Progress (80%) |
 
-### 断点
-- **位置:** `{file}:{line}`
-- **状态:** {卡在什么地方}
-- **下一步:** {恢复后第一个动作}
+### Breakpoint
+- **Location:** `{file}:{line}`
+- **Status:** {what is blocking}
+- **Next Step:** {first action upon resumption}
 ```
 
-### 压缩比
+### Compression Ratio
 
-- 输入: ~150K tokens
-- 输出: ~2K tokens
-- 压缩率: ~99%
-- 信息损失: 中（丢失讨论和调试过程，保留决策和文件级变更）
+- Input: ~150K tokens
+- Output: ~2K tokens
+- Compression rate: ~99%
+- Information loss: Medium (discussion and debugging processes lost, decisions and file-level changes retained)
 
 ---
 
-## Level 3: 核心断点提取
+## Level 3: Core Breakpoint Extraction
 
-适用于上下文极长（> 200K），只能保留恢复工作所需的最少信息。
+Applicable for extremely long contexts (> 200K), where only the minimum information needed to resume work can be retained.
 
-### 策略
+### Strategy
 
-1. **只保留 3 类信息**：在哪里（文件+行号）、做什么（当前任务）、下一步（恢复动作）
-2. **代码零引用**：不包含任何代码片段，全部用文件路径+行号引用
-3. **历史零保留**：不保留任何讨论历史
+1. **Retain only 3 types of information**: Where (file + line number), What (current task), Next (recovery action)
+2. **Zero code references**: No code snippets included, all referenced by file path + line number
+3. **Zero history retention**: No conversation history preserved
 
-### 模板
+### Template
 
 ```markdown
-## 断点恢复卡片
+## Breakpoint Recovery Card
 
-**任务:** {task-id} {名称}
-**分支:** {branch}
-**进度:** {百分比}
+**Task:** {task-id} {name}
+**Branch:** {branch}
+**Progress:** {percentage}
 
-**断点位置:** `{file}:{line}`
-**断点状态:** {一句话描述当前卡在什么地方}
+**Breakpoint Location:** `{file}:{line}`
+**Breakpoint Status:** {one-sentence description of what is currently blocking}
 
-**恢复后立即执行:**
-1. 读取 `{file}` 第 {start}-{end} 行
-2. {执行什么操作}
+**Execute Immediately Upon Resumption:**
+1. Read `{file}` lines {start}-{end}
+2. {what operation to perform}
 
-**关键约束:**
-- {最重要的技术约束 1}
-- {最重要的技术约束 2}
+**Key Constraints:**
+- {most important technical constraint 1}
+- {most important technical constraint 2}
 ```
 
-### 压缩比
+### Compression Ratio
 
-- 输入: ~250K tokens
-- 输出: ~500 tokens
-- 压缩率: ~99.8%
-- 信息损失: 高（仅保留恢复所需最小信息集）
-
----
-
-## 压缩质量检查
-
-压缩完成后，用以下问题自检：
-
-1. **恢复性**: 新 Agent 仅凭此文档，能否在 30 秒内理解当前状态？
-2. **可操作性**: 文档中是否有明确的「下一步动作」？
-3. **精确性**: 文件路径和行号是否准确（非臆造）？
-4. **完整性**: 是否遗漏了关键的阻塞项或待决策事项？
-5. **无歧义性**: 是否存在可能被误解的描述？
-
-如果任意一项不通过，说明压缩过度，需要补充信息。
+- Input: ~250K tokens
+- Output: ~500 tokens
+- Compression rate: ~99.8%
+- Information loss: High (only the minimum information set needed for recovery is retained)
 
 ---
 
-## 特殊场景处理
+## Compression Quality Check
 
-### 多任务并行交接
+After compression is complete, self-check with the following questions:
 
-当会话中同时处理了多个任务时，为每个任务生成独立的断点卡片：
+1. **Recoverability**: Can a new Agent understand the current state within 30 seconds using only this document?
+2. **Actionability**: Does the document contain clear "next actions"?
+3. **Precision**: Are file paths and line numbers accurate (not fabricated)?
+4. **Completeness**: Are any critical blockers or pending decisions missing?
+5. **Unambiguity**: Are there any descriptions that could be misinterpreted?
+
+If any of these checks fail, the compression was excessive and information needs to be supplemented.
+
+---
+
+## Special Scenario Handling
+
+### Multi-Task Parallel Handoff
+
+When the session handled multiple tasks simultaneously, generate an independent breakpoint card for each task:
 
 ```markdown
-## 任务 1: {task-id-1}
-{断点信息}
+## Task 1: {task-id-1}
+{breakpoint information}
 
-## 任务 2: {task-id-2}
-{断点信息}
+## Task 2: {task-id-2}
+{breakpoint information}
 
-## 任务优先级
-1. 优先恢复 {task-id-1}（原因: {阻塞了其他任务}）
-2. 其次恢复 {task-id-2}
+## Task Priority
+1. Resume {task-id-1} first (reason: {blocking other tasks})
+2. Then resume {task-id-2}
 ```
 
-### 环境配置交接
+### Environment Configuration Handoff
 
-当项目依赖特殊的环境配置时，必须在交接文档中专门列出：
+When the project depends on special environment configurations, they must be specifically listed in the handoff document:
 
 ```markdown
-## 环境配置
-| 配置项 | 值/来源 | 状态 |
-|--------|--------|------|
-| `API_KEY` | .env 文件 | 已配置 |
-| `DATABASE_URL` | 需要从 1Password 获取 | 未配置 |
-| 本地服务 | Docker Compose | 需要 `docker-compose up -d` |
+## Environment Configuration
+| Configuration Item | Value/Source | Status |
+|-------------------|-------------|--------|
+| `API_KEY` | .env file | Configured |
+| `DATABASE_URL` | Needs to be retrieved from 1Password | Not configured |
+| Local services | Docker Compose | Requires `docker-compose up -d` |
 ```

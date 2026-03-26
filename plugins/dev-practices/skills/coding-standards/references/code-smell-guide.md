@@ -1,34 +1,34 @@
-# 代码异味识别指南
+# Code Smell Identification Guide
 
-本文件为 `oms-coding-standards` Skill 的参考资料，帮助识别常见代码异味并提供对应的重构手法。
-
----
-
-## 代码异味分类
-
-代码异味（Code Smell）按严重程度分为 3 级：
-
-| 等级 | 说明 | 处理策略 |
-|------|------|---------|
-| **Critical** | 影响正确性或安全性 | 必须立即修复 |
-| **Major** | 影响可维护性和可读性 | 当前 PR 中修复 |
-| **Minor** | 影响代码整洁度 | 记录为 TODO，后续迭代修复 |
+This file is a reference for the `oms-coding-standards` Skill, helping identify common code smells and providing corresponding refactoring techniques.
 
 ---
 
-## Critical 级异味
+## Code Smell Classification
 
-### 1. 吞掉异常（Swallowed Exception）
+Code Smells are categorized into 3 severity levels:
+
+| Level | Description | Handling Strategy |
+|-------|------------|-------------------|
+| **Critical** | Affects correctness or security | Must fix immediately |
+| **Major** | Affects maintainability and readability | Fix in current PR |
+| **Minor** | Affects code cleanliness | Record as TODO, fix in later iterations |
+
+---
+
+## Critical Level Smells
+
+### 1. Swallowed Exception
 
 ```typescript
-// 异味
+// Smell
 try {
   await saveOrder(order);
 } catch (error) {
-  // 什么都不做
+  // does nothing
 }
 
-// 重构
+// Refactored
 try {
   await saveOrder(order);
 } catch (error) {
@@ -37,17 +37,17 @@ try {
 }
 ```
 
-**识别标志**: 空的 catch 块、只有 `console.log` 的 catch 块。
-**重构手法**: 记录日志 + 抛出具体错误类型 + 通知上层调用者。
+**Identification Signs**: Empty catch blocks, catch blocks with only `console.log`.
+**Refactoring Technique**: Log the error + throw a specific error type + notify the caller.
 
-### 2. 硬编码凭据（Hardcoded Credentials）
+### 2. Hardcoded Credentials
 
 ```typescript
-// 异味
+// Smell
 const API_KEY = 'sk-abc123def456';
 const DB_PASSWORD = 'myP@ssw0rd';
 
-// 重构
+// Refactored
 const API_KEY = process.env.API_KEY;
 const DB_PASSWORD = process.env.DB_PASSWORD;
 if (!API_KEY || !DB_PASSWORD) {
@@ -55,36 +55,36 @@ if (!API_KEY || !DB_PASSWORD) {
 }
 ```
 
-**识别标志**: 代码中出现 key、secret、password、token 字样的字符串字面量。
-**重构手法**: 提取到环境变量，启动时校验必要配置存在。
+**Identification Signs**: String literals in code containing key, secret, password, or token.
+**Refactoring Technique**: Extract to environment variables, validate required config exists at startup.
 
-### 3. SQL 注入风险（SQL Injection）
+### 3. SQL Injection Risk
 
 ```typescript
-// 异味
+// Smell
 const query = `SELECT * FROM users WHERE name = '${userName}'`;
 
-// 重构
+// Refactored
 const query = 'SELECT * FROM users WHERE name = ?';
 const result = await db.execute(query, [userName]);
 ```
 
-**识别标志**: 字符串拼接 SQL 语句，模板字符串中直接嵌入用户输入。
-**重构手法**: 使用参数化查询或 ORM。
+**Identification Signs**: String concatenation in SQL statements, template literals directly embedding user input.
+**Refactoring Technique**: Use parameterized queries or ORM.
 
 ---
 
-## Major 级异味
+## Major Level Smells
 
-### 4. 魔法数字/字符串（Magic Number/String）
+### 4. Magic Number/String
 
 ```typescript
-// 异味
+// Smell
 if (retryCount >= 3) { ... }
 if (status === 'active') { ... }
 setTimeout(callback, 86400000);
 
-// 重构
+// Refactored
 const MAX_RETRY_COUNT = 3;
 const STATUS_ACTIVE = 'active';
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
@@ -94,45 +94,45 @@ if (status === STATUS_ACTIVE) { ... }
 setTimeout(callback, ONE_DAY_MS);
 ```
 
-**识别标志**: 代码中直接出现的数字（除 0, 1, -1）和字符串字面量。
-**重构手法**: 提取为命名常量或枚举。
+**Identification Signs**: Numbers appearing directly in code (except 0, 1, -1) and string literals.
+**Refactoring Technique**: Extract into named constants or enums.
 
-### 5. 过深嵌套（Deep Nesting > 3 层）
+### 5. Deep Nesting (> 3 Levels)
 
 ```typescript
-// 异味
+// Smell
 function processOrder(order) {
   if (order) {
     if (order.items.length > 0) {
       if (order.status === 'pending') {
         if (order.total > 0) {
-          // 业务逻辑...
+          // business logic...
         }
       }
     }
   }
 }
 
-// 重构: Guard Clause
+// Refactored: Guard Clause
 function processOrder(order) {
   if (!order) return;
   if (order.items.length === 0) return;
   if (order.status !== 'pending') return;
   if (order.total <= 0) return;
 
-  // 业务逻辑...
+  // business logic...
 }
 ```
 
-**识别标志**: 代码缩进超过 3-4 层，形成「箭头形」代码。
-**重构手法**: Guard Clause 提前返回、提取子函数、策略模式。
+**Identification Signs**: Code indentation exceeding 3-4 levels, forming "arrow-shaped" code.
+**Refactoring Technique**: Guard Clause early returns, extract sub-functions, Strategy pattern.
 
-### 6. 超长函数（God Method > 30 行）
+### 6. God Method (> 30 Lines)
 
 ```typescript
-// 异味: 一个 100+ 行的 processCheckout 函数
+// Smell: a 100+ line processCheckout function
 
-// 重构: 拆分为语义清晰的子函数
+// Refactored: split into semantically clear sub-functions
 async function processCheckout(cart: Cart): Promise<Order> {
   const validatedCart = validateCart(cart);
   const pricing = calculatePricing(validatedCart);
@@ -143,24 +143,24 @@ async function processCheckout(cart: Cart): Promise<Order> {
 }
 ```
 
-**识别标志**: 函数超过 30 行、需要滚动才能看完、函数名无法准确概括内容。
-**重构手法**: 提取方法（Extract Method），每个子函数 < 15 行。
+**Identification Signs**: Functions exceeding 30 lines, requiring scrolling to view completely, function name unable to accurately summarize content.
+**Refactoring Technique**: Extract Method, each sub-function < 15 lines.
 
-### 7. 重复代码（Duplicated Code）
+### 7. Duplicated Code
 
-**识别标志**: 两处或更多地方出现相似的代码块（> 5 行）。
-**重构手法**:
-- 提取公共函数
-- 使用模板方法模式
-- 使用高阶函数/泛型
+**Identification Signs**: Two or more places with similar code blocks (> 5 lines).
+**Refactoring Techniques**:
+- Extract common functions
+- Use Template Method pattern
+- Use higher-order functions/generics
 
-### 8. 超长参数列表（Long Parameter List > 3 个）
+### 8. Long Parameter List (> 3 Parameters)
 
 ```typescript
-// 异味
+// Smell
 function createUser(name, email, age, role, department, avatar, phone) { ... }
 
-// 重构
+// Refactored
 interface CreateUserParams {
   name: string;
   email: string;
@@ -173,54 +173,54 @@ interface CreateUserParams {
 function createUser(params: CreateUserParams) { ... }
 ```
 
-**识别标志**: 函数参数超过 3 个。
-**重构手法**: 引入参数对象（Parameter Object）或 Builder 模式。
+**Identification Signs**: Functions with more than 3 parameters.
+**Refactoring Technique**: Introduce Parameter Object or Builder pattern.
 
 ---
 
-## Minor 级异味
+## Minor Level Smells
 
-### 9. 注释与代码不一致（Misleading Comment）
+### 9. Misleading Comment
 
 ```typescript
-// 异味
-// 获取用户列表
+// Smell
+// Get user list
 async function deleteUser(id: string) { ... }
 ```
 
-**识别标志**: 注释描述与代码行为不符。
-**重构手法**: 删除过时注释，或更新注释使之匹配代码。
+**Identification Signs**: Comment description doesn't match code behavior.
+**Refactoring Technique**: Delete outdated comments, or update comments to match the code.
 
-### 10. 死代码（Dead Code）
+### 10. Dead Code
 
-**识别标志**: 被注释掉的代码块、永远不会执行的条件分支、未被引用的函数。
-**重构手法**: 直接删除。代码历史在 Git 中，无需注释保留。
+**Identification Signs**: Commented-out code blocks, conditional branches that never execute, unreferenced functions.
+**Refactoring Technique**: Delete directly. Code history is in Git; no need to keep commented-out code.
 
-### 11. 过度工程（Over-Engineering）
+### 11. Over-Engineering
 
-**识别标志**: 为只有一种实现的接口建工厂模式、为不会变化的逻辑建策略模式。
-**重构手法**: 遵循 YAGNI（You Aren't Gonna Need It），删除不必要的抽象层。
+**Identification Signs**: Factory pattern for interfaces with only one implementation, Strategy pattern for logic that won't change.
+**Refactoring Technique**: Follow YAGNI (You Aren't Gonna Need It), remove unnecessary abstraction layers.
 
-### 12. 上帝类（God Class）
+### 12. God Class
 
-**识别标志**: 一个类有 10+ 个公共方法、500+ 行代码、涉及多个不相关的职责。
-**重构手法**: 按职责拆分为多个小类，使用组合代替继承。
+**Identification Signs**: A class with 10+ public methods, 500+ lines of code, involving multiple unrelated responsibilities.
+**Refactoring Technique**: Split by responsibility into multiple small classes, use composition over inheritance.
 
 ---
 
-## 异味识别速查表
+## Smell Identification Quick Reference
 
-| 异味 | 识别关键词 | 严重等级 | 首选重构手法 |
-|------|----------|---------|-------------|
-| 吞掉异常 | 空 catch | Critical | 记录 + 重抛 |
-| 硬编码凭据 | key/secret/password 字面量 | Critical | 环境变量 |
-| SQL 注入 | 字符串拼接 SQL | Critical | 参数化查询 |
-| 魔法数字 | 非 0/1 的裸数字 | Major | 命名常量 |
-| 过深嵌套 | 缩进 > 3 层 | Major | Guard Clause |
-| 超长函数 | > 30 行 | Major | 提取方法 |
-| 重复代码 | 相似块 > 5 行 | Major | 提取公共函数 |
-| 超长参数 | 参数 > 3 个 | Major | 参数对象 |
-| 注释过时 | 注释与代码矛盾 | Minor | 删除/更新 |
-| 死代码 | 注释块/未引用 | Minor | 删除 |
-| 过度工程 | 单实现接口 | Minor | 简化 |
-| 上帝类 | 500+ 行/10+ 方法 | Minor | 拆分 |
+| Smell | Identification Keyword | Severity | Preferred Refactoring |
+|-------|----------------------|----------|----------------------|
+| Swallowed Exception | Empty catch | Critical | Log + rethrow |
+| Hardcoded Credentials | key/secret/password literals | Critical | Environment variables |
+| SQL Injection | String concatenation SQL | Critical | Parameterized queries |
+| Magic Number | Bare numbers other than 0/1 | Major | Named constants |
+| Deep Nesting | Indentation > 3 levels | Major | Guard Clause |
+| Long Function | > 30 lines | Major | Extract Method |
+| Duplicated Code | Similar blocks > 5 lines | Major | Extract common function |
+| Long Parameters | Parameters > 3 | Major | Parameter Object |
+| Stale Comment | Comment contradicts code | Minor | Delete/update |
+| Dead Code | Commented blocks/unreferenced | Minor | Delete |
+| Over-Engineering | Single-implementation interface | Minor | Simplify |
+| God Class | 500+ lines/10+ methods | Minor | Split |

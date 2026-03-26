@@ -1,151 +1,151 @@
-# 状态报告模板与可视化格式
+# Status Report Template & Visualization Format
 
-本文件为 `oms-orch-status` Skill 的参考资料，在 Step 3（生成报告）时加载使用。
+This file is reference material for the `oms-orch-status` Skill, loaded during Step 3 (Generate Report).
 
 ---
 
-## 1. 标准状态报告模板
+## 1. Standard Status Report Template
 
-适用于日常状态查询，输出完整的 Sprint 状态报告。
+Applicable to routine status queries, outputs a complete Sprint status report.
 
 ```markdown
-## Sprint 状态报告
+## Sprint Status Report
 
-**Sprint:** Phase {N} - {主题}
-**报告日期:** {YYYY-MM-DD}
-**完成率:** {X}% ({DONE数}/{活跃总数})
+**Sprint:** Phase {N} - {Theme}
+**Report Date:** {YYYY-MM-DD}
+**Completion Rate:** {X}% ({DONE count}/{active total})
 
 ---
 
-### 进度总览
+### Progress Overview
 
-| 状态 | 数量 | 任务 |
-|------|------|------|
-| DONE | {X} | {逐个列出任务 ID} |
-| IN_PROGRESS | {Y} | {任务 ID (@Owner)} |
-| BLOCKED | {Z} | {任务 ID (卡点简述)} |
-| TODO | {W} | {任务 ID} |
-| DEFERRED | {V} | {任务 ID (暂缓原因)} |
+| Status | Count | Tasks |
+|--------|-------|-------|
+| DONE | {X} | {List each task ID} |
+| IN_PROGRESS | {Y} | {Task ID (@Owner)} |
+| BLOCKED | {Z} | {Task ID (blocker summary)} |
+| TODO | {W} | {Task ID} |
+| DEFERRED | {V} | {Task ID (deferral reason)} |
 
-### 进度条
+### Progress Bar
 
-{文本进度条}
+{Text progress bar}
 
-### 按优先级分布
+### Distribution by Priority
 
-| 优先级 | 总数 | 完成 | 未完成 |
-|--------|------|------|--------|
-| P0 | {N} | {已完成 ID} | {未完成 ID} |
-| P1 | {N} | {已完成 ID} | {未完成 ID} |
-| P2 | {N} | {已完成 ID} | {未完成 ID} |
+| Priority | Total | Completed | Incomplete |
+|----------|-------|-----------|------------|
+| P0 | {N} | {completed IDs} | {incomplete IDs} |
+| P1 | {N} | {completed IDs} | {incomplete IDs} |
+| P2 | {N} | {completed IDs} | {incomplete IDs} |
 
-### 按 Owner 分布
+### Distribution by Owner
 
-| Owner | 总数 | DONE | IN_PROGRESS | TODO |
-|-------|------|------|-------------|------|
+| Owner | Total | DONE | IN_PROGRESS | TODO |
+|-------|-------|------|-------------|------|
 | {Owner1} | {N} | {N} | {N} | {N} |
 
-### 最新动态
+### Latest Updates
 
-{从 Handoff History 提取最近 3-5 条关键事件，按时间倒序}
+{Extract the most recent 3-5 key events from Handoff History, in reverse chronological order}
 
-### 风险与阻塞
+### Risks & Blockers
 
-{列出风险项，格式如下}
-- **{风险等级}** {任务 ID}: {风险描述} → 建议: {缓解措施}
+{List risk items in the following format}
+- **{Risk Level}** {Task ID}: {Risk description} -> Recommendation: {Mitigation measure}
 
-### 建议下一步
+### Recommended Next Steps
 
-1. {具体行动建议 1 — 指向明确的任务和 Skill}
-2. {具体行动建议 2}
-3. {具体行动建议 3}
+1. {Specific action recommendation 1 — pointing to an explicit task and Skill}
+2. {Specific action recommendation 2}
+3. {Specific action recommendation 3}
 ```
 
 ---
 
-## 2. 简洁状态报告模板
+## 2. Concise Status Report Template
 
-适用于快速状态查询（如用户只说「怎么样了」「进度如何」），输出精简摘要。
+Applicable to quick status queries (e.g., user just says "how's it going" or "what's the progress"), outputs a brief summary.
 
 ```markdown
-## Sprint 快报
+## Sprint Brief
 
-**Phase {N}** | 完成率 {X}% | DONE {A} | WIP {B} | BLOCKED {C} | TODO {D}
+**Phase {N}** | Completion Rate {X}% | DONE {A} | WIP {B} | BLOCKED {C} | TODO {D}
 
-{文本进度条}
+{Text progress bar}
 
-**关键动态:** {最近 1-2 条重要事件}
-**下一步:** {最重要的 1 条建议}
+**Key Updates:** {Most recent 1-2 important events}
+**Next Step:** {The single most important recommendation}
 ```
 
 ---
 
-## 3. 进度可视化格式
+## 3. Progress Visualization Formats
 
-### 文本进度条
+### Text Progress Bar
 
-使用 Unicode 方块字符绘制进度条，总宽度 20 格：
+Draw a progress bar using Unicode block characters, total width of 20 blocks:
 
-| 完成率 | 进度条 |
-|--------|--------|
+| Completion Rate | Progress Bar |
+|-----------------|--------------|
 | 0% | `[░░░░░░░░░░░░░░░░░░░░] 0%` |
 | 25% | `[█████░░░░░░░░░░░░░░░] 25%` |
 | 50% | `[██████████░░░░░░░░░░] 50%` |
 | 75% | `[███████████████░░░░░] 75%` |
 | 100% | `[████████████████████] 100%` |
 
-**计算规则：**
-- 填充格数 = round(完成率 / 5)
-- 使用 `█` 表示已完成，`░` 表示未完成
+**Calculation Rules:**
+- Filled blocks = round(completion rate / 5)
+- Use `█` for completed, `░` for incomplete
 
-### 状态分布饼图（文本版）
+### Status Distribution Pie Chart (Text Version)
 
-当任务数量较多时（> 10 项），可以使用文本饼图：
+When the number of tasks is large (> 10 items), a text pie chart can be used:
 
 ```
-任务分布:
+Task Distribution:
   DONE          ████████████  60% (6)
   IN_PROGRESS   ████          20% (2)
   TODO          ██            10% (1)
   BLOCKED       ██            10% (1)
 ```
 
-### 趋势指示器
+### Trend Indicators
 
-在关键指标旁使用箭头表示趋势（如果能获取历史数据）：
+Use arrows next to key metrics to indicate trends (if historical data is available):
 
-| 符号 | 含义 |
-|------|------|
-| `+` | 相比上次报告有增长 |
-| `-` | 相比上次报告有减少 |
-| `=` | 无变化 |
+| Symbol | Meaning |
+|--------|---------|
+| `+` | Increased compared to the last report |
+| `-` | Decreased compared to the last report |
+| `=` | No change |
 
 ---
 
-## 4. 完成率计算规则
+## 4. Completion Rate Calculation Rules
 
-### 基本公式
+### Basic Formula
 
 ```
-完成率 = DONE数 / (总数 - DEFERRED数) × 100%
+Completion Rate = DONE count / (Total - DEFERRED count) x 100%
 ```
 
-### 排除规则
+### Exclusion Rules
 
-| 状态 | 是否计入分母 | 是否计入分子 | 说明 |
-|------|------------|------------|------|
-| DONE | 是 | 是 | 已完成任务 |
-| IN_PROGRESS | 是 | 否 | 正在执行 |
-| TODO | 是 | 否 | 待开始 |
-| BLOCKED | 是 | 否 | 被阻塞 |
-| DEFERRED | **否** | 否 | 暂缓任务不计入活跃任务 |
+| Status | Counted in Denominator | Counted in Numerator | Notes |
+|--------|------------------------|----------------------|-------|
+| DONE | Yes | Yes | Completed tasks |
+| IN_PROGRESS | Yes | No | Currently executing |
+| TODO | Yes | No | Not yet started |
+| BLOCKED | Yes | No | Blocked |
+| DEFERRED | **No** | No | Deferred tasks are not counted as active tasks |
 
-### 里程碑判定
+### Milestone Assessment
 
-| 完成率区间 | 阶段判定 | 建议操作 |
-|-----------|---------|---------|
-| 0-25% | Sprint 初期 | 确保 P0 任务已分发 |
-| 25-50% | Sprint 前半段 | 检查是否有阻塞风险 |
-| 50-75% | Sprint 后半段 | 评估是否需要调整范围 |
-| 75-90% | Sprint 收尾期 | 准备 Sprint 切换规划 |
-| 90-100% | Sprint 即将完成 | 建议执行 `oms-orch-sprint-start` |
+| Completion Rate Range | Phase Assessment | Recommended Action |
+|-----------------------|------------------|-------------------|
+| 0-25% | Sprint early stage | Ensure P0 tasks have been dispatched |
+| 25-50% | Sprint first half | Check for blocker risks |
+| 50-75% | Sprint second half | Evaluate whether scope adjustment is needed |
+| 75-90% | Sprint closing stage | Prepare Sprint transition plan |
+| 90-100% | Sprint near completion | Recommend executing `oms-orch-sprint-start` |

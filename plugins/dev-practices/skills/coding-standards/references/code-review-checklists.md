@@ -1,153 +1,153 @@
-# 多语言代码审查清单
+# Multi-Language Code Review Checklists
 
-本文件为 `oms-coding-standards` Skill 的参考资料，按语言分类提供 Code Review 检查清单。审查代码时按目标语言选择对应清单。
-
----
-
-## 通用清单（适用于所有语言）
-
-### 逻辑正确性
-
-- [ ] 边界条件是否处理（空值、零值、负数、最大值）
-- [ ] 循环是否有退出条件，避免死循环
-- [ ] 并发场景是否有竞态条件
-- [ ] 错误路径是否正确处理（不只测试 happy path）
-
-### 安全性
-
-- [ ] 无硬编码凭据（API Key、密码、Token）
-- [ ] 用户输入已验证和转义
-- [ ] SQL 查询使用参数化绑定
-- [ ] 敏感数据未打印到日志
-- [ ] CORS/CSP 配置正确（Web 应用）
-
-### 可读性
-
-- [ ] 命名清晰、符合语言惯例
-- [ ] 函数体 < 30 行
-- [ ] 嵌套层级 < 4 层
-- [ ] 无魔法数字/字符串
-- [ ] 注释说明 Why 而非 What
-
-### 测试
-
-- [ ] 关键路径有单元测试覆盖
-- [ ] 测试用例命名说明场景和预期
-- [ ] Mock/Stub 使用合理，未过度 mock
+This file is a reference for the `oms-coding-standards` Skill, providing Code Review checklists organized by language. Select the appropriate checklist for the target language when reviewing code.
 
 ---
 
-## TypeScript / JavaScript 专项
+## Universal Checklist (Applicable to All Languages)
 
-### 类型安全
+### Logical Correctness
 
-- [ ] 不使用 `any` 类型（确需时用 `unknown` + 类型守卫）
-- [ ] 函数返回类型显式声明
-- [ ] 泛型约束明确（避免 `T extends any`）
-- [ ] `null` / `undefined` 使用可选链 `?.` 和空值合并 `??`
+- [ ] Are boundary conditions handled (null, zero, negative, maximum values)
+- [ ] Do loops have exit conditions to avoid infinite loops
+- [ ] Are there race conditions in concurrent scenarios
+- [ ] Are error paths handled correctly (not just testing the happy path)
 
-### 异步处理
+### Security
 
-- [ ] `async/await` 优于 `.then()` 链
-- [ ] Promise 有 `.catch()` 或 try-catch
-- [ ] 并行请求使用 `Promise.all()` 而非顺序 await
-- [ ] 无浮动 Promise（未 await 的 async 调用）
+- [ ] No hardcoded credentials (API Keys, passwords, Tokens)
+- [ ] User input is validated and escaped
+- [ ] SQL queries use parameterized binding
+- [ ] Sensitive data is not printed to logs
+- [ ] CORS/CSP configuration is correct (web applications)
 
-### React 专项（如适用）
+### Readability
 
-- [ ] 组件 Props 有完整的 TypeScript 接口定义
-- [ ] useEffect 依赖数组完整
-- [ ] 避免在 render 中创建新对象/函数（使用 useMemo/useCallback）
-- [ ] Key 属性使用稳定的唯一值（非 index）
-- [ ] 状态提升合理，避免 prop drilling > 3 层
+- [ ] Naming is clear and follows language conventions
+- [ ] Function body < 30 lines
+- [ ] Nesting level < 4 layers
+- [ ] No magic numbers/strings
+- [ ] Comments explain Why, not What
 
----
+### Testing
 
-## Dart / Flutter 专项
-
-### 类型与空安全
-
-- [ ] 启用 null safety，无 `!` 强制解包（除非注释说明原因）
-- [ ] 使用 `final` 而非 `var`（不可变优先）
-- [ ] 集合类型声明泛型参数 `List<User>` 而非 `List`
-
-### Widget 设计
-
-- [ ] Widget 树层级 < 5 层（超过则提取子 Widget）
-- [ ] StatelessWidget 优于 StatefulWidget（能用无状态就用）
-- [ ] `const` 构造函数尽量使用
-- [ ] BuildContext 不跨异步使用（`if (!mounted) return;`）
-
-### 状态管理
-
-- [ ] 状态逻辑与 UI 分离（使用 Provider/Riverpod/Bloc）
-- [ ] 避免在 build() 中执行副作用
-- [ ] dispose() 释放控制器和订阅
+- [ ] Critical paths have unit test coverage
+- [ ] Test case names describe the scenario and expectation
+- [ ] Mock/Stub usage is reasonable, not over-mocked
 
 ---
 
-## Swift / iOS 专项
+## TypeScript / JavaScript Specific
 
-### 内存管理
+### Type Safety
 
-- [ ] 闭包使用 `[weak self]` 避免循环引用
-- [ ] delegate 声明为 `weak`
-- [ ] 大图片/数据及时释放
+- [ ] No use of `any` type (use `unknown` + type guards when truly needed)
+- [ ] Function return types are explicitly declared
+- [ ] Generic constraints are explicit (avoid `T extends any`)
+- [ ] `null` / `undefined` handled with optional chaining `?.` and nullish coalescing `??`
 
-### Swift 惯例
+### Async Handling
 
-- [ ] 使用 `guard let` 优于 `if let` 嵌套
-- [ ] 枚举关联值优于字符串常量
-- [ ] 协议导向编程优于继承
-- [ ] `@MainActor` 标注 UI 操作
+- [ ] `async/await` preferred over `.then()` chains
+- [ ] Promises have `.catch()` or try-catch
+- [ ] Parallel requests use `Promise.all()` rather than sequential await
+- [ ] No floating Promises (un-awaited async calls)
+
+### React Specific (if applicable)
+
+- [ ] Component Props have complete TypeScript interface definitions
+- [ ] useEffect dependency arrays are complete
+- [ ] Avoid creating new objects/functions in render (use useMemo/useCallback)
+- [ ] Key attributes use stable unique values (not index)
+- [ ] State lifting is reasonable, avoid prop drilling > 3 levels
+
+---
+
+## Dart / Flutter Specific
+
+### Types & Null Safety
+
+- [ ] Null safety enabled, no `!` force unwrapping (unless commented with reason)
+- [ ] Use `final` over `var` (immutability first)
+- [ ] Collection types declare generic parameters `List<User>` not `List`
+
+### Widget Design
+
+- [ ] Widget tree depth < 5 levels (extract sub-Widgets if exceeded)
+- [ ] StatelessWidget preferred over StatefulWidget (use stateless when possible)
+- [ ] `const` constructors used wherever possible
+- [ ] BuildContext not used across async boundaries (`if (!mounted) return;`)
+
+### State Management
+
+- [ ] State logic separated from UI (using Provider/Riverpod/Bloc)
+- [ ] Avoid side effects in build()
+- [ ] dispose() releases controllers and subscriptions
+
+---
+
+## Swift / iOS Specific
+
+### Memory Management
+
+- [ ] Closures use `[weak self]` to avoid retain cycles
+- [ ] Delegates declared as `weak`
+- [ ] Large images/data released promptly
+
+### Swift Conventions
+
+- [ ] Use `guard let` over nested `if let`
+- [ ] Enum associated values preferred over string constants
+- [ ] Protocol-oriented programming preferred over inheritance
+- [ ] `@MainActor` annotation for UI operations
 
 ### UI
 
-- [ ] Auto Layout 约束完整无歧义
-- [ ] 适配 Dark Mode
-- [ ] 无硬编码字体大小（使用 Dynamic Type）
+- [ ] Auto Layout constraints are complete and unambiguous
+- [ ] Dark Mode adaptation
+- [ ] No hardcoded font sizes (use Dynamic Type)
 
 ---
 
-## Python 专项
+## Python Specific
 
-### 风格
+### Style
 
-- [ ] 遵循 PEP 8（行长 < 88 或 < 120，按项目配置）
-- [ ] 类型注解（Type Hints）完整
-- [ ] docstring 遵循 Google/NumPy 风格
+- [ ] Follows PEP 8 (line length < 88 or < 120, per project config)
+- [ ] Type Hints are complete
+- [ ] Docstrings follow Google/NumPy style
 
-### 安全
+### Security
 
-- [ ] 使用 `pathlib` 而非字符串拼接路径
-- [ ] 文件操作使用 `with` 上下文管理器
-- [ ] 不使用 `eval()` / `exec()`
+- [ ] Use `pathlib` instead of string concatenation for paths
+- [ ] File operations use `with` context manager
+- [ ] No use of `eval()` / `exec()`
 
-### 性能
+### Performance
 
-- [ ] 大数据集使用生成器而非列表
-- [ ] 避免在循环中重复计算
-- [ ] 使用 `collections.defaultdict` / `Counter` 等标准库
+- [ ] Large datasets use generators instead of lists
+- [ ] Avoid repeated computation in loops
+- [ ] Use standard library `collections.defaultdict` / `Counter` etc.
 
 ---
 
-## Go 专项
+## Go Specific
 
-### 惯例
+### Conventions
 
-- [ ] 错误处理 `if err != nil` 不省略
-- [ ] 导出函数有 doc comment
-- [ ] 接口小而精（1-3 个方法）
-- [ ] 使用 `context.Context` 传递取消信号和超时
+- [ ] Error handling `if err != nil` not omitted
+- [ ] Exported functions have doc comments
+- [ ] Interfaces are small and focused (1-3 methods)
+- [ ] Use `context.Context` to pass cancellation signals and timeouts
 
-### 并发
+### Concurrency
 
-- [ ] goroutine 有退出机制（context 或 done channel）
-- [ ] 共享状态使用 `sync.Mutex` 或 channel
-- [ ] 避免 goroutine 泄漏
+- [ ] Goroutines have exit mechanisms (context or done channel)
+- [ ] Shared state uses `sync.Mutex` or channels
+- [ ] Avoid goroutine leaks
 
-### 测试
+### Testing
 
-- [ ] Table-Driven Tests 模式
-- [ ] 使用 `testify` 或标准库 `testing`
-- [ ] benchmark 测试覆盖热路径
+- [ ] Table-Driven Tests pattern
+- [ ] Use `testify` or standard library `testing`
+- [ ] Benchmark tests cover hot paths

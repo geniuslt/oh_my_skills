@@ -1,245 +1,245 @@
 ---
 name: oms-discovery-architecture-mobile
-description: 承接 PRD 进行移动端 App 项目的架构设计，产出状态管理架构、数据实体定义、本地存储策略、网络层设计与技术任务拆解。适用于 Flutter/Dart、SwiftUI/Swift、Kotlin/Android、React Native 等移动端技术栈。当用户提到移动端架构设计、状态管理、本地存储、App 分层架构、离线优先、网络层封装，或项目中存在 pubspec.yaml/Podfile/build.gradle.kts/android/ 等移动端信号文件时，应当使用此 Skill。即使用户只说"帮我设计架构"，只要项目是移动端 App 项目，也应激活。
+description: Takes over from the PRD to perform architecture design for mobile App projects, producing state management architecture, data entity definitions, local storage strategies, network layer design, and technical task breakdown. Applicable to mobile stacks such as Flutter/Dart, SwiftUI/Swift, Kotlin/Android, React Native. This Skill should be used when users mention mobile architecture design, state management, local storage, App layered architecture, offline-first, network layer encapsulation, or when the project contains mobile signal files such as pubspec.yaml/Podfile/build.gradle.kts/android/. Even if the user simply says "help me design the architecture," this Skill should be activated as long as the project is a mobile App project.
 globs: ["docs/1_prd/*.md", "docs/master/TASK_BOARD.md", "docs/2_architecture/*", "pubspec.yaml", "Podfile", "build.gradle.kts", "android/**", "ios/**", "Package.swift"]
 ---
 
-# Skill: oms-discovery-architecture-mobile（移动端 App 架构设计）
+# Skill: oms-discovery-architecture-mobile (Mobile App Architecture Design)
 
-在 PM 完成 PRD 后，由 Architect 主导移动端 App 项目的技术架构设计。产出状态管理架构、数据实体定义、本地存储策略、网络层设计与技术任务拆解。
+After the PM completes the PRD, the Architect leads the technical architecture design for mobile App projects. Outputs include state management architecture, data entity definitions, local storage strategies, network layer design, and technical task breakdown.
 
-所有设计决策必须附带理由（为什么选 A 而非 B），便于团队回溯。不向纯移动端项目强加 Web 后端架构（如 SQL 建表、REST 路由定义）。
-
----
-
-## 执行模式
-
-> 本 Skill 是交互式流程。标注 `CHECKPOINT` 的地方必须暂停等待用户确认。
-> 架构规范输出完毕后必须立刻停止，绝对禁止自动开始编写业务代码。
+All design decisions must include rationale (why choose A over B) to facilitate team retrospection. Do not impose Web backend architecture (such as SQL table creation, REST route definitions) on purely mobile projects.
 
 ---
 
-## 执行步骤
+## Execution Mode
 
-### Step 1: 加载产品上下文
+> This Skill is an interactive workflow. Points marked with `CHECKPOINT` must pause and wait for user confirmation.
+> Once the architecture specification output is complete, execution must stop immediately. Automatically starting to write business code is strictly prohibited.
 
-**角色上下文（可选）**: 如果 `.agents/profiles/architect.md` 存在则读取，不存在则直接以 Architect 视角开始。
+---
 
-1. 完整阅读 `docs/1_prd/` 下的最新 PRD，提取：
-   - 核心业务实体与数据流向
-   - 离线/在线场景分析（哪些功能需要离线可用）
-   - 非功能性需求（启动速度、网络弱环境容忍度、目标平台）
-2. 浏览 `docs/master/TASK_BOARD.md`，了解 PM 的粗略 WBS
+## Execution Steps
 
-### Step 2: 探测技术栈与选型确认
+### Step 1: Load Product Context
 
-扫描项目信号文件，识别技术底座：
+**Role Context (Optional)**: If `.agents/profiles/architect.md` exists, read it; otherwise, begin directly from the Architect's perspective.
 
-| 信号文件 | 技术栈 | 进一步确认 |
-|----------|--------|-----------|
-| `pubspec.yaml` | Flutter/Dart | 检查已有依赖（Riverpod/Bloc/Dio 等） |
-| `Package.swift` + `*.xcodeproj` | iOS/SwiftUI | 检查 TCA / Combine 使用 |
-| `build.gradle.kts` + `android/` | Android/Kotlin | 检查 Jetpack Compose / Hilt |
-| `package.json` + `react-native` | React Native | 检查 Zustand/Redux |
+1. Thoroughly read the latest PRD under `docs/1_prd/`, extracting:
+   - Core business entities and data flow directions
+   - Offline/online scenario analysis (which features need offline availability)
+   - Non-functional requirements (launch speed, weak network tolerance, target platforms)
+2. Review `docs/master/TASK_BOARD.md` to understand the PM's rough WBS
 
-基于探测结果，提出**有依据的选型建议**（而非开放式提问）：
+### Step 2: Detect Tech Stack and Confirm Selections
 
-- **状态管理**: 推荐方案并附比较理由（如"Riverpod 2.x 的依赖注入优于 Bloc 的纯事件驱动，适合中大型项目"）
-- **本地存储**: Key-Value / 文档存储 / 关系型 DB，附数据复杂度分析
-- **网络层**: Dio / URLSession / Retrofit 封装方案
-- **安全存储**: Token 和敏感数据的安全存储方案（如 flutter_secure_storage / Keychain / EncryptedSharedPreferences）
+Scan project signal files to identify the technology foundation:
 
-**`CHECKPOINT` — 展示技术底座探测结果和选型建议，等待用户确认。**
+| Signal File | Tech Stack | Further Verification |
+|-------------|------------|---------------------|
+| `pubspec.yaml` | Flutter/Dart | Check existing dependencies (Riverpod/Bloc/Dio, etc.) |
+| `Package.swift` + `*.xcodeproj` | iOS/SwiftUI | Check TCA / Combine usage |
+| `build.gradle.kts` + `android/` | Android/Kotlin | Check Jetpack Compose / Hilt |
+| `package.json` + `react-native` | React Native | Check Zustand/Redux |
 
-### Step 3: 状态管理架构与分层设计
+Based on detection results, propose **well-reasoned selection recommendations** (rather than open-ended questions):
 
-#### 3.1 状态管理架构树
+- **State Management**: Recommend a solution with comparative rationale (e.g., "Riverpod 2.x's dependency injection is superior to Bloc's pure event-driven approach, suitable for medium-to-large projects")
+- **Local Storage**: Key-Value / Document Store / Relational DB, with data complexity analysis
+- **Network Layer**: Dio / URLSession / Retrofit encapsulation approach
+- **Secure Storage**: Secure storage solution for tokens and sensitive data (e.g., flutter_secure_storage / Keychain / EncryptedSharedPreferences)
 
-区分三层状态，明确生命周期和持久化策略：
+**`CHECKPOINT` — Present tech stack detection results and selection recommendations, wait for user confirmation.**
 
-```
-## 状态架构树
+### Step 3: State Management Architecture and Layered Design
 
-### 全局状态 (应用级，跨页面共享)
-| 状态名 | 数据内容 | 生命周期 | 持久化 |
-|--------|----------|----------|--------|
-| AuthState | 用户登录态、Token、角色 | App 生命周期 | 是 (Secure Storage) |
-| AppConfigState | 主题、语言、功能开关 | App 生命周期 | 是 (本地存储) |
+#### 3.1 State Management Architecture Tree
 
-### 页面级状态 (随页面创建/销毁)
-| 状态名 | 所属页面 | 数据内容 | 来源 |
-|--------|----------|----------|------|
-| {StateName} | {页面} | {描述} | {API + 本地缓存} |
-
-### 瞬时状态 (UI 级，不持久化)
-- 表单输入中间值
-- 动画进度
-- 下拉刷新/加载更多的 loading 状态
-```
-
-**状态管理选型参考：**
-
-| 框架 | 推荐方案 | 适用场景 | 备选 |
-|------|----------|----------|------|
-| Flutter | Riverpod 2.x | 中大型项目，需要依赖注入 | Bloc（团队偏好事件驱动） |
-| SwiftUI | TCA (The Composable Architecture) | 注重可测试性与模块化 | MVVM + Combine |
-| Kotlin/Android | MVI + Kotlin Flow | 单向数据流 | MVVM + LiveData |
-| React Native | Zustand / Jotai | 轻量灵活 | Redux Toolkit（大型项目） |
-
-#### 3.2 分层架构设计
+Distinguish three state layers, with clear lifecycle and persistence strategies:
 
 ```
-Presentation (UI 层)
-  ├── Pages / Screens — 页面组件
-  ├── Widgets / Views — 可复用 UI 组件
-  └── ViewModels / Blocs — 页面逻辑与状态管理
-      ↓ 调用
-Domain (领域层, 可选)
-  ├── UseCases — 业务用例
-  └── Entities — 领域模型
-      ↓ 调用
-Data (数据层)
-  ├── Repositories — 数据编排 (远程 + 本地)
-  ├── Remote DataSources — API 调用
-  └── Local DataSources — 本地存储
+## State Architecture Tree
+
+### Global State (App-level, shared across pages)
+| State Name | Data Content | Lifecycle | Persisted |
+|------------|-------------|-----------|-----------|
+| AuthState | User login status, Token, role | App lifecycle | Yes (Secure Storage) |
+| AppConfigState | Theme, language, feature flags | App lifecycle | Yes (Local Storage) |
+
+### Page-level State (Created/destroyed with page)
+| State Name | Owning Page | Data Content | Source |
+|------------|-------------|-------------|--------|
+| {StateName} | {Page} | {Description} | {API + Local Cache} |
+
+### Ephemeral State (UI-level, not persisted)
+- Form input intermediate values
+- Animation progress
+- Pull-to-refresh/load-more loading states
 ```
 
-| 层 | 职责 | 禁忌 |
-|---|------|------|
-| Presentation | UI 渲染、用户交互响应、状态绑定 | 不直接调用 API 或操作数据库 |
-| Domain | 业务规则封装（如价格计算、权限判断） | 不依赖任何框架 API |
-| Data/Repository | 数据来源决策（缓存优先还是网络优先） | 不包含 UI 逻辑 |
-| DataSource | 单一数据源的原子操作 | 不做数据来源决策 |
+**State Management Selection Reference:**
 
-**分层设计原则：**
-- 使用 Repository 模式抽象数据来源，UI 层不感知数据来自 API 还是本地缓存
-- Token 和敏感数据必须使用安全存储（Keychain / EncryptedSharedPreferences / flutter_secure_storage），禁止存入 SharedPreferences 或 UserDefaults
-- 定义明确的缓存策略：Cache-First（优先本地）/ Network-First（优先网络）/ Stale-While-Revalidate（先返回缓存再后台刷新），按业务场景区分
+| Framework | Recommended Solution | Applicable Scenario | Alternative |
+|-----------|---------------------|---------------------|-------------|
+| Flutter | Riverpod 2.x | Medium-to-large projects requiring dependency injection | Bloc (if team prefers event-driven) |
+| SwiftUI | TCA (The Composable Architecture) | Emphasis on testability and modularity | MVVM + Combine |
+| Kotlin/Android | MVI + Kotlin Flow | Unidirectional data flow | MVVM + LiveData |
+| React Native | Zustand / Jotai | Lightweight and flexible | Redux Toolkit (large projects) |
 
-**`CHECKPOINT` — 展示状态管理架构和分层设计，等待用户确认。**
-
-### Step 4: 数据实体与网络层设计
-
-#### 4.1 数据实体定义
+#### 3.2 Layered Architecture Design
 
 ```
-## 实体: {EntityName} — {用途}
-
-| 字段 | 类型 | 可空 | 说明 | 来源 |
-|------|------|------|------|------|
-| id | String | 否 | 唯一标识 | API |
-| {field} | {type} | {是/否} | {说明} | {API/本地计算/用户输入} |
-| syncedAt | DateTime | 是 | 最后同步时间 | 本地记录 |
-
-### 序列化
-- JSON 序列化方案: {json_serializable / Codable / Moshi / 手写}
-- 特殊处理: {如 DateTime 格式、枚举映射}
+Presentation (UI Layer)
+  ├── Pages / Screens — Page components
+  ├── Widgets / Views — Reusable UI components
+  └── ViewModels / Blocs — Page logic and state management
+      ↓ Calls
+Domain (Domain Layer, optional)
+  ├── UseCases — Business use cases
+  └── Entities — Domain models
+      ↓ Calls
+Data (Data Layer)
+  ├── Repositories — Data orchestration (Remote + Local)
+  ├── Remote DataSources — API calls
+  └── Local DataSources — Local storage
 ```
 
-**本地存储方案对比：**
+| Layer | Responsibility | Anti-patterns |
+|-------|---------------|---------------|
+| Presentation | UI rendering, user interaction response, state binding | Must not directly call APIs or operate databases |
+| Domain | Business rule encapsulation (e.g., price calculation, permission checks) | Must not depend on any framework APIs |
+| Data/Repository | Data source decisions (cache-first or network-first) | Must not contain UI logic |
+| DataSource | Atomic operations on a single data source | Must not make data source decisions |
 
-| 方案 | 适用场景 | 查询能力 | Flutter | iOS | Android |
-|------|----------|----------|---------|-----|---------|
-| Key-Value | 设置、Token、简单标记 | 无 | SharedPreferences | UserDefaults | SharedPreferences |
-| 文档存储 | 中等复杂度缓存 | 按 Key | Hive | 文件系统 | DataStore |
-| 关系型 DB | 复杂查询、离线优先 | SQL 全功能 | Drift (Moor) | Core Data / GRDB | Room |
-| 安全存储 | Token、密码、密钥 | 无 | flutter_secure_storage | Keychain | EncryptedSharedPreferences |
+**Layered Design Principles:**
+- Use Repository pattern to abstract data sources; the UI layer should be unaware of whether data comes from API or local cache
+- Tokens and sensitive data must use secure storage (Keychain / EncryptedSharedPreferences / flutter_secure_storage); storing in SharedPreferences or UserDefaults is prohibited
+- Define clear caching strategies: Cache-First (local priority) / Network-First (network priority) / Stale-While-Revalidate (return cache first, refresh in background), differentiated by business scenario
 
-#### 4.2 网络层架构
+**`CHECKPOINT` — Present state management architecture and layered design, wait for user confirmation.**
 
-```
-### 基础配置
-- Base URL: {配置管理方式，如环境变量 / Flavor}
-- 超时: 连接 {10s}，读取 {30s}
-- 重试: {自动重试策略，如 3 次指数退避}
+### Step 4: Data Entities and Network Layer Design
 
-### Interceptor / Middleware 清单
-| 顺序 | 名称 | 职责 |
-|------|------|------|
-| 1 | AuthInterceptor | 自动注入 Token，处理 401 刷新 |
-| 2 | LogInterceptor | 请求/响应日志（仅 Debug） |
-| 3 | ErrorInterceptor | 统一异常转换为应用层错误类型 |
-| 4 | CacheInterceptor | 条件缓存（如 ETag / Last-Modified） |
-
-### 错误处理
-- 网络不可达 → 提示用户检查网络，显示缓存数据（如有）
-- 401 Unauthorized → 尝试 Token 刷新，失败则跳转登录
-- 5xx Server Error → 显示通用错误页，自动上报
-- 业务错误 → 解析错误 code，显示对应提示
-```
-
-#### 4.3 缓存策略定义
+#### 4.1 Data Entity Definitions
 
 ```
-## 缓存策略: {资源名}
+## Entity: {EntityName} — {purpose}
 
-- 策略: {Cache-First / Network-First / Stale-While-Revalidate}
-- TTL: {过期时间，如 30 分钟 / 永不过期由用户手动刷新}
-- 失效条件: {用户登出时清除 / 版本升级时迁移 / 手动下拉刷新}
-- 冲突解决: {服务端优先 / 本地优先 / 合并策略}
+| Field | Type | Nullable | Description | Source |
+|-------|------|----------|-------------|--------|
+| id | String | No | Unique identifier | API |
+| {field} | {type} | {Yes/No} | {description} | {API/Local Computation/User Input} |
+| syncedAt | DateTime | Yes | Last sync time | Local record |
+
+### Serialization
+- JSON serialization approach: {json_serializable / Codable / Moshi / manual}
+- Special handling: {e.g., DateTime format, enum mapping}
 ```
 
-#### 4.4 导航架构
+**Local Storage Approach Comparison:**
+
+| Approach | Applicable Scenario | Query Capability | Flutter | iOS | Android |
+|----------|---------------------|-----------------|---------|-----|---------|
+| Key-Value | Settings, Token, simple flags | None | SharedPreferences | UserDefaults | SharedPreferences |
+| Document Store | Medium complexity caching | By Key | Hive | File system | DataStore |
+| Relational DB | Complex queries, offline-first | Full SQL | Drift (Moor) | Core Data / GRDB | Room |
+| Secure Storage | Tokens, passwords, keys | None | flutter_secure_storage | Keychain | EncryptedSharedPreferences |
+
+#### 4.2 Network Layer Architecture
 
 ```
-### 路由表
-| 路由 | 页面 | 参数 | 认证要求 |
-|------|------|------|----------|
-| / | SplashScreen | 无 | 否 |
-| /login | LoginScreen | 无 | 否 |
-| /home | HomeScreen | 无 | 是 |
-| /detail/:id | DetailScreen | id: String | 是 |
+### Base Configuration
+- Base URL: {configuration management approach, e.g., environment variables / Flavor}
+- Timeout: Connection {10s}, Read {30s}
+- Retry: {automatic retry strategy, e.g., 3 retries with exponential backoff}
 
-### 导航守卫 (Route Guards)
-- 未登录用户访问需认证页面 → 重定向到 /login，登录后回跳
-- 深链接 (Deep Link) → 解析 URL Scheme，路由到对应页面
+### Interceptor / Middleware Checklist
+| Order | Name | Responsibility |
+|-------|------|---------------|
+| 1 | AuthInterceptor | Auto-inject Token, handle 401 refresh |
+| 2 | LogInterceptor | Request/response logging (Debug only) |
+| 3 | ErrorInterceptor | Unified exception conversion to app-layer error types |
+| 4 | CacheInterceptor | Conditional caching (e.g., ETag / Last-Modified) |
+
+### Error Handling
+- Network unreachable → Prompt user to check network, display cached data (if available)
+- 401 Unauthorized → Attempt Token refresh, redirect to login on failure
+- 5xx Server Error → Display generic error page, auto-report
+- Business error → Parse error code, display corresponding message
 ```
 
-**`CHECKPOINT` — 展示数据实体、网络层和导航架构，等待用户确认。**
-
-### Step 5: 归档与任务拆解
-
-1. **保存架构文档** → `docs/2_architecture/architecture.md` + `docs/2_architecture/data_models.md`
-2. **细化 TASK_BOARD** → 补充基建任务（项目初始化、状态管理骨架、网络层封装）、精细化依赖关系、标注技术风险
-
-增量规则：已有文件以追加/合并方式修改，禁止全盘覆盖。
-
-### Step 6: 移交开发权 (Hard Stop)
+#### 4.3 Caching Strategy Definition
 
 ```
-架构与技术契约已落盘定谳。
-查阅路径: docs/2_architecture/
+## Caching Strategy: {resource name}
 
-[阶段完结锁] 技术设计阶段已结束。禁止自动开始编写业务代码。
-下一步：新开 AI 对话，呼叫 oms-orch-dispatch 开始契约编程。
+- Strategy: {Cache-First / Network-First / Stale-While-Revalidate}
+- TTL: {expiration time, e.g., 30 minutes / never expires, user manually refreshes}
+- Invalidation Condition: {clear on user logout / migrate on version upgrade / manual pull-to-refresh}
+- Conflict Resolution: {server-first / local-first / merge strategy}
+```
+
+#### 4.4 Navigation Architecture
+
+```
+### Route Table
+| Route | Page | Parameters | Auth Required |
+|-------|------|------------|---------------|
+| / | SplashScreen | None | No |
+| /login | LoginScreen | None | No |
+| /home | HomeScreen | None | Yes |
+| /detail/:id | DetailScreen | id: String | Yes |
+
+### Route Guards
+- Unauthenticated user accessing auth-required page → Redirect to /login, redirect back after login
+- Deep Link → Parse URL Scheme, route to corresponding page
+```
+
+**`CHECKPOINT` — Present data entities, network layer, and navigation architecture, wait for user confirmation.**
+
+### Step 5: Archiving and Task Breakdown
+
+1. **Save architecture document** → `docs/2_architecture/architecture.md` + `docs/2_architecture/data_models.md`
+2. **Refine TASK_BOARD** → Add infrastructure tasks (project initialization, state management skeleton, network layer encapsulation), detail dependency relationships, flag technical risks
+
+Incremental rule: Modify existing files by appending/merging; full overwrite is prohibited.
+
+### Step 6: Hand Off to Development (Hard Stop)
+
+```
+Architecture and technical contracts have been finalized and documented.
+Reference path: docs/2_architecture/
+
+[Phase Completion Lock] The technical design phase has ended. Automatically starting to write business code is prohibited.
+Next step: Open a new AI conversation and invoke oms-orch-dispatch to begin contract-based programming.
 ```
 
 ---
 
-## Few-Shot 范例
+## Few-Shot Examples
 
 ### Do
 
 ```
-Step 2: 选型建议
-- 状态管理: Riverpod 2.x（AsyncNotifier 比 StateNotifier 更适合异步数据流），而非 Bloc（事件驱动模式在简单场景过度设计）
-- 本地存储: Drift（复杂查询 + 离线优先需求），而非 Hive（无 SQL 查询能力，数据关联困难）
-- 安全存储: flutter_secure_storage（Token 加密存储于 Keychain/Keystore），而非 SharedPreferences（明文存储，不安全）
+Step 2: Selection Recommendations
+- State Management: Riverpod 2.x (AsyncNotifier is better suited for async data flows than StateNotifier), rather than Bloc (event-driven pattern is over-engineering for simple scenarios)
+- Local Storage: Drift (complex queries + offline-first requirements), rather than Hive (no SQL query capability, difficult data associations)
+- Secure Storage: flutter_secure_storage (Token encrypted storage in Keychain/Keystore), rather than SharedPreferences (plaintext storage, insecure)
 
-Step 3: 状态管理片段
-全局状态:
-  AuthState: Token + 用户角色 → 持久化到 Secure Storage
-  ThemeState: 主题偏好 → 持久化到 SharedPreferences
-页面级状态:
-  DietLogState: 饮食记录列表 + 分页 → Cache-First + 30min TTL
+Step 3: State Management Fragment
+Global State:
+  AuthState: Token + User Role → Persisted to Secure Storage
+  ThemeState: Theme preference → Persisted to SharedPreferences
+Page-level State:
+  DietLogState: Diet record list + Pagination → Cache-First + 30min TTL
 ```
 
 ### Don't
 
 ```
-错误: 给纯移动端 App 设计了 PostgreSQL 建表 SQL 和 Express 路由
-原因: 移动端项目应聚焦状态管理 + 本地存储 + 网络层 + 导航
+Error: Designed PostgreSQL table creation SQL and Express routes for a purely mobile App
+Reason: Mobile projects should focus on state management + local storage + network layer + navigation
 
-错误: Token 存储方案只说"存本地"但未指定安全存储
-原因: Token 等敏感数据必须使用 Keychain / EncryptedSharedPreferences 等安全存储，明文存储是安全隐患
+Error: Token storage approach only said "store locally" without specifying secure storage
+Reason: Tokens and sensitive data must use Keychain / EncryptedSharedPreferences and other secure storage; plaintext storage is a security risk
 ```

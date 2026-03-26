@@ -1,69 +1,69 @@
-# Few-Shot 范例库
+# Few-Shot Example Library
 
-本文件为 `oms-prompt-engineering` Skill 的参考资料，提供不同场景下的 Few-Shot 编写模式和示例。
-
----
-
-## Few-Shot 基本原则
-
-### 何时使用 Few-Shot
-
-| 场景 | 是否需要 | 原因 |
-|------|---------|------|
-| 输出格式严格（JSON/XML） | 必须 | 示例比描述更准确 |
-| 风格/语气要求特殊 | 必须 | 语气难以用文字描述 |
-| 分类/标注任务 | 强烈推荐 | 示例定义了类别边界 |
-| 简单问答 | 不需要 | 增加 token 消耗无收益 |
-| 代码生成 | 推荐 | 减少格式偏差 |
-
-### 编写规则
-
-1. **数量**：简单任务 1 个、中等任务 2 个、复杂任务 3 个（超过 3 个收益递减）
-2. **代表性**：覆盖常见情况 + 至少 1 个边界情况
-3. **一致性**：所有样例格式完全一致
-4. **标签隔离**：使用 XML 标签（`<example>`, `<input>`, `<output>`）包裹
-5. **正反配对**：如需强调禁忌，提供反面样例并标注原因
+This file is a reference for the `oms-prompt-engineering` Skill, providing Few-Shot writing patterns and examples for different scenarios.
 
 ---
 
-## 模式 1: 格式化输出
+## Few-Shot Basic Principles
 
-适用于需要模型按严格 JSON/XML 格式输出的场景。
+### When to Use Few-Shot
+
+| Scenario | Required? | Reason |
+|----------|----------|--------|
+| Strict output format (JSON/XML) | Must | Examples are more precise than descriptions |
+| Special style/tone requirements | Must | Tone is hard to describe in words |
+| Classification/labeling tasks | Strongly recommended | Examples define category boundaries |
+| Simple Q&A | Not needed | Increases token consumption with no benefit |
+| Code generation | Recommended | Reduces format deviation |
+
+### Writing Rules
+
+1. **Quantity**: 1 for simple tasks, 2 for medium tasks, 3 for complex tasks (diminishing returns beyond 3)
+2. **Representativeness**: Cover common cases + at least 1 edge case
+3. **Consistency**: All examples must follow exactly the same format
+4. **Tag Isolation**: Use XML tags (`<example>`, `<input>`, `<output>`) to wrap examples
+5. **Positive/Negative Pairing**: If emphasizing prohibitions, provide negative examples with annotations explaining why
+
+---
+
+## Pattern 1: Formatted Output
+
+Applicable to scenarios requiring the model to output in strict JSON/XML format.
 
 ```xml
 <instruction>
-分析用户评论的情感倾向，按以下 JSON 格式输出。
+Analyze the sentiment of user reviews and output in the following JSON format.
 </instruction>
 
 <output_schema>
 {
   "sentiment": "positive | negative | neutral",
   "confidence": 0.0-1.0,
-  "keywords": ["关键词1", "关键词2"],
-  "reason": "判断理由（一句话）"
+  "keywords": ["keyword1", "keyword2"],
+  "reason": "reasoning (one sentence)"
 }
 </output_schema>
 
 <example>
-<input>这家店的咖啡太好喝了，环境也超棒，下次还来！</input>
+<input>The coffee at this shop is so good, the atmosphere is amazing too, I'll definitely come back!</input>
 <output>
 {
   "sentiment": "positive",
   "confidence": 0.95,
-  "keywords": ["好喝", "超棒", "还来"],
-  "reason": "用户对产品和环境均表达了明确的正面评价，并表示会复购"
+  "keywords": ["so good", "amazing", "come back"],
+  "reason": "User expressed clear positive evaluation of both product and environment, and indicated intent to return"
 }
 </output>
 </example>
 
 <example>
-<input>一般般吧，咖啡还行但是服务态度不太好。</input>
+<input>It's okay I guess, the coffee is alright but the service attitude isn't great.</input>
 <output>
 {
   "sentiment": "neutral",
   "confidence": 0.65,
-  "keywords": ["一般般", "还行", "不太好"],
-  "reason": "用户对产品持中性评价，对服务有轻微不满，整体倾向中性"
+  "keywords": ["okay", "alright", "isn't great"],
+  "reason": "User has neutral evaluation of product with slight dissatisfaction with service, overall leaning neutral"
 }
 </output>
 </example>
@@ -71,45 +71,45 @@
 
 ---
 
-## 模式 2: 分类标注
+## Pattern 2: Classification Labeling
 
-适用于文本分类、意图识别等任务。
+Applicable to text classification, intent recognition, and similar tasks.
 
 ```xml
 <instruction>
-判断用户消息的意图类别。只输出类别名，不要解释。
-可选类别: 查询订单 | 退换货 | 投诉 | 咨询产品 | 其他
+Determine the intent category of the user message. Output only the category name, no explanation.
+Available categories: Order Inquiry | Return/Exchange | Complaint | Product Consultation | Other
 </instruction>
 
 <example>
-<input>我上周买的鞋子有点小，能换一双大一号的吗？</input>
-<output>退换货</output>
+<input>The shoes I bought last week are a bit small, can I exchange them for a size larger?</input>
+<output>Return/Exchange</output>
 </example>
 
 <example>
-<input>你们家那个蓝色的背包还有货吗？</input>
-<output>咨询产品</output>
+<input>Do you still have that blue backpack in stock?</input>
+<output>Product Consultation</output>
 </example>
 
 <example>
-<input>我的快递单号是 SF123456，到哪了？</input>
-<output>查询订单</output>
+<input>My tracking number is SF123456, where is it now?</input>
+<output>Order Inquiry</output>
 </example>
 ```
 
 ---
 
-## 模式 3: 代码生成
+## Pattern 3: Code Generation
 
-适用于生成特定格式代码的场景。
+Applicable to scenarios generating code in specific formats.
 
 ```xml
 <instruction>
-根据用户描述，生成 TypeScript 类型定义。只输出代码，不要解释。
+Generate TypeScript type definitions based on user descriptions. Output only code, no explanations.
 </instruction>
 
 <example>
-<input>用户信息，包含姓名、邮箱、年龄（可选）和角色列表</input>
+<input>User information, including name, email, age (optional), and list of roles</input>
 <output>
 interface User {
   name: string;
@@ -121,7 +121,7 @@ interface User {
 </example>
 
 <example>
-<input>API 响应，包含状态码、消息、数据（泛型）和时间戳</input>
+<input>API response, including status code, message, data (generic), and timestamp</input>
 <output>
 interface ApiResponse<T> {
   statusCode: number;
@@ -135,28 +135,28 @@ interface ApiResponse<T> {
 
 ---
 
-## 模式 4: 正反对比
+## Pattern 4: Positive/Negative Comparison
 
-适用于需要强调质量标准的场景。
+Applicable to scenarios where quality standards need emphasis.
 
 ```xml
 <instruction>
-为给定的函数编写 JSDoc 注释。遵循以下标准。
+Write JSDoc comments for the given function. Follow the standards below.
 </instruction>
 
 <good_example>
 <input>function calculateDiscount(price: number, rate: number): number</input>
 <output>
 /**
- * 计算折扣后的价格。
+ * Calculates the discounted price.
  *
- * @param price - 商品原价（单位：元），必须 > 0
- * @param rate - 折扣率，范围 0-1（如 0.8 表示 8 折）
- * @returns 折扣后的价格，保留 2 位小数
- * @throws {RangeError} 当 price <= 0 或 rate 不在 0-1 范围时
+ * @param price - Original product price (in currency units), must be > 0
+ * @param rate - Discount rate, range 0-1 (e.g., 0.8 means 20% off)
+ * @returns Discounted price, rounded to 2 decimal places
+ * @throws {RangeError} When price <= 0 or rate is not in 0-1 range
  *
  * @example
- * calculateDiscount(100, 0.8) // 返回 80.00
+ * calculateDiscount(100, 0.8) // returns 80.00
  */
 </output>
 </good_example>
@@ -165,26 +165,26 @@ interface ApiResponse<T> {
 <input>function calculateDiscount(price: number, rate: number): number</input>
 <output>
 /**
- * 计算折扣
+ * Calculate discount
  */
 </output>
-<reason>缺少参数说明、返回值说明、边界条件和使用示例</reason>
+<reason>Missing parameter descriptions, return value description, boundary conditions, and usage example</reason>
 </bad_example>
 ```
 
 ---
 
-## 模式 5: 多步推理（CoT + Few-Shot）
+## Pattern 5: Multi-Step Reasoning (CoT + Few-Shot)
 
-适用于复杂分析任务，结合思维链和 Few-Shot。
+Applicable to complex analysis tasks, combining Chain of Thought with Few-Shot.
 
 ```xml
 <instruction>
-分析给定的代码片段是否存在安全漏洞。请按以下步骤分析：
-1. 识别代码中的用户输入来源
-2. 追踪数据流向
-3. 判断是否存在未经验证的输入直接参与危险操作
-4. 给出结论和修复建议
+Analyze the given code snippet for security vulnerabilities. Analyze following these steps:
+1. Identify user input sources in the code
+2. Trace the data flow
+3. Determine if unvalidated input directly participates in dangerous operations
+4. Provide conclusions and fix suggestions
 </instruction>
 
 <example>
@@ -194,12 +194,12 @@ const html = `<h1>Welcome, ${name}!</h1>`;
 res.send(html);
 </input>
 <analysis>
-1. 用户输入来源: req.query.name（URL 查询参数）
-2. 数据流向: name → 模板字符串 → HTML 响应
-3. 风险判断: 用户输入未经转义直接嵌入 HTML，可注入 <script> 标签
-4. 结论: 存在 XSS（跨站脚本）漏洞
+1. User input source: req.query.name (URL query parameter)
+2. Data flow: name -> template literal -> HTML response
+3. Risk assessment: User input embedded in HTML without escaping, can inject <script> tags
+4. Conclusion: XSS (Cross-Site Scripting) vulnerability exists
 
-修复建议:
+Fix suggestion:
 const name = escapeHtml(req.query.name);
 const html = `<h1>Welcome, ${name}!</h1>`;
 </analysis>
@@ -208,12 +208,12 @@ const html = `<h1>Welcome, ${name}!</h1>`;
 
 ---
 
-## Few-Shot 常见错误
+## Common Few-Shot Mistakes
 
-| 错误 | 后果 | 修正 |
-|------|------|------|
-| 样例格式不一致 | 模型困惑，输出格式随机 | 确保所有样例严格遵循同一格式 |
-| 样例过多（> 5 个） | 浪费 token，收益递减 | 控制在 1-3 个 |
-| 样例过于简单 | 模型遇到复杂输入时失败 | 至少包含 1 个中等复杂度样例 |
-| 样例包含错误 | 模型学会了错误的模式 | 仔细核查每个样例的正确性 |
-| 缺少边界样例 | 模型在边界情况下表现差 | 添加空输入/极端值/异常输入样例 |
+| Mistake | Consequence | Fix |
+|---------|------------|-----|
+| Inconsistent example formats | Model gets confused, output format becomes random | Ensure all examples strictly follow the same format |
+| Too many examples (> 5) | Wastes tokens, diminishing returns | Keep to 1-3 |
+| Examples too simple | Model fails on complex inputs | Include at least 1 medium-complexity example |
+| Examples contain errors | Model learns incorrect patterns | Carefully verify correctness of each example |
+| Missing edge case examples | Model performs poorly on edge cases | Add empty input/extreme value/anomalous input examples |
