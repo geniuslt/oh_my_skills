@@ -2,46 +2,39 @@
 
 # Oh My Skills
 
-> 个人 AI Agent Skills 体系，一处编写，到处复用。
+> 个人 AI Agent Skills — 一处编写，到处复用。
 
-`oh_my_skills` 是一个以 `Skill` 为核心资产、以 `Markdown + PowerShell + Bash` 为主要实现形态的个人开源仓库。它把全局规则、可复用 Skills、模板和分发脚本放在同一处，帮助个人开发者或小团队用更低的拼装成本搭起一套可安装、可验证、可复用的 AI 工作流底座。
+`oh_my_skills` 是一个以可复用 `Skills` 为核心资产的开源仓库。它把全局规则、可组合的 Skills、模板和分发脚本集中在一处 — 帮助个人开发者和小团队以最低成本搭建一套可安装、可验证、可复用的 AI 工作流底座。
 
-采用 `MIT License` 公开发布，并已补齐 `Security`、`Contributing` 等社区健康文件入口。
+采用 `MIT License` 公开发布，并已补齐社区健康文件。
 
 [License](LICENSE) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Support](#support) · [Skill Pipeline](#skill-pipeline) · [Benchmarks](#evaluation-benchmarks) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
-## 这里适合谁
+## 适用人群
 
-- 独立开发者 / 一人创业者：想把「点子 -> 需求 -> 项目管理 -> 开发 -> 测试 -> 上线」串成一条能反复复用的个人流程。
-- 小团队主理人 / AI 工作流搭建者：想评估这套 Skill 体系是否值得作为团队的规范底座或参考实现。
-- 首次访问的开源访客：想快速判断「这是什么、适不适合我、能不能合法用、怎么开始」。
+- **独立开发者 / 一人创业者** — 想把「点子 → 需求 → 项目管理 → 开发 → 测试 → 上线」串成一条可反复复用的个人流程。
+- **小团队主理人 / AI 工作流搭建者** — 想评估这套 Skill 体系是否值得作为团队的规范底座或参考实现。
+- **首次访问的开源访客** — 想快速判断：这是什么、适不适合我、能不能合法用、怎么开始？
 
-## 首访路径
+## 快速开始
 
-1. 先看首屏的定位、许可信息和入口链接，快速判断仓库是否适合你。
-2. 再走 `Quick Start`，用现有脚本完成安装或最短验证路径。
-3. 最后按目录索引打开一个真实的 `SKILL.md`，确认这套体系如何组织可复用能力。
+### 方式一：Claude Code 插件（推荐）
 
-## Quick Start
-
-### 方式一：Claude Code 用户（推荐）
-
-如果你使用 Claude Code，可以直接安装单个 Skill：
+添加插件市场并安装 Skill 插件：
 
 ```bash
-# 安装单个 skill（以 discovery-conceive 为例）
-claude install skills/agile-management/discovery-conceive
+# 添加 Oh My Skills 插件市场
+/plugin marketplace add geniuslt/oh_my_skills
 
-# 或克隆仓库后批量安装
-git clone https://github.com/litao-2071/oh_my_skills.git
-cd oh_my_skills && ./install.sh
+# 安装插件（例如 agile-management）
+/plugin install agile-management@oh-my-skills
 ```
 
-> **兼容性说明：** 仓库中所有 Skill 的 `SKILL.md` 均使用标准 frontmatter 格式（`name` / `description` / `globs`），与 Claude Code Skill 规范完全兼容。其他工具（Cursor、Windsurf、Copilot、Gemini CLI 等）通过 `install.sh` / `install.ps1` 脚本分发。
+> **兼容性说明：** 所有 `SKILL.md` 文件均使用标准 frontmatter 格式（`name` / `description` / `globs`），完全兼容 Claude Code Skill 规范。其他工具（Cursor、Windsurf、Copilot、Gemini CLI 等）请使用下方的跨平台安装脚本。
 
 ### 方式二：跨平台脚本安装
 
-支持 7 种 AI 编码工具的一键分发：
+一键分发到 7 种 AI 编码工具：
 
 ```powershell
 # Windows
@@ -51,13 +44,12 @@ cd oh_my_skills && ./install.sh
 
 ```bash
 # macOS / Linux
-./install.sh
+git clone https://github.com/geniuslt/oh_my_skills.git
+cd oh_my_skills && ./install.sh
 ./test.sh
 ```
 
-安装脚本会把 `rules/` 与 `skills/` 中的源资产分发到对应工具目录。`test` 脚本用于做仓库内的结构验证。
-
-| 工具 | 安装目录 | 说明 |
+| 工具 | 安装路径 | 方式 |
 |---|---|---|
 | Claude Code | `~/.claude/skills` | 扁平化复制 |
 | Cursor | `~/.cursor/skills` | 层级结构 |
@@ -67,33 +59,33 @@ cd oh_my_skills && ./install.sh
 | Roo Code | `~/.roo/skills` | 层级结构 |
 | Codex | `~/.codex/` | 层级结构 |
 
-如果你只是想先浏览内容，建议直接从下方的 [Skill Pipeline](#skill-pipeline) 了解整体工作流，或进入一个具体 Skill 如 [Discovery Conceive](plugins/agile-management/skills/discovery-conceive/SKILL.md)。
+如果你只是想先浏览内容，可以跳转到 [Skill Pipeline](#skill-pipeline) 了解整体工作流，或打开一个具体 Skill 如 [Discovery Conceive](plugins/agile-management/skills/discovery-conceive/SKILL.md)。
 
-## Why Trust This Repo
+## 为什么值得信赖
 
-- Skill 设计参考 Anthropic 公开最佳实践，尤其是 prompt engineering、XML tags、examples、evaluations 和 Claude memory 相关文档。
-- 质量信号按 `Structured`、`Scenario-Tested`、`Eval-Ready`、`Eval-Verified` 四层公开呈现。
-- 真实跑过的验证结果和人工评审会明确区分，不把“准备好评估”误写成“已经验证完成”。
+- Skill 设计遵循 Anthropic 公开最佳实践 — prompt engineering、XML tags、examples、evaluations 和 Claude memory。
+- 质量信号按四层透明呈现：`Structured` → `Scenario-Tested` → `Eval-Ready` → `Eval-Verified`。
+- 真实评估结果与人工评审明确区分 — "eval-ready" 不会被误写为 "verified"。
 
-更完整说明见 [Skill Quality Signals](docs/best-practices/skill-quality-signals.md)。
+详见 [Skill Quality Signals](docs/best-practices/skill-quality-signals.md)。
 
-## Quality Snapshot
+## 质量概览
 
 <!-- QUALITY_SNAPSHOT_START -->
 
-- Total Skills: `22`
+- 技能总数: `22`
 - Scenario-Tested: `4 / 22` (`18%`)
 - Eval-Ready: `2 / 22` (`9%`)
 - Eval-Verified: `7 / 22` (`32%`)
-- Smoke Signals: [CI Workflow](.github/workflows/ci.yml)
+- 冒烟测试: [CI Workflow](.github/workflows/ci.yml)
 
 <!-- QUALITY_SNAPSHOT_END -->
 
-## Evaluation Benchmarks
+## 评估基准
 
 <!-- BENCHMARKS_START -->
 
-每个 `Eval-Verified` 技能都经过 **with_skill vs without_skill** 对照评估。以下是真实跑出的数据，所有原始工件（`benchmark.json`、`grading.json`、`timing.json`）均可在对应 workspace 目录中查阅。
+每个 `Eval-Verified` 技能都经过 **with_skill vs without_skill** 对照评估。以下是真实跑出的数据 — 所有原始工件（`benchmark.json`、`grading.json`、`timing.json`）均可在对应 workspace 目录中查阅。
 
 | Skill | Evals | Assertions | With Skill | Without Skill | Delta | Tokens (w / wo) |
 |---|---|---|---|---|---|---|
@@ -108,19 +100,19 @@ cd oh_my_skills && ./install.sh
 
 **如何解读这些数据：**
 
-- **With Skill**: 给 Claude 加载 SKILL.md 后执行任务，对照断言的通过率
+- **With Skill**: 给 Claude 加载 SKILL.md 后执行任务的断言通过率
 - **Without Skill**: 同一个 prompt，不加载任何 Skill，裸模型执行的通过率
-- **Delta**: 有 Skill 相对于无 Skill 的提升幅度，越大说明 Skill 的指导价值越高
-- **Tokens**: 平均 token 消耗，Skill 通常会增加 token 用量（因为产出更完整的结构化内容）
-- **Assertions**: 每个 eval 包含多条客观可验证的断言（如"输出包含数据库表定义"、"使用 CRITICAL/HIGH/MEDIUM 风险标签"），非主观评分
+- **Delta**: 有 Skill 相对于无 Skill 的提升幅度 — 越大说明 Skill 的指导价值越高
+- **Tokens**: 平均 token 消耗。Skill 通常会增加 token 用量（因为产出更完整的结构化内容）
+- **Assertions**: 每个 eval 包含多条客观可验证的断言（如"输出包含数据库表定义"、"使用 CRITICAL/HIGH/MEDIUM 风险标签"）— 非主观评分
 
-> 评估方法参考 Anthropic 公开文档 [Create strong empirical evaluations](https://docs.anthropic.com/en/docs/build-with-claude/develop-tests)。所有评估原始数据见各 Skill 的 `Verified Report` 链接。
+> 评估方法参考 Anthropic [Create strong empirical evaluations](https://docs.anthropic.com/en/docs/build-with-claude/develop-tests)。所有原始数据见各 Skill 的 `Verified Report` 链接。
 
 <!-- BENCHMARKS_END -->
 
 ## Skill Pipeline
 
-仓库中的 Agile Management 技能组成了一条完整的产品开发流水线，从模糊想法到持续迭代交付：
+Agile Management 技能组成了一条完整的产品开发流水线 — 从模糊想法到持续迭代交付：
 
 ```
   Conceive ──> Blueprint ──> Architecture ──> Init
@@ -148,87 +140,79 @@ cd oh_my_skills && ./install.sh
 | 7. 状态 | [orch-status](plugins/agile-management/skills/orch-status/SKILL.md) | TASK_BOARD | 进度报告 + 风险分析 | `Eval-Verified` |
 | 8. 迭代 | [orch-sprint-start](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | 当前 Sprint | 归档 + 结转 + 新 Sprint | `Eval-Verified` |
 
-> 想看完整的端到端示例？查看 [阅读清单 Walkthrough](docs/examples/reading-list-walkthrough.md)，它展示了从点子到交付的完整主链路。
+> 想看完整的端到端示例？查看 [阅读清单 Walkthrough](docs/examples/reading-list-walkthrough.md) — 它展示了从点子到交付的完整主链路。
 
 ### 辅助技能
 
-除了主流水线，仓库还提供跨阶段复用的辅助能力：
+跨阶段复用的辅助能力：
 
 | 类别 | Skill | 用途 |
 |---|---|---|
-| Dev Practices | [prompt-engineering](plugins/dev-practices/skills/prompt-engineering/SKILL.md) | 提示词工程 |
-| Dev Practices | [coding-standards](plugins/dev-practices/skills/coding-standards/SKILL.md) | 编码规范审查 |
+| Dev Practices | [prompt-engineering](plugins/dev-practices/skills/prompt-engineering/SKILL.md) | 提示词编写与优化 |
+| Dev Practices | [coding-standards](plugins/dev-practices/skills/coding-standards/SKILL.md) | 代码审查与规范执行 |
 | Dev Practices | [git-workflow](plugins/dev-practices/skills/git-workflow/SKILL.md) | Git 版本管理 |
-| Dev Practices | [session-handoff](plugins/dev-practices/skills/session-handoff/SKILL.md) | 会话交接 |
+| Dev Practices | [session-handoff](plugins/dev-practices/skills/session-handoff/SKILL.md) | 会话上下文交接 |
 | Tech Stacks | [vue-element-plus](plugins/tech-stacks/skills/vue-element-plus/SKILL.md) / [supabase-patterns](plugins/tech-stacks/skills/supabase-patterns/SKILL.md) / [unity](plugins/tech-stacks/skills/unity-development/SKILL.md) / [flutter](plugins/tech-stacks/skills/flutter-development/SKILL.md) / [ios](plugins/tech-stacks/skills/ios-development/SKILL.md) / [miniprogram](plugins/tech-stacks/skills/miniprogram-development/SKILL.md) | 技术栈最佳实践 |
 
-## Support
+## 支持
 
-如果你在使用仓库时遇到问题，请按下面的顺序寻找入口：
+如果你遇到问题：
 
-1. 先看本 README 和 [Quick Start](#quick-start)，确认是否只是安装或路径问题。
-2. 再看 [Contributing](CONTRIBUTING.md)，按现有流程提 Issue 或发起 PR。
-3. 安全相关问题请直接走 [Security](SECURITY.md)。
+1. 先看本 README 和 [快速开始](#快速开始) — 大部分问题是安装或路径相关。
+2. 查看 [Contributing](CONTRIBUTING.md) 了解如何提 Issue 或发起 PR。
+3. 安全相关问题 → [Security](SECURITY.md)。
 
-当前仓库没有单独的客服系统或讨论平台承诺，支持入口以文档和 Issue 流程为准。
+## 路线图 & 更新日志
 
-## Roadmap & Changelog
+- [ROADMAP.md](ROADMAP.md): 项目的方向和当前优先级。
+- [CHANGELOG.md](CHANGELOG.md): 关键变化记录 — 帮助你快速了解近期更新。
 
-如果你已经理解仓库定位，并想继续判断项目是否在持续推进，可以继续看这两个入口：
+想参与贡献？请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。更多文档见 [docs/index.md](docs/index.md)。
 
-- [ROADMAP.md](ROADMAP.md): 关注项目接下来会往哪里走，以及当前优先级的方向性判断。
-- [CHANGELOG.md](CHANGELOG.md): 关注已经对外可感知的关键变化，帮助你快速理解近阶段更新。
-
-当前 `Release notes` 仍只保留结构规划，正式单次发布说明会在后续具备稳定发布节奏后再补齐。
-
-想参与协作，先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-更多公开文档入口见 [docs/index.md](docs/index.md)。
-
-## Skill 索引
+## 技能索引
 
 <!-- SKILLS_INDEX_START -->
 
 ### Agile Management
 
-| 技能名称 | Language | Quality | Evidence |
+| 技能 | 语言 | 质量 | 证据 |
 | :--- | :--- | :--- | :--- |
-| [oms-discovery-architecture（系统架构设计 — 路由与协调）](plugins/agile-management/skills/discovery-architecture/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-architecture-workspace/evals/) · [Verified Report](evals/agile-management/discovery-architecture-workspace/) |
-| [oms-discovery-architecture-web（Web 后端架构设计）](plugins/agile-management/skills/discovery-architecture-web/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-architecture-game（游戏客户端架构设计）](plugins/agile-management/skills/discovery-architecture-game/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-architecture-mobile（移动端架构设计）](plugins/agile-management/skills/discovery-architecture-mobile/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-discovery-blueprint（敲定产品蓝图）](plugins/agile-management/skills/discovery-blueprint/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-blueprint/evals/) · [Verified Report](evals/agile-management/discovery-blueprint-workspace/) |
-| [oms-discovery-conceive（构思发想）](plugins/agile-management/skills/discovery-conceive/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-conceive/evals/) · [Verified Report](evals/agile-management/discovery-conceive-workspace/) |
-| [oms-orch-dispatch（任务分发）](plugins/agile-management/skills/orch-dispatch/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-dispatch/evals/) · [Verified Report](evals/agile-management/orch-dispatch-workspace/) |
-| [oms-orch-sprint-start（阶段迭代）](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-sprint-start/evals/) · [Verified Report](evals/agile-management/orch-sprint-start-workspace/) |
-| [oms-orch-init（初始化项目与协作基础设施）](plugins/agile-management/skills/orch-init/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-orch-status（状态播报与看板梳理）](plugins/agile-management/skills/orch-status/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-status/evals/) · [Verified Report](evals/agile-management/orch-status-workspace/) |
-| [oms-orch-verify（任务验收）](plugins/agile-management/skills/orch-verify/SKILL.md) | `ZH` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-verify/evals/) · [Verified Report](evals/agile-management/orch-verify-workspace/) |
+| [oms-discovery-architecture（系统架构 — 路由与协调）](plugins/agile-management/skills/discovery-architecture/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-architecture-workspace/evals/) · [Verified Report](evals/agile-management/discovery-architecture-workspace/) |
+| [oms-discovery-architecture-web（Web 后端架构）](plugins/agile-management/skills/discovery-architecture-web/SKILL.md) | `EN` | `Structured` | - |
+| [oms-discovery-architecture-game（游戏客户端架构）](plugins/agile-management/skills/discovery-architecture-game/SKILL.md) | `EN` | `Structured` | - |
+| [oms-discovery-architecture-mobile（移动端架构）](plugins/agile-management/skills/discovery-architecture-mobile/SKILL.md) | `EN` | `Structured` | - |
+| [oms-discovery-blueprint（产品蓝图）](plugins/agile-management/skills/discovery-blueprint/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-blueprint/evals/) · [Verified Report](evals/agile-management/discovery-blueprint-workspace/) |
+| [oms-discovery-conceive（构思发想）](plugins/agile-management/skills/discovery-conceive/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/discovery-conceive/evals/) · [Verified Report](evals/agile-management/discovery-conceive-workspace/) |
+| [oms-orch-dispatch（任务分发）](plugins/agile-management/skills/orch-dispatch/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-dispatch/evals/) · [Verified Report](evals/agile-management/orch-dispatch-workspace/) |
+| [oms-orch-sprint-start（Sprint 切换）](plugins/agile-management/skills/orch-sprint-start/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-sprint-start/evals/) · [Verified Report](evals/agile-management/orch-sprint-start-workspace/) |
+| [oms-orch-init（项目初始化）](plugins/agile-management/skills/orch-init/SKILL.md) | `EN` | `Structured` | - |
+| [oms-orch-status（状态播报与看板梳理）](plugins/agile-management/skills/orch-status/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-status/evals/) · [Verified Report](evals/agile-management/orch-status-workspace/) |
+| [oms-orch-verify（任务验收）](plugins/agile-management/skills/orch-verify/SKILL.md) | `EN` | `Eval-Verified` | [Eval Spec](evals/agile-management/orch-verify/evals/) · [Verified Report](evals/agile-management/orch-verify-workspace/) |
 
 ### Dev Practices
 
-| 技能名称 | Language | Quality | Evidence |
+| 技能 | 语言 | 质量 | 证据 |
 | :--- | :--- | :--- | :--- |
-| [oms-coding-standards（编码规范）](plugins/dev-practices/skills/coding-standards/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-git-workflow（Git 版本管理）](plugins/dev-practices/skills/git-workflow/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-prompt-engineering（提示词工程）](plugins/dev-practices/skills/prompt-engineering/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/dev-practices/skills/prompt-engineering/TEST_SCENARIOS.md) |
-| [oms-session-handoff（会话交接）](plugins/dev-practices/skills/session-handoff/SKILL.md) | `ZH` | `Structured` | - |
+| [oms-coding-standards（编码规范）](plugins/dev-practices/skills/coding-standards/SKILL.md) | `EN` | `Structured` | - |
+| [oms-git-workflow（Git 工作流）](plugins/dev-practices/skills/git-workflow/SKILL.md) | `EN` | `Structured` | - |
+| [oms-prompt-engineering（提示词工程）](plugins/dev-practices/skills/prompt-engineering/SKILL.md) | `EN` | `Scenario-Tested` | [Scenarios](plugins/dev-practices/skills/prompt-engineering/TEST_SCENARIOS.md) |
+| [oms-session-handoff（会话交接）](plugins/dev-practices/skills/session-handoff/SKILL.md) | `EN` | `Structured` | - |
 
 ### Scaffold
 
-| 技能名称 | Language | Quality | Evidence |
+| 技能 | 语言 | 质量 | 证据 |
 | :--- | :--- | :--- | :--- |
-| [oms-scaffold-add-role（按需添加角色）](plugins/scaffold/skills/add-role/SKILL.md) | `ZH` | `Eval-Ready` | [Eval Spec](evals/scaffold/add-role-workspace/evals/) · [Review](evals/scaffold/add-role-workspace/eval_assessment.md) |
+| [oms-scaffold-add-role（添加 Agent 角色）](plugins/scaffold/skills/add-role/SKILL.md) | `EN` | `Eval-Ready` | [Eval Spec](evals/scaffold/add-role-workspace/evals/) · [Review](evals/scaffold/add-role-workspace/eval_assessment.md) |
 
 ### Tech Stacks
 
-| 技能名称 | Language | Quality | Evidence |
+| 技能 | 语言 | 质量 | 证据 |
 | :--- | :--- | :--- | :--- |
-| [flutter-development](plugins/tech-stacks/skills/flutter-development/SKILL.md) | `ZH` | `Structured` | - |
-| [ios-development](plugins/tech-stacks/skills/ios-development/SKILL.md) | `ZH` | `Structured` | - |
-| [miniprogram-development](plugins/tech-stacks/skills/miniprogram-development/SKILL.md) | `ZH` | `Structured` | - |
-| [oms-supabase-patterns（Supabase 全栈最佳实践）](plugins/tech-stacks/skills/supabase-patterns/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/supabase-patterns/TEST_SCENARIOS.md) |
-| [unity-development](plugins/tech-stacks/skills/unity-development/SKILL.md) | `ZH` | `Eval-Ready` | [Scenarios](plugins/tech-stacks/skills/unity-development/TEST_SCENARIOS.md) · [Eval Spec](evals/tech-stacks/unity-development/evals/) |
-| [oms-vue-element-plus（Vue 3 + Element Plus 最佳实践）](plugins/tech-stacks/skills/vue-element-plus/SKILL.md) | `ZH` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/vue-element-plus/TEST_SCENARIOS.md) |
+| [flutter-development](plugins/tech-stacks/skills/flutter-development/SKILL.md) | `EN` | `Structured` | - |
+| [ios-development](plugins/tech-stacks/skills/ios-development/SKILL.md) | `EN` | `Structured` | - |
+| [miniprogram-development](plugins/tech-stacks/skills/miniprogram-development/SKILL.md) | `EN` | `Structured` | - |
+| [oms-supabase-patterns（Supabase 全栈最佳实践）](plugins/tech-stacks/skills/supabase-patterns/SKILL.md) | `EN` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/supabase-patterns/TEST_SCENARIOS.md) |
+| [unity-development](plugins/tech-stacks/skills/unity-development/SKILL.md) | `EN` | `Eval-Ready` | [Scenarios](plugins/tech-stacks/skills/unity-development/TEST_SCENARIOS.md) · [Eval Spec](evals/tech-stacks/unity-development/evals/) |
+| [oms-vue-element-plus（Vue 3 + Element Plus）](plugins/tech-stacks/skills/vue-element-plus/SKILL.md) | `EN` | `Scenario-Tested` | [Scenarios](plugins/tech-stacks/skills/vue-element-plus/TEST_SCENARIOS.md) |
 
 <!-- SKILLS_INDEX_END -->
