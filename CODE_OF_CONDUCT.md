@@ -2,49 +2,49 @@
 
 ## Our Pledge
 
-我们承诺在这个项目里保持尊重、耐心和合作。每个人都应该能够在不被羞辱、嘲讽或骚扰的情况下参与讨论、提问和协作。
+We pledge to maintain respect, patience, and cooperation in this project. Everyone should be able to participate in discussions, ask questions, and collaborate without being humiliated, mocked, or harassed.
 
 ## Expected Behavior
 
-我们希望你：
+We expect you to:
 
-- 使用友善、专业的语言
-- 聚焦问题本身，而不是攻击个人
-- 给予他人合理的回应时间
-- 在指出问题时尽量提供可执行的建议
-- 尊重不同背景、经验和表达方式
+- Use friendly and professional language
+- Focus on the issue itself, not attack individuals
+- Give others a reasonable amount of time to respond
+- Provide actionable suggestions when pointing out problems
+- Respect different backgrounds, experiences, and forms of expression
 
 ## Unacceptable Behavior
 
-以下行为不被接受：
+The following behaviors are not accepted:
 
-- 人身攻击、侮辱、歧视或骚扰
-- 故意泄露他人隐私或敏感信息
-- 恶意刷屏、破坏性干扰或重复挑衅
-- 未经同意传播他人的私密沟通内容
+- Personal attacks, insults, discrimination, or harassment
+- Deliberately leaking others' private or sensitive information
+- Malicious spamming, disruptive interference, or repeated provocation
+- Sharing others' private communications without consent
 
 ## Enforcement
 
-项目维护者可以根据情况采取以下措施：
+Project maintainers may take the following actions as appropriate:
 
-- 提醒和纠正
-- 删除不当内容
-- 暂时限制互动
-- 在必要时拒绝后续协作参与
+- Warnings and corrections
+- Removal of inappropriate content
+- Temporary restriction of interactions
+- Denial of further collaboration participation when necessary
 
-我们会尽量在处理时保持清晰说明，但具体措施会根据事件严重程度和上下文来决定。
+We will try to provide clear explanations when taking action, but specific measures will depend on the severity and context of the incident.
 
 ## Reporting
 
-如果你看到违反本规范的行为，请通过项目维护者可访问的私下渠道联系维护团队，或先提交一个不包含敏感细节的摘要说明。
+If you witness behavior that violates this code of conduct, please contact the maintenance team through a private channel accessible to the project maintainers, or submit a summary that does not include sensitive details.
 
 ## Scope
 
-本规范适用于：
+This code of conduct applies to:
 
-- Issue
-- Pull Request
-- 评论区讨论
-- 任何与项目相关的公开协作场景
+- Issues
+- Pull Requests
+- Comment discussions
+- Any public collaboration scenario related to the project
 
-只要你在这个项目里参与交流，就默认接受这份行为规范。
+By participating in communication within this project, you implicitly accept this code of conduct.
