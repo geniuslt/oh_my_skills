@@ -1,50 +1,50 @@
 # Contributing
 
-感谢你愿意帮助 `oh_my_skills`。这个仓库欢迎三类贡献：文档改进、模板与流程改进、以及能让新用户更快上手的修正。
+Thank you for your interest in contributing to `oh_my_skills`. This repository welcomes three types of contributions: documentation improvements, template and workflow enhancements, and fixes that help new users get started faster.
 
-## 开始前
+## Before You Start
 
-请先看完仓库首页、`LICENSE`、`SECURITY.md` 和 `CODE_OF_CONDUCT.md`。如果你的改动会影响用户第一印象，建议再对照当前 PRD 和相关任务看一下上下文。
+Please read through the repository homepage, `LICENSE`, `SECURITY.md`, and `CODE_OF_CONDUCT.md` first. If your changes affect the first impression for users, we recommend also reviewing the current PRD and related tasks for additional context.
 
-## 你可以怎么贡献
+## How You Can Contribute
 
-1. 报告问题
-2. 提出功能建议
-3. 改进文档、模板或示例
-4. 修复轻量问题或补充缺失信息
+1. Report issues
+2. Suggest new features
+3. Improve documentation, templates, or examples
+4. Fix minor issues or fill in missing information
 
-## 提 Issue
+## Opening an Issue
 
-如果你发现 bug，请优先使用 `bug_report` 模板，并尽量提供：
+If you find a bug, please use the `bug_report` template and provide as much of the following as possible:
 
-1. 问题现象
-2. 复现步骤
-3. 预期结果
-4. 实际结果
-5. 环境信息
+1. Symptom description
+2. Steps to reproduce
+3. Expected result
+4. Actual result
+5. Environment information
 
-如果你想提建议，请使用 `feature_request` 模板，并尽量说明问题背景、建议方案和你希望带来的价值。
+If you have a suggestion, please use the `feature_request` template and describe the problem context, your proposed solution, and the value you hope it brings.
 
-## 提 PR
+## Submitting a PR
 
-提交 PR 前，请确保：
+Before submitting a PR, please ensure:
 
-1. 改动聚焦单一主题
-2. 说明你改了什么、为什么改、怎么验证
-3. 如果有关联 Issue 或任务，请链接上
-4. 不要把无关修改混进同一个 PR
+1. Your changes focus on a single topic
+2. You explain what you changed, why, and how to verify it
+3. If there is a related Issue or task, link to it
+4. Do not mix unrelated changes into the same PR
 
-如果 PR 会影响公开入口、模板或说明文案，请尽量保持措辞一致，避免让新用户在不同页面看到冲突信息。
+If your PR affects public-facing entry points, templates, or copy, please try to keep wording consistent to avoid conflicting information across different pages for new users.
 
-## 最小要求
+## Minimum Requirements
 
-- 不要提交密钥、Token、密码或其他敏感信息
-- 不要把大范围重构和小修补混在一起
-- 不要在信息不足时直接猜测问题原因
-- 如果你不确定改动方向，先开 Issue 再改
+- Do not commit keys, tokens, passwords, or other sensitive information
+- Do not mix large-scale refactors with minor fixes
+- Do not guess the root cause of a problem when you lack sufficient information
+- If you are unsure about the direction of a change, open an Issue first before making changes
 
-## 维护说明
+## Maintenance Notes
 
-这个项目由个人 / 小团队维护，因此我们不会承诺固定的审核 SLA，但会尽量保持清晰、及时的沟通。
+This project is maintained by an individual / small team, so we do not commit to a fixed review SLA. However, we will do our best to maintain clear and timely communication.
 
-如果你的 PR 没有被立即合并，通常是因为还缺少上下文、验证说明，或者需要先和现有任务对齐。我们会尽量说明原因，并告诉你下一步该补什么。
+If your PR is not merged immediately, it is usually because additional context or verification is needed, or it needs to be aligned with existing tasks. We will do our best to explain the reason and let you know what to provide next.

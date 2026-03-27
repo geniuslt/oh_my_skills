@@ -1,39 +1,39 @@
 # Changelog
 
-本文件记录 `oh_my_skills` 已经对外可感知的关键变化，用于帮助回访用户、贡献者和潜在采用者快速理解仓库近阶段发生了什么。
+This file records key externally visible changes in `oh_my_skills`, helping returning users, contributors, and potential adopters quickly understand what has happened in the repository recently.
 
 [README](README.md) · [ROADMAP](ROADMAP.md)
 
-当前仓库尚未采用正式语义化版本发布节奏，因此首版采用“当前阶段 / 关键公开变化”的组织方式。未来如形成稳定发布周期，可再补充 `Release notes` 目录或按版本拆分。
+The repository has not yet adopted a formal semantic versioning release cadence, so the initial version is organized by "current phase / key public changes." If a stable release cycle is established in the future, a `Release notes` directory or per-version breakdown may be added.
 
 ## Current Phase
 
 ### Added
 
-- 新增 `LICENSE`、`SECURITY.md`、`CODE_OF_CONDUCT.md`、`CONTRIBUTING.md`，补齐公开仓库的基础社区健康文件。
-- 新增端到端示例文档 [docs/examples/reading-list-walkthrough.md](docs/examples/reading-list-walkthrough.md)，帮助首次访问者理解一人项目主链路。
-- 新增 [ROADMAP.md](ROADMAP.md) 与 [CHANGELOG.md](CHANGELOG.md) 作为持续维护与版本叙事入口。
+- Added `LICENSE`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `CONTRIBUTING.md`, completing the baseline community health files for the public repository.
+- Added end-to-end example documentation [docs/examples/reading-list-walkthrough.md](docs/examples/reading-list-walkthrough.md) to help first-time visitors understand the solo-project main workflow.
+- Added [ROADMAP.md](ROADMAP.md) and [CHANGELOG.md](CHANGELOG.md) as entry points for ongoing maintenance and version narrative.
 
 ### Changed
 
-- 重构 [README.md](README.md)，补齐项目定位、Quick Start、Example、Support 等首访主路径。
-- 为仓库补上基础 GitHub Actions CI，自动执行 Unix-like 主链路 smoke，并接入 non-blocking 的 Windows runner 信号。
+- Restructured [README.md](README.md), adding project positioning, Quick Start, Example, Support, and other primary paths for first-time visitors.
+- Added basic GitHub Actions CI for the repository, automatically running Unix-like main-path smoke tests with a non-blocking Windows runner signal.
 
 ### Fixed
 
-- 修复 `test.sh` 在 bash 3.2 环境下的兼容性问题，恢复 Unix-like 的 `install.sh -> test.sh` 最短验证链路。
+- Fixed compatibility issues with `test.sh` in bash 3.2 environments, restoring the shortest verification path of `install.sh -> test.sh` on Unix-like systems.
 
 ### Docs
 
-- 补充安装复现方案、验证报告、问题清单、发布前 smoke checklist 与发布验收标准。
-- 明确 `Roadmap`、`Changelog`、`Release notes` 三类叙事资产的职责边界，为后续版本治理留出结构。
+- Added installation reproduction guides, verification reports, issue checklists, pre-release smoke checklists, and release acceptance criteria.
+- Clarified the responsibility boundaries between `Roadmap`, `Changelog`, and `Release notes` as three types of narrative assets, leaving room for future version governance.
 
 ## Known Limits
 
-- Windows + PowerShell 的最终发布前补验证据仍需在目标环境补齐。
-- 当前 `Changelog` 仅记录关键公开变化，不逐条展开内部任务流转。
+- Final pre-release verification evidence for Windows + PowerShell still needs to be completed in the target environment.
+- The current `Changelog` only records key public changes and does not expand on internal task workflows.
 
 ## Future Release Notes
 
-- 如后续形成稳定发布节奏，建议使用 `docs/releases/<release-id>.md` 保存单次发布摘要。
-- 在正式发布说明落地前，本文件继续承担“阶段性公开变化索引”的职责。
+- If a stable release cadence is established in the future, it is recommended to use `docs/releases/<release-id>.md` for individual release summaries.
+- Until formal release notes are in place, this file continues to serve as the "phased public change index."
