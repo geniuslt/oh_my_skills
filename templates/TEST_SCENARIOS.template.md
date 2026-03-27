@@ -1,25 +1,25 @@
-# {Skill 名称} — 测试场景
+# {Skill Name} — Test Scenarios
 
-> 每个 Skill 至少定义 **1 个测试场景**。
-> 测试场景用于在新对话中手动验证 Skill 行为是否符合预期。
-
----
-
-## 场景 1: {基本触发}
-
-- **触发 Prompt:** "{用户在新对话中的输入}"
-- **预期行为:**
-  - [ ] {Agent 应该做的事 1}
-  - [ ] {Agent 应该做的事 2}
-- **不应出现:**
-  - [ ] {Agent 不该做的事}
+> Each Skill must define at least **1 test scenario**.
+> Test scenarios are used to manually verify Skill behavior in a new conversation.
 
 ---
 
-## 场景 2: {边界情况}（可选）
+## Scenario 1: {Basic Trigger}
 
-- **触发 Prompt:** "{用户在新对话中的输入}"
-- **预期行为:**
-  - [ ] {Agent 应该做的事}
-- **不应出现:**
-  - [ ] {Agent 不该做的事}
+- **Trigger Prompt:** "{User input in a new conversation}"
+- **Expected Behavior:**
+  - [ ] {What the Agent should do 1}
+  - [ ] {What the Agent should do 2}
+- **Should Not Occur:**
+  - [ ] {What the Agent should not do}
+
+---
+
+## Scenario 2: {Edge Case} (Optional)
+
+- **Trigger Prompt:** "{User input in a new conversation}"
+- **Expected Behavior:**
+  - [ ] {What the Agent should do}
+- **Should Not Occur:**
+  - [ ] {What the Agent should not do}
