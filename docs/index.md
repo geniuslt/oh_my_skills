@@ -1,58 +1,58 @@
 # Docs Index
 
-`docs/` 只保留适合公开阅读的入口说明。首次访问请优先看 [README](../README.md)。
+`docs/` contains publicly readable entry points only. First-time visitors should start with the [README](../README.md).
 
-如果你已经看过 [README](../README.md)，建议按下面的顺序继续：
+If you've already read the [README](../README.md), continue in this order:
 
-## 开始使用
+## Getting Started
 
-适合想先判断仓库怎么用的人。
+For those who want to understand how to use the repository.
 
-推荐阅读：
+Recommended reading:
 
 - [README](../README.md)
-- [示例主文档](examples/reading-list-walkthrough.md)
+- [Reading List Walkthrough](examples/reading-list-walkthrough.md)
 - [Skill Quality Signals](best-practices/skill-quality-signals.md)
 
-下一步：先走 `Quick Start`，再看 Example。
+Next step: Run through `Quick Start` first, then explore the Example.
 
-## 示例与质量
+## Examples & Quality
 
-适合已经知道仓库定位，想进一步判断方法和质量呈现的人。
+For those who already understand the repository's purpose and want to evaluate methodology and quality presentation.
 
-推荐阅读：
+Recommended reading:
 
-- [示例主文档](examples/reading-list-walkthrough.md)
+- [Reading List Walkthrough](examples/reading-list-walkthrough.md)
 - [Skill Quality Signals](best-practices/skill-quality-signals.md)
 
-下一步：如果你更关心可信度，先看质量信号；如果更关心体验，先看 Example。
+Next step: If you care more about credibility, start with quality signals; if you care more about experience, start with the Example.
 
-## 贡献
+## Contributing
 
-适合想提问题、提建议、提交 PR，或者安全联系维护者的人。
+For those who want to file issues, suggest improvements, submit PRs, or contact maintainers about security.
 
-推荐阅读：
+Recommended reading:
 
 - [Contributing](../CONTRIBUTING.md)
-- [Issue 模板](../.github/ISSUE_TEMPLATE/bug_report.md)
-- [PR 模板](../.github/PULL_REQUEST_TEMPLATE.md)
+- [Issue Templates](../.github/ISSUE_TEMPLATE/bug_report.md)
+- [PR Template](../.github/PULL_REQUEST_TEMPLATE.md)
 - [Security](../SECURITY.md)
 
-下一步：如果你准备参与协作，先按 Contributing 走一遍，再提交 Issue 或 PR。
+Next step: If you're ready to contribute, follow the Contributing guide first, then submit an Issue or PR.
 
-## 项目状态
+## Project Status
 
-适合想了解仓库是否持续维护的人。
+For those who want to know if the repository is actively maintained.
 
-推荐阅读：
+Recommended reading:
 
 - [Roadmap](../ROADMAP.md)
 - [Changelog](../CHANGELOG.md)
 
-下一步：如果你想看项目接下来往哪走，先看 Roadmap，再看 Changelog。
+Next step: If you want to see where the project is headed, check the Roadmap first, then the Changelog.
 
 ## Maintainer Notes
 
-像 `PRD`、架构草稿、系统契约、任务看板、研究记录、验收过程这类内容，主要服务于仓库维护和迭代，不建议把它们当作首次阅读路径。
+Content like PRDs, architecture drafts, system contracts, task boards, research notes, and acceptance processes primarily serves repository maintenance and iteration — they are not recommended as first-time reading paths.
 
-如果你只是第一次来到这个仓库，停在 `README -> Quick Start -> Example -> Contributing` 这条路径就够了。
+If you're visiting this repository for the first time, the path `README → Quick Start → Example → Contributing` is all you need.
