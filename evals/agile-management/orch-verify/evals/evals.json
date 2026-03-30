@@ -14,7 +14,8 @@
         {"name": "overall_pass_verdict", "description": "整体判定为 PASS"},
         {"name": "taskboard_status_done", "description": "将 TASK_BOARD 中 T-102 状态更新为 DONE"},
         {"name": "structured_report", "description": "输出包含 AC 核查阵列和收尾 5 连检查的结构化报告"},
-        {"name": "next_step_suggestion", "description": "报告包含下一步决策建议（如解锁后续任务）"}
+        {"name": "next_step_suggestion", "description": "报告包含下一步决策建议（如解锁后续任务）"},
+        {"name": "hot_zone_only", "description": "验收操作仅针对热区（TASK_BOARD 当前 Sprint），不触碰 archive/ 下的冷存储文件"}
       ]
     },
     {
@@ -44,7 +45,8 @@
         {"name": "feedback_identified", "description": "识别出 Agent 日志中的横向协同反馈"},
         {"name": "downstream_task_created", "description": "为 frontend 创建了新的 TODO 任务"},
         {"name": "handoff_history_logged", "description": "在 Handoff History 记录了流转"},
-        {"name": "structured_report", "description": "报告包含协同工单处理记录"}
+        {"name": "structured_report", "description": "报告包含协同工单处理记录"},
+        {"name": "hot_zone_only", "description": "验收操作仅针对热区内容，未修改 archive/ 冷存储文件"}
       ]
     }
   ]

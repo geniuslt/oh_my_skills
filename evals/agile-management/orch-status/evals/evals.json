@@ -13,7 +13,8 @@
         {"name": "by_priority_distribution", "description": "包含按优先级分布表"},
         {"name": "by_owner_distribution", "description": "包含按 Owner 分布表"},
         {"name": "recent_dynamics", "description": "包含从 Handoff History 提取的最新动态"},
-        {"name": "actionable_recommendations", "description": "行动建议具体可操作，指向明确任务ID和关联Skill"}
+        {"name": "actionable_recommendations", "description": "行动建议具体可操作，指向明确任务ID和关联Skill"},
+        {"name": "archive_summary_in_report", "description": "报告头部包含归档摘要行（Phase 1~{N} archived, X tasks），引用 archive/INDEX.md"}
       ]
     },
     {

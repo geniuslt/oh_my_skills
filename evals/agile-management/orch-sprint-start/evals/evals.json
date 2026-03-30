@@ -13,7 +13,8 @@
         {"name": "backlog_tasks_promoted", "description": "B-010 和 B-011 从 Backlog 提拔到新 Sprint"},
         {"name": "new_sprint_block", "description": "创建了 Phase 6 区块（含目标、策略、启动日期）"},
         {"name": "handoff_history_logged", "description": "Handoff History 追加了 Sprint 切换日志"},
-        {"name": "structured_switch_report", "description": "输出了包含归档/结转/新增/新Sprint的结构化报告"}
+        {"name": "structured_switch_report", "description": "输出了包含归档/结转/新增/新Sprint的结构化报告"},
+        {"name": "archive_to_cold_storage", "description": "将已完成 Phase 的内容迁移到 docs/master/archive/phase_{N}.md 冷存储，并更新 INDEX.md，从 TASK_BOARD 中删除已迁移内容"}
       ]
     },
     {

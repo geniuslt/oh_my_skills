@@ -54,7 +54,7 @@
 | T-043 | 改造 `orch-sprint-start` 增加归档逻辑 | Skills Engineer | DONE | P0 | T-041, T-042 | Sprint 轮转时自动归档已完成 Phase + 更新索引 |
 | T-044 | 适配 `orch-dispatch` / `orch-verify` / `orch-status` 读写路径 | Skills Engineer | DONE | P1 | T-043 | 3 个 Orch Skill 小幅更新，适配分层读写 |
 | T-045 | 验证归档完整性与热区 token 量 | QA | DONE | P0 | T-042, T-043 | 逐行比对零丢失 + 热区 ≤100 行 + token ↓50%+ |
-| T-046 | Skill-Creator Eval 收尾 | Skills Engineer | TODO | P1 | T-043, T-044, T-045 | 改造后 Skill 的 Eval 驱动闭环验证 |
+| T-046 | Skill-Creator Eval 收尾 | Skills Engineer | DONE | P1 | T-043, T-044, T-045 | 改造后 Skill 的 Eval 驱动闭环验证 |
 
 ---
 
@@ -70,3 +70,6 @@
 - **[Orchestrator → QA]** T-045 已分发：验证归档完整性与热区 token 量，逐行比对零丢失、热区 ≤100 行、token ↓50%+，产出验证报告
 - **[QA → Orchestrator]** T-045 已完成（PASS）：56/56 ID 零丢失、10/10 日期段落完整、热区 70 行、token ↓67.7%，2 个 Minor 偏差无 Critical
 - **[Orchestrator → Skills Engineer]** T-044 已分发：适配 3 个 Orch Skill 读写路径，orch-status 主改造（§ 11.7），orch-dispatch/orch-verify 增加分层上下文说明
+- **[Skills Engineer → Orchestrator]** T-044 已完成：orch-status 增加归档摘要读取+报告归档头部行+历史对比按需加载，orch-dispatch/orch-verify 各增加 1 行冷热分层说明，4 个分发目标已同步
+- **[Orchestrator → Skills Engineer]** T-046 已分发：为 4 个改造后 Orch Skill 执行 Eval 收尾，创建 iteration-2 snapshot、更新 assertions、产出 eval_assessment
+- **[Skills Engineer → Orchestrator]** T-046 已完成：4 个 iteration-2 skill-snapshot 已创建，6 个新 assertions 覆盖归档感知行为，4 个 eval_assessment.md + 总结报告已产出
