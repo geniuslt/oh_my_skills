@@ -30,7 +30,9 @@ For detailed templates and checklists, refer to the `references/` directory. Whe
 | Topic | Reference File | When to Read |
 |-------|----------------|--------------|
 | Archive Template & Carryover Rules | `references/archive-and-carryover.md` | Steps 2-3: When archiving and carrying over tasks |
+| Archive Migration Templates | `references/archive-and-carryover.md` § 5-8 | Step 2.5: When migrating phases to cold storage |
 | Sprint Switch Checklist | `references/sprint-switch-checklist.md` | Step 5: During final checks |
+| Archive Contract (read-only) | `docs/specs/system_interfaces.md` § 11 | Reference: `[ArchivePhase]` operation sequence |
 
 ---
 
@@ -58,6 +60,34 @@ Refer to `references/archive-and-carryover.md` for the complete archive template
 2. Write a "Completed Content" subsection summarizing the Sprint's key outputs (3-6 items)
 3. If there were key decisions, retain the "Key Decisions" subsection
 4. Move DONE-status task rows to the `## Completed Tasks` table at the bottom
+
+### Step 2.5: Archive Phase to Cold Storage
+
+When the TASK_BOARD contains completed Phase sections (marked `✅ DONE`), migrate them to `docs/master/archive/` before creating the new Sprint. Refer to `references/archive-and-carryover.md` § 5-8 for detailed templates.
+
+> **Trigger**: TASK_BOARD has one or more Phase sections with all active tasks DONE.
+> **Contract**: Aligns with `[ArchivePhase]` in `system_interfaces.md` § 11.1.
+
+**Step 2.5.1 — CREATE `archive/phase_{N}.md`**
+1. Extract the completed Phase's full section from TASK_BOARD (title through next `---` separator)
+2. Extract Completed Tasks table rows belonging to this Phase
+3. Extract Handoff History date paragraphs within this Phase's time range (see `[HandoffHistorySplit]` rules in references)
+4. Assemble into the `[ArchiveFileTemplate]` format — the file must be independently readable
+
+**Step 2.5.2 — UPDATE `archive/INDEX.md`**
+1. Append one row: `| Phase {N} | {topic} | {date range} | {done}/{total} | [phase_{N}.md](phase_{N}.md) |`
+2. If `INDEX.md` does not exist, create it with the `[ArchiveIndexTemplate]` header first
+
+**Step 2.5.3 — DELETE from TASK_BOARD**
+1. Remove the archived Phase section (title + summary + decisions + task rows)
+2. Remove the Phase's rows from the Completed Tasks table
+3. Remove migrated Handoff History date paragraphs
+4. Update the Archive Summary block: `> Phase 1~{N} archived ({X} tasks), see [Archive Index](archive/INDEX.md).`
+
+**Step 2.5.4 — VERIFY zero-loss**
+1. Confirm: task IDs in archive file = task IDs removed from TASK_BOARD
+2. Confirm: Handoff date paragraph count in archive = count removed from TASK_BOARD
+3. If verification fails, halt and report the discrepancy before proceeding
 
 ### Step 3: Carry Over Incomplete Tasks
 

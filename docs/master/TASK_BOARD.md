@@ -51,7 +51,7 @@
 |----|------|-------|--------|----------|--------------|-------|
 | T-041 | 设计归档目录结构与 TASK_BOARD 热区格式 | Architect | DONE | P0 | — | 已完成：架构设计落盘于 `architecture.md` § 9，契约落盘于 `system_interfaces.md` § 11 |
 | T-042 | 执行现有 TASK_BOARD 首次迁移 | Skills Engineer | DONE | P0 | T-041 | Phase 1-5 内容迁移至归档文件 + 生成 INDEX.md + TASK_BOARD 瘦身至 ~100 行 |
-| T-043 | 改造 `orch-sprint-start` 增加归档逻辑 | Skills Engineer | TODO | P0 | T-041, T-042 | Sprint 轮转时自动归档已完成 Phase + 更新索引 |
+| T-043 | 改造 `orch-sprint-start` 增加归档逻辑 | Skills Engineer | DONE | P0 | T-041, T-042 | Sprint 轮转时自动归档已完成 Phase + 更新索引 |
 | T-044 | 适配 `orch-dispatch` / `orch-verify` / `orch-status` 读写路径 | Skills Engineer | TODO | P1 | T-043 | 3 个 Orch Skill 小幅更新，适配分层读写 |
 | T-045 | 验证归档完整性与热区 token 量 | QA | TODO | P0 | T-042, T-043 | 逐行比对零丢失 + 热区 ≤100 行 + token ↓50%+ |
 | T-046 | Skill-Creator Eval 收尾 | Skills Engineer | TODO | P1 | T-043, T-044, T-045 | 改造后 Skill 的 Eval 驱动闭环验证 |
@@ -63,3 +63,7 @@
 ### 2026-03-27
 - **[Orchestrator → Skills Engineer]** T-042 已分发：执行现有 TASK_BOARD 首次迁移，将 Phase 1-5 历史内容迁移至 `archive/` 归档文件，生成 INDEX.md，TASK_BOARD 瘦身至 ~100 行
 - **[Skills Engineer → Orchestrator]** T-042 已完成：5 个归档文件 (`phase_1.md` ~ `phase_5.md`) + `INDEX.md` 已创建，TASK_BOARD 瘦身为热区格式
+
+### 2026-03-30
+- **[Orchestrator → Skills Engineer]** T-043 已分发：改造 `orch-sprint-start` 增加 Step 2.5 归档外迁逻辑，使 Sprint 轮转时自动归档已完成 Phase 至 `archive/` 并更新索引
+- **[Skills Engineer → Orchestrator]** T-043 已完成：SKILL.md 新增 Step 2.5（4 个子步骤对齐 § 11.1），references 新增归档外迁模板和校验项，4 个分发目标已同步

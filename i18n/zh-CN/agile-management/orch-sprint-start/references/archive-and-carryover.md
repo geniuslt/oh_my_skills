@@ -134,3 +134,132 @@
 - 格式：`Phase {递增数字} - {主题关键词}`
 - 主题应反映本期的核心目标（如：「质量加固 & 生态扩展」「标准化提效」）
 - 避免过于笼统的主题（如：「继续开发」「第二期」）
+
+---
+
+## 5. 归档外迁 — 归档文件创建模板
+
+> 对齐 `system_interfaces.md` § 11.4 的 `[ArchiveFileTemplate]`。
+
+创建 `docs/master/archive/phase_{N}.md`，结构如下：
+
+```markdown
+# Phase {N} 归档 — {Phase 主题}
+
+> **状态:** ARCHIVED
+> **时间范围:** {开始日期} ~ {结束日期}
+> **完成任务:** {X}/{Y} 个
+> **归档日期:** {归档执行日期}
+
+---
+
+## Sprint 目标与策略
+
+> **目标:** {原 Sprint 目标}
+> **策略:** {原 Sprint 策略}
+
+---
+
+## 关键决策
+
+| 日期 | 决策 | 原因 |
+|------|------|------|
+
+---
+
+## 任务列表
+
+| ID | Task | Owner | Completed | Notes |
+|----|------|-------|-----------|-------|
+
+---
+
+## Handoff History
+
+### {日期}
+- {该 Phase 期间的 Handoff 记录}
+```
+
+### 内容填充规则
+
+1. **任务列表**：包含该 Phase 的所有任务（DONE + 结转的），非仅完成任务
+2. **关键决策**：从 Phase 段落中复制；如无则写「（无）」
+3. **Handoff History**：仅包含该 Phase 时间范围内的日期段落
+4. **自包含**：文件必须脱离 TASK_BOARD 上下文即可独立阅读
+
+---
+
+## 6. 归档外迁 — INDEX.md 更新模板
+
+> 对齐 `system_interfaces.md` § 11.5 的 `[ArchiveIndexTemplate]`。
+
+如 `docs/master/archive/INDEX.md` 不存在，先创建：
+
+```markdown
+# 归档索引 — Task Board Archive
+
+> 每个已归档 Phase 占一行。详细内容点击链接查阅。
+
+| Phase | 主题 | 时间范围 | 任务完成 | 链接 |
+|-------|------|---------|---------|------|
+```
+
+每次归档追加一行：
+
+```
+| Phase {N} | {主题} | {开始日期} ~ {结束日期} | {完成数}/{总数} | [phase_{N}.md](phase_{N}.md) |
+```
+
+---
+
+## 7. 归档外迁 — TASK_BOARD 瘦身规则
+
+> 对齐 `system_interfaces.md` § 11.6 的 `[HotZoneTaskBoardTemplate]`。
+
+归档后，TASK_BOARD 热区仅保留：
+
+1. **归档摘要区域** — 一行 blockquote，链接到 `archive/INDEX.md`
+2. **当前 Sprint** — 活跃 Sprint 段落及任务表
+3. **Backlog** — 未排期的未来任务
+4. **Handoff History** — 仅当前 Sprint 起始后的记录
+
+### 删除清单
+
+| 需删除的内容 | 范围 |
+|-------------|------|
+| 已归档 Phase 段落 | 标题 + 摘要 + 决策 + 任务行 |
+| Completed Tasks 行 | 仅属于已归档 Phase 的行 |
+| Handoff History 段落 | 属于已归档 Phase 时间范围的日期段落 |
+
+### 归档摘要更新
+
+每次归档后更新摘要区域：
+
+```markdown
+## 归档摘要
+
+> Phase 1~{N} 已归档封存（共 {X} 个任务），详见 [归档索引](archive/INDEX.md)。
+```
+
+---
+
+## 8. 零丢失校验与 Handoff History 切割
+
+> 对齐 `[ArchivePhase]` Step 2.5.4 及 § 11.2 的 `[HandoffHistorySplit]`。
+
+### 零丢失校验步骤
+
+1. **任务 ID 校验**：收集写入 `phase_{N}.md` 的所有任务 ID → 与从 TASK_BOARD 中移除的任务 ID 比对 → 集合必须相等
+2. **Handoff 日期段落校验**：统计归档文件中 `### YYYY-MM-DD` 段落数 → 必须等于从 TASK_BOARD 中移除的段落数
+3. **索引行校验**：确认 `INDEX.md` 已新增 `Phase {N}` 对应行
+4. 任一校验失败 → 暂停，报告差异，不继续执行 Step 3
+
+### Handoff History 归属判定规则
+
+> 对齐 `system_interfaces.md` § 11.2 的 `[HandoffHistorySplit]`。
+
+| 场景 | 归属 | 操作 |
+|------|------|------|
+| 日期段落在 Phase N 的时间范围内 | Phase N | 迁入 `phase_{N}.md`，从 TASK_BOARD 删除 |
+| 日期段落在当前 Sprint 启动日期之后 | 当前 Sprint | 保留在 TASK_BOARD 热区 |
+| 日期段落跨 Phase 边界（如 Sprint 切换记录） | 两个 Phase | 同时写入两个归档文件，从 TASK_BOARD 删除 |
