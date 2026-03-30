@@ -274,3 +274,87 @@ graph TD
 - 与 PRD 一致：本架构只服务开源发布准备与首访闭环，不把仓库定位成 HTTP 服务或 App 工程。
 - 与 `system_interfaces.md` 一致：当前只定义模块边界、输入输出与流向，不在本任务中定稿正式契约。
 - 暂无发现需要回写 PRD 的冲突点；若后续契约细化发现歧义，应由 `T-023b` 在系统契约层处理，而不是回到本文件改写产品边界。
+
+---
+
+## 9. 文档分层架构 (Doc Tiered Architecture)
+
+> **日期:** 2026-03-27
+> **关联 PRD:** `docs/1_prd/prd_feature_doc-tiered-architecture.md`
+> **关联愿景:** `docs/0_discovery/vision_feature_doc-tiered-architecture.md`
+> **影响模块:** Governance & Handoff Layer (3.6)
+
+### 9.1 问题背景
+
+Governance & Handoff Layer 的 `TASK_BOARD.md` 随迭代持续膨胀（当前 324 行），其中 ~80% 是已归档的历史信息。该层原有设计未考虑信息的时效性分层，导致人类和 Agent 每次都必须加载全量内容。
+
+### 9.2 架构改造：冷热二层分离
+
+在 `docs/master/` 下引入 `archive/` 子目录，将 Governance & Handoff Layer 的存储从单文件扩展为分层结构：
+
+```
+docs/master/
+├── TASK_BOARD.md              ← 热区（当前 Sprint + Backlog）
+└── archive/
+    ├── INDEX.md               ← 轻量索引（每 Phase 一行）
+    └── phase_{N}.md           ← 各 Phase 完整归档（自包含）
+```
+
+**热区 (Hot):** `TASK_BOARD.md` 仅保留当前 Sprint 任务、Backlog、当前 Handoff History，以及一行归档摘要指向索引。目标稳定在 ~100 行以内。
+
+**冷区 (Cold):** `archive/phase_{N}.md` 各自包含对应 Phase 的完整任务表、关键决策、Handoff History，可独立阅读。通过 `INDEX.md` 索引导航。
+
+### 9.3 对 Governance & Handoff Layer 的影响
+
+原有描述（3.6 节）中的数据/工件流向新增一条：
+
+- 向 `archive/` 归档已完成 Phase 的完整历史，并维护索引
+
+**不变的部分：**
+- `TASK_BOARD.md` 仍是任务状态的 SSOT
+- `.agents/memory/inbox/` 和 `.agents/memory/logs/` 本次不变
+- `.agents/profiles/` 本次不变
+
+### 9.4 对 Orch Skill 体系的影响
+
+| Skill | 影响 | 改动性质 |
+|-------|------|---------|
+| `orch-sprint-start` | 新增 Step 2.5 归档外迁逻辑 | 主改造 |
+| `orch-dispatch` | 无影响 — 操作对象始终在热区 | 无需改动 |
+| `orch-verify` | 无影响 — 验收对象始终在热区 | 无需改动 |
+| `orch-status` | 统计范围限定热区；历史对比需按需加载归档 | 小幅适配 |
+
+### 9.5 核心架构决策
+
+#### 决策 F: 冷热二层而非三层
+
+**选择:** MVP 仅设 Hot/Cold 二层，不设 Warm 层。
+
+**理由:**
+- 当前 Phase 归档粒度足够粗（整个 Phase 一次性归档），不存在"部分热、部分冷"的中间态
+- 二层已能将热区从 324 行降至 ~100 行，满足 50%+ token 下降目标
+- 后续若需要温区，可在 Cold 层内进一步细分，不影响热区设计
+
+#### 决策 G: 归档以 Phase 为单位而非逐任务
+
+**选择:** 按完整 Phase 归档，不支持单任务级别的归档。
+
+**理由:**
+- Phase 是自然的阶段边界，与 Sprint 轮转时机对齐
+- 逐任务归档会导致归档文件碎片化，增加索引复杂度
+- 一个 Phase 内的任务、决策、Handoff 天然关联，拆开反而丢失上下文
+
+#### 决策 H: Handoff History 随 Phase 归档而非独立存储
+
+**选择:** Handoff History 按日期切割后归入对应 Phase 的归档文件。
+
+**理由:**
+- Handoff 记录与任务执行紧密关联，放在一起才有完整上下文
+- 独立存储 Handoff 会创建另一个持续膨胀的文件
+- 跨 Phase 的切割日期段落允许冗余复制到两个归档文件，保证各自完整性
+
+### 9.6 下游 handoff
+
+- **T-041** 承接本节设计，产出归档目录规范、归档文件模板、热区 TASK_BOARD 模板的定稿文件
+- **T-042** 基于 T-041 的模板执行首次迁移
+- **T-043** 将 Step 2.5 归档逻辑固化到 `orch-sprint-start` 的 SKILL.md 和 references/

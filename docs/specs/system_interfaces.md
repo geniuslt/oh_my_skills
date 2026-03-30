@@ -411,3 +411,197 @@ oms:status: Draft
 - `T-031` 消费 `T-030` 的验证方案与 `T-025` / `T-026` / `T-027` / `T-029` 的执行证据，输出验证报告与问题清单。
 - `T-032` 消费 `T-031` 的阻塞项，输出文档和脚本修复。
 - `T-036` 消费 `Gate E` 的总验收口径与前序证据，输出最终 smoke checklist。
+
+---
+
+## 11. 文档分层归档契约
+
+> **日期:** 2026-03-27
+> **关联架构:** `docs/2_architecture/architecture.md` § 9
+> **关联 PRD:** `docs/1_prd/prd_feature_doc-tiered-architecture.md`
+
+### 11.1 `[ArchivePhase]` — Phase 归档外迁
+
+**触发条件**
+- `orch-sprint-start` 执行 Sprint 轮转
+- TASK_BOARD 中存在标记为 `✅ DONE` 的 Phase 段落
+
+**操作序列 (严格按序执行)**
+
+```
+Step 2.5.1 CREATE archive/phase_{N}.md
+  - 输入: TASK_BOARD 中该 Phase 的完整段落
+         （从 "## ~~Phase {N}" 到下一个 "---" 分隔符前）
+  - 输入: Completed Tasks 表中属于该 Phase 的行
+  - 输入: Handoff History 中属于该 Phase 时间范围的日期段落
+  - 输出: 按归档模板结构化的独立文件
+  - 约束: 文件创建后立即可独立阅读
+
+Step 2.5.2 UPDATE archive/INDEX.md
+  - 操作: 在表格末尾追加一行
+  - 格式: | Phase {N} | {主题} | {时间范围} | {完成数}/{总数} | [phase_{N}.md](phase_{N}.md) |
+  - 约束: 如果 INDEX.md 不存在则创建（含表头）
+
+Step 2.5.3 DELETE from TASK_BOARD.md
+  - 删除: 该 Phase 的完整段落（标题 + 归档摘要 + 关键决策 + 任务列表）
+  - 删除: Completed Tasks 表中属于该 Phase 的行
+  - 删除: Handoff History 中已迁移的日期段落
+  - 更新: "归档摘要" 区域为一行汇总引用
+
+Step 2.5.4 VERIFY 零丢失
+  - 校验: 归档文件中的任务 ID 集合 = 从 TASK_BOARD 中移除的任务 ID 集合
+  - 校验: 归档文件中的 Handoff 日期段落数 = 从 TASK_BOARD 中移除的日期段落数
+```
+
+**失败 / 状态信号**
+- `PASS`: 归档文件创建成功，索引已更新，零丢失校验通过
+- `FAIL`: 归档文件内容不完整，或零丢失校验发现缺失
+- `BLOCKED`: 目标目录不可写或 TASK_BOARD 格式无法解析
+
+### 11.2 `[HandoffHistorySplit]` — Handoff History 切割
+
+**切割单位:** 日期段落（以 `### YYYY-MM-DD` 为边界）
+
+**归属判定规则**
+- 每个 Phase 有明确的时间范围（启动日期 ~ 归档日期）
+- 日期段落归属于其日期所在时间范围的 Phase
+- 跨 Phase 边界的日期段落（如 Sprint 切换记录）：同时写入两个归档文件，从 TASK_BOARD 删除
+
+**热区保留规则**
+- 当前 Sprint 启动日期之后的日期段落 → 保留在 TASK_BOARD 热区
+- 所有更早的日期段落 → 移入对应归档文件
+
+### 11.3 `[ArchiveSummaryBlock]` — 归档摘要区域
+
+**格式**
+```markdown
+## 归档摘要
+
+> Phase 1~{N} 已归档封存（共 {X} 个任务），详见 [归档索引](archive/INDEX.md)。
+```
+
+**更新规则**
+- 每次归档后更新 Phase 范围和任务总数
+- 始终保持为一行 blockquote
+- 链接指向 `archive/INDEX.md`
+
+### 11.4 `[ArchiveFileTemplate]` — 归档文件模板
+
+```markdown
+# Phase {N} 归档 — {Phase 主题}
+
+> **状态:** ARCHIVED
+> **时间范围:** {开始日期} ~ {结束日期}
+> **完成任务:** {X}/{Y} 个
+> **归档日期:** {归档执行日期}
+
+---
+
+## Sprint 目标与策略
+
+> **目标:** {原 Sprint 目标}
+> **策略:** {原 Sprint 策略}
+
+---
+
+## 关键决策
+
+| 日期 | 决策 | 原因 |
+|------|------|------|
+
+---
+
+## 任务列表
+
+| ID | Task | Owner | Status | Priority | Dependencies | AC |
+|----|------|-------|--------|----------|--------------|-----|
+
+---
+
+## Handoff History
+
+### {日期}
+- {该 Phase 期间的 Handoff 记录}
+```
+
+### 11.5 `[ArchiveIndexTemplate]` — 归档索引模板
+
+```markdown
+# 归档索引 — Task Board Archive
+
+> 每个已归档 Phase 占一行。详细内容点击链接查阅。
+
+| Phase | 主题 | 时间范围 | 任务完成 | 链接 |
+|-------|------|---------|---------|------|
+```
+
+### 11.6 `[HotZoneTaskBoardTemplate]` — 热区 TASK_BOARD 模板
+
+```markdown
+# Task Board - {项目名} 任务看板
+
+> **用途:** 集中管理所有任务，唯一真相源 (SSOT)
+> **维护者:** Orchestrator
+> **最后更新:** {日期}
+> **历史归档:** [docs/master/archive/INDEX.md](archive/INDEX.md)
+
+---
+
+## 归档摘要
+
+> Phase 1~{N} 已归档封存（共 {X} 个任务），详见 [归档索引](archive/INDEX.md)。
+
+---
+
+## {当前 Sprint 标题}
+
+> {Sprint 元信息}
+
+### Sprint {M} 任务列表
+
+| ID | Task | Owner | Status | Priority | Dependencies | AC |
+|----|------|-------|--------|----------|--------------|-----|
+
+---
+
+## Backlog（未来考虑）
+
+{Backlog 内容}
+
+---
+
+## Handoff History
+
+{仅当前 Sprint 的记录}
+```
+
+### 11.7 `[StatusReportAdaptation]` — orch-status 适配
+
+**新增行为**
+- 报告头部增加: `历史归档: Phase 1~{N}，共 {X} 个任务，详见 archive/INDEX.md`
+- 历史对比请求: 读取 INDEX.md → 加载目标 phase_{N}.md → 标注数据来源
+
+**不变行为**
+- Board Grooming 仅作用于热区
+- 归档文件只读，不可通过 orch-status 修改
+
+### 11.8 首次迁移契约 (T-042)
+
+**输入:** 当前 TASK_BOARD.md (324 行)
+
+**操作:**
+1. 创建 `docs/master/archive/` 目录
+2. 按 Phase 1~5 分别执行 11.1 的 `[ArchivePhase]` 操作
+3. 将 Completed Tasks 表各行按任务 ID 归属分配到对应 Phase 归档文件
+4. 创建 INDEX.md，包含 5 行索引
+5. 重构 TASK_BOARD.md 为热区模板格式
+
+**输出:**
+- 5 个归档文件 (`phase_1.md` ~ `phase_5.md`)
+- `INDEX.md` (含 5 行索引)
+- 瘦身后的 `TASK_BOARD.md` (~80-100 行)
+
+**验证:**
+- 所有任务 ID (T-001 ~ T-046, B-005, B-006) 在归档文件或热区中均可找到
+- 所有 Handoff History 日期段落在归档文件中均可找到
+- 热区 Backlog 内容与迁移前完全一致
