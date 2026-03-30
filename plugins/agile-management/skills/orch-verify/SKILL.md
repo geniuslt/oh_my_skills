@@ -39,6 +39,8 @@ For detailed checklists and scoring criteria, refer to the `references/` directo
 2. Read the original brief dispatched under `.agents/memory/inbox/`, and extract the AC (Acceptance Criteria).
 3. Based on the scope of changes claimed in the log, do a rough check of key directories or files to see if they contain the expected content.
 
+> **Note:** TASK_BOARD uses a tiered hot/cold structure. All verification operations target the hot zone. Archived historical tasks reside under `archive/` but are not needed for current verification.
+
 ### Step 2: Rigorous Judgment (LLM-as-a-Judge)
 
 Read `references/verification-checklist.md` for the complete check items and scoring rules, then enforce the following iron rules:

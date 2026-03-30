@@ -43,6 +43,7 @@ For detailed templates and checklists, refer to the `references/` directory. Whe
    - Priority
    - Whether prerequisite dependencies are completed (Status = DONE)
    - Acceptance Criteria (AC)
+   > **Note:** TASK_BOARD uses a tiered hot/cold structure. All dispatch operations target the hot zone. For historical task information, refer to `archive/INDEX.md`.
 
 2. Read the corresponding role's Profile: `.agents/profiles/{role_name}.md`
    - If the Profile does not exist, abort dispatch and prompt to create one: `oms-scaffold-add-role {role_name}`

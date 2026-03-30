@@ -14,6 +14,7 @@
 **Sprint:** Phase {N} - {主题}
 **报告日期:** {YYYY-MM-DD}
 **完成率:** {X}% ({DONE数}/{活跃总数})
+**历史归档:** Phase 1~{N}，共 {X} 个任务，详见 [archive/INDEX.md](docs/master/archive/INDEX.md)
 
 ---
 
@@ -71,6 +72,7 @@
 ## Sprint 快报
 
 **Phase {N}** | 完成率 {X}% | DONE {A} | WIP {B} | BLOCKED {C} | TODO {D}
+| 归档: Phase 1~{N}（{X} 个任务）
 
 {文本进度条}
 

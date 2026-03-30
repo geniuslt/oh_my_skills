@@ -40,10 +40,11 @@ globs: ["docs/master/TASK_BOARD.md"]
 
 获取 `docs/master/TASK_BOARD.md` 的完整内容，识别：
 
-1. **当前活跃 Sprint** — 找到标记为 `IN PROGRESS` 的 Sprint 区块
-2. **任务列表** — 提取所有任务行及其字段（ID、Task、Owner、Status、Priority、Dependencies、AC）
-3. **Handoff History** — 获取最近的流转日志（最近 5-10 条）
-4. **Backlog** — 检查待办池中的候选任务
+1. **归档摘要** — 读取 TASK_BOARD 头部的归档摘要区，提取已归档的 Phase 范围（1~{N}）和归档任务总数（{X}）。如果无归档摘要则跳过此子步骤。
+2. **当前活跃 Sprint** — 找到标记为 `IN PROGRESS` 的 Sprint 区块
+3. **任务列表** — 提取所有任务行及其字段（ID、Task、Owner、Status、Priority、Dependencies、AC）
+4. **Handoff History** — 获取最近的流转日志（最近 5-10 条）
+5. **Backlog** — 检查待办池中的候选任务
 
 ### Step 2: 汇总统计
 
@@ -71,6 +72,7 @@ globs: ["docs/master/TASK_BOARD.md"]
 **Sprint:** Phase {N} - {主题}
 **报告日期:** {今天日期}
 **完成率:** {X}% ({DONE数}/{活跃总数})
+**历史归档:** Phase 1~{N}，共 {X} 个任务，详见 [archive/INDEX.md](docs/master/archive/INDEX.md)
 
 ---
 
@@ -109,6 +111,7 @@ globs: ["docs/master/TASK_BOARD.md"]
 3. **完成率 > 80%** → 建议准备 Sprint 切换（`oms-orch-sprint-start`）
 4. **P0 任务未开始** → 建议立即分发（`oms-orch-dispatch`）
 5. **Backlog 中有就绪任务** → 如当前 Sprint 容量允许，建议提拔
+6. **用户请求历史对比** → 读取 `archive/INDEX.md` 定位目标 Phase，然后加载对应 `archive/phase_{N}.md` 获取历史数据。始终标注数据来源（如「来源: archive/phase_3.md」），使用户明确该数据来自冷区归档而非热区看板。
 
 ### Step 5: 看板梳理（可选，需用户确认）
 
@@ -130,6 +133,7 @@ globs: ["docs/master/TASK_BOARD.md"]
 - 修改完成后，在 Handoff History 中追加一条记录：`[看板梳理] {操作摘要}`
 - 禁止删除已有任务，只能标记为 DEFERRED
 - 拆分任务时，新子任务的 Owner 和 Priority 继承原任务
+- **看板梳理仅作用于热区。** `archive/` 下的归档文件为只读，不可通过 orch-status 修改。
 
 ---
 
