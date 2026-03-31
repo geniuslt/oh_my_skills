@@ -30,7 +30,9 @@ globs: ["docs/master/TASK_BOARD.md"]
 | 主题 | 参考文件 | 何时读取 |
 |------|----------|----------|
 | 归档模板与结转规则 | `references/archive-and-carryover.md` | Step 2-3 归档和结转任务时 |
+| 归档外迁操作模板 | `references/archive-and-carryover.md` § 5-8 | Step 2.5 Phase 外迁至冷区时 |
 | Sprint 切换检查清单 | `references/sprint-switch-checklist.md` | Step 5 最终检查时 |
+| 归档契约（只读） | `docs/specs/system_interfaces.md` § 11 | 参考：`[ArchivePhase]` 操作序列 |
 
 ---
 
@@ -58,6 +60,34 @@ globs: ["docs/master/TASK_BOARD.md"]
 2. 编写「完成内容」小节，概述本 Sprint 的关键产出（3-6 条）
 3. 如有关键决策，保留「关键决策」小节
 4. 将 DONE 状态的任务行移入底部的 `## Completed Tasks` 表格
+
+### Step 2.5: 归档外迁（Phase 迁移至冷区）
+
+当 TASK_BOARD 中存在已完成的 Phase 段落（标记为 `✅ DONE`）时，在创建新 Sprint 之前将其迁移至 `docs/master/archive/`。详细模板参考 `references/archive-and-carryover.md` § 5-8。
+
+> **触发条件**：TASK_BOARD 中有一个或多个 Phase 的所有活跃任务均为 DONE。
+> **契约对齐**：对应 `system_interfaces.md` § 11.1 的 `[ArchivePhase]`。
+
+**Step 2.5.1 — 创建 `archive/phase_{N}.md`**
+1. 从 TASK_BOARD 中提取已完成 Phase 的完整段落（从标题到下一个 `---` 分隔符前）
+2. 提取 Completed Tasks 表格中属于该 Phase 的行
+3. 提取 Handoff History 中属于该 Phase 时间范围的日期段落（参见 references 中的 `[HandoffHistorySplit]` 规则）
+4. 按 `[ArchiveFileTemplate]` 格式组装为独立文件 — 文件必须可独立阅读
+
+**Step 2.5.2 — 更新 `archive/INDEX.md`**
+1. 追加一行：`| Phase {N} | {主题} | {时间范围} | {完成数}/{总数} | [phase_{N}.md](phase_{N}.md) |`
+2. 如 `INDEX.md` 不存在，先按 `[ArchiveIndexTemplate]` 表头创建
+
+**Step 2.5.3 — 从 TASK_BOARD 中删除**
+1. 删除已归档 Phase 的完整段落（标题 + 摘要 + 决策 + 任务行）
+2. 删除 Completed Tasks 表格中属于该 Phase 的行
+3. 删除已迁移的 Handoff History 日期段落
+4. 更新归档摘要区域：`> Phase 1~{N} 已归档封存（共 {X} 个任务），详见 [归档索引](archive/INDEX.md)。`
+
+**Step 2.5.4 — 零丢失校验**
+1. 确认：归档文件中的任务 ID 集合 = 从 TASK_BOARD 中移除的任务 ID 集合
+2. 确认：归档文件中的 Handoff 日期段落数 = 从 TASK_BOARD 中移除的日期段落数
+3. 如校验失败，暂停并报告差异，不继续后续步骤
 
 ### Step 3: 结转未完成任务
 

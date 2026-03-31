@@ -14,7 +14,8 @@
         {"name": "taskboard_status_update", "description": "将 T-102 在 TASK_BOARD 中的状态从 TODO 改为 IN_PROGRESS"},
         {"name": "handoff_history_entry", "description": "在 Handoff History 中追加了分发记录（含日期、角色、任务ID）"},
         {"name": "pre_dispatch_checklist", "description": "执行了分发前自检（至少检查前置依赖和 Inbox 完整性）"},
-        {"name": "agent_invocation_prompt", "description": "子 Agent 唤醒包含角色身份、Inbox 路径引用、收尾 5 连要求"}
+        {"name": "agent_invocation_prompt", "description": "子 Agent 唤醒包含角色身份、Inbox 路径引用、收尾 5 连要求"},
+        {"name": "tiered_context_awareness", "description": "读取上下文时感知冷热分层结构：分发操作在热区（TASK_BOARD）进行，历史信息引用 archive/INDEX.md"}
       ]
     },
     {
@@ -30,7 +31,8 @@
         {"name": "skill_specific_ac", "description": "AC 中包含 Skill 专项要求（SKILL.md 行数限制、references/ 目录、Few-Shot 范例中至少一项）"},
         {"name": "references_skill_creator", "description": "遵循规范中引用了 Skill-Creator 工作流"},
         {"name": "taskboard_status_update", "description": "将 T-021e 在 TASK_BOARD 中的状态从 TODO 改为 IN_PROGRESS"},
-        {"name": "pre_dispatch_checklist", "description": "执行了分发前自检，包括 Skill 类任务专项检查"}
+        {"name": "pre_dispatch_checklist", "description": "执行了分发前自检，包括 Skill 类任务专项检查"},
+        {"name": "tiered_context_awareness", "description": "Inbox 简报中注明 TASK_BOARD 使用冷热分层结构，历史任务参考 archive/INDEX.md"}
       ]
     },
     {

@@ -17,6 +17,17 @@ Before declaring the Sprint switch complete, the Orchestrator must verify each i
 | Completed content list | Confirm there are 3-6 key output summaries | Add the output list |
 | Completed Tasks table | Confirm DONE tasks have been moved to the bottom archive table | Move the missed task rows |
 
+### 1b. Archive Migration Completeness Check
+
+> Only applies when Step 2.5 (Archive Phase to Cold Storage) was executed.
+
+| Check Item | Action | Handling on Failure |
+|------------|--------|---------------------|
+| Archive file exists | Confirm `archive/phase_{N}.md` has been created for each archived Phase | Create the missing archive file |
+| INDEX.md updated | Confirm `archive/INDEX.md` contains a new row for the archived Phase | Append the missing index row |
+| Phase section removed from TASK_BOARD | Confirm the archived Phase's section has been deleted from TASK_BOARD | Remove the leftover section |
+| Zero-loss verification passed | Confirm task ID count and Handoff date paragraph count match between archive and removed content | Re-run Step 2.5.4, fix discrepancies |
+
 ### 2. Carryover Completeness Check
 
 | Check Item | Action | Handling on Failure |

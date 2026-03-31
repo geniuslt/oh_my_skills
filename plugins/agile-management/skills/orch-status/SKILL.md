@@ -40,10 +40,11 @@ For detailed templates and rules, refer to the `references/` directory. When exe
 
 Fetch the complete content of `docs/master/TASK_BOARD.md` and identify:
 
-1. **Current Active Sprint** — Find the Sprint block marked as `IN PROGRESS`
-2. **Task List** — Extract all task rows and their fields (ID, Task, Owner, Status, Priority, Dependencies, AC)
-3. **Handoff History** — Get the most recent handoff logs (last 5-10 entries)
-4. **Backlog** — Check candidate tasks in the backlog pool
+1. **Archive Summary** — Read the archive summary block at the top of TASK_BOARD; extract the archived Phase range (1~{N}) and total archived task count ({X}). If no archive summary exists, skip this sub-step.
+2. **Current Active Sprint** — Find the Sprint block marked as `IN PROGRESS`
+3. **Task List** — Extract all task rows and their fields (ID, Task, Owner, Status, Priority, Dependencies, AC)
+4. **Handoff History** — Get the most recent handoff logs (last 5-10 entries)
+5. **Backlog** — Check candidate tasks in the backlog pool
 
 ### Step 2: Aggregate Statistics
 
@@ -71,6 +72,7 @@ Refer to `references/report-templates.md` to select the appropriate report templ
 **Sprint:** Phase {N} - {Theme}
 **Report Date:** {today's date}
 **Completion Rate:** {X}% ({DONE count}/{active total})
+**Archive:** Phase 1~{N} archived ({X} tasks), see [archive/INDEX.md](docs/master/archive/INDEX.md)
 
 ---
 
@@ -109,6 +111,7 @@ Refer to `references/recommendation-rules.md` to generate data-driven recommenda
 3. **Completion rate > 80%** -> Recommend preparing for Sprint transition (`oms-orch-sprint-start`)
 4. **P0 tasks not started** -> Recommend immediate dispatch (`oms-orch-dispatch`)
 5. **Backlog has ready tasks** -> If current Sprint capacity allows, recommend promoting them
+6. **Historical comparison requested** -> Load `archive/INDEX.md` to locate the target Phase, then read the corresponding `archive/phase_{N}.md` for historical data. Always label such data with its source (e.g., "Source: archive/phase_3.md") so the user knows it comes from the cold archive rather than the live board.
 
 ### Step 5: Board Grooming (Optional, Requires User Confirmation)
 
@@ -130,6 +133,7 @@ Based on Step 4's analysis results or the user's specific instructions, execute 
 - After modifications are complete, append a record to Handoff History: `[Board Grooming] {operation summary}`
 - Deleting existing tasks is prohibited; they can only be marked as DEFERRED
 - When splitting tasks, new sub-tasks inherit the original task's Owner and Priority
+- **Board Grooming operates on the hot zone only.** Archive files under `archive/` are read-only and must never be modified through orch-status.
 
 ---
 

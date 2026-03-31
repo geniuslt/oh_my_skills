@@ -134,3 +134,132 @@ Record carryover details in Handoff History:
 - Format: `Phase {incrementing number} - {theme keywords}`
 - The theme should reflect this phase's core objective (e.g., "Quality Hardening & Ecosystem Expansion", "Standardization & Efficiency")
 - Avoid overly generic themes (e.g., "Continue Development", "Phase Two")
+
+---
+
+## 5. Archive Migration — File Creation Template
+
+> Aligns with `[ArchiveFileTemplate]` in `system_interfaces.md` § 11.4.
+
+Create `docs/master/archive/phase_{N}.md` with this structure:
+
+```markdown
+# Phase {N} Archive — {Phase Topic}
+
+> **Status:** ARCHIVED
+> **Time Range:** {start date} ~ {end date}
+> **Completed Tasks:** {X}/{Y}
+> **Archive Date:** {date of archive execution}
+
+---
+
+## Sprint Goals & Strategy
+
+> **Goal:** {original Sprint goal}
+> **Strategy:** {original Sprint strategy}
+
+---
+
+## Key Decisions
+
+| Date | Decision | Reason |
+|------|----------|--------|
+
+---
+
+## Task List
+
+| ID | Task | Owner | Completed | Notes |
+|----|------|-------|-----------|-------|
+
+---
+
+## Handoff History
+
+### {date}
+- {Handoff records from this Phase's time range}
+```
+
+### Content Population Rules
+
+1. **Task List**: Include all tasks (DONE + carried-over) that belonged to this Phase
+2. **Key Decisions**: Copy from the Phase section; write "(none)" if empty
+3. **Handoff History**: Include only date paragraphs within this Phase's time range
+4. **Self-contained**: The file must be independently readable without TASK_BOARD context
+
+---
+
+## 6. Archive Migration — INDEX.md Update Template
+
+> Aligns with `[ArchiveIndexTemplate]` in `system_interfaces.md` § 11.5.
+
+If `docs/master/archive/INDEX.md` does not exist, create it:
+
+```markdown
+# Archive Index — Task Board Archive
+
+> Each archived Phase occupies one row. Click the link for details.
+
+| Phase | Topic | Time Range | Tasks Completed | Link |
+|-------|-------|------------|-----------------|------|
+```
+
+Append one row per archived Phase:
+
+```
+| Phase {N} | {topic} | {start} ~ {end} | {done}/{total} | [phase_{N}.md](phase_{N}.md) |
+```
+
+---
+
+## 7. Archive Migration — TASK_BOARD Slimming Rules
+
+> Aligns with `[HotZoneTaskBoardTemplate]` in `system_interfaces.md` § 11.6.
+
+After archiving, the TASK_BOARD hot zone must only contain:
+
+1. **Archive Summary block** — One-line blockquote linking to `archive/INDEX.md`
+2. **Current Sprint** — Active Sprint section with task table
+3. **Backlog** — Future tasks not yet scheduled
+4. **Handoff History** — Only entries from the current Sprint onward
+
+### Deletion Checklist
+
+| Item to Remove | Scope |
+|----------------|-------|
+| Archived Phase section | Title + summary + decisions + task rows |
+| Completed Tasks rows | Only rows belonging to the archived Phase |
+| Handoff History paragraphs | Date paragraphs within the archived Phase's time range |
+
+### Archive Summary Update
+
+After each archive migration, update the summary block:
+
+```markdown
+## Archive Summary
+
+> Phase 1~{N} archived ({X} tasks total), see [Archive Index](archive/INDEX.md).
+```
+
+---
+
+## 8. Zero-Loss Verification & Handoff History Split
+
+> Aligns with `[ArchivePhase]` Step 2.5.4 and `[HandoffHistorySplit]` in § 11.2.
+
+### Zero-Loss Verification Steps
+
+1. **Task ID check**: Collect all task IDs written to `phase_{N}.md` → compare with task IDs removed from TASK_BOARD → sets must be equal
+2. **Handoff date paragraph check**: Count `### YYYY-MM-DD` paragraphs in archive file → must equal count removed from TASK_BOARD
+3. **Index row check**: Confirm `INDEX.md` has a new row for `Phase {N}`
+4. If any check fails → halt, report discrepancy, do not proceed to Step 3
+
+### Handoff History Ownership Rules
+
+> Aligns with `[HandoffHistorySplit]` in `system_interfaces.md` § 11.2.
+
+| Scenario | Ownership | Action |
+|----------|-----------|--------|
+| Date paragraph falls within Phase N's time range | Phase N | Move to `phase_{N}.md`, remove from TASK_BOARD |
+| Date paragraph falls after current Sprint start | Current Sprint | Keep in TASK_BOARD hot zone |
+| Date paragraph spans Phase boundary (e.g., Sprint switch record) | Both Phases | Copy to both archive files, remove from TASK_BOARD |

@@ -39,6 +39,8 @@ globs: ["docs/master/TASK_BOARD.md", ".agents/memory/inbox/*.md", ".agents/memor
 2. 阅读 `.agents/memory/inbox/` 下当时派发的原始简报，提取 AC（验收标准）。
 3. 按照日志声称的修改范围，粗略检查关键目录或文件是否真有预期内容。
 
+> **注意:** TASK_BOARD 已采用冷热分层结构，所有验收操作均在热区进行。历史任务的归档信息在 `archive/` 目录下，但不需要用于当前验收。
+
 ### Step 2: 严苛审判 (LLM-as-a-Judge)
 
 阅读 `references/verification-checklist.md` 获取完整检查项和评分规则，然后执行以下死法则：

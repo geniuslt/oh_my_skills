@@ -14,6 +14,7 @@ Applicable to routine status queries, outputs a complete Sprint status report.
 **Sprint:** Phase {N} - {Theme}
 **Report Date:** {YYYY-MM-DD}
 **Completion Rate:** {X}% ({DONE count}/{active total})
+**Archive:** Phase 1~{N} archived ({X} tasks), see [archive/INDEX.md](docs/master/archive/INDEX.md)
 
 ---
 
@@ -71,6 +72,7 @@ Applicable to quick status queries (e.g., user just says "how's it going" or "wh
 ## Sprint Brief
 
 **Phase {N}** | Completion Rate {X}% | DONE {A} | WIP {B} | BLOCKED {C} | TODO {D}
+| Archive: Phase 1~{N} ({X} tasks)
 
 {Text progress bar}
 

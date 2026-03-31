@@ -43,6 +43,7 @@ globs: ["docs/master/TASK_BOARD.md", ".agents/memory/inbox/*.md", ".agents/profi
    - 优先级
    - 前置依赖是否已完成（Status = DONE）
    - 验收标准（AC）
+   > **注意:** TASK_BOARD 已采用冷热分层结构，所有调度操作均在热区进行。如需查看历史任务信息，可参考 `archive/INDEX.md`。
 
 2. 读取对应角色的 Profile：`.agents/profiles/{角色名}.md`
    - 如果 Profile 不存在，终止分发，提示按需创建：`oms-scaffold-add-role {角色名}`
